@@ -488,7 +488,7 @@
             // 
             pictureBoxLogoApi.BackColor = Color.FromArgb(247, 225, 196);
             pictureBoxLogoApi.Image = (Image)resources.GetObject("pictureBoxLogoApi.Image");
-            pictureBoxLogoApi.Location = new Point(30, 3);
+            pictureBoxLogoApi.Location = new Point(30, 4);
             pictureBoxLogoApi.Name = "pictureBoxLogoApi";
             pictureBoxLogoApi.Size = new Size(180, 91);
             pictureBoxLogoApi.SizeMode = PictureBoxSizeMode.StretchImage;
