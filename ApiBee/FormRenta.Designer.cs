@@ -29,44 +29,44 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormRenta));
-            textBoxCultivoR = new TextBox();
+            txtCultivoRe = new TextBox();
             labelMonto = new Label();
             labelCultivo = new Label();
-            textBoxLugarR = new TextBox();
+            txtLugarRe = new TextBox();
             labelLugar = new Label();
             labelCliente = new Label();
-            comboBoxClienteR = new ComboBox();
+            cbxClienteRe = new ComboBox();
             panel1 = new Panel();
             labelRegistrarP = new Label();
             groupBox1 = new GroupBox();
-            checkBoxFacturaRenta = new CheckBox();
-            checkBoxCobradoRenta = new CheckBox();
-            numericUpDownMontoRenta = new NumericUpDown();
+            chkFacturaRe = new CheckBox();
+            chkCobradoRe = new CheckBox();
+            nudMontoRe = new NumericUpDown();
             groupBoxFechasRenta = new GroupBox();
-            dateTimePickerSalida = new DateTimePicker();
+            dtpSalidaRe = new DateTimePicker();
             label12 = new Label();
             label11 = new Label();
-            dateTimePickerEntrada = new DateTimePicker();
-            buttonGuardarRenta = new Button();
+            dtpEntradaRe = new DateTimePicker();
+            btnGuardarRe = new Button();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownMontoRenta).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudMontoRe).BeginInit();
             groupBoxFechasRenta.SuspendLayout();
             SuspendLayout();
             // 
-            // textBoxCultivoR
+            // txtCultivoRe
             // 
-            textBoxCultivoR.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            textBoxCultivoR.Location = new Point(147, 105);
-            textBoxCultivoR.Name = "textBoxCultivoR";
-            textBoxCultivoR.Size = new Size(242, 27);
-            textBoxCultivoR.TabIndex = 94;
+            txtCultivoRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtCultivoRe.Location = new Point(147, 105);
+            txtCultivoRe.Name = "txtCultivoRe";
+            txtCultivoRe.Size = new Size(242, 27);
+            txtCultivoRe.TabIndex = 94;
             // 
             // labelMonto
             // 
             labelMonto.AutoSize = true;
             labelMonto.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelMonto.Location = new Point(16, 152);
+            labelMonto.Location = new Point(25, 158);
             labelMonto.Name = "labelMonto";
             labelMonto.Size = new Size(119, 18);
             labelMonto.TabIndex = 90;
@@ -76,25 +76,25 @@
             // 
             labelCultivo.AutoSize = true;
             labelCultivo.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCultivo.Location = new Point(82, 108);
+            labelCultivo.Location = new Point(86, 110);
             labelCultivo.Name = "labelCultivo";
             labelCultivo.Size = new Size(58, 18);
             labelCultivo.TabIndex = 88;
             labelCultivo.Text = "Cultivo:";
             // 
-            // textBoxLugarR
+            // txtLugarRe
             // 
-            textBoxLugarR.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            textBoxLugarR.Location = new Point(147, 66);
-            textBoxLugarR.Name = "textBoxLugarR";
-            textBoxLugarR.Size = new Size(243, 27);
-            textBoxLugarR.TabIndex = 85;
+            txtLugarRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtLugarRe.Location = new Point(147, 66);
+            txtLugarRe.Name = "txtLugarRe";
+            txtLugarRe.Size = new Size(243, 27);
+            txtLugarRe.TabIndex = 85;
             // 
             // labelLugar
             // 
             labelLugar.AutoSize = true;
             labelLugar.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelLugar.Location = new Point(91, 69);
+            labelLugar.Location = new Point(95, 71);
             labelLugar.Name = "labelLugar";
             labelLugar.Size = new Size(49, 18);
             labelLugar.TabIndex = 82;
@@ -104,21 +104,21 @@
             // 
             labelCliente.AutoSize = true;
             labelCliente.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCliente.Location = new Point(82, 27);
+            labelCliente.Location = new Point(85, 26);
             labelCliente.Name = "labelCliente";
             labelCliente.Size = new Size(59, 18);
             labelCliente.TabIndex = 81;
             labelCliente.Text = "Cliente:";
             // 
-            // comboBoxClienteR
+            // cbxClienteRe
             // 
-            comboBoxClienteR.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            comboBoxClienteR.FormattingEnabled = true;
-            comboBoxClienteR.Location = new Point(147, 23);
-            comboBoxClienteR.Margin = new Padding(3, 2, 3, 2);
-            comboBoxClienteR.Name = "comboBoxClienteR";
-            comboBoxClienteR.Size = new Size(242, 24);
-            comboBoxClienteR.TabIndex = 112;
+            cbxClienteRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            cbxClienteRe.FormattingEnabled = true;
+            cbxClienteRe.Location = new Point(147, 23);
+            cbxClienteRe.Margin = new Padding(3, 2, 3, 2);
+            cbxClienteRe.Name = "cbxClienteRe";
+            cbxClienteRe.Size = new Size(242, 24);
+            cbxClienteRe.TabIndex = 112;
             // 
             // panel1
             // 
@@ -145,14 +145,14 @@
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(checkBoxFacturaRenta);
-            groupBox1.Controls.Add(checkBoxCobradoRenta);
-            groupBox1.Controls.Add(numericUpDownMontoRenta);
+            groupBox1.Controls.Add(chkFacturaRe);
+            groupBox1.Controls.Add(chkCobradoRe);
+            groupBox1.Controls.Add(nudMontoRe);
             groupBox1.Controls.Add(labelCliente);
             groupBox1.Controls.Add(labelLugar);
-            groupBox1.Controls.Add(comboBoxClienteR);
-            groupBox1.Controls.Add(textBoxLugarR);
-            groupBox1.Controls.Add(textBoxCultivoR);
+            groupBox1.Controls.Add(cbxClienteRe);
+            groupBox1.Controls.Add(txtLugarRe);
+            groupBox1.Controls.Add(txtCultivoRe);
             groupBox1.Controls.Add(labelCultivo);
             groupBox1.Controls.Add(labelMonto);
             groupBox1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
@@ -165,40 +165,40 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Información general";
             // 
-            // checkBoxFacturaRenta
+            // chkFacturaRe
             // 
-            checkBoxFacturaRenta.AutoSize = true;
-            checkBoxFacturaRenta.Location = new Point(299, 202);
-            checkBoxFacturaRenta.Name = "checkBoxFacturaRenta";
-            checkBoxFacturaRenta.Size = new Size(91, 22);
-            checkBoxFacturaRenta.TabIndex = 118;
-            checkBoxFacturaRenta.Text = "FACTURA";
-            checkBoxFacturaRenta.UseVisualStyleBackColor = true;
+            chkFacturaRe.AutoSize = true;
+            chkFacturaRe.Location = new Point(299, 202);
+            chkFacturaRe.Name = "chkFacturaRe";
+            chkFacturaRe.Size = new Size(91, 22);
+            chkFacturaRe.TabIndex = 118;
+            chkFacturaRe.Text = "FACTURA";
+            chkFacturaRe.UseVisualStyleBackColor = true;
             // 
-            // checkBoxCobradoRenta
+            // chkCobradoRe
             // 
-            checkBoxCobradoRenta.AutoSize = true;
-            checkBoxCobradoRenta.Location = new Point(147, 202);
-            checkBoxCobradoRenta.Name = "checkBoxCobradoRenta";
-            checkBoxCobradoRenta.Size = new Size(95, 22);
-            checkBoxCobradoRenta.TabIndex = 117;
-            checkBoxCobradoRenta.Text = "COBRADO";
-            checkBoxCobradoRenta.UseVisualStyleBackColor = true;
+            chkCobradoRe.AutoSize = true;
+            chkCobradoRe.Location = new Point(147, 202);
+            chkCobradoRe.Name = "chkCobradoRe";
+            chkCobradoRe.Size = new Size(95, 22);
+            chkCobradoRe.TabIndex = 117;
+            chkCobradoRe.Text = "COBRADO";
+            chkCobradoRe.UseVisualStyleBackColor = true;
             // 
-            // numericUpDownMontoRenta
+            // nudMontoRe
             // 
-            numericUpDownMontoRenta.Location = new Point(147, 150);
-            numericUpDownMontoRenta.Margin = new Padding(3, 2, 3, 2);
-            numericUpDownMontoRenta.Name = "numericUpDownMontoRenta";
-            numericUpDownMontoRenta.Size = new Size(242, 29);
-            numericUpDownMontoRenta.TabIndex = 113;
+            nudMontoRe.Location = new Point(147, 150);
+            nudMontoRe.Margin = new Padding(3, 2, 3, 2);
+            nudMontoRe.Name = "nudMontoRe";
+            nudMontoRe.Size = new Size(242, 29);
+            nudMontoRe.TabIndex = 113;
             // 
             // groupBoxFechasRenta
             // 
-            groupBoxFechasRenta.Controls.Add(dateTimePickerSalida);
+            groupBoxFechasRenta.Controls.Add(dtpSalidaRe);
             groupBoxFechasRenta.Controls.Add(label12);
             groupBoxFechasRenta.Controls.Add(label11);
-            groupBoxFechasRenta.Controls.Add(dateTimePickerEntrada);
+            groupBoxFechasRenta.Controls.Add(dtpEntradaRe);
             groupBoxFechasRenta.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxFechasRenta.Location = new Point(38, 335);
             groupBoxFechasRenta.Margin = new Padding(3, 2, 3, 2);
@@ -209,20 +209,20 @@
             groupBoxFechasRenta.TabStop = false;
             groupBoxFechasRenta.Text = "Fechas";
             // 
-            // dateTimePickerSalida
+            // dtpSalidaRe
             // 
-            dateTimePickerSalida.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            dateTimePickerSalida.Location = new Point(128, 56);
-            dateTimePickerSalida.Margin = new Padding(3, 2, 3, 2);
-            dateTimePickerSalida.Name = "dateTimePickerSalida";
-            dateTimePickerSalida.Size = new Size(262, 27);
-            dateTimePickerSalida.TabIndex = 115;
+            dtpSalidaRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            dtpSalidaRe.Location = new Point(128, 56);
+            dtpSalidaRe.Margin = new Padding(3, 2, 3, 2);
+            dtpSalidaRe.Name = "dtpSalidaRe";
+            dtpSalidaRe.Size = new Size(262, 27);
+            dtpSalidaRe.TabIndex = 115;
             // 
             // label12
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label12.Location = new Point(48, 25);
+            label12.Location = new Point(62, 27);
             label12.Name = "label12";
             label12.Size = new Size(63, 18);
             label12.TabIndex = 112;
@@ -232,37 +232,37 @@
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label11.Location = new Point(60, 59);
+            label11.Location = new Point(72, 61);
             label11.Name = "label11";
             label11.Size = new Size(53, 18);
             label11.TabIndex = 113;
             label11.Text = "Salida:";
             // 
-            // dateTimePickerEntrada
+            // dtpEntradaRe
             // 
-            dateTimePickerEntrada.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            dateTimePickerEntrada.Location = new Point(128, 22);
-            dateTimePickerEntrada.Margin = new Padding(3, 2, 3, 2);
-            dateTimePickerEntrada.Name = "dateTimePickerEntrada";
-            dateTimePickerEntrada.Size = new Size(262, 27);
-            dateTimePickerEntrada.TabIndex = 114;
+            dtpEntradaRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            dtpEntradaRe.Location = new Point(128, 22);
+            dtpEntradaRe.Margin = new Padding(3, 2, 3, 2);
+            dtpEntradaRe.Name = "dtpEntradaRe";
+            dtpEntradaRe.Size = new Size(262, 27);
+            dtpEntradaRe.TabIndex = 114;
             // 
-            // buttonGuardarRenta
+            // btnGuardarRe
             // 
-            buttonGuardarRenta.BackColor = Color.FromArgb(175, 73, 73);
-            buttonGuardarRenta.FlatAppearance.BorderSize = 0;
-            buttonGuardarRenta.FlatStyle = FlatStyle.Flat;
-            buttonGuardarRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonGuardarRenta.ForeColor = SystemColors.ControlLightLight;
-            buttonGuardarRenta.Image = (Image)resources.GetObject("buttonGuardarRenta.Image");
-            buttonGuardarRenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonGuardarRenta.Location = new Point(330, 454);
-            buttonGuardarRenta.Name = "buttonGuardarRenta";
-            buttonGuardarRenta.Size = new Size(115, 37);
-            buttonGuardarRenta.TabIndex = 187;
-            buttonGuardarRenta.Text = "Guardar";
-            buttonGuardarRenta.TextAlign = ContentAlignment.MiddleRight;
-            buttonGuardarRenta.UseVisualStyleBackColor = false;
+            btnGuardarRe.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarRe.FlatAppearance.BorderSize = 0;
+            btnGuardarRe.FlatStyle = FlatStyle.Flat;
+            btnGuardarRe.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnGuardarRe.ForeColor = SystemColors.ControlLightLight;
+            btnGuardarRe.Image = (Image)resources.GetObject("btnGuardarRe.Image");
+            btnGuardarRe.ImageAlign = ContentAlignment.MiddleLeft;
+            btnGuardarRe.Location = new Point(330, 454);
+            btnGuardarRe.Name = "btnGuardarRe";
+            btnGuardarRe.Size = new Size(115, 37);
+            btnGuardarRe.TabIndex = 187;
+            btnGuardarRe.Text = "Guardar";
+            btnGuardarRe.TextAlign = ContentAlignment.MiddleRight;
+            btnGuardarRe.UseVisualStyleBackColor = false;
             // 
             // FormRenta
             // 
@@ -270,7 +270,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(473, 509);
-            Controls.Add(buttonGuardarRenta);
+            Controls.Add(btnGuardarRe);
             Controls.Add(groupBoxFechasRenta);
             Controls.Add(groupBox1);
             Controls.Add(panel1);
@@ -283,31 +283,31 @@
             panel1.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownMontoRenta).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudMontoRe).EndInit();
             groupBoxFechasRenta.ResumeLayout(false);
             groupBoxFechasRenta.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
-        private TextBox textBoxCultivoR;
+        private TextBox txtCultivoRe;
         private Label labelMonto;
         private Label labelCultivo;
-        private TextBox textBoxLugarR;
+        private TextBox txtLugarRe;
         private Label labelLugar;
         private Label labelCliente;
-        private ComboBox comboBoxClienteR;
+        private ComboBox cbxClienteRe;
         private Panel panel1;
         private Label labelRegistrarP;
         private GroupBox groupBox1;
-        private NumericUpDown numericUpDownMontoRenta;
+        private NumericUpDown nudMontoRe;
         private GroupBox groupBoxFechasRenta;
-        private DateTimePicker dateTimePickerSalida;
+        private DateTimePicker dtpSalidaRe;
         private Label label12;
         private Label label11;
-        private DateTimePicker dateTimePickerEntrada;
-        private Button buttonGuardarRenta;
-        private CheckBox checkBoxFacturaRenta;
-        private CheckBox checkBoxCobradoRenta;
+        private DateTimePicker dtpEntradaRe;
+        private Button btnGuardarRe;
+        private CheckBox chkFacturaRe;
+        private CheckBox chkCobradoRe;
     }
 }

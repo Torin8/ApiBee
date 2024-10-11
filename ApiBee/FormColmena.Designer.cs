@@ -34,26 +34,26 @@
             labelCapacidadC = new Label();
             labelApiario = new Label();
             labelCreacionC = new Label();
-            radioButtonSiR = new RadioButton();
-            radioButtonNoR = new RadioButton();
-            radioButtonNoA = new RadioButton();
-            radioButtonSiA = new RadioButton();
-            comboBoxApiarioC = new ComboBox();
-            dateTimePickerCreacionC = new DateTimePicker();
+            rbSiReina = new RadioButton();
+            rbNoReina = new RadioButton();
+            rbNoAlza = new RadioButton();
+            rbSiAlza = new RadioButton();
+            cbxApiarioCo = new ComboBox();
+            dtpCreacionCo = new DateTimePicker();
             panel1 = new Panel();
             labelRegistrarP = new Label();
             groupBox1 = new GroupBox();
-            comboBoxEstado = new ComboBox();
+            cbxEstadoCo = new ComboBox();
             labelEstado = new Label();
-            comboBoxOrigen = new ComboBox();
+            cbxOrigenCo = new ComboBox();
             label1 = new Label();
-            numericUpDownBastidoresColmena = new NumericUpDown();
+            nudBastidoresCo = new NumericUpDown();
             groupBox2 = new GroupBox();
             groupBox3 = new GroupBox();
-            buttonGuardarColmena = new Button();
+            btnGuardarCo = new Button();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownBastidoresColmena).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudBastidoresCo).BeginInit();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
             SuspendLayout();
@@ -83,7 +83,7 @@
             // 
             labelCapacidadC.AutoSize = true;
             labelCapacidadC.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCapacidadC.Location = new Point(60, 152);
+            labelCapacidadC.Location = new Point(65, 152);
             labelCapacidadC.Name = "labelCapacidadC";
             labelCapacidadC.Size = new Size(82, 18);
             labelCapacidadC.TabIndex = 80;
@@ -93,7 +93,7 @@
             // 
             labelApiario.AutoSize = true;
             labelApiario.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelApiario.Location = new Point(86, 61);
+            labelApiario.Location = new Point(89, 61);
             labelApiario.Name = "labelApiario";
             labelApiario.Size = new Size(58, 18);
             labelApiario.TabIndex = 79;
@@ -103,82 +103,82 @@
             // 
             labelCreacionC.AutoSize = true;
             labelCreacionC.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCreacionC.Location = new Point(10, 26);
+            labelCreacionC.Location = new Point(17, 26);
             labelCreacionC.Name = "labelCreacionC";
             labelCreacionC.Size = new Size(130, 18);
             labelCreacionC.TabIndex = 78;
             labelCreacionC.Text = "Fecha de creación:";
             // 
-            // radioButtonSiR
+            // rbSiReina
             // 
-            radioButtonSiR.AutoSize = true;
-            radioButtonSiR.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            radioButtonSiR.Location = new Point(114, 20);
-            radioButtonSiR.Margin = new Padding(3, 2, 3, 2);
-            radioButtonSiR.Name = "radioButtonSiR";
-            radioButtonSiR.Size = new Size(36, 20);
-            radioButtonSiR.TabIndex = 94;
-            radioButtonSiR.TabStop = true;
-            radioButtonSiR.Text = "Si";
-            radioButtonSiR.UseVisualStyleBackColor = true;
+            rbSiReina.AutoSize = true;
+            rbSiReina.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            rbSiReina.Location = new Point(114, 20);
+            rbSiReina.Margin = new Padding(3, 2, 3, 2);
+            rbSiReina.Name = "rbSiReina";
+            rbSiReina.Size = new Size(36, 20);
+            rbSiReina.TabIndex = 94;
+            rbSiReina.TabStop = true;
+            rbSiReina.Text = "Si";
+            rbSiReina.UseVisualStyleBackColor = true;
             // 
-            // radioButtonNoR
+            // rbNoReina
             // 
-            radioButtonNoR.AutoSize = true;
-            radioButtonNoR.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            radioButtonNoR.Location = new Point(206, 20);
-            radioButtonNoR.Margin = new Padding(3, 2, 3, 2);
-            radioButtonNoR.Name = "radioButtonNoR";
-            radioButtonNoR.Size = new Size(41, 20);
-            radioButtonNoR.TabIndex = 95;
-            radioButtonNoR.TabStop = true;
-            radioButtonNoR.Text = "No";
-            radioButtonNoR.UseVisualStyleBackColor = true;
+            rbNoReina.AutoSize = true;
+            rbNoReina.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            rbNoReina.Location = new Point(206, 20);
+            rbNoReina.Margin = new Padding(3, 2, 3, 2);
+            rbNoReina.Name = "rbNoReina";
+            rbNoReina.Size = new Size(41, 20);
+            rbNoReina.TabIndex = 95;
+            rbNoReina.TabStop = true;
+            rbNoReina.Text = "No";
+            rbNoReina.UseVisualStyleBackColor = true;
             // 
-            // radioButtonNoA
+            // rbNoAlza
             // 
-            radioButtonNoA.AutoSize = true;
-            radioButtonNoA.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            radioButtonNoA.Location = new Point(162, 20);
-            radioButtonNoA.Margin = new Padding(3, 2, 3, 2);
-            radioButtonNoA.Name = "radioButtonNoA";
-            radioButtonNoA.Size = new Size(41, 20);
-            radioButtonNoA.TabIndex = 97;
-            radioButtonNoA.TabStop = true;
-            radioButtonNoA.Text = "No";
-            radioButtonNoA.UseVisualStyleBackColor = true;
+            rbNoAlza.AutoSize = true;
+            rbNoAlza.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            rbNoAlza.Location = new Point(162, 20);
+            rbNoAlza.Margin = new Padding(3, 2, 3, 2);
+            rbNoAlza.Name = "rbNoAlza";
+            rbNoAlza.Size = new Size(41, 20);
+            rbNoAlza.TabIndex = 97;
+            rbNoAlza.TabStop = true;
+            rbNoAlza.Text = "No";
+            rbNoAlza.UseVisualStyleBackColor = true;
             // 
-            // radioButtonSiA
+            // rbSiAlza
             // 
-            radioButtonSiA.AutoSize = true;
-            radioButtonSiA.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            radioButtonSiA.Location = new Point(69, 20);
-            radioButtonSiA.Margin = new Padding(3, 2, 3, 2);
-            radioButtonSiA.Name = "radioButtonSiA";
-            radioButtonSiA.Size = new Size(36, 20);
-            radioButtonSiA.TabIndex = 96;
-            radioButtonSiA.TabStop = true;
-            radioButtonSiA.Text = "Si";
-            radioButtonSiA.UseVisualStyleBackColor = true;
+            rbSiAlza.AutoSize = true;
+            rbSiAlza.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            rbSiAlza.Location = new Point(69, 20);
+            rbSiAlza.Margin = new Padding(3, 2, 3, 2);
+            rbSiAlza.Name = "rbSiAlza";
+            rbSiAlza.Size = new Size(36, 20);
+            rbSiAlza.TabIndex = 96;
+            rbSiAlza.TabStop = true;
+            rbSiAlza.Text = "Si";
+            rbSiAlza.UseVisualStyleBackColor = true;
             // 
-            // comboBoxApiarioC
+            // cbxApiarioCo
             // 
-            comboBoxApiarioC.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            comboBoxApiarioC.FormattingEnabled = true;
-            comboBoxApiarioC.Location = new Point(150, 58);
-            comboBoxApiarioC.Margin = new Padding(3, 2, 3, 2);
-            comboBoxApiarioC.Name = "comboBoxApiarioC";
-            comboBoxApiarioC.Size = new Size(326, 24);
-            comboBoxApiarioC.TabIndex = 103;
+            cbxApiarioCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            cbxApiarioCo.FormattingEnabled = true;
+            cbxApiarioCo.Location = new Point(150, 58);
+            cbxApiarioCo.Margin = new Padding(3, 2, 3, 2);
+            cbxApiarioCo.Name = "cbxApiarioCo";
+            cbxApiarioCo.Size = new Size(326, 24);
+            cbxApiarioCo.TabIndex = 103;
             // 
-            // dateTimePickerCreacionC
+            // dtpCreacionCo
             // 
-            dateTimePickerCreacionC.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            dateTimePickerCreacionC.Location = new Point(150, 22);
-            dateTimePickerCreacionC.Margin = new Padding(3, 2, 3, 2);
-            dateTimePickerCreacionC.Name = "dateTimePickerCreacionC";
-            dateTimePickerCreacionC.Size = new Size(326, 27);
-            dateTimePickerCreacionC.TabIndex = 104;
+            dtpCreacionCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            dtpCreacionCo.Location = new Point(150, 22);
+            dtpCreacionCo.Margin = new Padding(3, 2, 3, 2);
+            dtpCreacionCo.Name = "dtpCreacionCo";
+            dtpCreacionCo.Size = new Size(326, 27);
+            dtpCreacionCo.TabIndex = 104;
             // 
             // panel1
             // 
@@ -205,16 +205,16 @@
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(comboBoxEstado);
+            groupBox1.Controls.Add(cbxEstadoCo);
             groupBox1.Controls.Add(labelEstado);
-            groupBox1.Controls.Add(comboBoxOrigen);
+            groupBox1.Controls.Add(cbxOrigenCo);
             groupBox1.Controls.Add(label1);
-            groupBox1.Controls.Add(numericUpDownBastidoresColmena);
+            groupBox1.Controls.Add(nudBastidoresCo);
             groupBox1.Controls.Add(labelCreacionC);
             groupBox1.Controls.Add(labelApiario);
-            groupBox1.Controls.Add(dateTimePickerCreacionC);
+            groupBox1.Controls.Add(dtpCreacionCo);
             groupBox1.Controls.Add(labelCapacidadC);
-            groupBox1.Controls.Add(comboBoxApiarioC);
+            groupBox1.Controls.Add(cbxApiarioCo);
             groupBox1.Location = new Point(25, 67);
             groupBox1.Margin = new Padding(3, 2, 3, 2);
             groupBox1.Name = "groupBox1";
@@ -223,60 +223,60 @@
             groupBox1.TabIndex = 176;
             groupBox1.TabStop = false;
             // 
-            // comboBoxEstado
+            // cbxEstadoCo
             // 
-            comboBoxEstado.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            comboBoxEstado.FormattingEnabled = true;
-            comboBoxEstado.Location = new Point(150, 120);
-            comboBoxEstado.Margin = new Padding(3, 2, 3, 2);
-            comboBoxEstado.Name = "comboBoxEstado";
-            comboBoxEstado.Size = new Size(326, 24);
-            comboBoxEstado.TabIndex = 181;
+            cbxEstadoCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            cbxEstadoCo.FormattingEnabled = true;
+            cbxEstadoCo.Location = new Point(150, 120);
+            cbxEstadoCo.Margin = new Padding(3, 2, 3, 2);
+            cbxEstadoCo.Name = "cbxEstadoCo";
+            cbxEstadoCo.Size = new Size(326, 24);
+            cbxEstadoCo.TabIndex = 181;
             // 
             // labelEstado
             // 
             labelEstado.AutoSize = true;
             labelEstado.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelEstado.Location = new Point(85, 122);
+            labelEstado.Location = new Point(90, 122);
             labelEstado.Name = "labelEstado";
             labelEstado.Size = new Size(57, 18);
             labelEstado.TabIndex = 180;
             labelEstado.Text = "Estado:";
             // 
-            // comboBoxOrigen
+            // cbxOrigenCo
             // 
-            comboBoxOrigen.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            comboBoxOrigen.FormattingEnabled = true;
-            comboBoxOrigen.Location = new Point(150, 89);
-            comboBoxOrigen.Margin = new Padding(3, 2, 3, 2);
-            comboBoxOrigen.Name = "comboBoxOrigen";
-            comboBoxOrigen.Size = new Size(326, 24);
-            comboBoxOrigen.TabIndex = 107;
+            cbxOrigenCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            cbxOrigenCo.FormattingEnabled = true;
+            cbxOrigenCo.Location = new Point(150, 89);
+            cbxOrigenCo.Margin = new Padding(3, 2, 3, 2);
+            cbxOrigenCo.Name = "cbxOrigenCo";
+            cbxOrigenCo.Size = new Size(326, 24);
+            cbxOrigenCo.TabIndex = 107;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(85, 92);
+            label1.Location = new Point(88, 92);
             label1.Name = "label1";
             label1.Size = new Size(59, 18);
             label1.TabIndex = 106;
             label1.Text = "Origen: ";
             // 
-            // numericUpDownBastidoresColmena
+            // nudBastidoresCo
             // 
-            numericUpDownBastidoresColmena.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            numericUpDownBastidoresColmena.Location = new Point(150, 150);
-            numericUpDownBastidoresColmena.Margin = new Padding(3, 2, 3, 2);
-            numericUpDownBastidoresColmena.Name = "numericUpDownBastidoresColmena";
-            numericUpDownBastidoresColmena.Size = new Size(326, 27);
-            numericUpDownBastidoresColmena.TabIndex = 105;
+            nudBastidoresCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            nudBastidoresCo.Location = new Point(150, 150);
+            nudBastidoresCo.Margin = new Padding(3, 2, 3, 2);
+            nudBastidoresCo.Name = "nudBastidoresCo";
+            nudBastidoresCo.Size = new Size(326, 27);
+            nudBastidoresCo.TabIndex = 105;
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(radioButtonSiR);
+            groupBox2.Controls.Add(rbSiReina);
             groupBox2.Controls.Add(labelReina);
-            groupBox2.Controls.Add(radioButtonNoR);
+            groupBox2.Controls.Add(rbNoReina);
             groupBox2.Location = new Point(25, 256);
             groupBox2.Margin = new Padding(3, 2, 3, 2);
             groupBox2.Name = "groupBox2";
@@ -288,8 +288,8 @@
             // groupBox3
             // 
             groupBox3.Controls.Add(labelAlza);
-            groupBox3.Controls.Add(radioButtonSiA);
-            groupBox3.Controls.Add(radioButtonNoA);
+            groupBox3.Controls.Add(rbSiAlza);
+            groupBox3.Controls.Add(rbNoAlza);
             groupBox3.Location = new Point(290, 256);
             groupBox3.Margin = new Padding(3, 2, 3, 2);
             groupBox3.Name = "groupBox3";
@@ -298,22 +298,22 @@
             groupBox3.TabIndex = 178;
             groupBox3.TabStop = false;
             // 
-            // buttonGuardarColmena
+            // btnGuardarCo
             // 
-            buttonGuardarColmena.BackColor = Color.FromArgb(175, 73, 73);
-            buttonGuardarColmena.FlatAppearance.BorderSize = 0;
-            buttonGuardarColmena.FlatStyle = FlatStyle.Flat;
-            buttonGuardarColmena.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonGuardarColmena.ForeColor = SystemColors.ControlLightLight;
-            buttonGuardarColmena.Image = (Image)resources.GetObject("buttonGuardarColmena.Image");
-            buttonGuardarColmena.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonGuardarColmena.Location = new Point(414, 334);
-            buttonGuardarColmena.Name = "buttonGuardarColmena";
-            buttonGuardarColmena.Size = new Size(115, 34);
-            buttonGuardarColmena.TabIndex = 182;
-            buttonGuardarColmena.Text = "Guardar";
-            buttonGuardarColmena.TextAlign = ContentAlignment.MiddleRight;
-            buttonGuardarColmena.UseVisualStyleBackColor = false;
+            btnGuardarCo.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarCo.FlatAppearance.BorderSize = 0;
+            btnGuardarCo.FlatStyle = FlatStyle.Flat;
+            btnGuardarCo.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnGuardarCo.ForeColor = SystemColors.ControlLightLight;
+            btnGuardarCo.Image = (Image)resources.GetObject("btnGuardarCo.Image");
+            btnGuardarCo.ImageAlign = ContentAlignment.MiddleLeft;
+            btnGuardarCo.Location = new Point(414, 334);
+            btnGuardarCo.Name = "btnGuardarCo";
+            btnGuardarCo.Size = new Size(115, 34);
+            btnGuardarCo.TabIndex = 182;
+            btnGuardarCo.Text = "Guardar";
+            btnGuardarCo.TextAlign = ContentAlignment.MiddleRight;
+            btnGuardarCo.UseVisualStyleBackColor = false;
             // 
             // FormColmena
             // 
@@ -321,7 +321,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(559, 380);
-            Controls.Add(buttonGuardarColmena);
+            Controls.Add(btnGuardarCo);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
@@ -336,7 +336,7 @@
             panel1.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownBastidoresColmena).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudBastidoresCo).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             groupBox3.ResumeLayout(false);
@@ -351,22 +351,22 @@
         private Label labelCapacidadC;
         private Label labelApiario;
         private Label labelCreacionC;
-        private RadioButton radioButtonSiR;
-        private RadioButton radioButtonNoR;
-        private RadioButton radioButtonNoA;
-        private RadioButton radioButtonSiA;
-        private ComboBox comboBoxApiarioC;
-        private DateTimePicker dateTimePickerCreacionC;
+        private RadioButton rbSiReina;
+        private RadioButton rbNoReina;
+        private RadioButton rbNoAlza;
+        private RadioButton rbSiAlza;
+        private ComboBox cbxApiarioCo;
+        private DateTimePicker dtpCreacionCo;
         private Panel panel1;
         private Label labelRegistrarP;
         private GroupBox groupBox1;
         private GroupBox groupBox2;
         private GroupBox groupBox3;
-        private NumericUpDown numericUpDownBastidoresColmena;
+        private NumericUpDown nudBastidoresCo;
         private Label labelEstado;
-        private ComboBox comboBoxOrigen;
+        private ComboBox cbxOrigenCo;
         private Label label1;
-        private ComboBox comboBoxEstado;
-        private Button buttonGuardarColmena;
+        private ComboBox cbxEstadoCo;
+        private Button btnGuardarCo;
     }
 }

@@ -30,7 +30,7 @@
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerClientes));
-            dataGridView1 = new DataGridView();
+            dgvCL = new DataGridView();
             ColumnIdCliente = new DataGridViewTextBoxColumn();
             ColumnNombreCliente = new DataGridViewTextBoxColumn();
             ColumnEmpresa = new DataGridViewTextBoxColumn();
@@ -39,26 +39,26 @@
             ColumnRFC = new DataGridViewTextBoxColumn();
             ColumnTelCliente = new DataGridViewTextBoxColumn();
             ColumnCorreoCliente = new DataGridViewTextBoxColumn();
-            comboBoxBuscarPorCliente = new ComboBox();
+            cbxBuscarPorCL = new ComboBox();
             label5 = new Label();
-            textBoxBuscarCliente = new TextBox();
+            txtBuscarCL = new TextBox();
             label4 = new Label();
-            comboBoxOrdenCliente = new ComboBox();
+            cbxOrdenCL = new ComboBox();
             label2 = new Label();
-            comboBoxOrdenarCliente = new ComboBox();
+            cbxOrdenarCL = new ComboBox();
             label3 = new Label();
-            comboBoxVerCliente = new ComboBox();
+            cbxVerCL = new ComboBox();
             label6 = new Label();
             buttonInhabilitarCliente = new Button();
             buttonEditarCliente = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCL).BeginInit();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvCL
             // 
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.BorderStyle = BorderStyle.None;
+            dgvCL.AllowUserToDeleteRows = false;
+            dgvCL.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvCL.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
@@ -66,19 +66,19 @@
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ColumnIdCliente, ColumnNombreCliente, ColumnEmpresa, ColumnPuestoCliente, ColumnRazonSocial, ColumnRFC, ColumnTelCliente, ColumnCorreoCliente });
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.Location = new Point(19, 135);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 25;
-            dataGridView1.Size = new Size(1337, 535);
-            dataGridView1.TabIndex = 3;
+            dgvCL.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvCL.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvCL.Columns.AddRange(new DataGridViewColumn[] { ColumnIdCliente, ColumnNombreCliente, ColumnEmpresa, ColumnPuestoCliente, ColumnRazonSocial, ColumnRFC, ColumnTelCliente, ColumnCorreoCliente });
+            dgvCL.EnableHeadersVisualStyles = false;
+            dgvCL.GridColor = Color.FromArgb(247, 225, 202);
+            dgvCL.Location = new Point(19, 135);
+            dgvCL.Name = "dgvCL";
+            dgvCL.ReadOnly = true;
+            dgvCL.RowHeadersVisible = false;
+            dgvCL.RowHeadersWidth = 51;
+            dgvCL.RowTemplate.Height = 25;
+            dgvCL.Size = new Size(1337, 535);
+            dgvCL.TabIndex = 3;
             // 
             // ColumnIdCliente
             // 
@@ -145,99 +145,99 @@
             ColumnCorreoCliente.Name = "ColumnCorreoCliente";
             ColumnCorreoCliente.ReadOnly = true;
             // 
-            // comboBoxBuscarPorCliente
+            // cbxBuscarPorCL
             // 
-            comboBoxBuscarPorCliente.FormattingEnabled = true;
-            comboBoxBuscarPorCliente.Location = new Point(369, 88);
-            comboBoxBuscarPorCliente.Margin = new Padding(3, 2, 3, 2);
-            comboBoxBuscarPorCliente.Name = "comboBoxBuscarPorCliente";
-            comboBoxBuscarPorCliente.Size = new Size(155, 23);
-            comboBoxBuscarPorCliente.Sorted = true;
-            comboBoxBuscarPorCliente.TabIndex = 102;
+            cbxBuscarPorCL.FormattingEnabled = true;
+            cbxBuscarPorCL.Location = new Point(369, 88);
+            cbxBuscarPorCL.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorCL.Name = "cbxBuscarPorCL";
+            cbxBuscarPorCL.Size = new Size(155, 23);
+            cbxBuscarPorCL.Sorted = true;
+            cbxBuscarPorCL.TabIndex = 102;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(272, 90);
+            label5.Location = new Point(284, 90);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 101;
             label5.Text = "Buscar por:";
             // 
-            // textBoxBuscarCliente
+            // txtBuscarCL
             // 
-            textBoxBuscarCliente.Location = new Point(88, 88);
-            textBoxBuscarCliente.Margin = new Padding(3, 2, 3, 2);
-            textBoxBuscarCliente.Name = "textBoxBuscarCliente";
-            textBoxBuscarCliente.Size = new Size(159, 23);
-            textBoxBuscarCliente.TabIndex = 100;
+            txtBuscarCL.Location = new Point(88, 88);
+            txtBuscarCL.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarCL.Name = "txtBuscarCL";
+            txtBuscarCL.Size = new Size(159, 23);
+            txtBuscarCL.TabIndex = 100;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(21, 90);
+            label4.Location = new Point(28, 90);
             label4.Name = "label4";
             label4.Size = new Size(57, 18);
             label4.TabIndex = 99;
             label4.Text = "Buscar:";
             // 
-            // comboBoxOrdenCliente
+            // cbxOrdenCL
             // 
-            comboBoxOrdenCliente.FormattingEnabled = true;
-            comboBoxOrdenCliente.Location = new Point(1190, 90);
-            comboBoxOrdenCliente.Margin = new Padding(3, 2, 3, 2);
-            comboBoxOrdenCliente.Name = "comboBoxOrdenCliente";
-            comboBoxOrdenCliente.Size = new Size(166, 23);
-            comboBoxOrdenCliente.Sorted = true;
-            comboBoxOrdenCliente.TabIndex = 98;
+            cbxOrdenCL.FormattingEnabled = true;
+            cbxOrdenCL.Location = new Point(1190, 90);
+            cbxOrdenCL.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenCL.Name = "cbxOrdenCL";
+            cbxOrdenCL.Size = new Size(166, 23);
+            cbxOrdenCL.Sorted = true;
+            cbxOrdenCL.TabIndex = 98;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(1125, 92);
+            label2.Location = new Point(1136, 92);
             label2.Name = "label2";
             label2.Size = new Size(51, 18);
             label2.TabIndex = 97;
             label2.Text = "Orden:";
             // 
-            // comboBoxOrdenarCliente
+            // cbxOrdenarCL
             // 
-            comboBoxOrdenarCliente.FormattingEnabled = true;
-            comboBoxOrdenarCliente.Location = new Point(922, 89);
-            comboBoxOrdenarCliente.Margin = new Padding(3, 2, 3, 2);
-            comboBoxOrdenarCliente.Name = "comboBoxOrdenarCliente";
-            comboBoxOrdenarCliente.Size = new Size(166, 23);
-            comboBoxOrdenarCliente.Sorted = true;
-            comboBoxOrdenarCliente.TabIndex = 96;
+            cbxOrdenarCL.FormattingEnabled = true;
+            cbxOrdenarCL.Location = new Point(922, 89);
+            cbxOrdenarCL.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarCL.Name = "cbxOrdenarCL";
+            cbxOrdenarCL.Size = new Size(166, 23);
+            cbxOrdenarCL.Sorted = true;
+            cbxOrdenarCL.TabIndex = 96;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(826, 91);
+            label3.Location = new Point(830, 91);
             label3.Name = "label3";
             label3.Size = new Size(89, 18);
             label3.TabIndex = 95;
             label3.Text = "Ordenar por:";
             // 
-            // comboBoxVerCliente
+            // cbxVerCL
             // 
-            comboBoxVerCliente.FormattingEnabled = true;
-            comboBoxVerCliente.Location = new Point(648, 88);
-            comboBoxVerCliente.Margin = new Padding(3, 2, 3, 2);
-            comboBoxVerCliente.Name = "comboBoxVerCliente";
-            comboBoxVerCliente.Size = new Size(155, 23);
-            comboBoxVerCliente.Sorted = true;
-            comboBoxVerCliente.TabIndex = 94;
+            cbxVerCL.FormattingEnabled = true;
+            cbxVerCL.Location = new Point(648, 88);
+            cbxVerCL.Margin = new Padding(3, 2, 3, 2);
+            cbxVerCL.Name = "cbxVerCL";
+            cbxVerCL.Size = new Size(155, 23);
+            cbxVerCL.Sorted = true;
+            cbxVerCL.TabIndex = 94;
             // 
             // label6
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(551, 91);
+            label6.Location = new Point(557, 90);
             label6.Name = "label6";
             label6.Size = new Size(88, 18);
             label6.TabIndex = 93;
@@ -283,31 +283,31 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1406, 775);
+            ClientSize = new Size(1386, 775);
             Controls.Add(buttonInhabilitarCliente);
             Controls.Add(buttonEditarCliente);
-            Controls.Add(comboBoxBuscarPorCliente);
+            Controls.Add(cbxBuscarPorCL);
             Controls.Add(label5);
-            Controls.Add(textBoxBuscarCliente);
+            Controls.Add(txtBuscarCL);
             Controls.Add(label4);
-            Controls.Add(comboBoxOrdenCliente);
+            Controls.Add(cbxOrdenCL);
             Controls.Add(label2);
-            Controls.Add(comboBoxOrdenarCliente);
+            Controls.Add(cbxOrdenarCL);
             Controls.Add(label3);
-            Controls.Add(comboBoxVerCliente);
+            Controls.Add(cbxVerCL);
             Controls.Add(label6);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvCL);
             FormBorderStyle = FormBorderStyle.None;
             Name = "FormVerClientes";
             Text = "FormVerClientes";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCL).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView dataGridView1;
+        private DataGridView dgvCL;
         private DataGridViewTextBoxColumn ColumnIdCliente;
         private DataGridViewTextBoxColumn ColumnNombreCliente;
         private DataGridViewTextBoxColumn ColumnEmpresa;
@@ -316,15 +316,15 @@
         private DataGridViewTextBoxColumn ColumnRFC;
         private DataGridViewTextBoxColumn ColumnTelCliente;
         private DataGridViewTextBoxColumn ColumnCorreoCliente;
-        private ComboBox comboBoxBuscarPorCliente;
+        private ComboBox cbxBuscarPorCL;
         private Label label5;
-        private TextBox textBoxBuscarCliente;
+        private TextBox txtBuscarCL;
         private Label label4;
-        private ComboBox comboBoxOrdenCliente;
+        private ComboBox cbxOrdenCL;
         private Label label2;
-        private ComboBox comboBoxOrdenarCliente;
+        private ComboBox cbxOrdenarCL;
         private Label label3;
-        private ComboBox comboBoxVerCliente;
+        private ComboBox cbxVerCL;
         private Label label6;
         private Button buttonInhabilitarCliente;
         private Button buttonEditarCliente;

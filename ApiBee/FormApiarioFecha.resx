@@ -124,10 +124,10 @@
     <value>True</value>
   </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="buttonEditarApiario.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnActualizarAlimentacion.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1
-        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACxEAAAsRAX9kX5EAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
+        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACw8AAAsPAZL5A6UAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
         WUlEQVRIS8XXy2oUQRjF8QQScOFW3elTKF4Wok/gA4hbb+AL+A4KKioquHAhCIoo7tyoeFm4dCEIXkAh
         QQRBBMXLeH5tlSRtJ5Np6MkHf+iv6nx1pqr6UjPTjtFohI3hevgRPoVDoShWDpqiVaPWGMYqiiWhsYPN
         4U04Fu6Ei6FL1wWtGrXGMNZ/unqxP5wNii6Ea+Fz2BHOhVfhfNC/GjS0atQaw1jG1M9jX2iM58Ld0A5L
@@ -141,10 +141,10 @@
         fwBPO5/+tGvQxgAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="button1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnActualizarRevision.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1
-        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACxAAAAsQAa0jvXUAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
+        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACw4AAAsOAUC+4UEAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
         WUlEQVRIS8XXy2oUQRjF8QQScOFW3elTKF4Wok/gA4hbb+AL+A4KKioquHAhCIoo7tyoeFm4dCEIXkAh
         QQRBBMXLeH5tlSRtJ5Np6MkHf+iv6nx1pqr6UjPTjtFohI3hevgRPoVDoShWDpqiVaPWGMYqiiWhsYPN
         4U04Fu6Ei6FL1wWtGrXGMNZ/unqxP5wNii6Ea+Fz2BHOhVfhfNC/GjS0atQaw1jG1M9jX2iM58Ld0A5L

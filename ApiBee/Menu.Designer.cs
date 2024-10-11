@@ -30,28 +30,28 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPrincipal));
             panelMenu = new Panel();
-            buttonGanancias = new Button();
+            btnGanancias = new Button();
             panelProductos = new Panel();
-            buttonVerProductos = new Button();
-            buttonAgregarProducto = new Button();
-            buttonProductos = new Button();
+            btnVerProductos = new Button();
+            btnAgregarProducto = new Button();
+            btnProductos = new Button();
             panelClientes = new Panel();
-            buttonVerClientes = new Button();
-            buttonAgregarCliente = new Button();
-            buttonClientes = new Button();
+            btnVerClientes = new Button();
+            btnAgregarCliente = new Button();
+            btnClientes = new Button();
             panelRetiros = new Panel();
-            buttonVerRetiros = new Button();
-            buttonAgregarRetiro = new Button();
-            buttonRetiros = new Button();
+            btnVerRetiros = new Button();
+            btnAgregarRetiro = new Button();
+            brnRetiros = new Button();
             panelVentas = new Panel();
-            buttonVerVenta = new Button();
-            buttonAgregarVenta = new Button();
-            buttonVentas = new Button();
+            brnVerVenta = new Button();
+            btnAgregarVenta = new Button();
+            btnVentas = new Button();
             panelApiarios = new Panel();
-            buttonAgregarColmena = new Button();
-            buttonCrearApiario = new Button();
-            buttonVerApiarios = new Button();
-            buttonApiarios = new Button();
+            btnAgregarColmena = new Button();
+            btnCrearApiario = new Button();
+            btnVerApiarios = new Button();
+            btnApiarios = new Button();
             panelLogo = new Panel();
             pictureBoxLogoApi = new PictureBox();
             panelFormHijo = new Panel();
@@ -78,443 +78,419 @@
             panelMenu.AutoScroll = true;
             panelMenu.BackColor = Color.FromArgb(247, 225, 196);
             panelMenu.BorderStyle = BorderStyle.FixedSingle;
-            panelMenu.Controls.Add(buttonGanancias);
+            panelMenu.Controls.Add(btnGanancias);
             panelMenu.Controls.Add(panelProductos);
-            panelMenu.Controls.Add(buttonProductos);
+            panelMenu.Controls.Add(btnProductos);
             panelMenu.Controls.Add(panelClientes);
-            panelMenu.Controls.Add(buttonClientes);
+            panelMenu.Controls.Add(btnClientes);
             panelMenu.Controls.Add(panelRetiros);
-            panelMenu.Controls.Add(buttonRetiros);
+            panelMenu.Controls.Add(brnRetiros);
             panelMenu.Controls.Add(panelVentas);
-            panelMenu.Controls.Add(buttonVentas);
+            panelMenu.Controls.Add(btnVentas);
             panelMenu.Controls.Add(panelApiarios);
-            panelMenu.Controls.Add(buttonApiarios);
+            panelMenu.Controls.Add(btnApiarios);
             panelMenu.Controls.Add(panelLogo);
             panelMenu.Dock = DockStyle.Left;
             panelMenu.Location = new Point(0, 0);
-            panelMenu.Margin = new Padding(3, 4, 3, 4);
             panelMenu.Name = "panelMenu";
-            panelMenu.Size = new Size(295, 1033);
+            panelMenu.Size = new Size(258, 562);
             panelMenu.TabIndex = 0;
             // 
-            // buttonGanancias
+            // btnGanancias
             // 
-            buttonGanancias.BackColor = Color.FromArgb(247, 225, 196);
-            buttonGanancias.Dock = DockStyle.Top;
-            buttonGanancias.FlatAppearance.BorderSize = 0;
-            buttonGanancias.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonGanancias.FlatStyle = FlatStyle.Flat;
-            buttonGanancias.Font = new Font("Yu Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonGanancias.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonGanancias.Image = (Image)resources.GetObject("buttonGanancias.Image");
-            buttonGanancias.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonGanancias.Location = new Point(0, 1007);
-            buttonGanancias.Margin = new Padding(3, 4, 3, 4);
-            buttonGanancias.Name = "buttonGanancias";
-            buttonGanancias.Size = new Size(272, 52);
-            buttonGanancias.TabIndex = 13;
-            buttonGanancias.Text = " Ganancias generales";
-            buttonGanancias.TextImageRelation = TextImageRelation.ImageBeforeText;
-            buttonGanancias.UseVisualStyleBackColor = false;
-            buttonGanancias.Click += buttonGanancias_Click;
+            btnGanancias.BackColor = Color.FromArgb(247, 225, 196);
+            btnGanancias.Dock = DockStyle.Top;
+            btnGanancias.FlatAppearance.BorderSize = 0;
+            btnGanancias.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnGanancias.FlatStyle = FlatStyle.Flat;
+            btnGanancias.Font = new Font("Yu Gothic", 13F, FontStyle.Regular, GraphicsUnit.Point);
+            btnGanancias.ForeColor = Color.FromArgb(66, 40, 2);
+            btnGanancias.Image = (Image)resources.GetObject("btnGanancias.Image");
+            btnGanancias.ImageAlign = ContentAlignment.MiddleLeft;
+            btnGanancias.Location = new Point(0, 756);
+            btnGanancias.Name = "btnGanancias";
+            btnGanancias.Size = new Size(239, 39);
+            btnGanancias.TabIndex = 13;
+            btnGanancias.Text = " Ganancias generales";
+            btnGanancias.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnGanancias.UseVisualStyleBackColor = false;
+            btnGanancias.Click += buttonGanancias_Click;
             // 
             // panelProductos
             // 
             panelProductos.AutoSize = true;
             panelProductos.BackColor = Color.BlanchedAlmond;
-            panelProductos.Controls.Add(buttonVerProductos);
-            panelProductos.Controls.Add(buttonAgregarProducto);
+            panelProductos.Controls.Add(btnVerProductos);
+            panelProductos.Controls.Add(btnAgregarProducto);
             panelProductos.Dock = DockStyle.Top;
-            panelProductos.Location = new Point(0, 895);
-            panelProductos.Margin = new Padding(3, 4, 3, 4);
+            panelProductos.Location = new Point(0, 672);
             panelProductos.Name = "panelProductos";
-            panelProductos.Size = new Size(272, 112);
+            panelProductos.Size = new Size(239, 84);
             panelProductos.TabIndex = 12;
             // 
-            // buttonVerProductos
+            // btnVerProductos
             // 
-            buttonVerProductos.Dock = DockStyle.Top;
-            buttonVerProductos.FlatAppearance.BorderSize = 0;
-            buttonVerProductos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonVerProductos.FlatStyle = FlatStyle.Flat;
-            buttonVerProductos.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonVerProductos.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonVerProductos.Location = new Point(0, 56);
-            buttonVerProductos.Margin = new Padding(3, 4, 3, 4);
-            buttonVerProductos.Name = "buttonVerProductos";
-            buttonVerProductos.Padding = new Padding(45, 0, 0, 0);
-            buttonVerProductos.Size = new Size(272, 56);
-            buttonVerProductos.TabIndex = 12;
-            buttonVerProductos.Text = "Ver productos";
-            buttonVerProductos.TextAlign = ContentAlignment.MiddleLeft;
-            buttonVerProductos.UseVisualStyleBackColor = true;
-            buttonVerProductos.Click += buttonVerProductos_Click;
+            btnVerProductos.Dock = DockStyle.Top;
+            btnVerProductos.FlatAppearance.BorderSize = 0;
+            btnVerProductos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerProductos.FlatStyle = FlatStyle.Flat;
+            btnVerProductos.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerProductos.ForeColor = Color.FromArgb(66, 40, 2);
+            btnVerProductos.Location = new Point(0, 42);
+            btnVerProductos.Name = "btnVerProductos";
+            btnVerProductos.Padding = new Padding(39, 0, 0, 0);
+            btnVerProductos.Size = new Size(239, 42);
+            btnVerProductos.TabIndex = 12;
+            btnVerProductos.Text = "Ver productos";
+            btnVerProductos.TextAlign = ContentAlignment.MiddleLeft;
+            btnVerProductos.UseVisualStyleBackColor = true;
+            btnVerProductos.Click += buttonVerProductos_Click;
             // 
-            // buttonAgregarProducto
+            // btnAgregarProducto
             // 
-            buttonAgregarProducto.Dock = DockStyle.Top;
-            buttonAgregarProducto.FlatAppearance.BorderSize = 0;
-            buttonAgregarProducto.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonAgregarProducto.FlatStyle = FlatStyle.Flat;
-            buttonAgregarProducto.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonAgregarProducto.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonAgregarProducto.Location = new Point(0, 0);
-            buttonAgregarProducto.Margin = new Padding(3, 4, 3, 4);
-            buttonAgregarProducto.Name = "buttonAgregarProducto";
-            buttonAgregarProducto.Padding = new Padding(45, 0, 0, 0);
-            buttonAgregarProducto.Size = new Size(272, 56);
-            buttonAgregarProducto.TabIndex = 11;
-            buttonAgregarProducto.Text = "Agregar producto";
-            buttonAgregarProducto.TextAlign = ContentAlignment.MiddleLeft;
-            buttonAgregarProducto.UseVisualStyleBackColor = true;
-            buttonAgregarProducto.Click += buttonAgregarProducto_Click;
+            btnAgregarProducto.Dock = DockStyle.Top;
+            btnAgregarProducto.FlatAppearance.BorderSize = 0;
+            btnAgregarProducto.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarProducto.FlatStyle = FlatStyle.Flat;
+            btnAgregarProducto.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarProducto.ForeColor = Color.FromArgb(66, 40, 2);
+            btnAgregarProducto.Location = new Point(0, 0);
+            btnAgregarProducto.Name = "btnAgregarProducto";
+            btnAgregarProducto.Padding = new Padding(39, 0, 0, 0);
+            btnAgregarProducto.Size = new Size(239, 42);
+            btnAgregarProducto.TabIndex = 11;
+            btnAgregarProducto.Text = "Agregar producto";
+            btnAgregarProducto.TextAlign = ContentAlignment.MiddleLeft;
+            btnAgregarProducto.UseVisualStyleBackColor = true;
+            btnAgregarProducto.Click += buttonAgregarProducto_Click;
             // 
-            // buttonProductos
+            // btnProductos
             // 
-            buttonProductos.BackColor = Color.FromArgb(247, 225, 196);
-            buttonProductos.Dock = DockStyle.Top;
-            buttonProductos.FlatAppearance.BorderSize = 0;
-            buttonProductos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonProductos.FlatStyle = FlatStyle.Flat;
-            buttonProductos.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonProductos.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonProductos.Image = (Image)resources.GetObject("buttonProductos.Image");
-            buttonProductos.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonProductos.Location = new Point(0, 843);
-            buttonProductos.Margin = new Padding(3, 4, 3, 4);
-            buttonProductos.Name = "buttonProductos";
-            buttonProductos.Size = new Size(272, 52);
-            buttonProductos.TabIndex = 11;
-            buttonProductos.Text = " Productos";
-            buttonProductos.TextImageRelation = TextImageRelation.ImageBeforeText;
-            buttonProductos.UseVisualStyleBackColor = false;
-            buttonProductos.Click += buttonProductos_Click;
+            btnProductos.BackColor = Color.FromArgb(247, 225, 196);
+            btnProductos.Dock = DockStyle.Top;
+            btnProductos.FlatAppearance.BorderSize = 0;
+            btnProductos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnProductos.FlatStyle = FlatStyle.Flat;
+            btnProductos.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnProductos.ForeColor = Color.FromArgb(66, 40, 2);
+            btnProductos.Image = (Image)resources.GetObject("btnProductos.Image");
+            btnProductos.ImageAlign = ContentAlignment.MiddleLeft;
+            btnProductos.Location = new Point(0, 633);
+            btnProductos.Name = "btnProductos";
+            btnProductos.Size = new Size(239, 39);
+            btnProductos.TabIndex = 11;
+            btnProductos.Text = " Productos";
+            btnProductos.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnProductos.UseVisualStyleBackColor = false;
+            btnProductos.Click += buttonProductos_Click;
             // 
             // panelClientes
             // 
             panelClientes.AutoSize = true;
             panelClientes.BackColor = Color.BlanchedAlmond;
-            panelClientes.Controls.Add(buttonVerClientes);
-            panelClientes.Controls.Add(buttonAgregarCliente);
+            panelClientes.Controls.Add(btnVerClientes);
+            panelClientes.Controls.Add(btnAgregarCliente);
             panelClientes.Dock = DockStyle.Top;
-            panelClientes.Location = new Point(0, 731);
-            panelClientes.Margin = new Padding(3, 4, 3, 4);
+            panelClientes.Location = new Point(0, 549);
             panelClientes.Name = "panelClientes";
-            panelClientes.Size = new Size(272, 112);
+            panelClientes.Size = new Size(239, 84);
             panelClientes.TabIndex = 10;
             // 
-            // buttonVerClientes
+            // btnVerClientes
             // 
-            buttonVerClientes.Dock = DockStyle.Top;
-            buttonVerClientes.FlatAppearance.BorderSize = 0;
-            buttonVerClientes.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonVerClientes.FlatStyle = FlatStyle.Flat;
-            buttonVerClientes.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonVerClientes.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonVerClientes.Location = new Point(0, 56);
-            buttonVerClientes.Margin = new Padding(3, 4, 3, 4);
-            buttonVerClientes.Name = "buttonVerClientes";
-            buttonVerClientes.Padding = new Padding(45, 0, 0, 0);
-            buttonVerClientes.Size = new Size(272, 56);
-            buttonVerClientes.TabIndex = 12;
-            buttonVerClientes.Text = "Ver clientes";
-            buttonVerClientes.TextAlign = ContentAlignment.MiddleLeft;
-            buttonVerClientes.UseVisualStyleBackColor = true;
-            buttonVerClientes.Click += buttonVerClientes_Click;
+            btnVerClientes.Dock = DockStyle.Top;
+            btnVerClientes.FlatAppearance.BorderSize = 0;
+            btnVerClientes.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerClientes.FlatStyle = FlatStyle.Flat;
+            btnVerClientes.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerClientes.ForeColor = Color.FromArgb(66, 40, 2);
+            btnVerClientes.Location = new Point(0, 42);
+            btnVerClientes.Name = "btnVerClientes";
+            btnVerClientes.Padding = new Padding(39, 0, 0, 0);
+            btnVerClientes.Size = new Size(239, 42);
+            btnVerClientes.TabIndex = 12;
+            btnVerClientes.Text = "Ver clientes";
+            btnVerClientes.TextAlign = ContentAlignment.MiddleLeft;
+            btnVerClientes.UseVisualStyleBackColor = true;
+            btnVerClientes.Click += buttonVerClientes_Click;
             // 
-            // buttonAgregarCliente
+            // btnAgregarCliente
             // 
-            buttonAgregarCliente.Dock = DockStyle.Top;
-            buttonAgregarCliente.FlatAppearance.BorderSize = 0;
-            buttonAgregarCliente.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonAgregarCliente.FlatStyle = FlatStyle.Flat;
-            buttonAgregarCliente.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonAgregarCliente.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonAgregarCliente.Location = new Point(0, 0);
-            buttonAgregarCliente.Margin = new Padding(3, 4, 3, 4);
-            buttonAgregarCliente.Name = "buttonAgregarCliente";
-            buttonAgregarCliente.Padding = new Padding(45, 0, 0, 0);
-            buttonAgregarCliente.Size = new Size(272, 56);
-            buttonAgregarCliente.TabIndex = 11;
-            buttonAgregarCliente.Text = "Agregar cliente";
-            buttonAgregarCliente.TextAlign = ContentAlignment.MiddleLeft;
-            buttonAgregarCliente.UseVisualStyleBackColor = true;
-            buttonAgregarCliente.Click += buttonAgregarCliente_Click;
+            btnAgregarCliente.Dock = DockStyle.Top;
+            btnAgregarCliente.FlatAppearance.BorderSize = 0;
+            btnAgregarCliente.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarCliente.FlatStyle = FlatStyle.Flat;
+            btnAgregarCliente.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarCliente.ForeColor = Color.FromArgb(66, 40, 2);
+            btnAgregarCliente.Location = new Point(0, 0);
+            btnAgregarCliente.Name = "btnAgregarCliente";
+            btnAgregarCliente.Padding = new Padding(39, 0, 0, 0);
+            btnAgregarCliente.Size = new Size(239, 42);
+            btnAgregarCliente.TabIndex = 11;
+            btnAgregarCliente.Text = "Agregar cliente";
+            btnAgregarCliente.TextAlign = ContentAlignment.MiddleLeft;
+            btnAgregarCliente.UseVisualStyleBackColor = true;
+            btnAgregarCliente.Click += buttonAgregarCliente_Click;
             // 
-            // buttonClientes
+            // btnClientes
             // 
-            buttonClientes.BackColor = Color.FromArgb(247, 225, 196);
-            buttonClientes.Dock = DockStyle.Top;
-            buttonClientes.FlatAppearance.BorderSize = 0;
-            buttonClientes.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonClientes.FlatStyle = FlatStyle.Flat;
-            buttonClientes.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonClientes.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonClientes.Image = (Image)resources.GetObject("buttonClientes.Image");
-            buttonClientes.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonClientes.Location = new Point(0, 679);
-            buttonClientes.Margin = new Padding(3, 4, 3, 4);
-            buttonClientes.Name = "buttonClientes";
-            buttonClientes.Size = new Size(272, 52);
-            buttonClientes.TabIndex = 9;
-            buttonClientes.Text = " Clientes";
-            buttonClientes.TextImageRelation = TextImageRelation.ImageBeforeText;
-            buttonClientes.UseVisualStyleBackColor = false;
-            buttonClientes.Click += buttonClientes_Click;
+            btnClientes.BackColor = Color.FromArgb(247, 225, 196);
+            btnClientes.Dock = DockStyle.Top;
+            btnClientes.FlatAppearance.BorderSize = 0;
+            btnClientes.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnClientes.FlatStyle = FlatStyle.Flat;
+            btnClientes.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnClientes.ForeColor = Color.FromArgb(66, 40, 2);
+            btnClientes.Image = (Image)resources.GetObject("btnClientes.Image");
+            btnClientes.ImageAlign = ContentAlignment.MiddleLeft;
+            btnClientes.Location = new Point(0, 510);
+            btnClientes.Name = "btnClientes";
+            btnClientes.Size = new Size(239, 39);
+            btnClientes.TabIndex = 9;
+            btnClientes.Text = " Clientes";
+            btnClientes.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnClientes.UseVisualStyleBackColor = false;
+            btnClientes.Click += buttonClientes_Click;
             // 
             // panelRetiros
             // 
             panelRetiros.AutoSize = true;
             panelRetiros.BackColor = Color.BlanchedAlmond;
-            panelRetiros.Controls.Add(buttonVerRetiros);
-            panelRetiros.Controls.Add(buttonAgregarRetiro);
+            panelRetiros.Controls.Add(btnVerRetiros);
+            panelRetiros.Controls.Add(btnAgregarRetiro);
             panelRetiros.Dock = DockStyle.Top;
-            panelRetiros.Location = new Point(0, 567);
-            panelRetiros.Margin = new Padding(3, 4, 3, 4);
+            panelRetiros.Location = new Point(0, 426);
             panelRetiros.Name = "panelRetiros";
-            panelRetiros.Size = new Size(272, 112);
+            panelRetiros.Size = new Size(239, 84);
             panelRetiros.TabIndex = 8;
             // 
-            // buttonVerRetiros
+            // btnVerRetiros
             // 
-            buttonVerRetiros.Dock = DockStyle.Top;
-            buttonVerRetiros.FlatAppearance.BorderSize = 0;
-            buttonVerRetiros.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonVerRetiros.FlatStyle = FlatStyle.Flat;
-            buttonVerRetiros.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonVerRetiros.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonVerRetiros.Location = new Point(0, 56);
-            buttonVerRetiros.Margin = new Padding(3, 4, 3, 4);
-            buttonVerRetiros.Name = "buttonVerRetiros";
-            buttonVerRetiros.Padding = new Padding(45, 0, 0, 0);
-            buttonVerRetiros.Size = new Size(272, 56);
-            buttonVerRetiros.TabIndex = 10;
-            buttonVerRetiros.Text = "Ver retiros";
-            buttonVerRetiros.TextAlign = ContentAlignment.MiddleLeft;
-            buttonVerRetiros.UseVisualStyleBackColor = true;
-            buttonVerRetiros.Click += buttonVerRetiros_Click;
+            btnVerRetiros.Dock = DockStyle.Top;
+            btnVerRetiros.FlatAppearance.BorderSize = 0;
+            btnVerRetiros.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerRetiros.FlatStyle = FlatStyle.Flat;
+            btnVerRetiros.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerRetiros.ForeColor = Color.FromArgb(66, 40, 2);
+            btnVerRetiros.Location = new Point(0, 42);
+            btnVerRetiros.Name = "btnVerRetiros";
+            btnVerRetiros.Padding = new Padding(39, 0, 0, 0);
+            btnVerRetiros.Size = new Size(239, 42);
+            btnVerRetiros.TabIndex = 10;
+            btnVerRetiros.Text = "Ver retiros";
+            btnVerRetiros.TextAlign = ContentAlignment.MiddleLeft;
+            btnVerRetiros.UseVisualStyleBackColor = true;
+            btnVerRetiros.Click += buttonVerRetiros_Click;
             // 
-            // buttonAgregarRetiro
+            // btnAgregarRetiro
             // 
-            buttonAgregarRetiro.Dock = DockStyle.Top;
-            buttonAgregarRetiro.FlatAppearance.BorderSize = 0;
-            buttonAgregarRetiro.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonAgregarRetiro.FlatStyle = FlatStyle.Flat;
-            buttonAgregarRetiro.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonAgregarRetiro.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonAgregarRetiro.Location = new Point(0, 0);
-            buttonAgregarRetiro.Margin = new Padding(3, 4, 3, 4);
-            buttonAgregarRetiro.Name = "buttonAgregarRetiro";
-            buttonAgregarRetiro.Padding = new Padding(45, 0, 0, 0);
-            buttonAgregarRetiro.Size = new Size(272, 56);
-            buttonAgregarRetiro.TabIndex = 9;
-            buttonAgregarRetiro.Text = "Agregar retiro";
-            buttonAgregarRetiro.TextAlign = ContentAlignment.MiddleLeft;
-            buttonAgregarRetiro.UseVisualStyleBackColor = true;
-            buttonAgregarRetiro.Click += buttonAgregarRetiro_Click;
+            btnAgregarRetiro.Dock = DockStyle.Top;
+            btnAgregarRetiro.FlatAppearance.BorderSize = 0;
+            btnAgregarRetiro.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarRetiro.FlatStyle = FlatStyle.Flat;
+            btnAgregarRetiro.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarRetiro.ForeColor = Color.FromArgb(66, 40, 2);
+            btnAgregarRetiro.Location = new Point(0, 0);
+            btnAgregarRetiro.Name = "btnAgregarRetiro";
+            btnAgregarRetiro.Padding = new Padding(39, 0, 0, 0);
+            btnAgregarRetiro.Size = new Size(239, 42);
+            btnAgregarRetiro.TabIndex = 9;
+            btnAgregarRetiro.Text = "Agregar retiro";
+            btnAgregarRetiro.TextAlign = ContentAlignment.MiddleLeft;
+            btnAgregarRetiro.UseVisualStyleBackColor = true;
+            btnAgregarRetiro.Click += buttonAgregarRetiro_Click;
             // 
-            // buttonRetiros
+            // brnRetiros
             // 
-            buttonRetiros.BackColor = Color.FromArgb(247, 225, 196);
-            buttonRetiros.Dock = DockStyle.Top;
-            buttonRetiros.FlatAppearance.BorderSize = 0;
-            buttonRetiros.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonRetiros.FlatStyle = FlatStyle.Flat;
-            buttonRetiros.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonRetiros.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonRetiros.Image = (Image)resources.GetObject("buttonRetiros.Image");
-            buttonRetiros.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonRetiros.Location = new Point(0, 515);
-            buttonRetiros.Margin = new Padding(3, 4, 3, 4);
-            buttonRetiros.Name = "buttonRetiros";
-            buttonRetiros.Size = new Size(272, 52);
-            buttonRetiros.TabIndex = 7;
-            buttonRetiros.Text = " Retiros";
-            buttonRetiros.TextImageRelation = TextImageRelation.ImageBeforeText;
-            buttonRetiros.UseVisualStyleBackColor = false;
-            buttonRetiros.Click += buttonRetiros_Click;
+            brnRetiros.BackColor = Color.FromArgb(247, 225, 196);
+            brnRetiros.Dock = DockStyle.Top;
+            brnRetiros.FlatAppearance.BorderSize = 0;
+            brnRetiros.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            brnRetiros.FlatStyle = FlatStyle.Flat;
+            brnRetiros.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            brnRetiros.ForeColor = Color.FromArgb(66, 40, 2);
+            brnRetiros.Image = (Image)resources.GetObject("brnRetiros.Image");
+            brnRetiros.ImageAlign = ContentAlignment.MiddleLeft;
+            brnRetiros.Location = new Point(0, 387);
+            brnRetiros.Name = "brnRetiros";
+            brnRetiros.Size = new Size(239, 39);
+            brnRetiros.TabIndex = 7;
+            brnRetiros.Text = " Retiros";
+            brnRetiros.TextImageRelation = TextImageRelation.ImageBeforeText;
+            brnRetiros.UseVisualStyleBackColor = false;
+            brnRetiros.Click += buttonRetiros_Click;
             // 
             // panelVentas
             // 
             panelVentas.BackColor = Color.BlanchedAlmond;
-            panelVentas.Controls.Add(buttonVerVenta);
-            panelVentas.Controls.Add(buttonAgregarVenta);
+            panelVentas.Controls.Add(brnVerVenta);
+            panelVentas.Controls.Add(btnAgregarVenta);
             panelVentas.Dock = DockStyle.Top;
-            panelVentas.Location = new Point(0, 398);
-            panelVentas.Margin = new Padding(3, 4, 3, 4);
+            panelVentas.Location = new Point(0, 299);
             panelVentas.Name = "panelVentas";
-            panelVentas.Size = new Size(272, 117);
+            panelVentas.Size = new Size(239, 88);
             panelVentas.TabIndex = 4;
             // 
-            // buttonVerVenta
+            // brnVerVenta
             // 
-            buttonVerVenta.Dock = DockStyle.Top;
-            buttonVerVenta.FlatAppearance.BorderSize = 0;
-            buttonVerVenta.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonVerVenta.FlatStyle = FlatStyle.Flat;
-            buttonVerVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonVerVenta.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonVerVenta.Location = new Point(0, 56);
-            buttonVerVenta.Margin = new Padding(3, 4, 3, 4);
-            buttonVerVenta.Name = "buttonVerVenta";
-            buttonVerVenta.Padding = new Padding(45, 0, 0, 0);
-            buttonVerVenta.Size = new Size(272, 56);
-            buttonVerVenta.TabIndex = 6;
-            buttonVerVenta.Text = "Ver ventas";
-            buttonVerVenta.TextAlign = ContentAlignment.MiddleLeft;
-            buttonVerVenta.UseVisualStyleBackColor = true;
-            buttonVerVenta.Click += buttonVerVenta_Click;
+            brnVerVenta.Dock = DockStyle.Top;
+            brnVerVenta.FlatAppearance.BorderSize = 0;
+            brnVerVenta.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            brnVerVenta.FlatStyle = FlatStyle.Flat;
+            brnVerVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            brnVerVenta.ForeColor = Color.FromArgb(66, 40, 2);
+            brnVerVenta.Location = new Point(0, 42);
+            brnVerVenta.Name = "brnVerVenta";
+            brnVerVenta.Padding = new Padding(39, 0, 0, 0);
+            brnVerVenta.Size = new Size(239, 42);
+            brnVerVenta.TabIndex = 6;
+            brnVerVenta.Text = "Ver ventas";
+            brnVerVenta.TextAlign = ContentAlignment.MiddleLeft;
+            brnVerVenta.UseVisualStyleBackColor = true;
+            brnVerVenta.Click += buttonVerVenta_Click;
             // 
-            // buttonAgregarVenta
+            // btnAgregarVenta
             // 
-            buttonAgregarVenta.Dock = DockStyle.Top;
-            buttonAgregarVenta.FlatAppearance.BorderSize = 0;
-            buttonAgregarVenta.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonAgregarVenta.FlatStyle = FlatStyle.Flat;
-            buttonAgregarVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonAgregarVenta.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonAgregarVenta.Location = new Point(0, 0);
-            buttonAgregarVenta.Margin = new Padding(3, 4, 3, 4);
-            buttonAgregarVenta.Name = "buttonAgregarVenta";
-            buttonAgregarVenta.Padding = new Padding(45, 0, 0, 0);
-            buttonAgregarVenta.Size = new Size(272, 56);
-            buttonAgregarVenta.TabIndex = 5;
-            buttonAgregarVenta.Text = "Agregar Venta";
-            buttonAgregarVenta.TextAlign = ContentAlignment.MiddleLeft;
-            buttonAgregarVenta.UseVisualStyleBackColor = true;
-            buttonAgregarVenta.Click += buttonAgregarVenta_Click;
+            btnAgregarVenta.Dock = DockStyle.Top;
+            btnAgregarVenta.FlatAppearance.BorderSize = 0;
+            btnAgregarVenta.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarVenta.FlatStyle = FlatStyle.Flat;
+            btnAgregarVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarVenta.ForeColor = Color.FromArgb(66, 40, 2);
+            btnAgregarVenta.Location = new Point(0, 0);
+            btnAgregarVenta.Name = "btnAgregarVenta";
+            btnAgregarVenta.Padding = new Padding(39, 0, 0, 0);
+            btnAgregarVenta.Size = new Size(239, 42);
+            btnAgregarVenta.TabIndex = 5;
+            btnAgregarVenta.Text = "Agregar Venta";
+            btnAgregarVenta.TextAlign = ContentAlignment.MiddleLeft;
+            btnAgregarVenta.UseVisualStyleBackColor = true;
+            btnAgregarVenta.Click += buttonAgregarVenta_Click;
             // 
-            // buttonVentas
+            // btnVentas
             // 
-            buttonVentas.BackColor = Color.FromArgb(247, 225, 196);
-            buttonVentas.Dock = DockStyle.Top;
-            buttonVentas.FlatAppearance.BorderSize = 0;
-            buttonVentas.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonVentas.FlatStyle = FlatStyle.Flat;
-            buttonVentas.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonVentas.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonVentas.Image = (Image)resources.GetObject("buttonVentas.Image");
-            buttonVentas.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonVentas.Location = new Point(0, 346);
-            buttonVentas.Margin = new Padding(3, 4, 3, 4);
-            buttonVentas.Name = "buttonVentas";
-            buttonVentas.Size = new Size(272, 52);
-            buttonVentas.TabIndex = 3;
-            buttonVentas.Text = " Ventas";
-            buttonVentas.TextImageRelation = TextImageRelation.ImageBeforeText;
-            buttonVentas.UseVisualStyleBackColor = false;
-            buttonVentas.Click += buttonVentas_Click;
+            btnVentas.BackColor = Color.FromArgb(247, 225, 196);
+            btnVentas.Dock = DockStyle.Top;
+            btnVentas.FlatAppearance.BorderSize = 0;
+            btnVentas.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVentas.FlatStyle = FlatStyle.Flat;
+            btnVentas.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVentas.ForeColor = Color.FromArgb(66, 40, 2);
+            btnVentas.Image = (Image)resources.GetObject("btnVentas.Image");
+            btnVentas.ImageAlign = ContentAlignment.MiddleLeft;
+            btnVentas.Location = new Point(0, 260);
+            btnVentas.Name = "btnVentas";
+            btnVentas.Size = new Size(239, 39);
+            btnVentas.TabIndex = 3;
+            btnVentas.Text = " Ventas";
+            btnVentas.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnVentas.UseVisualStyleBackColor = false;
+            btnVentas.Click += buttonVentas_Click;
             // 
             // panelApiarios
             // 
             panelApiarios.BackColor = Color.BlanchedAlmond;
-            panelApiarios.Controls.Add(buttonAgregarColmena);
-            panelApiarios.Controls.Add(buttonCrearApiario);
-            panelApiarios.Controls.Add(buttonVerApiarios);
+            panelApiarios.Controls.Add(btnAgregarColmena);
+            panelApiarios.Controls.Add(btnCrearApiario);
+            panelApiarios.Controls.Add(btnVerApiarios);
             panelApiarios.Dock = DockStyle.Top;
-            panelApiarios.Location = new Point(0, 185);
-            panelApiarios.Margin = new Padding(3, 4, 3, 4);
+            panelApiarios.Location = new Point(0, 139);
             panelApiarios.Name = "panelApiarios";
-            panelApiarios.Size = new Size(272, 161);
+            panelApiarios.Size = new Size(239, 121);
             panelApiarios.TabIndex = 2;
             // 
-            // buttonAgregarColmena
+            // btnAgregarColmena
             // 
-            buttonAgregarColmena.Dock = DockStyle.Top;
-            buttonAgregarColmena.FlatAppearance.BorderSize = 0;
-            buttonAgregarColmena.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonAgregarColmena.FlatStyle = FlatStyle.Flat;
-            buttonAgregarColmena.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonAgregarColmena.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonAgregarColmena.Location = new Point(0, 104);
-            buttonAgregarColmena.Margin = new Padding(3, 4, 3, 4);
-            buttonAgregarColmena.Name = "buttonAgregarColmena";
-            buttonAgregarColmena.Padding = new Padding(45, 0, 0, 0);
-            buttonAgregarColmena.Size = new Size(272, 56);
-            buttonAgregarColmena.TabIndex = 4;
-            buttonAgregarColmena.Text = "Agregar colmena";
-            buttonAgregarColmena.TextAlign = ContentAlignment.MiddleLeft;
-            buttonAgregarColmena.UseVisualStyleBackColor = true;
-            buttonAgregarColmena.Click += buttonAgregarColmena_Click;
+            btnAgregarColmena.Dock = DockStyle.Top;
+            btnAgregarColmena.FlatAppearance.BorderSize = 0;
+            btnAgregarColmena.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarColmena.FlatStyle = FlatStyle.Flat;
+            btnAgregarColmena.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarColmena.ForeColor = Color.FromArgb(66, 40, 2);
+            btnAgregarColmena.Location = new Point(0, 78);
+            btnAgregarColmena.Name = "btnAgregarColmena";
+            btnAgregarColmena.Padding = new Padding(39, 0, 0, 0);
+            btnAgregarColmena.Size = new Size(239, 42);
+            btnAgregarColmena.TabIndex = 4;
+            btnAgregarColmena.Text = "Agregar colmena";
+            btnAgregarColmena.TextAlign = ContentAlignment.MiddleLeft;
+            btnAgregarColmena.UseVisualStyleBackColor = true;
+            btnAgregarColmena.Click += buttonAgregarColmena_Click;
             // 
-            // buttonCrearApiario
+            // btnCrearApiario
             // 
-            buttonCrearApiario.Dock = DockStyle.Top;
-            buttonCrearApiario.FlatAppearance.BorderSize = 0;
-            buttonCrearApiario.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonCrearApiario.FlatStyle = FlatStyle.Flat;
-            buttonCrearApiario.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonCrearApiario.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonCrearApiario.Location = new Point(0, 52);
-            buttonCrearApiario.Margin = new Padding(3, 4, 3, 4);
-            buttonCrearApiario.Name = "buttonCrearApiario";
-            buttonCrearApiario.Padding = new Padding(45, 0, 0, 0);
-            buttonCrearApiario.Size = new Size(272, 52);
-            buttonCrearApiario.TabIndex = 3;
-            buttonCrearApiario.Text = "Crear apiario";
-            buttonCrearApiario.TextAlign = ContentAlignment.MiddleLeft;
-            buttonCrearApiario.UseVisualStyleBackColor = true;
-            buttonCrearApiario.Click += buttonCrearApiario_Click;
+            btnCrearApiario.Dock = DockStyle.Top;
+            btnCrearApiario.FlatAppearance.BorderSize = 0;
+            btnCrearApiario.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnCrearApiario.FlatStyle = FlatStyle.Flat;
+            btnCrearApiario.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnCrearApiario.ForeColor = Color.FromArgb(66, 40, 2);
+            btnCrearApiario.Location = new Point(0, 39);
+            btnCrearApiario.Name = "btnCrearApiario";
+            btnCrearApiario.Padding = new Padding(39, 0, 0, 0);
+            btnCrearApiario.Size = new Size(239, 39);
+            btnCrearApiario.TabIndex = 3;
+            btnCrearApiario.Text = "Crear apiario";
+            btnCrearApiario.TextAlign = ContentAlignment.MiddleLeft;
+            btnCrearApiario.UseVisualStyleBackColor = true;
+            btnCrearApiario.Click += buttonCrearApiario_Click;
             // 
-            // buttonVerApiarios
+            // btnVerApiarios
             // 
-            buttonVerApiarios.Dock = DockStyle.Top;
-            buttonVerApiarios.FlatAppearance.BorderSize = 0;
-            buttonVerApiarios.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonVerApiarios.FlatStyle = FlatStyle.Flat;
-            buttonVerApiarios.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonVerApiarios.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonVerApiarios.Location = new Point(0, 0);
-            buttonVerApiarios.Margin = new Padding(3, 4, 3, 4);
-            buttonVerApiarios.Name = "buttonVerApiarios";
-            buttonVerApiarios.Padding = new Padding(45, 0, 0, 0);
-            buttonVerApiarios.Size = new Size(272, 52);
-            buttonVerApiarios.TabIndex = 2;
-            buttonVerApiarios.Text = "Ver apiarios";
-            buttonVerApiarios.TextAlign = ContentAlignment.MiddleLeft;
-            buttonVerApiarios.UseVisualStyleBackColor = true;
-            buttonVerApiarios.Click += buttonVerApiarios_Click;
+            btnVerApiarios.Dock = DockStyle.Top;
+            btnVerApiarios.FlatAppearance.BorderSize = 0;
+            btnVerApiarios.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerApiarios.FlatStyle = FlatStyle.Flat;
+            btnVerApiarios.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerApiarios.ForeColor = Color.FromArgb(66, 40, 2);
+            btnVerApiarios.Location = new Point(0, 0);
+            btnVerApiarios.Name = "btnVerApiarios";
+            btnVerApiarios.Padding = new Padding(39, 0, 0, 0);
+            btnVerApiarios.Size = new Size(239, 39);
+            btnVerApiarios.TabIndex = 2;
+            btnVerApiarios.Text = "Ver apiarios";
+            btnVerApiarios.TextAlign = ContentAlignment.MiddleLeft;
+            btnVerApiarios.UseVisualStyleBackColor = true;
+            btnVerApiarios.Click += buttonVerApiarios_Click;
             // 
-            // buttonApiarios
+            // btnApiarios
             // 
-            buttonApiarios.BackColor = Color.FromArgb(247, 225, 196);
-            buttonApiarios.Dock = DockStyle.Top;
-            buttonApiarios.FlatAppearance.BorderSize = 0;
-            buttonApiarios.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
-            buttonApiarios.FlatStyle = FlatStyle.Flat;
-            buttonApiarios.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonApiarios.ForeColor = Color.FromArgb(66, 40, 2);
-            buttonApiarios.Image = (Image)resources.GetObject("buttonApiarios.Image");
-            buttonApiarios.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonApiarios.Location = new Point(0, 133);
-            buttonApiarios.Margin = new Padding(3, 4, 3, 4);
-            buttonApiarios.Name = "buttonApiarios";
-            buttonApiarios.Size = new Size(272, 52);
-            buttonApiarios.TabIndex = 1;
-            buttonApiarios.Text = " Apiarios";
-            buttonApiarios.TextAlign = ContentAlignment.MiddleLeft;
-            buttonApiarios.TextImageRelation = TextImageRelation.ImageBeforeText;
-            buttonApiarios.UseVisualStyleBackColor = false;
-            buttonApiarios.Click += buttonApiarios_Click;
+            btnApiarios.BackColor = Color.FromArgb(247, 225, 196);
+            btnApiarios.Dock = DockStyle.Top;
+            btnApiarios.FlatAppearance.BorderSize = 0;
+            btnApiarios.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnApiarios.FlatStyle = FlatStyle.Flat;
+            btnApiarios.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnApiarios.ForeColor = Color.FromArgb(66, 40, 2);
+            btnApiarios.Image = (Image)resources.GetObject("btnApiarios.Image");
+            btnApiarios.ImageAlign = ContentAlignment.MiddleLeft;
+            btnApiarios.Location = new Point(0, 100);
+            btnApiarios.Name = "btnApiarios";
+            btnApiarios.Size = new Size(239, 39);
+            btnApiarios.TabIndex = 1;
+            btnApiarios.Text = " Apiarios";
+            btnApiarios.TextAlign = ContentAlignment.MiddleLeft;
+            btnApiarios.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnApiarios.UseVisualStyleBackColor = false;
+            btnApiarios.Click += buttonApiarios_Click;
             // 
             // panelLogo
             // 
+            panelLogo.BackColor = Color.FromArgb(243, 226, 203);
             panelLogo.Controls.Add(pictureBoxLogoApi);
             panelLogo.Dock = DockStyle.Top;
             panelLogo.Location = new Point(0, 0);
-            panelLogo.Margin = new Padding(3, 4, 3, 4);
             panelLogo.Name = "panelLogo";
-            panelLogo.Size = new Size(272, 133);
+            panelLogo.Size = new Size(239, 100);
             panelLogo.TabIndex = 0;
             // 
             // pictureBoxLogoApi
             // 
             pictureBoxLogoApi.BackColor = Color.FromArgb(247, 225, 196);
             pictureBoxLogoApi.Image = (Image)resources.GetObject("pictureBoxLogoApi.Image");
-            pictureBoxLogoApi.Location = new Point(29, 5);
-            pictureBoxLogoApi.Margin = new Padding(3, 4, 3, 4);
+            pictureBoxLogoApi.Location = new Point(30, 4);
             pictureBoxLogoApi.Name = "pictureBoxLogoApi";
-            pictureBoxLogoApi.Size = new Size(218, 121);
+            pictureBoxLogoApi.Size = new Size(180, 91);
             pictureBoxLogoApi.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxLogoApi.TabIndex = 0;
             pictureBoxLogoApi.TabStop = false;
@@ -524,10 +500,9 @@
             panelFormHijo.BackColor = Color.FromArgb(243, 226, 203);
             panelFormHijo.Controls.Add(pictureBoxLogoMelanica);
             panelFormHijo.Dock = DockStyle.Fill;
-            panelFormHijo.Location = new Point(295, 0);
-            panelFormHijo.Margin = new Padding(3, 4, 3, 4);
+            panelFormHijo.Location = new Point(258, 0);
             panelFormHijo.Name = "panelFormHijo";
-            panelFormHijo.Size = new Size(1607, 1033);
+            panelFormHijo.Size = new Size(941, 562);
             panelFormHijo.TabIndex = 1;
             panelFormHijo.Paint += panelFormHijo_Paint;
             // 
@@ -535,10 +510,9 @@
             // 
             pictureBoxLogoMelanica.Anchor = AnchorStyles.None;
             pictureBoxLogoMelanica.Image = (Image)resources.GetObject("pictureBoxLogoMelanica.Image");
-            pictureBoxLogoMelanica.Location = new Point(591, 381);
-            pictureBoxLogoMelanica.Margin = new Padding(3, 4, 3, 4);
+            pictureBoxLogoMelanica.Location = new Point(289, 180);
             pictureBoxLogoMelanica.Name = "pictureBoxLogoMelanica";
-            pictureBoxLogoMelanica.Size = new Size(478, 372);
+            pictureBoxLogoMelanica.Size = new Size(413, 279);
             pictureBoxLogoMelanica.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxLogoMelanica.TabIndex = 0;
             pictureBoxLogoMelanica.TabStop = false;
@@ -550,10 +524,9 @@
             panelBarra.Controls.Add(buttonUndo);
             panelBarra.Controls.Add(label1);
             panelBarra.Dock = DockStyle.Top;
-            panelBarra.Location = new Point(295, 0);
-            panelBarra.Margin = new Padding(3, 4, 3, 4);
+            panelBarra.Location = new Point(258, 0);
             panelBarra.Name = "panelBarra";
-            panelBarra.Size = new Size(1607, 76);
+            panelBarra.Size = new Size(941, 57);
             panelBarra.TabIndex = 2;
             // 
             // buttonRendo
@@ -561,9 +534,10 @@
             buttonRendo.FlatAppearance.BorderSize = 0;
             buttonRendo.FlatStyle = FlatStyle.Flat;
             buttonRendo.Image = (Image)resources.GetObject("buttonRendo.Image");
-            buttonRendo.Location = new Point(87, 17);
+            buttonRendo.Location = new Point(76, 13);
+            buttonRendo.Margin = new Padding(3, 2, 3, 2);
             buttonRendo.Name = "buttonRendo";
-            buttonRendo.Size = new Size(65, 51);
+            buttonRendo.Size = new Size(57, 38);
             buttonRendo.TabIndex = 4;
             buttonRendo.UseVisualStyleBackColor = true;
             // 
@@ -572,9 +546,10 @@
             buttonUndo.FlatAppearance.BorderSize = 0;
             buttonUndo.FlatStyle = FlatStyle.Flat;
             buttonUndo.Image = (Image)resources.GetObject("buttonUndo.Image");
-            buttonUndo.Location = new Point(16, 17);
+            buttonUndo.Location = new Point(14, 13);
+            buttonUndo.Margin = new Padding(3, 2, 3, 2);
             buttonUndo.Name = "buttonUndo";
-            buttonUndo.Size = new Size(65, 51);
+            buttonUndo.Size = new Size(57, 38);
             buttonUndo.TabIndex = 3;
             buttonUndo.UseVisualStyleBackColor = true;
             // 
@@ -583,23 +558,24 @@
             label1.AutoSize = true;
             label1.Font = new Font("Tempus Sans ITC", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point);
             label1.ForeColor = Color.FromArgb(248, 241, 241);
-            label1.Location = new Point(190, 17);
+            label1.Location = new Point(166, 13);
             label1.Name = "label1";
-            label1.Size = new Size(113, 45);
+            label1.Size = new Size(90, 35);
             label1.TabIndex = 2;
             label1.Text = "Título";
             // 
             // FormPrincipal
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1902, 1033);
+            ClientSize = new Size(1199, 562);
             Controls.Add(panelBarra);
             Controls.Add(panelFormHijo);
             Controls.Add(panelMenu);
             Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 2, 3, 2);
             Name = "FormPrincipal";
             Text = "ApiBee";
             WindowState = FormWindowState.Maximized;
@@ -626,30 +602,30 @@
         private Panel panelLogo;
         private PictureBox pictureBoxLogoApi;
         private Panel panelVentas;
-        private Button buttonVentas;
+        private Button btnVentas;
         private Panel panelApiarios;
-        private Button buttonApiarios;
-        private Button buttonVerApiarios;
-        private Button buttonAgregarColmena;
-        private Button buttonCrearApiario;
+        private Button btnApiarios;
+        private Button btnVerApiarios;
+        private Button btnAgregarColmena;
+        private Button btnCrearApiario;
         private Panel panelFormHijo;
         private PictureBox pictureBoxLogoMelanica;
         private Panel panelBarra;
         private Panel panelProductos;
-        private Button buttonProductos;
+        private Button btnProductos;
         private Panel panelClientes;
-        private Button buttonClientes;
+        private Button btnClientes;
         private Panel panelRetiros;
-        private Button buttonRetiros;
-        private Button buttonVerVenta;
-        private Button buttonAgregarVenta;
-        private Button buttonVerProductos;
-        private Button buttonAgregarProducto;
-        private Button buttonVerClientes;
-        private Button buttonAgregarCliente;
-        private Button buttonVerRetiros;
-        private Button buttonAgregarRetiro;
-        private Button buttonGanancias;
+        private Button brnRetiros;
+        private Button brnVerVenta;
+        private Button btnAgregarVenta;
+        private Button btnVerProductos;
+        private Button btnAgregarProducto;
+        private Button btnVerClientes;
+        private Button btnAgregarCliente;
+        private Button btnVerRetiros;
+        private Button btnAgregarRetiro;
+        private Button btnGanancias;
         private Label label1;
         private Button buttonUndo;
         private Button buttonRendo;

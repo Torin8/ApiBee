@@ -28,17 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormGanancias));
-            dataGridView1 = new DataGridView();
-            textBoxBuscarCliente = new TextBox();
-            label4 = new Label();
-            comboBoxBuscarPorCliente = new ComboBox();
-            label5 = new Label();
-            comboBox1 = new ComboBox();
-            label2 = new Label();
-            comboBox2 = new ComboBox();
-            label3 = new Label();
+            dgvGanancias = new DataGridView();
             ColumnAnio = new DataGridViewTextBoxColumn();
             ColumnMes = new DataGridViewTextBoxColumn();
             ColumnDia = new DataGridViewTextBoxColumn();
@@ -47,110 +39,43 @@
             ColumnFactura = new DataGridViewTextBoxColumn();
             ColumnNumFactura = new DataGridViewTextBoxColumn();
             ColumnMonto = new DataGridViewTextBoxColumn();
+            txtBuscarCL = new TextBox();
+            label4 = new Label();
+            cbxBuscarPor = new ComboBox();
+            label5 = new Label();
+            cbxVerGanancias = new ComboBox();
+            label2 = new Label();
+            comboBox2 = new ComboBox();
+            label3 = new Label();
             buttonEditarRenta = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvGanancias).BeginInit();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvGanancias
             // 
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ColumnAnio, ColumnMes, ColumnDia, ColumnCliente, ColumnOperación, ColumnFactura, ColumnNumFactura, ColumnMonto });
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.Location = new Point(29, 207);
-            dataGridView1.Margin = new Padding(3, 4, 3, 4);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 25;
-            dataGridView1.Size = new Size(1528, 709);
-            dataGridView1.TabIndex = 4;
-            // 
-            // textBoxBuscarCliente
-            // 
-            textBoxBuscarCliente.Location = new Point(110, 141);
-            textBoxBuscarCliente.Name = "textBoxBuscarCliente";
-            textBoxBuscarCliente.Size = new Size(181, 27);
-            textBoxBuscarCliente.TabIndex = 102;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(33, 144);
-            label4.Name = "label4";
-            label4.Size = new Size(70, 22);
-            label4.TabIndex = 101;
-            label4.Text = "Buscar:";
-            // 
-            // comboBoxBuscarPorCliente
-            // 
-            comboBoxBuscarPorCliente.FormattingEnabled = true;
-            comboBoxBuscarPorCliente.Location = new Point(544, 142);
-            comboBoxBuscarPorCliente.Name = "comboBoxBuscarPorCliente";
-            comboBoxBuscarPorCliente.Size = new Size(177, 28);
-            comboBoxBuscarPorCliente.Sorted = true;
-            comboBoxBuscarPorCliente.TabIndex = 104;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(442, 145);
-            label5.Name = "label5";
-            label5.Size = new Size(101, 22);
-            label5.TabIndex = 103;
-            label5.Text = "Buscar por:";
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(1003, 145);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(177, 28);
-            comboBox1.Sorted = true;
-            comboBox1.TabIndex = 106;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(874, 148);
-            label2.Name = "label2";
-            label2.Size = new Size(123, 22);
-            label2.TabIndex = 105;
-            label2.Text = "Ver ganancias:";
-            // 
-            // comboBox2
-            // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(1380, 147);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(177, 28);
-            comboBox2.Sorted = true;
-            comboBox2.TabIndex = 108;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(1284, 151);
-            label3.Name = "label3";
-            label3.Size = new Size(94, 22);
-            label3.TabIndex = 107;
-            label3.Text = "Operación:";
+            dgvGanancias.AllowUserToDeleteRows = false;
+            dgvGanancias.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvGanancias.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvGanancias.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvGanancias.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvGanancias.Columns.AddRange(new DataGridViewColumn[] { ColumnAnio, ColumnMes, ColumnDia, ColumnCliente, ColumnOperación, ColumnFactura, ColumnNumFactura, ColumnMonto });
+            dgvGanancias.EnableHeadersVisualStyles = false;
+            dgvGanancias.GridColor = Color.FromArgb(247, 225, 202);
+            dgvGanancias.Location = new Point(25, 155);
+            dgvGanancias.Name = "dgvGanancias";
+            dgvGanancias.ReadOnly = true;
+            dgvGanancias.RowHeadersVisible = false;
+            dgvGanancias.RowHeadersWidth = 51;
+            dgvGanancias.RowTemplate.Height = 25;
+            dgvGanancias.Size = new Size(1337, 532);
+            dgvGanancias.TabIndex = 4;
             // 
             // ColumnAnio
             // 
@@ -216,6 +141,84 @@
             ColumnMonto.Name = "ColumnMonto";
             ColumnMonto.ReadOnly = true;
             // 
+            // txtBuscarCL
+            // 
+            txtBuscarCL.Location = new Point(96, 106);
+            txtBuscarCL.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarCL.Name = "txtBuscarCL";
+            txtBuscarCL.Size = new Size(159, 23);
+            txtBuscarCL.TabIndex = 102;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Location = new Point(29, 108);
+            label4.Name = "label4";
+            label4.Size = new Size(57, 18);
+            label4.TabIndex = 101;
+            label4.Text = "Buscar:";
+            // 
+            // cbxBuscarPor
+            // 
+            cbxBuscarPor.FormattingEnabled = true;
+            cbxBuscarPor.Location = new Point(476, 106);
+            cbxBuscarPor.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPor.Name = "cbxBuscarPor";
+            cbxBuscarPor.Size = new Size(155, 23);
+            cbxBuscarPor.Sorted = true;
+            cbxBuscarPor.TabIndex = 104;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Location = new Point(387, 109);
+            label5.Name = "label5";
+            label5.Size = new Size(82, 18);
+            label5.TabIndex = 103;
+            label5.Text = "Buscar por:";
+            // 
+            // cbxVerGanancias
+            // 
+            cbxVerGanancias.FormattingEnabled = true;
+            cbxVerGanancias.Location = new Point(878, 109);
+            cbxVerGanancias.Margin = new Padding(3, 2, 3, 2);
+            cbxVerGanancias.Name = "cbxVerGanancias";
+            cbxVerGanancias.Size = new Size(155, 23);
+            cbxVerGanancias.Sorted = true;
+            cbxVerGanancias.TabIndex = 106;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.Location = new Point(765, 111);
+            label2.Name = "label2";
+            label2.Size = new Size(103, 18);
+            label2.TabIndex = 105;
+            label2.Text = "Ver ganancias:";
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(1208, 110);
+            comboBox2.Margin = new Padding(3, 2, 3, 2);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(155, 23);
+            comboBox2.Sorted = true;
+            comboBox2.TabIndex = 108;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label3.Location = new Point(1124, 113);
+            label3.Name = "label3";
+            label3.Size = new Size(78, 18);
+            label3.TabIndex = 107;
+            label3.Text = "Operación:";
+            // 
             // buttonEditarRenta
             // 
             buttonEditarRenta.BackColor = Color.FromArgb(175, 73, 73);
@@ -225,10 +228,9 @@
             buttonEditarRenta.ForeColor = SystemColors.ControlLightLight;
             buttonEditarRenta.Image = (Image)resources.GetObject("buttonEditarRenta.Image");
             buttonEditarRenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarRenta.Location = new Point(1393, 937);
-            buttonEditarRenta.Margin = new Padding(3, 4, 3, 4);
+            buttonEditarRenta.Location = new Point(1219, 703);
             buttonEditarRenta.Name = "buttonEditarRenta";
-            buttonEditarRenta.Size = new Size(164, 45);
+            buttonEditarRenta.Size = new Size(144, 34);
             buttonEditarRenta.TabIndex = 178;
             buttonEditarRenta.Text = "Ver gráfica";
             buttonEditarRenta.TextAlign = ContentAlignment.MiddleRight;
@@ -236,36 +238,35 @@
             // 
             // FormGanancias
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1607, 1033);
+            ClientSize = new Size(1213, 591);
             Controls.Add(buttonEditarRenta);
             Controls.Add(comboBox2);
             Controls.Add(label3);
-            Controls.Add(comboBox1);
+            Controls.Add(cbxVerGanancias);
             Controls.Add(label2);
-            Controls.Add(comboBoxBuscarPorCliente);
+            Controls.Add(cbxBuscarPor);
             Controls.Add(label5);
-            Controls.Add(textBoxBuscarCliente);
+            Controls.Add(txtBuscarCL);
             Controls.Add(label4);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvGanancias);
             FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(3, 4, 3, 4);
             Name = "FormGanancias";
             Text = "FormGanancias";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvGanancias).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-        private DataGridView dataGridView1;
-        private TextBox textBoxBuscarCliente;
+        private DataGridView dgvGanancias;
+        private TextBox txtBuscarCL;
         private Label label4;
-        private ComboBox comboBoxBuscarPorCliente;
+        private ComboBox cbxBuscarPor;
         private Label label5;
-        private ComboBox comboBox1;
+        private ComboBox cbxVerGanancias;
         private Label label2;
         private ComboBox comboBox2;
         private Label label3;

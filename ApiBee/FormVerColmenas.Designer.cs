@@ -30,7 +30,7 @@
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerColmenas));
-            dataGridViewColmenas = new DataGridView();
+            dgvCo = new DataGridView();
             ColumnIdColmena = new DataGridViewTextBoxColumn();
             ColumnFechaAgregado = new DataGridViewTextBoxColumn();
             ColumnLugarApiario = new DataGridViewTextBoxColumn();
@@ -39,28 +39,28 @@
             ColumnReina = new DataGridViewTextBoxColumn();
             ColumnAlza = new DataGridViewTextBoxColumn();
             ColumnEstado = new DataGridViewTextBoxColumn();
-            comboBoxVerColmenas = new ComboBox();
+            cbxVerCo = new ComboBox();
             label3 = new Label();
-            comboBoxOrdenarColmena = new ComboBox();
+            cbxOrdenarCo = new ComboBox();
             label2 = new Label();
-            comboBoxOrdenColmena = new ComboBox();
+            cbxOrdenCo = new ComboBox();
             label4 = new Label();
             buttonEditarColmena = new Button();
             buttonInhabilitarColmena = new Button();
             label1 = new Label();
-            textBoxBuscar = new TextBox();
-            comboBoxBuscarPor = new ComboBox();
+            txtBuscarCo = new TextBox();
+            cbxBuscarPorCo = new ComboBox();
             label5 = new Label();
             buttonDivision = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewColmenas).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCo).BeginInit();
             SuspendLayout();
             // 
-            // dataGridViewColmenas
+            // dgvCo
             // 
-            dataGridViewColmenas.AllowUserToDeleteRows = false;
-            dataGridViewColmenas.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridViewColmenas.BorderStyle = BorderStyle.None;
-            dataGridViewColmenas.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dgvCo.AllowUserToDeleteRows = false;
+            dgvCo.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvCo.BorderStyle = BorderStyle.None;
+            dgvCo.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
@@ -68,20 +68,20 @@
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewColmenas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewColmenas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewColmenas.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnFechaAgregado, ColumnLugarApiario, ColumnOrigen, ColumnBastidores, ColumnReina, ColumnAlza, ColumnEstado });
-            dataGridViewColmenas.EnableHeadersVisualStyles = false;
-            dataGridViewColmenas.GridColor = Color.FromArgb(220, 173, 141);
-            dataGridViewColmenas.Location = new Point(26, 134);
-            dataGridViewColmenas.Name = "dataGridViewColmenas";
-            dataGridViewColmenas.ReadOnly = true;
-            dataGridViewColmenas.RowHeadersVisible = false;
-            dataGridViewColmenas.RowHeadersWidth = 51;
-            dataGridViewColmenas.RowTemplate.Height = 25;
-            dataGridViewColmenas.Size = new Size(1321, 527);
-            dataGridViewColmenas.TabIndex = 4;
-            dataGridViewColmenas.CellContentClick += dataGridViewColmenas_CellContentClick;
+            dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvCo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvCo.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnFechaAgregado, ColumnLugarApiario, ColumnOrigen, ColumnBastidores, ColumnReina, ColumnAlza, ColumnEstado });
+            dgvCo.EnableHeadersVisualStyles = false;
+            dgvCo.GridColor = Color.FromArgb(220, 173, 141);
+            dgvCo.Location = new Point(26, 134);
+            dgvCo.Name = "dgvCo";
+            dgvCo.ReadOnly = true;
+            dgvCo.RowHeadersVisible = false;
+            dgvCo.RowHeadersWidth = 51;
+            dgvCo.RowTemplate.Height = 25;
+            dgvCo.Size = new Size(1321, 527);
+            dgvCo.TabIndex = 4;
+            dgvCo.CellContentClick += dataGridViewColmenas_CellContentClick;
             // 
             // ColumnIdColmena
             // 
@@ -148,61 +148,61 @@
             ColumnEstado.Name = "ColumnEstado";
             ColumnEstado.ReadOnly = true;
             // 
-            // comboBoxVerColmenas
+            // cbxVerCo
             // 
-            comboBoxVerColmenas.FormattingEnabled = true;
-            comboBoxVerColmenas.Location = new Point(645, 88);
-            comboBoxVerColmenas.Margin = new Padding(3, 2, 3, 2);
-            comboBoxVerColmenas.Name = "comboBoxVerColmenas";
-            comboBoxVerColmenas.Size = new Size(166, 23);
-            comboBoxVerColmenas.Sorted = true;
-            comboBoxVerColmenas.TabIndex = 25;
+            cbxVerCo.FormattingEnabled = true;
+            cbxVerCo.Location = new Point(645, 88);
+            cbxVerCo.Margin = new Padding(3, 2, 3, 2);
+            cbxVerCo.Name = "cbxVerCo";
+            cbxVerCo.Size = new Size(166, 23);
+            cbxVerCo.Sorted = true;
+            cbxVerCo.TabIndex = 25;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(538, 91);
+            label3.Location = new Point(543, 90);
             label3.Name = "label3";
             label3.Size = new Size(99, 18);
             label3.TabIndex = 24;
             label3.Text = "Ver colmenas:";
             // 
-            // comboBoxOrdenarColmena
+            // cbxOrdenarCo
             // 
-            comboBoxOrdenarColmena.FormattingEnabled = true;
-            comboBoxOrdenarColmena.Location = new Point(923, 89);
-            comboBoxOrdenarColmena.Margin = new Padding(3, 2, 3, 2);
-            comboBoxOrdenarColmena.Name = "comboBoxOrdenarColmena";
-            comboBoxOrdenarColmena.Size = new Size(166, 23);
-            comboBoxOrdenarColmena.Sorted = true;
-            comboBoxOrdenarColmena.TabIndex = 27;
+            cbxOrdenarCo.FormattingEnabled = true;
+            cbxOrdenarCo.Location = new Point(923, 89);
+            cbxOrdenarCo.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarCo.Name = "cbxOrdenarCo";
+            cbxOrdenarCo.Size = new Size(166, 23);
+            cbxOrdenarCo.Sorted = true;
+            cbxOrdenarCo.TabIndex = 27;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(827, 92);
+            label2.Location = new Point(831, 91);
             label2.Name = "label2";
             label2.Size = new Size(89, 18);
             label2.TabIndex = 26;
             label2.Text = "Ordenar por:";
             // 
-            // comboBoxOrdenColmena
+            // cbxOrdenCo
             // 
-            comboBoxOrdenColmena.FormattingEnabled = true;
-            comboBoxOrdenColmena.Location = new Point(1182, 89);
-            comboBoxOrdenColmena.Margin = new Padding(3, 2, 3, 2);
-            comboBoxOrdenColmena.Name = "comboBoxOrdenColmena";
-            comboBoxOrdenColmena.Size = new Size(166, 23);
-            comboBoxOrdenColmena.Sorted = true;
-            comboBoxOrdenColmena.TabIndex = 29;
+            cbxOrdenCo.FormattingEnabled = true;
+            cbxOrdenCo.Location = new Point(1182, 89);
+            cbxOrdenCo.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenCo.Name = "cbxOrdenCo";
+            cbxOrdenCo.Size = new Size(166, 23);
+            cbxOrdenCo.Sorted = true;
+            cbxOrdenCo.TabIndex = 29;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(1125, 92);
+            label4.Location = new Point(1128, 91);
             label4.Name = "label4";
             label4.Size = new Size(51, 18);
             label4.TabIndex = 28;
@@ -249,35 +249,35 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(26, 89);
+            label1.Location = new Point(33, 90);
             label1.Name = "label1";
             label1.Size = new Size(57, 18);
             label1.TabIndex = 32;
             label1.Text = "Buscar:";
             // 
-            // textBoxBuscar
+            // txtBuscarCo
             // 
-            textBoxBuscar.Location = new Point(93, 88);
-            textBoxBuscar.Margin = new Padding(3, 2, 3, 2);
-            textBoxBuscar.Name = "textBoxBuscar";
-            textBoxBuscar.Size = new Size(153, 23);
-            textBoxBuscar.TabIndex = 33;
+            txtBuscarCo.Location = new Point(93, 88);
+            txtBuscarCo.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarCo.Name = "txtBuscarCo";
+            txtBuscarCo.Size = new Size(153, 23);
+            txtBuscarCo.TabIndex = 33;
             // 
-            // comboBoxBuscarPor
+            // cbxBuscarPorCo
             // 
-            comboBoxBuscarPor.FormattingEnabled = true;
-            comboBoxBuscarPor.Location = new Point(361, 88);
-            comboBoxBuscarPor.Margin = new Padding(3, 2, 3, 2);
-            comboBoxBuscarPor.Name = "comboBoxBuscarPor";
-            comboBoxBuscarPor.Size = new Size(166, 23);
-            comboBoxBuscarPor.Sorted = true;
-            comboBoxBuscarPor.TabIndex = 35;
+            cbxBuscarPorCo.FormattingEnabled = true;
+            cbxBuscarPorCo.Location = new Point(361, 88);
+            cbxBuscarPorCo.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorCo.Name = "cbxBuscarPorCo";
+            cbxBuscarPorCo.Size = new Size(166, 23);
+            cbxBuscarPorCo.Sorted = true;
+            cbxBuscarPorCo.TabIndex = 35;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(268, 90);
+            label5.Location = new Point(276, 90);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 34;
@@ -305,38 +305,38 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1406, 775);
+            ClientSize = new Size(1370, 749);
             Controls.Add(buttonDivision);
-            Controls.Add(comboBoxBuscarPor);
+            Controls.Add(cbxBuscarPorCo);
             Controls.Add(label5);
-            Controls.Add(textBoxBuscar);
+            Controls.Add(txtBuscarCo);
             Controls.Add(label1);
             Controls.Add(buttonInhabilitarColmena);
             Controls.Add(buttonEditarColmena);
-            Controls.Add(comboBoxOrdenColmena);
+            Controls.Add(cbxOrdenCo);
             Controls.Add(label4);
-            Controls.Add(comboBoxOrdenarColmena);
+            Controls.Add(cbxOrdenarCo);
             Controls.Add(label2);
-            Controls.Add(comboBoxVerColmenas);
+            Controls.Add(cbxVerCo);
             Controls.Add(label3);
-            Controls.Add(dataGridViewColmenas);
+            Controls.Add(dgvCo);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormVerColmenas";
             Text = "FormVerColmenas";
-            ((System.ComponentModel.ISupportInitialize)dataGridViewColmenas).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCo).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView dataGridViewColmenas;
-        private ComboBox comboBoxVerColmenas;
+        private DataGridView dgvCo;
+        private ComboBox cbxVerCo;
         private Label label3;
-        private ComboBox comboBoxOrdenarColmena;
+        private ComboBox cbxOrdenarCo;
         private Label label2;
-        private ComboBox comboBoxOrdenColmena;
+        private ComboBox cbxOrdenCo;
         private Label label4;
         private Button buttonEditarColmena;
         private Button buttonInhabilitarColmena;
@@ -349,8 +349,8 @@
         private DataGridViewTextBoxColumn ColumnAlza;
         private DataGridViewTextBoxColumn ColumnEstado;
         private Label label1;
-        private TextBox textBoxBuscar;
-        private ComboBox comboBoxBuscarPor;
+        private TextBox txtBuscarCo;
+        private ComboBox cbxBuscarPorCo;
         private Label label5;
         private Button buttonDivision;
     }

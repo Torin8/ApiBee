@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerProducto));
-            dataGridView1 = new DataGridView();
+            dgvPr = new DataGridView();
             idpr = new DataGridViewTextBoxColumn();
             nombrep = new DataGridViewTextBoxColumn();
             preciounitariop = new DataGridViewTextBoxColumn();
@@ -39,45 +39,45 @@
             cantidadstockp = new DataGridViewTextBoxColumn();
             buttonInhabilitarProducto = new Button();
             buttonStockProducto = new Button();
-            comboBoxOrdenColmena = new ComboBox();
+            cbxOrdenPr = new ComboBox();
             label4 = new Label();
-            comboBoxOrdenarColmena = new ComboBox();
+            cbxOrdenarPorPr = new ComboBox();
             label2 = new Label();
-            comboBoxVerColmenas = new ComboBox();
+            cbxVerPr = new ComboBox();
             label3 = new Label();
             label1 = new Label();
-            textBox1 = new TextBox();
-            comboBox1 = new ComboBox();
+            txtBuscarPr = new TextBox();
+            cbxBuscarPorPr = new ComboBox();
             label5 = new Label();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPr).BeginInit();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvPr
             // 
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { idpr, nombrep, preciounitariop, ColumnFormato, ColumnUnidad, cantidadstockp });
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(220, 173, 141);
-            dataGridView1.Location = new Point(27, 181);
-            dataGridView1.Margin = new Padding(3, 4, 3, 4);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 25;
-            dataGridView1.Size = new Size(1484, 690);
-            dataGridView1.TabIndex = 11;
+            dgvPr.AllowUserToDeleteRows = false;
+            dgvPr.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvPr.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvPr.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvPr.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPr.Columns.AddRange(new DataGridViewColumn[] { idpr, nombrep, preciounitariop, ColumnFormato, ColumnUnidad, cantidadstockp });
+            dgvPr.EnableHeadersVisualStyles = false;
+            dgvPr.GridColor = Color.FromArgb(220, 173, 141);
+            dgvPr.Location = new Point(27, 181);
+            dgvPr.Margin = new Padding(3, 4, 3, 4);
+            dgvPr.Name = "dgvPr";
+            dgvPr.ReadOnly = true;
+            dgvPr.RowHeadersVisible = false;
+            dgvPr.RowHeadersWidth = 51;
+            dgvPr.RowTemplate.Height = 25;
+            dgvPr.Size = new Size(1484, 690);
+            dgvPr.TabIndex = 11;
             // 
             // idpr
             // 
@@ -163,58 +163,58 @@
             buttonStockProducto.UseVisualStyleBackColor = false;
             buttonStockProducto.Click += buttonStockProducto_Click;
             // 
-            // comboBoxOrdenColmena
+            // cbxOrdenPr
             // 
-            comboBoxOrdenColmena.FormattingEnabled = true;
-            comboBoxOrdenColmena.Location = new Point(1322, 122);
-            comboBoxOrdenColmena.Name = "comboBoxOrdenColmena";
-            comboBoxOrdenColmena.Size = new Size(189, 24);
-            comboBoxOrdenColmena.Sorted = true;
-            comboBoxOrdenColmena.TabIndex = 39;
+            cbxOrdenPr.FormattingEnabled = true;
+            cbxOrdenPr.Location = new Point(1322, 119);
+            cbxOrdenPr.Name = "cbxOrdenPr";
+            cbxOrdenPr.Size = new Size(189, 24);
+            cbxOrdenPr.Sorted = true;
+            cbxOrdenPr.TabIndex = 39;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(1257, 125);
+            label4.Location = new Point(1268, 122);
             label4.Name = "label4";
             label4.Size = new Size(51, 18);
             label4.TabIndex = 38;
             label4.Text = "Orden:";
             // 
-            // comboBoxOrdenarColmena
+            // cbxOrdenarPorPr
             // 
-            comboBoxOrdenarColmena.FormattingEnabled = true;
-            comboBoxOrdenarColmena.Location = new Point(1037, 122);
-            comboBoxOrdenarColmena.Name = "comboBoxOrdenarColmena";
-            comboBoxOrdenarColmena.Size = new Size(189, 24);
-            comboBoxOrdenarColmena.Sorted = true;
-            comboBoxOrdenarColmena.TabIndex = 37;
+            cbxOrdenarPorPr.FormattingEnabled = true;
+            cbxOrdenarPorPr.Location = new Point(1037, 119);
+            cbxOrdenarPorPr.Name = "cbxOrdenarPorPr";
+            cbxOrdenarPorPr.Size = new Size(189, 24);
+            cbxOrdenarPorPr.Sorted = true;
+            cbxOrdenarPorPr.TabIndex = 37;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(927, 125);
+            label2.Location = new Point(945, 125);
             label2.Name = "label2";
             label2.Size = new Size(89, 18);
             label2.TabIndex = 36;
             label2.Text = "Ordenar por:";
             // 
-            // comboBoxVerColmenas
+            // cbxVerPr
             // 
-            comboBoxVerColmenas.FormattingEnabled = true;
-            comboBoxVerColmenas.Location = new Point(716, 122);
-            comboBoxVerColmenas.Name = "comboBoxVerColmenas";
-            comboBoxVerColmenas.Size = new Size(189, 24);
-            comboBoxVerColmenas.Sorted = true;
-            comboBoxVerColmenas.TabIndex = 35;
+            cbxVerPr.FormattingEnabled = true;
+            cbxVerPr.Location = new Point(716, 119);
+            cbxVerPr.Name = "cbxVerPr";
+            cbxVerPr.Size = new Size(189, 24);
+            cbxVerPr.Sorted = true;
+            cbxVerPr.TabIndex = 35;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(583, 125);
+            label3.Location = new Point(612, 125);
             label3.Name = "label3";
             label3.Size = new Size(101, 18);
             label3.TabIndex = 34;
@@ -224,33 +224,33 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(27, 121);
+            label1.Location = new Point(43, 122);
             label1.Name = "label1";
             label1.Size = new Size(57, 18);
             label1.TabIndex = 40;
             label1.Text = "Buscar:";
             // 
-            // textBox1
+            // txtBuscarPr
             // 
-            textBox1.Location = new Point(103, 116);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(166, 27);
-            textBox1.TabIndex = 41;
+            txtBuscarPr.Location = new Point(103, 116);
+            txtBuscarPr.Name = "txtBuscarPr";
+            txtBuscarPr.Size = new Size(166, 27);
+            txtBuscarPr.TabIndex = 41;
             // 
-            // comboBox1
+            // cbxBuscarPorPr
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(381, 119);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(189, 24);
-            comboBox1.Sorted = true;
-            comboBox1.TabIndex = 43;
+            cbxBuscarPorPr.FormattingEnabled = true;
+            cbxBuscarPorPr.Location = new Point(381, 119);
+            cbxBuscarPorPr.Name = "cbxBuscarPorPr";
+            cbxBuscarPorPr.Size = new Size(189, 24);
+            cbxBuscarPorPr.Sorted = true;
+            cbxBuscarPorPr.TabIndex = 43;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(275, 122);
+            label5.Location = new Point(296, 125);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 42;
@@ -261,33 +261,33 @@
             AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1589, 986);
-            Controls.Add(comboBox1);
+            ClientSize = new Size(1370, 749);
+            Controls.Add(cbxBuscarPorPr);
             Controls.Add(label5);
-            Controls.Add(textBox1);
+            Controls.Add(txtBuscarPr);
             Controls.Add(label1);
-            Controls.Add(comboBoxOrdenColmena);
+            Controls.Add(cbxOrdenPr);
             Controls.Add(label4);
-            Controls.Add(comboBoxOrdenarColmena);
+            Controls.Add(cbxOrdenarPorPr);
             Controls.Add(label2);
-            Controls.Add(comboBoxVerColmenas);
+            Controls.Add(cbxVerPr);
             Controls.Add(label3);
             Controls.Add(buttonInhabilitarProducto);
             Controls.Add(buttonStockProducto);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvPr);
             Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             FormBorderStyle = FormBorderStyle.None;
             Name = "FormVerProducto";
             Text = "FormVerProducto";
             Load += FormVerProducto_Load;
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPr).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView dataGridView1;
+        private DataGridView dgvPr;
         private DataGridViewTextBoxColumn idpr;
         private DataGridViewTextBoxColumn nombrep;
         private DataGridViewTextBoxColumn preciounitariop;
@@ -296,15 +296,15 @@
         private DataGridViewTextBoxColumn cantidadstockp;
         private Button buttonInhabilitarProducto;
         private Button buttonStockProducto;
-        private ComboBox comboBoxOrdenColmena;
+        private ComboBox cbxOrdenPr;
         private Label label4;
-        private ComboBox comboBoxOrdenarColmena;
+        private ComboBox cbxOrdenarPorPr;
         private Label label2;
-        private ComboBox comboBoxVerColmenas;
+        private ComboBox cbxVerPr;
         private Label label3;
         private Label label1;
-        private TextBox textBox1;
-        private ComboBox comboBox1;
+        private TextBox txtBuscarPr;
+        private ComboBox cbxBuscarPorPr;
         private Label label5;
     }
 }

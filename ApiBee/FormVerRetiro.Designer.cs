@@ -30,7 +30,7 @@
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerRetiro));
-            dataGridViewRetiro = new DataGridView();
+            dgvRt = new DataGridView();
             ColumnIdRetiro = new DataGridViewTextBoxColumn();
             ColumnCliente = new DataGridViewTextBoxColumn();
             ColumnFecha = new DataGridViewTextBoxColumn();
@@ -44,24 +44,24 @@
             ColumnMontoExtra = new DataGridViewTextBoxColumn();
             buttonInhabilitarRetiro = new Button();
             buttonEditarRetiro = new Button();
-            comboBoxOrdenRetiro = new ComboBox();
+            cbxOrdenRt = new ComboBox();
             label4 = new Label();
-            comboBoxOrdenarRetiro = new ComboBox();
+            cbxOrdenarRt = new ComboBox();
             label2 = new Label();
-            comboBoxVerRetiro = new ComboBox();
+            cbxVerRt = new ComboBox();
             label3 = new Label();
             label1 = new Label();
-            textBox1 = new TextBox();
+            txtBuscarRt = new TextBox();
             label5 = new Label();
-            comboBox1 = new ComboBox();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewRetiro).BeginInit();
+            cbxBuscarPorRt = new ComboBox();
+            ((System.ComponentModel.ISupportInitialize)dgvRt).BeginInit();
             SuspendLayout();
             // 
-            // dataGridViewRetiro
+            // dgvRt
             // 
-            dataGridViewRetiro.AllowUserToDeleteRows = false;
-            dataGridViewRetiro.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridViewRetiro.BorderStyle = BorderStyle.None;
+            dgvRt.AllowUserToDeleteRows = false;
+            dgvRt.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvRt.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
@@ -69,19 +69,19 @@
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.ActiveBorder;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewRetiro.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewRetiro.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewRetiro.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRetiro, ColumnCliente, ColumnFecha, ColumnEnjambresRetirados, ColumnEstructura, ColumnGradoAvance, ColumnEstatus, ColumnCobrado, ColumnFactura, ColumnMontoAdquirido, ColumnMontoExtra });
-            dataGridViewRetiro.EnableHeadersVisualStyles = false;
-            dataGridViewRetiro.GridColor = Color.FromArgb(220, 173, 141);
-            dataGridViewRetiro.Location = new Point(14, 148);
-            dataGridViewRetiro.Name = "dataGridViewRetiro";
-            dataGridViewRetiro.ReadOnly = true;
-            dataGridViewRetiro.RowHeadersVisible = false;
-            dataGridViewRetiro.RowHeadersWidth = 51;
-            dataGridViewRetiro.RowTemplate.Height = 25;
-            dataGridViewRetiro.Size = new Size(1349, 501);
-            dataGridViewRetiro.TabIndex = 3;
+            dgvRt.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvRt.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvRt.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRetiro, ColumnCliente, ColumnFecha, ColumnEnjambresRetirados, ColumnEstructura, ColumnGradoAvance, ColumnEstatus, ColumnCobrado, ColumnFactura, ColumnMontoAdquirido, ColumnMontoExtra });
+            dgvRt.EnableHeadersVisualStyles = false;
+            dgvRt.GridColor = Color.FromArgb(220, 173, 141);
+            dgvRt.Location = new Point(14, 148);
+            dgvRt.Name = "dgvRt";
+            dgvRt.ReadOnly = true;
+            dgvRt.RowHeadersVisible = false;
+            dgvRt.RowHeadersWidth = 51;
+            dgvRt.RowTemplate.Height = 25;
+            dgvRt.Size = new Size(1349, 501);
+            dgvRt.TabIndex = 3;
             // 
             // ColumnIdRetiro
             // 
@@ -209,15 +209,15 @@
             buttonEditarRetiro.UseVisualStyleBackColor = false;
             buttonEditarRetiro.Click += buttonEditarRetiro_Click;
             // 
-            // comboBoxOrdenRetiro
+            // cbxOrdenRt
             // 
-            comboBoxOrdenRetiro.FormattingEnabled = true;
-            comboBoxOrdenRetiro.Location = new Point(1199, 94);
-            comboBoxOrdenRetiro.Margin = new Padding(3, 2, 3, 2);
-            comboBoxOrdenRetiro.Name = "comboBoxOrdenRetiro";
-            comboBoxOrdenRetiro.Size = new Size(166, 23);
-            comboBoxOrdenRetiro.Sorted = true;
-            comboBoxOrdenRetiro.TabIndex = 39;
+            cbxOrdenRt.FormattingEnabled = true;
+            cbxOrdenRt.Location = new Point(1199, 94);
+            cbxOrdenRt.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenRt.Name = "cbxOrdenRt";
+            cbxOrdenRt.Size = new Size(166, 23);
+            cbxOrdenRt.Sorted = true;
+            cbxOrdenRt.TabIndex = 39;
             // 
             // label4
             // 
@@ -229,15 +229,15 @@
             label4.TabIndex = 38;
             label4.Text = "Orden:";
             // 
-            // comboBoxOrdenarRetiro
+            // cbxOrdenarRt
             // 
-            comboBoxOrdenarRetiro.FormattingEnabled = true;
-            comboBoxOrdenarRetiro.Location = new Point(940, 94);
-            comboBoxOrdenarRetiro.Margin = new Padding(3, 2, 3, 2);
-            comboBoxOrdenarRetiro.Name = "comboBoxOrdenarRetiro";
-            comboBoxOrdenarRetiro.Size = new Size(166, 23);
-            comboBoxOrdenarRetiro.Sorted = true;
-            comboBoxOrdenarRetiro.TabIndex = 37;
+            cbxOrdenarRt.FormattingEnabled = true;
+            cbxOrdenarRt.Location = new Point(940, 94);
+            cbxOrdenarRt.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarRt.Name = "cbxOrdenarRt";
+            cbxOrdenarRt.Size = new Size(166, 23);
+            cbxOrdenarRt.Sorted = true;
+            cbxOrdenarRt.TabIndex = 37;
             // 
             // label2
             // 
@@ -249,21 +249,21 @@
             label2.TabIndex = 36;
             label2.Text = "Ordenar por:";
             // 
-            // comboBoxVerRetiro
+            // cbxVerRt
             // 
-            comboBoxVerRetiro.FormattingEnabled = true;
-            comboBoxVerRetiro.Location = new Point(662, 93);
-            comboBoxVerRetiro.Margin = new Padding(3, 2, 3, 2);
-            comboBoxVerRetiro.Name = "comboBoxVerRetiro";
-            comboBoxVerRetiro.Size = new Size(166, 23);
-            comboBoxVerRetiro.Sorted = true;
-            comboBoxVerRetiro.TabIndex = 35;
+            cbxVerRt.FormattingEnabled = true;
+            cbxVerRt.Location = new Point(662, 93);
+            cbxVerRt.Margin = new Padding(3, 2, 3, 2);
+            cbxVerRt.Name = "cbxVerRt";
+            cbxVerRt.Size = new Size(166, 23);
+            cbxVerRt.Sorted = true;
+            cbxVerRt.TabIndex = 35;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(564, 95);
+            label3.Location = new Point(580, 95);
             label3.Name = "label3";
             label3.Size = new Size(79, 18);
             label3.TabIndex = 34;
@@ -279,13 +279,13 @@
             label1.TabIndex = 40;
             label1.Text = "Buscar:";
             // 
-            // textBox1
+            // txtBuscarRt
             // 
-            textBox1.Location = new Point(97, 92);
-            textBox1.Margin = new Padding(3, 2, 3, 2);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(182, 23);
-            textBox1.TabIndex = 41;
+            txtBuscarRt.Location = new Point(97, 92);
+            txtBuscarRt.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarRt.Name = "txtBuscarRt";
+            txtBuscarRt.Size = new Size(182, 23);
+            txtBuscarRt.TabIndex = 41;
             // 
             // label5
             // 
@@ -297,60 +297,60 @@
             label5.TabIndex = 42;
             label5.Text = "Buscar por:";
             // 
-            // comboBox1
+            // cbxBuscarPorRt
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(382, 93);
-            comboBox1.Margin = new Padding(3, 2, 3, 2);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(166, 23);
-            comboBox1.Sorted = true;
-            comboBox1.TabIndex = 43;
+            cbxBuscarPorRt.FormattingEnabled = true;
+            cbxBuscarPorRt.Location = new Point(382, 93);
+            cbxBuscarPorRt.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorRt.Name = "cbxBuscarPorRt";
+            cbxBuscarPorRt.Size = new Size(166, 23);
+            cbxBuscarPorRt.Sorted = true;
+            cbxBuscarPorRt.TabIndex = 43;
             // 
             // FormVerRetiro
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1390, 740);
-            Controls.Add(comboBox1);
+            ClientSize = new Size(1386, 740);
+            Controls.Add(cbxBuscarPorRt);
             Controls.Add(label5);
-            Controls.Add(textBox1);
+            Controls.Add(txtBuscarRt);
             Controls.Add(label1);
-            Controls.Add(comboBoxOrdenRetiro);
+            Controls.Add(cbxOrdenRt);
             Controls.Add(label4);
-            Controls.Add(comboBoxOrdenarRetiro);
+            Controls.Add(cbxOrdenarRt);
             Controls.Add(label2);
-            Controls.Add(comboBoxVerRetiro);
+            Controls.Add(cbxVerRt);
             Controls.Add(label3);
             Controls.Add(buttonInhabilitarRetiro);
             Controls.Add(buttonEditarRetiro);
-            Controls.Add(dataGridViewRetiro);
+            Controls.Add(dgvRt);
             FormBorderStyle = FormBorderStyle.None;
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormVerRetiro";
             Text = "FormVerRetiro";
             Load += FormVerRetiro_Load;
-            ((System.ComponentModel.ISupportInitialize)dataGridViewRetiro).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvRt).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView dataGridViewRetiro;
+        private DataGridView dgvRt;
         private Button buttonInhabilitarRetiro;
         private Button buttonEditarRetiro;
-        private ComboBox comboBoxOrdenRetiro;
+        private ComboBox cbxOrdenRt;
         private Label label4;
-        private ComboBox comboBoxOrdenarRetiro;
+        private ComboBox cbxOrdenarRt;
         private Label label2;
-        private ComboBox comboBoxVerRetiro;
+        private ComboBox cbxVerRt;
         private Label label3;
         private Label label1;
-        private TextBox textBox1;
+        private TextBox txtBuscarRt;
         private Label label5;
-        private ComboBox comboBox1;
+        private ComboBox cbxBuscarPorRt;
         private DataGridViewTextBoxColumn ColumnIdRetiro;
         private DataGridViewTextBoxColumn ColumnCliente;
         private DataGridViewTextBoxColumn ColumnFecha;

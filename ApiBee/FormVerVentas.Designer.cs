@@ -30,33 +30,33 @@
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerVentas));
-            dataGridView1 = new DataGridView();
-            comboBoxBuscarPorVenta = new ComboBox();
-            label5 = new Label();
-            textBoxBuscarVenta = new TextBox();
-            label4 = new Label();
-            comboBoxOrdenVenta = new ComboBox();
-            label2 = new Label();
-            comboBoxOrdenarVenta = new ComboBox();
-            label3 = new Label();
-            comboBoxVerVenta = new ComboBox();
-            label6 = new Label();
-            buttonInhabilitarVenta = new Button();
-            buttonEditarVenta = new Button();
+            dgvVe = new DataGridView();
             ColumnId = new DataGridViewTextBoxColumn();
             ColumnFechaVenta = new DataGridViewTextBoxColumn();
             ColumnClienteVenta = new DataGridViewTextBoxColumn();
             ColumnSubtotalVenta = new DataGridViewTextBoxColumn();
             ColumnFacturaVenta = new DataGridViewTextBoxColumn();
             ColumnTotalVenta = new DataGridViewTextBoxColumn();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            cbxBuscarPorVe = new ComboBox();
+            label5 = new Label();
+            txtBuscarVe = new TextBox();
+            label4 = new Label();
+            cbxOrdenVe = new ComboBox();
+            label2 = new Label();
+            cbxOrdenarVe = new ComboBox();
+            label3 = new Label();
+            cbxVerVe = new ComboBox();
+            label6 = new Label();
+            buttonInhabilitarVenta = new Button();
+            buttonEditarVenta = new Button();
+            ((System.ComponentModel.ISupportInitialize)dgvVe).BeginInit();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvVe
             // 
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.BorderStyle = BorderStyle.None;
+            dgvVe.AllowUserToDeleteRows = false;
+            dgvVe.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvVe.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
@@ -64,151 +64,19 @@
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ColumnId, ColumnFechaVenta, ColumnClienteVenta, ColumnSubtotalVenta, ColumnFacturaVenta, ColumnTotalVenta });
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.GridColor = Color.FromArgb(220, 173, 141);
-            dataGridView1.Location = new Point(16, 213);
-            dataGridView1.Margin = new Padding(3, 4, 3, 4);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 25;
-            dataGridView1.Size = new Size(1528, 691);
-            dataGridView1.TabIndex = 4;
-            // 
-            // comboBoxBuscarPorVenta
-            // 
-            comboBoxBuscarPorVenta.FormattingEnabled = true;
-            comboBoxBuscarPorVenta.Location = new Point(416, 132);
-            comboBoxBuscarPorVenta.Name = "comboBoxBuscarPorVenta";
-            comboBoxBuscarPorVenta.Size = new Size(177, 28);
-            comboBoxBuscarPorVenta.Sorted = true;
-            comboBoxBuscarPorVenta.TabIndex = 102;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(305, 135);
-            label5.Name = "label5";
-            label5.Size = new Size(101, 22);
-            label5.TabIndex = 101;
-            label5.Text = "Buscar por:";
-            // 
-            // textBoxBuscarVenta
-            // 
-            textBoxBuscarVenta.Location = new Point(95, 132);
-            textBoxBuscarVenta.Name = "textBoxBuscarVenta";
-            textBoxBuscarVenta.Size = new Size(181, 27);
-            textBoxBuscarVenta.TabIndex = 100;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(18, 135);
-            label4.Name = "label4";
-            label4.Size = new Size(70, 22);
-            label4.TabIndex = 99;
-            label4.Text = "Buscar:";
-            // 
-            // comboBoxOrdenVenta
-            // 
-            comboBoxOrdenVenta.FormattingEnabled = true;
-            comboBoxOrdenVenta.Location = new Point(1354, 135);
-            comboBoxOrdenVenta.Name = "comboBoxOrdenVenta";
-            comboBoxOrdenVenta.Size = new Size(189, 28);
-            comboBoxOrdenVenta.Sorted = true;
-            comboBoxOrdenVenta.TabIndex = 98;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(1280, 137);
-            label2.Name = "label2";
-            label2.Size = new Size(62, 22);
-            label2.TabIndex = 97;
-            label2.Text = "Orden:";
-            // 
-            // comboBoxOrdenarVenta
-            // 
-            comboBoxOrdenarVenta.FormattingEnabled = true;
-            comboBoxOrdenarVenta.Location = new Point(1048, 133);
-            comboBoxOrdenarVenta.Name = "comboBoxOrdenarVenta";
-            comboBoxOrdenarVenta.Size = new Size(189, 28);
-            comboBoxOrdenarVenta.Sorted = true;
-            comboBoxOrdenarVenta.TabIndex = 96;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(938, 136);
-            label3.Name = "label3";
-            label3.Size = new Size(108, 22);
-            label3.TabIndex = 95;
-            label3.Text = "Ordenar por:";
-            // 
-            // comboBoxVerVenta
-            // 
-            comboBoxVerVenta.FormattingEnabled = true;
-            comboBoxVerVenta.Location = new Point(735, 132);
-            comboBoxVerVenta.Name = "comboBoxVerVenta";
-            comboBoxVerVenta.Size = new Size(177, 28);
-            comboBoxVerVenta.Sorted = true;
-            comboBoxVerVenta.TabIndex = 94;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(624, 136);
-            label6.Name = "label6";
-            label6.Size = new Size(96, 22);
-            label6.TabIndex = 93;
-            label6.Text = "Ver ventas:";
-            // 
-            // buttonInhabilitarVenta
-            // 
-            buttonInhabilitarVenta.BackColor = Color.FromArgb(175, 73, 73);
-            buttonInhabilitarVenta.FlatAppearance.BorderSize = 0;
-            buttonInhabilitarVenta.FlatStyle = FlatStyle.Flat;
-            buttonInhabilitarVenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonInhabilitarVenta.ForeColor = SystemColors.ControlLightLight;
-            buttonInhabilitarVenta.Image = (Image)resources.GetObject("buttonInhabilitarVenta.Image");
-            buttonInhabilitarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarVenta.Location = new Point(1218, 949);
-            buttonInhabilitarVenta.Margin = new Padding(3, 4, 3, 4);
-            buttonInhabilitarVenta.Name = "buttonInhabilitarVenta";
-            buttonInhabilitarVenta.Size = new Size(154, 45);
-            buttonInhabilitarVenta.TabIndex = 104;
-            buttonInhabilitarVenta.Text = "Inhabilitar";
-            buttonInhabilitarVenta.TextAlign = ContentAlignment.MiddleRight;
-            buttonInhabilitarVenta.UseVisualStyleBackColor = false;
-            // 
-            // buttonEditarVenta
-            // 
-            buttonEditarVenta.BackColor = Color.FromArgb(175, 73, 73);
-            buttonEditarVenta.FlatAppearance.BorderSize = 0;
-            buttonEditarVenta.FlatStyle = FlatStyle.Flat;
-            buttonEditarVenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonEditarVenta.ForeColor = SystemColors.ControlLightLight;
-            buttonEditarVenta.Image = (Image)resources.GetObject("buttonEditarVenta.Image");
-            buttonEditarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarVenta.Location = new Point(1379, 949);
-            buttonEditarVenta.Margin = new Padding(3, 4, 3, 4);
-            buttonEditarVenta.Name = "buttonEditarVenta";
-            buttonEditarVenta.RightToLeft = RightToLeft.No;
-            buttonEditarVenta.Size = new Size(165, 45);
-            buttonEditarVenta.TabIndex = 103;
-            buttonEditarVenta.Text = "Ver detalles";
-            buttonEditarVenta.TextAlign = ContentAlignment.MiddleRight;
-            buttonEditarVenta.UseVisualStyleBackColor = false;
-            buttonEditarVenta.Click += buttonEditarVenta_Click;
+            dgvVe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvVe.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvVe.Columns.AddRange(new DataGridViewColumn[] { ColumnId, ColumnFechaVenta, ColumnClienteVenta, ColumnSubtotalVenta, ColumnFacturaVenta, ColumnTotalVenta });
+            dgvVe.EnableHeadersVisualStyles = false;
+            dgvVe.GridColor = Color.FromArgb(220, 173, 141);
+            dgvVe.Location = new Point(14, 160);
+            dgvVe.Name = "dgvVe";
+            dgvVe.ReadOnly = true;
+            dgvVe.RowHeadersVisible = false;
+            dgvVe.RowHeadersWidth = 51;
+            dgvVe.RowTemplate.Height = 25;
+            dgvVe.Size = new Size(1337, 518);
+            dgvVe.TabIndex = 4;
             // 
             // ColumnId
             // 
@@ -218,7 +86,7 @@
             ColumnId.Name = "ColumnId";
             ColumnId.ReadOnly = true;
             ColumnId.Resizable = DataGridViewTriState.False;
-            ColumnId.Width = 55;
+            ColumnId.Width = 45;
             // 
             // ColumnFechaVenta
             // 
@@ -265,45 +133,178 @@
             ColumnTotalVenta.ReadOnly = true;
             ColumnTotalVenta.Resizable = DataGridViewTriState.False;
             // 
+            // cbxBuscarPorVe
+            // 
+            cbxBuscarPorVe.FormattingEnabled = true;
+            cbxBuscarPorVe.Location = new Point(364, 99);
+            cbxBuscarPorVe.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorVe.Name = "cbxBuscarPorVe";
+            cbxBuscarPorVe.Size = new Size(155, 23);
+            cbxBuscarPorVe.Sorted = true;
+            cbxBuscarPorVe.TabIndex = 102;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Location = new Point(279, 101);
+            label5.Name = "label5";
+            label5.Size = new Size(82, 18);
+            label5.TabIndex = 101;
+            label5.Text = "Buscar por:";
+            // 
+            // txtBuscarVe
+            // 
+            txtBuscarVe.Location = new Point(83, 99);
+            txtBuscarVe.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarVe.Name = "txtBuscarVe";
+            txtBuscarVe.Size = new Size(159, 23);
+            txtBuscarVe.TabIndex = 100;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Location = new Point(23, 101);
+            label4.Name = "label4";
+            label4.Size = new Size(57, 18);
+            label4.TabIndex = 99;
+            label4.Text = "Buscar:";
+            // 
+            // cbxOrdenVe
+            // 
+            cbxOrdenVe.FormattingEnabled = true;
+            cbxOrdenVe.Location = new Point(1185, 101);
+            cbxOrdenVe.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenVe.Name = "cbxOrdenVe";
+            cbxOrdenVe.Size = new Size(166, 23);
+            cbxOrdenVe.Sorted = true;
+            cbxOrdenVe.TabIndex = 98;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.Location = new Point(1131, 103);
+            label2.Name = "label2";
+            label2.Size = new Size(51, 18);
+            label2.TabIndex = 97;
+            label2.Text = "Orden:";
+            // 
+            // cbxOrdenarVe
+            // 
+            cbxOrdenarVe.FormattingEnabled = true;
+            cbxOrdenarVe.Location = new Point(917, 100);
+            cbxOrdenarVe.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarVe.Name = "cbxOrdenarVe";
+            cbxOrdenarVe.Size = new Size(166, 23);
+            cbxOrdenarVe.Sorted = true;
+            cbxOrdenarVe.TabIndex = 96;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label3.Location = new Point(825, 102);
+            label3.Name = "label3";
+            label3.Size = new Size(89, 18);
+            label3.TabIndex = 95;
+            label3.Text = "Ordenar por:";
+            // 
+            // cbxVerVe
+            // 
+            cbxVerVe.FormattingEnabled = true;
+            cbxVerVe.Location = new Point(643, 99);
+            cbxVerVe.Margin = new Padding(3, 2, 3, 2);
+            cbxVerVe.Name = "cbxVerVe";
+            cbxVerVe.Size = new Size(155, 23);
+            cbxVerVe.Sorted = true;
+            cbxVerVe.TabIndex = 94;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label6.Location = new Point(560, 101);
+            label6.Name = "label6";
+            label6.Size = new Size(80, 18);
+            label6.TabIndex = 93;
+            label6.Text = "Ver ventas:";
+            // 
+            // buttonInhabilitarVenta
+            // 
+            buttonInhabilitarVenta.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarVenta.FlatAppearance.BorderSize = 0;
+            buttonInhabilitarVenta.FlatStyle = FlatStyle.Flat;
+            buttonInhabilitarVenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonInhabilitarVenta.ForeColor = SystemColors.ControlLightLight;
+            buttonInhabilitarVenta.Image = (Image)resources.GetObject("buttonInhabilitarVenta.Image");
+            buttonInhabilitarVenta.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonInhabilitarVenta.Location = new Point(1066, 712);
+            buttonInhabilitarVenta.Name = "buttonInhabilitarVenta";
+            buttonInhabilitarVenta.Size = new Size(135, 34);
+            buttonInhabilitarVenta.TabIndex = 104;
+            buttonInhabilitarVenta.Text = "Inhabilitar";
+            buttonInhabilitarVenta.TextAlign = ContentAlignment.MiddleRight;
+            buttonInhabilitarVenta.UseVisualStyleBackColor = false;
+            // 
+            // buttonEditarVenta
+            // 
+            buttonEditarVenta.BackColor = Color.FromArgb(175, 73, 73);
+            buttonEditarVenta.FlatAppearance.BorderSize = 0;
+            buttonEditarVenta.FlatStyle = FlatStyle.Flat;
+            buttonEditarVenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonEditarVenta.ForeColor = SystemColors.ControlLightLight;
+            buttonEditarVenta.Image = (Image)resources.GetObject("buttonEditarVenta.Image");
+            buttonEditarVenta.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonEditarVenta.Location = new Point(1207, 712);
+            buttonEditarVenta.Name = "buttonEditarVenta";
+            buttonEditarVenta.RightToLeft = RightToLeft.No;
+            buttonEditarVenta.Size = new Size(144, 34);
+            buttonEditarVenta.TabIndex = 103;
+            buttonEditarVenta.Text = "Ver detalles";
+            buttonEditarVenta.TextAlign = ContentAlignment.MiddleRight;
+            buttonEditarVenta.UseVisualStyleBackColor = false;
+            buttonEditarVenta.Click += buttonEditarVenta_Click;
+            // 
             // FormVerVentas
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1607, 1033);
+            ClientSize = new Size(1213, 591);
             Controls.Add(buttonInhabilitarVenta);
             Controls.Add(buttonEditarVenta);
-            Controls.Add(comboBoxBuscarPorVenta);
+            Controls.Add(cbxBuscarPorVe);
             Controls.Add(label5);
-            Controls.Add(textBoxBuscarVenta);
+            Controls.Add(txtBuscarVe);
             Controls.Add(label4);
-            Controls.Add(comboBoxOrdenVenta);
+            Controls.Add(cbxOrdenVe);
             Controls.Add(label2);
-            Controls.Add(comboBoxOrdenarVenta);
+            Controls.Add(cbxOrdenarVe);
             Controls.Add(label3);
-            Controls.Add(comboBoxVerVenta);
+            Controls.Add(cbxVerVe);
             Controls.Add(label6);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvVe);
             FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(3, 4, 3, 4);
             Name = "FormVerVentas";
             Text = "FormVerVentas";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvVe).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-        private DataGridView dataGridView1;
-        private ComboBox comboBoxBuscarPorVenta;
+        private DataGridView dgvVe;
+        private ComboBox cbxBuscarPorVe;
         private Label label5;
-        private TextBox textBoxBuscarVenta;
+        private TextBox txtBuscarVe;
         private Label label4;
-        private ComboBox comboBoxOrdenVenta;
+        private ComboBox cbxOrdenVe;
         private Label label2;
-        private ComboBox comboBoxOrdenarVenta;
+        private ComboBox cbxOrdenarVe;
         private Label label3;
-        private ComboBox comboBoxVerVenta;
+        private ComboBox cbxVerVe;
         private Label label6;
         private Button buttonInhabilitarVenta;
         private Button buttonEditarVenta;
