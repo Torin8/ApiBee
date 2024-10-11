@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerApiarios));
-            dataGridViewApiario = new DataGridView();
+            dgvAp = new DataGridView();
             idapiario = new DataGridViewTextBoxColumn();
             nombreapi = new DataGridViewTextBoxColumn();
             fechadecreacionap = new DataGridViewTextBoxColumn();
@@ -44,51 +44,50 @@
             ColumnFechaRevision = new DataGridViewTextBoxColumn();
             ColumnRentado = new DataGridViewTextBoxColumn();
             label2 = new Label();
-            comboBoxVerApiarios = new ComboBox();
+            cbxVerAp = new ComboBox();
             label3 = new Label();
-            comboBoxOrdenarApiarios = new ComboBox();
-            comboBoxOrdenApiarios = new ComboBox();
+            cbxOrdenarAp = new ComboBox();
+            cbxOrdenAp = new ComboBox();
             label1 = new Label();
             buttonEditarApiario = new Button();
             buttonInhabilitarApiario = new Button();
             buttonHistorialFechas = new Button();
             label4 = new Label();
-            textBoxBuscarApiario = new TextBox();
-            comboBoxBuscarPorApiario = new ComboBox();
+            txtBuscarAp = new TextBox();
+            cbxBuscarPorAp = new ComboBox();
             label5 = new Label();
             buttonVerRenta = new Button();
             button1 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewApiario).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
             SuspendLayout();
             // 
-            // dataGridViewApiario
+            // dgvAp
             // 
-            dataGridViewApiario.AllowUserToDeleteRows = false;
-            dataGridViewApiario.AllowUserToResizeColumns = false;
-            dataGridViewApiario.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridViewApiario.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewApiario.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewApiario.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewApiario.Columns.AddRange(new DataGridViewColumn[] { idapiario, nombreapi, fechadecreacionap, ubicacionap, capacidadcolmenasap, ColumnNumeroColmena, ColumnColmenasVivas, ColumnColmenasMuertas, ColumnEspacioColmena, ColumnFechaAlimentación, ColumnFechaRevision, ColumnRentado });
-            dataGridViewApiario.EnableHeadersVisualStyles = false;
-            dataGridViewApiario.GridColor = Color.FromArgb(220, 173, 141);
-            dataGridViewApiario.Location = new Point(22, 172);
-            dataGridViewApiario.Margin = new Padding(3, 4, 3, 4);
-            dataGridViewApiario.Name = "dataGridViewApiario";
-            dataGridViewApiario.ReadOnly = true;
-            dataGridViewApiario.RowHeadersVisible = false;
-            dataGridViewApiario.RowHeadersWidth = 51;
-            dataGridViewApiario.RowTemplate.Height = 25;
-            dataGridViewApiario.Size = new Size(1525, 739);
-            dataGridViewApiario.TabIndex = 14;
-            dataGridViewApiario.CellDoubleClick += dataGridViewApiario_CellDoubleClick;
+            dgvAp.AllowUserToDeleteRows = false;
+            dgvAp.AllowUserToResizeColumns = false;
+            dgvAp.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvAp.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvAp.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvAp.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAp.Columns.AddRange(new DataGridViewColumn[] { idapiario, nombreapi, fechadecreacionap, ubicacionap, capacidadcolmenasap, ColumnNumeroColmena, ColumnColmenasVivas, ColumnColmenasMuertas, ColumnEspacioColmena, ColumnFechaAlimentación, ColumnFechaRevision, ColumnRentado });
+            dgvAp.EnableHeadersVisualStyles = false;
+            dgvAp.GridColor = Color.FromArgb(220, 173, 141);
+            dgvAp.Location = new Point(19, 129);
+            dgvAp.Name = "dgvAp";
+            dgvAp.ReadOnly = true;
+            dgvAp.RowHeadersVisible = false;
+            dgvAp.RowHeadersWidth = 51;
+            dgvAp.RowTemplate.Height = 25;
+            dgvAp.Size = new Size(1334, 554);
+            dgvAp.TabIndex = 14;
+            dgvAp.CellDoubleClick += dataGridViewApiario_CellDoubleClick;
             // 
             // idapiario
             // 
@@ -97,7 +96,7 @@
             idapiario.MinimumWidth = 6;
             idapiario.Name = "idapiario";
             idapiario.ReadOnly = true;
-            idapiario.Width = 55;
+            idapiario.Width = 45;
             // 
             // nombreapi
             // 
@@ -191,56 +190,59 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(627, 119);
+            label2.Location = new Point(549, 89);
             label2.Name = "label2";
-            label2.Size = new Size(106, 22);
+            label2.Size = new Size(89, 18);
             label2.TabIndex = 16;
             label2.Text = "Ver apiarios:";
             // 
-            // comboBoxVerApiarios
+            // cbxVerAp
             // 
-            comboBoxVerApiarios.FormattingEnabled = true;
-            comboBoxVerApiarios.Location = new Point(738, 115);
-            comboBoxVerApiarios.Name = "comboBoxVerApiarios";
-            comboBoxVerApiarios.Size = new Size(177, 28);
-            comboBoxVerApiarios.Sorted = true;
-            comboBoxVerApiarios.TabIndex = 17;
+            cbxVerAp.FormattingEnabled = true;
+            cbxVerAp.Location = new Point(646, 86);
+            cbxVerAp.Margin = new Padding(3, 2, 3, 2);
+            cbxVerAp.Name = "cbxVerAp";
+            cbxVerAp.Size = new Size(155, 23);
+            cbxVerAp.Sorted = true;
+            cbxVerAp.TabIndex = 17;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(942, 119);
+            label3.Location = new Point(824, 89);
             label3.Name = "label3";
-            label3.Size = new Size(108, 22);
+            label3.Size = new Size(89, 18);
             label3.TabIndex = 18;
             label3.Text = "Ordenar por:";
             // 
-            // comboBoxOrdenarApiarios
+            // cbxOrdenarAp
             // 
-            comboBoxOrdenarApiarios.FormattingEnabled = true;
-            comboBoxOrdenarApiarios.Location = new Point(1051, 116);
-            comboBoxOrdenarApiarios.Name = "comboBoxOrdenarApiarios";
-            comboBoxOrdenarApiarios.Size = new Size(189, 28);
-            comboBoxOrdenarApiarios.Sorted = true;
-            comboBoxOrdenarApiarios.TabIndex = 19;
+            cbxOrdenarAp.FormattingEnabled = true;
+            cbxOrdenarAp.Location = new Point(920, 87);
+            cbxOrdenarAp.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarAp.Name = "cbxOrdenarAp";
+            cbxOrdenarAp.Size = new Size(166, 23);
+            cbxOrdenarAp.Sorted = true;
+            cbxOrdenarAp.TabIndex = 19;
             // 
-            // comboBoxOrdenApiarios
+            // cbxOrdenAp
             // 
-            comboBoxOrdenApiarios.FormattingEnabled = true;
-            comboBoxOrdenApiarios.Location = new Point(1358, 117);
-            comboBoxOrdenApiarios.Name = "comboBoxOrdenApiarios";
-            comboBoxOrdenApiarios.Size = new Size(189, 28);
-            comboBoxOrdenApiarios.Sorted = true;
-            comboBoxOrdenApiarios.TabIndex = 21;
+            cbxOrdenAp.FormattingEnabled = true;
+            cbxOrdenAp.Location = new Point(1188, 88);
+            cbxOrdenAp.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenAp.Name = "cbxOrdenAp";
+            cbxOrdenAp.Size = new Size(166, 23);
+            cbxOrdenAp.Sorted = true;
+            cbxOrdenAp.TabIndex = 21;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(1283, 120);
+            label1.Location = new Point(1123, 90);
             label1.Name = "label1";
-            label1.Size = new Size(62, 22);
+            label1.Size = new Size(51, 18);
             label1.TabIndex = 20;
             label1.Text = "Orden:";
             // 
@@ -253,10 +255,9 @@
             buttonEditarApiario.ForeColor = SystemColors.ControlLightLight;
             buttonEditarApiario.Image = (Image)resources.GetObject("buttonEditarApiario.Image");
             buttonEditarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarApiario.Location = new Point(1429, 931);
-            buttonEditarApiario.Margin = new Padding(3, 4, 3, 4);
+            buttonEditarApiario.Location = new Point(1250, 698);
             buttonEditarApiario.Name = "buttonEditarApiario";
-            buttonEditarApiario.Size = new Size(118, 45);
+            buttonEditarApiario.Size = new Size(103, 34);
             buttonEditarApiario.TabIndex = 86;
             buttonEditarApiario.Text = "Editar";
             buttonEditarApiario.TextAlign = ContentAlignment.MiddleRight;
@@ -272,10 +273,9 @@
             buttonInhabilitarApiario.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarApiario.Image = (Image)resources.GetObject("buttonInhabilitarApiario.Image");
             buttonInhabilitarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarApiario.Location = new Point(1257, 931);
-            buttonInhabilitarApiario.Margin = new Padding(3, 4, 3, 4);
+            buttonInhabilitarApiario.Location = new Point(1100, 698);
             buttonInhabilitarApiario.Name = "buttonInhabilitarApiario";
-            buttonInhabilitarApiario.Size = new Size(150, 45);
+            buttonInhabilitarApiario.Size = new Size(131, 34);
             buttonInhabilitarApiario.TabIndex = 87;
             buttonInhabilitarApiario.Text = "Inhabilitar";
             buttonInhabilitarApiario.TextAlign = ContentAlignment.MiddleRight;
@@ -290,10 +290,9 @@
             buttonHistorialFechas.ForeColor = SystemColors.ControlLightLight;
             buttonHistorialFechas.Image = (Image)resources.GetObject("buttonHistorialFechas.Image");
             buttonHistorialFechas.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonHistorialFechas.Location = new Point(772, 931);
-            buttonHistorialFechas.Margin = new Padding(3, 4, 3, 4);
+            buttonHistorialFechas.Location = new Point(676, 698);
             buttonHistorialFechas.Name = "buttonHistorialFechas";
-            buttonHistorialFechas.Size = new Size(154, 45);
+            buttonHistorialFechas.Size = new Size(135, 34);
             buttonHistorialFechas.TabIndex = 88;
             buttonHistorialFechas.Text = "Ver fechas";
             buttonHistorialFechas.TextAlign = ContentAlignment.MiddleRight;
@@ -304,35 +303,37 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(22, 117);
+            label4.Location = new Point(19, 88);
             label4.Name = "label4";
-            label4.Size = new Size(70, 22);
+            label4.Size = new Size(57, 18);
             label4.TabIndex = 89;
             label4.Text = "Buscar:";
             // 
-            // textBoxBuscarApiario
+            // txtBuscarAp
             // 
-            textBoxBuscarApiario.Location = new Point(98, 115);
-            textBoxBuscarApiario.Name = "textBoxBuscarApiario";
-            textBoxBuscarApiario.Size = new Size(181, 27);
-            textBoxBuscarApiario.TabIndex = 90;
+            txtBuscarAp.Location = new Point(86, 86);
+            txtBuscarAp.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarAp.Name = "txtBuscarAp";
+            txtBuscarAp.Size = new Size(159, 23);
+            txtBuscarAp.TabIndex = 90;
             // 
-            // comboBoxBuscarPorApiario
+            // cbxBuscarPorAp
             // 
-            comboBoxBuscarPorApiario.FormattingEnabled = true;
-            comboBoxBuscarPorApiario.Location = new Point(419, 115);
-            comboBoxBuscarPorApiario.Name = "comboBoxBuscarPorApiario";
-            comboBoxBuscarPorApiario.Size = new Size(177, 28);
-            comboBoxBuscarPorApiario.Sorted = true;
-            comboBoxBuscarPorApiario.TabIndex = 92;
+            cbxBuscarPorAp.FormattingEnabled = true;
+            cbxBuscarPorAp.Location = new Point(367, 86);
+            cbxBuscarPorAp.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorAp.Name = "cbxBuscarPorAp";
+            cbxBuscarPorAp.Size = new Size(155, 23);
+            cbxBuscarPorAp.Sorted = true;
+            cbxBuscarPorAp.TabIndex = 92;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(309, 117);
+            label5.Location = new Point(270, 88);
             label5.Name = "label5";
-            label5.Size = new Size(101, 22);
+            label5.Size = new Size(82, 18);
             label5.TabIndex = 91;
             label5.Text = "Buscar por:";
             // 
@@ -345,10 +346,9 @@
             buttonVerRenta.ForeColor = SystemColors.ControlLightLight;
             buttonVerRenta.Image = (Image)resources.GetObject("buttonVerRenta.Image");
             buttonVerRenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonVerRenta.Location = new Point(1082, 931);
-            buttonVerRenta.Margin = new Padding(3, 4, 3, 4);
+            buttonVerRenta.Location = new Point(947, 698);
             buttonVerRenta.Name = "buttonVerRenta";
-            buttonVerRenta.Size = new Size(159, 45);
+            buttonVerRenta.Size = new Size(139, 34);
             buttonVerRenta.TabIndex = 93;
             buttonVerRenta.Text = "Ver rentas";
             buttonVerRenta.TextAlign = ContentAlignment.MiddleRight;
@@ -364,10 +364,9 @@
             button1.ForeColor = SystemColors.ControlLightLight;
             button1.Image = (Image)resources.GetObject("button1.Image");
             button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(942, 931);
-            button1.Margin = new Padding(3, 4, 3, 4);
+            button1.Location = new Point(824, 698);
             button1.Name = "button1";
-            button1.Size = new Size(123, 45);
+            button1.Size = new Size(108, 34);
             button1.TabIndex = 94;
             button1.Text = "Rentar";
             button1.TextAlign = ContentAlignment.MiddleRight;
@@ -375,49 +374,50 @@
             // 
             // FormVerApiarios
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1607, 1033);
+            ClientSize = new Size(1213, 591);
             Controls.Add(button1);
             Controls.Add(buttonVerRenta);
-            Controls.Add(comboBoxBuscarPorApiario);
+            Controls.Add(cbxBuscarPorAp);
             Controls.Add(label5);
-            Controls.Add(textBoxBuscarApiario);
+            Controls.Add(txtBuscarAp);
             Controls.Add(label4);
             Controls.Add(buttonHistorialFechas);
             Controls.Add(buttonInhabilitarApiario);
             Controls.Add(buttonEditarApiario);
-            Controls.Add(comboBoxOrdenApiarios);
+            Controls.Add(cbxOrdenAp);
             Controls.Add(label1);
-            Controls.Add(comboBoxOrdenarApiarios);
+            Controls.Add(cbxOrdenarAp);
             Controls.Add(label3);
-            Controls.Add(comboBoxVerApiarios);
+            Controls.Add(cbxVerAp);
             Controls.Add(label2);
-            Controls.Add(dataGridViewApiario);
+            Controls.Add(dgvAp);
             FormBorderStyle = FormBorderStyle.None;
+            Margin = new Padding(3, 2, 3, 2);
             Name = "FormVerApiarios";
             Text = "FormVerApiarios";
-            ((System.ComponentModel.ISupportInitialize)dataGridViewApiario).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAp).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private DataGridView dataGridViewApiario;
+        private DataGridView dgvAp;
         private Label label2;
-        private ComboBox comboBoxVerApiarios;
+        private ComboBox cbxVerAp;
         private Label label3;
-        private ComboBox comboBoxOrdenarApiarios;
-        private ComboBox comboBoxOrdenApiarios;
+        private ComboBox cbxOrdenarAp;
+        private ComboBox cbxOrdenAp;
         private Label label1;
         private Button buttonEditarApiario;
         private Button buttonInhabilitarApiario;
         private Button buttonHistorialFechas;
         private Label label4;
-        private TextBox textBoxBuscarApiario;
-        private ComboBox comboBoxBuscarPorApiario;
+        private TextBox txtBuscarAp;
+        private ComboBox cbxBuscarPorAp;
         private Label label5;
         private Button buttonVerRenta;
         private DataGridViewTextBoxColumn idapiario;

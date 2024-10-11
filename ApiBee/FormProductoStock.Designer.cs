@@ -33,23 +33,23 @@
             panel1 = new Panel();
             labelRegistrarP = new Label();
             label1 = new Label();
-            numericUpDownStock = new NumericUpDown();
-            dataGridView1 = new DataGridView();
+            nudStock = new NumericUpDown();
+            dgvStock = new DataGridView();
             ColumnStock = new DataGridViewTextBoxColumn();
             ColumnFecha = new DataGridViewTextBoxColumn();
             label2 = new Label();
-            comboBoxOrdenStock = new ComboBox();
+            cbxOrdenStock = new ComboBox();
             label3 = new Label();
-            dateTimePicker1 = new DateTimePicker();
+            dtpBuscarStock = new DateTimePicker();
             label4 = new Label();
             textBoxStockTotal = new TextBox();
             buttonAgregarVenta = new Button();
             buttonInhabilitarCliente = new Button();
-            dateTimePicker2 = new DateTimePicker();
+            dtpFechaStock = new DateTimePicker();
             label5 = new Label();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownStock).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudStock).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStock).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -58,8 +58,9 @@
             panel1.Controls.Add(labelRegistrarP);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1013, 83);
+            panel1.Size = new Size(886, 62);
             panel1.TabIndex = 175;
             // 
             // labelRegistrarP
@@ -69,7 +70,7 @@
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
-            labelRegistrarP.Size = new Size(1013, 83);
+            labelRegistrarP.Size = new Size(886, 62);
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "STOCK (Producto)";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
@@ -78,27 +79,27 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(25, 107);
+            label1.Location = new Point(22, 80);
             label1.Name = "label1";
-            label1.Size = new Size(122, 22);
+            label1.Size = new Size(101, 18);
             label1.TabIndex = 176;
             label1.Text = "Agregar stock:";
             // 
-            // numericUpDownStock
+            // nudStock
             // 
-            numericUpDownStock.Font = new Font("Yu Gothic", 8F, FontStyle.Regular, GraphicsUnit.Point);
-            numericUpDownStock.Location = new Point(152, 103);
-            numericUpDownStock.Margin = new Padding(2, 3, 2, 3);
-            numericUpDownStock.Name = "numericUpDownStock";
-            numericUpDownStock.Size = new Size(163, 29);
-            numericUpDownStock.TabIndex = 177;
+            nudStock.Font = new Font("Yu Gothic", 8F, FontStyle.Regular, GraphicsUnit.Point);
+            nudStock.Location = new Point(127, 77);
+            nudStock.Margin = new Padding(2);
+            nudStock.Name = "nudStock";
+            nudStock.Size = new Size(143, 25);
+            nudStock.TabIndex = 177;
             // 
-            // dataGridView1
+            // dgvStock
             // 
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
-            dataGridView1.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.BorderStyle = BorderStyle.None;
+            dgvStock.AllowUserToDeleteRows = false;
+            dgvStock.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
+            dgvStock.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvStock.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
@@ -106,18 +107,19 @@
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ColumnStock, ColumnFecha });
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(25, 202);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 29;
-            dataGridView1.Size = new Size(929, 354);
-            dataGridView1.TabIndex = 178;
+            dgvStock.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvStock.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvStock.Columns.AddRange(new DataGridViewColumn[] { ColumnStock, ColumnFecha });
+            dgvStock.EnableHeadersVisualStyles = false;
+            dgvStock.Location = new Point(22, 152);
+            dgvStock.Margin = new Padding(3, 2, 3, 2);
+            dgvStock.Name = "dgvStock";
+            dgvStock.ReadOnly = true;
+            dgvStock.RowHeadersVisible = false;
+            dgvStock.RowHeadersWidth = 51;
+            dgvStock.RowTemplate.Height = 29;
+            dgvStock.Size = new Size(813, 266);
+            dgvStock.TabIndex = 178;
             // 
             // ColumnStock
             // 
@@ -139,55 +141,54 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(687, 161);
+            label2.Location = new Point(614, 121);
             label2.Name = "label2";
-            label2.Size = new Size(62, 22);
+            label2.Size = new Size(51, 18);
             label2.TabIndex = 179;
             label2.Text = "Orden:";
             // 
-            // comboBoxOrdenStock
+            // cbxOrdenStock
             // 
-            comboBoxOrdenStock.FormattingEnabled = true;
-            comboBoxOrdenStock.Location = new Point(763, 157);
-            comboBoxOrdenStock.Name = "comboBoxOrdenStock";
-            comboBoxOrdenStock.Size = new Size(191, 28);
-            comboBoxOrdenStock.TabIndex = 180;
+            cbxOrdenStock.FormattingEnabled = true;
+            cbxOrdenStock.Location = new Point(668, 118);
+            cbxOrdenStock.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenStock.Name = "cbxOrdenStock";
+            cbxOrdenStock.Size = new Size(168, 23);
+            cbxOrdenStock.TabIndex = 180;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(32, 163);
+            label3.Location = new Point(22, 122);
             label3.Name = "label3";
-            label3.Size = new Size(70, 22);
+            label3.Size = new Size(57, 18);
             label3.TabIndex = 184;
             label3.Text = "Buscar:";
             // 
-            // dateTimePicker1
+            // dtpBuscarStock
             // 
-            dateTimePicker1.Location = new Point(104, 159);
-            dateTimePicker1.Margin = new Padding(3, 4, 3, 4);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(261, 27);
-            dateTimePicker1.TabIndex = 185;
+            dtpBuscarStock.Location = new Point(91, 119);
+            dtpBuscarStock.Name = "dtpBuscarStock";
+            dtpBuscarStock.Size = new Size(229, 23);
+            dtpBuscarStock.TabIndex = 185;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(30, 593);
+            label4.Location = new Point(26, 445);
             label4.Name = "label4";
-            label4.Size = new Size(125, 22);
+            label4.Size = new Size(103, 18);
             label4.TabIndex = 186;
             label4.Text = "Total de stock:";
             // 
             // textBoxStockTotal
             // 
             textBoxStockTotal.Enabled = false;
-            textBoxStockTotal.Location = new Point(152, 591);
-            textBoxStockTotal.Margin = new Padding(3, 4, 3, 4);
+            textBoxStockTotal.Location = new Point(133, 443);
             textBoxStockTotal.Name = "textBoxStockTotal";
-            textBoxStockTotal.Size = new Size(179, 27);
+            textBoxStockTotal.Size = new Size(157, 23);
             textBoxStockTotal.TabIndex = 187;
             // 
             // buttonAgregarVenta
@@ -199,10 +200,9 @@
             buttonAgregarVenta.ForeColor = SystemColors.ControlLightLight;
             buttonAgregarVenta.Image = (Image)resources.GetObject("buttonAgregarVenta.Image");
             buttonAgregarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonAgregarVenta.Location = new Point(837, 99);
-            buttonAgregarVenta.Margin = new Padding(3, 4, 3, 4);
+            buttonAgregarVenta.Location = new Point(732, 74);
             buttonAgregarVenta.Name = "buttonAgregarVenta";
-            buttonAgregarVenta.Size = new Size(117, 36);
+            buttonAgregarVenta.Size = new Size(102, 39);
             buttonAgregarVenta.TabIndex = 188;
             buttonAgregarVenta.Text = "Agregar";
             buttonAgregarVenta.TextAlign = ContentAlignment.MiddleRight;
@@ -217,62 +217,61 @@
             buttonInhabilitarCliente.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarCliente.Image = (Image)resources.GetObject("buttonInhabilitarCliente.Image");
             buttonInhabilitarCliente.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarCliente.Location = new Point(714, 99);
-            buttonInhabilitarCliente.Margin = new Padding(3, 4, 3, 4);
+            buttonInhabilitarCliente.Location = new Point(627, 74);
             buttonInhabilitarCliente.Name = "buttonInhabilitarCliente";
-            buttonInhabilitarCliente.Size = new Size(101, 36);
+            buttonInhabilitarCliente.Size = new Size(88, 39);
             buttonInhabilitarCliente.TabIndex = 189;
             buttonInhabilitarCliente.Text = "Quitar";
             buttonInhabilitarCliente.TextAlign = ContentAlignment.MiddleRight;
             buttonInhabilitarCliente.UseVisualStyleBackColor = false;
             // 
-            // dateTimePicker2
+            // dtpFechaStock
             // 
-            dateTimePicker2.Location = new Point(405, 103);
-            dateTimePicker2.Margin = new Padding(3, 4, 3, 4);
-            dateTimePicker2.Name = "dateTimePicker2";
-            dateTimePicker2.Size = new Size(291, 27);
-            dateTimePicker2.TabIndex = 191;
+            dtpFechaStock.Location = new Point(354, 77);
+            dtpFechaStock.Name = "dtpFechaStock";
+            dtpFechaStock.Size = new Size(255, 23);
+            dtpFechaStock.TabIndex = 191;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(333, 106);
+            label5.Location = new Point(300, 80);
             label5.Name = "label5";
-            label5.Size = new Size(61, 22);
+            label5.Size = new Size(51, 18);
             label5.TabIndex = 190;
             label5.Text = "Fecha:";
             // 
             // FormProductoStock
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1013, 657);
-            Controls.Add(dateTimePicker2);
+            ClientSize = new Size(886, 493);
+            Controls.Add(dtpFechaStock);
             Controls.Add(label5);
             Controls.Add(buttonInhabilitarCliente);
             Controls.Add(buttonAgregarVenta);
             Controls.Add(textBoxStockTotal);
             Controls.Add(label4);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dtpBuscarStock);
             Controls.Add(label3);
-            Controls.Add(comboBoxOrdenStock);
+            Controls.Add(cbxOrdenStock);
             Controls.Add(label2);
-            Controls.Add(dataGridView1);
-            Controls.Add(numericUpDownStock);
+            Controls.Add(dgvStock);
+            Controls.Add(nudStock);
             Controls.Add(label1);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 2, 3, 2);
             MaximizeBox = false;
             Name = "FormProductoStock";
             Text = "ApiBee - Stock";
             Load += FormProductoStock_Load;
             panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)numericUpDownStock).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudStock).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStock).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -282,19 +281,19 @@
         private Panel panel1;
         private Label labelRegistrarP;
         private Label label1;
-        private NumericUpDown numericUpDownStock;
-        private DataGridView dataGridView1;
+        private NumericUpDown nudStock;
+        private DataGridView dgvStock;
         private DataGridViewTextBoxColumn ColumnStock;
         private DataGridViewTextBoxColumn ColumnFecha;
         private Label label2;
-        private ComboBox comboBoxOrdenStock;
+        private ComboBox cbxOrdenStock;
         private Label label3;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtpBuscarStock;
         private Label label4;
         private TextBox textBoxStockTotal;
         private Button buttonAgregarVenta;
         private Button buttonInhabilitarCliente;
-        private DateTimePicker dateTimePicker2;
+        private DateTimePicker dtpFechaStock;
         private Label label5;
     }
 }

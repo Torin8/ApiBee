@@ -32,23 +32,23 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormApiarioFecha));
             panelTitulo = new Panel();
             labelRegistrarP = new Label();
-            dataGridView1 = new DataGridView();
+            dgvFechasAp = new DataGridView();
             ColumnRevision = new DataGridViewTextBoxColumn();
             ColumnAlimentacion = new DataGridViewTextBoxColumn();
             label1 = new Label();
-            dateTimePicker1 = new DateTimePicker();
+            dtpBuscarFecha = new DateTimePicker();
             label2 = new Label();
             label3 = new Label();
-            comboBox1 = new ComboBox();
-            comboBox2 = new ComboBox();
-            buttonEditarApiario = new Button();
-            dateTimePicker2 = new DateTimePicker();
+            cbxBuscarPor = new ComboBox();
+            cbcOrdenFechas = new ComboBox();
+            btnActualizarAlimentacion = new Button();
+            dtpFechaAlimentacion = new DateTimePicker();
             label4 = new Label();
-            dateTimePicker3 = new DateTimePicker();
+            dtpFechaRevision = new DateTimePicker();
             label5 = new Label();
-            button1 = new Button();
+            btnActualizarRevision = new Button();
             panelTitulo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvFechasAp).BeginInit();
             SuspendLayout();
             // 
             // panelTitulo
@@ -57,8 +57,9 @@
             panelTitulo.Controls.Add(labelRegistrarP);
             panelTitulo.Dock = DockStyle.Top;
             panelTitulo.Location = new Point(0, 0);
+            panelTitulo.Margin = new Padding(3, 2, 3, 2);
             panelTitulo.Name = "panelTitulo";
-            panelTitulo.Size = new Size(1135, 83);
+            panelTitulo.Size = new Size(993, 62);
             panelTitulo.TabIndex = 176;
             // 
             // labelRegistrarP
@@ -68,17 +69,17 @@
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
-            labelRegistrarP.Size = new Size(1135, 83);
+            labelRegistrarP.Size = new Size(993, 62);
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "HISTORIAL DE FECHAS";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // dataGridView1
+            // dgvFechasAp
             // 
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
-            dataGridView1.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.BorderStyle = BorderStyle.None;
+            dgvFechasAp.AllowUserToDeleteRows = false;
+            dgvFechasAp.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
+            dgvFechasAp.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvFechasAp.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
@@ -86,18 +87,19 @@
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ColumnRevision, ColumnAlimentacion });
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(48, 306);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 29;
-            dataGridView1.Size = new Size(1062, 415);
-            dataGridView1.TabIndex = 179;
+            dgvFechasAp.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvFechasAp.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvFechasAp.Columns.AddRange(new DataGridViewColumn[] { ColumnRevision, ColumnAlimentacion });
+            dgvFechasAp.EnableHeadersVisualStyles = false;
+            dgvFechasAp.Location = new Point(42, 230);
+            dgvFechasAp.Margin = new Padding(3, 2, 3, 2);
+            dgvFechasAp.Name = "dgvFechasAp";
+            dgvFechasAp.ReadOnly = true;
+            dgvFechasAp.RowHeadersVisible = false;
+            dgvFechasAp.RowHeadersWidth = 51;
+            dgvFechasAp.RowTemplate.Height = 29;
+            dgvFechasAp.Size = new Size(929, 311);
+            dgvFechasAp.TabIndex = 179;
             // 
             // ColumnRevision
             // 
@@ -119,27 +121,26 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(48, 231);
+            label1.Location = new Point(45, 173);
             label1.Name = "label1";
-            label1.Size = new Size(75, 22);
+            label1.Size = new Size(61, 18);
             label1.TabIndex = 180;
             label1.Text = "Buscar: ";
             // 
-            // dateTimePicker1
+            // dtpBuscarFecha
             // 
-            dateTimePicker1.Location = new Point(125, 228);
-            dateTimePicker1.Margin = new Padding(3, 4, 3, 4);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(296, 27);
-            dateTimePicker1.TabIndex = 181;
+            dtpBuscarFecha.Location = new Point(109, 171);
+            dtpBuscarFecha.Name = "dtpBuscarFecha";
+            dtpBuscarFecha.Size = new Size(260, 23);
+            dtpBuscarFecha.TabIndex = 181;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(494, 228);
+            label2.Location = new Point(432, 171);
             label2.Name = "label2";
-            label2.Size = new Size(101, 22);
+            label2.Size = new Size(82, 18);
             label2.TabIndex = 182;
             label2.Text = "Buscar por:";
             // 
@@ -147,131 +148,124 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(878, 231);
+            label3.Location = new Point(772, 173);
             label3.Name = "label3";
-            label3.Size = new Size(62, 22);
+            label3.Size = new Size(51, 18);
             label3.TabIndex = 183;
             label3.Text = "Orden:";
             // 
-            // comboBox1
+            // cbxBuscarPor
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(591, 225);
-            comboBox1.Margin = new Padding(3, 4, 3, 4);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(166, 28);
-            comboBox1.TabIndex = 184;
+            cbxBuscarPor.FormattingEnabled = true;
+            cbxBuscarPor.Location = new Point(517, 169);
+            cbxBuscarPor.Name = "cbxBuscarPor";
+            cbxBuscarPor.Size = new Size(146, 23);
+            cbxBuscarPor.TabIndex = 184;
             // 
-            // comboBox2
+            // cbcOrdenFechas
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(944, 228);
-            comboBox2.Margin = new Padding(3, 4, 3, 4);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(166, 28);
-            comboBox2.TabIndex = 185;
+            cbcOrdenFechas.FormattingEnabled = true;
+            cbcOrdenFechas.Location = new Point(826, 171);
+            cbcOrdenFechas.Name = "cbcOrdenFechas";
+            cbcOrdenFechas.Size = new Size(146, 23);
+            cbcOrdenFechas.TabIndex = 185;
             // 
-            // buttonEditarApiario
+            // btnActualizarAlimentacion
             // 
-            buttonEditarApiario.BackColor = Color.FromArgb(175, 73, 73);
-            buttonEditarApiario.FlatAppearance.BorderSize = 0;
-            buttonEditarApiario.FlatStyle = FlatStyle.Flat;
-            buttonEditarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonEditarApiario.ForeColor = SystemColors.ControlLightLight;
-            buttonEditarApiario.Image = (Image)resources.GetObject("buttonEditarApiario.Image");
-            buttonEditarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarApiario.Location = new Point(956, 151);
-            buttonEditarApiario.Margin = new Padding(3, 4, 3, 4);
-            buttonEditarApiario.Name = "buttonEditarApiario";
-            buttonEditarApiario.Size = new Size(166, 45);
-            buttonEditarApiario.TabIndex = 186;
-            buttonEditarApiario.Text = "Actualizar";
-            buttonEditarApiario.TextAlign = ContentAlignment.MiddleRight;
-            buttonEditarApiario.UseVisualStyleBackColor = false;
-            buttonEditarApiario.Click += buttonEditarApiario_Click;
+            btnActualizarAlimentacion.BackColor = Color.FromArgb(175, 73, 73);
+            btnActualizarAlimentacion.FlatAppearance.BorderSize = 0;
+            btnActualizarAlimentacion.FlatStyle = FlatStyle.Flat;
+            btnActualizarAlimentacion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnActualizarAlimentacion.ForeColor = SystemColors.ControlLightLight;
+            btnActualizarAlimentacion.Image = (Image)resources.GetObject("btnActualizarAlimentacion.Image");
+            btnActualizarAlimentacion.ImageAlign = ContentAlignment.MiddleLeft;
+            btnActualizarAlimentacion.Location = new Point(827, 113);
+            btnActualizarAlimentacion.Name = "btnActualizarAlimentacion";
+            btnActualizarAlimentacion.Size = new Size(145, 34);
+            btnActualizarAlimentacion.TabIndex = 186;
+            btnActualizarAlimentacion.Text = "Actualizar";
+            btnActualizarAlimentacion.TextAlign = ContentAlignment.MiddleRight;
+            btnActualizarAlimentacion.UseVisualStyleBackColor = false;
+            btnActualizarAlimentacion.Click += buttonEditarApiario_Click;
             // 
-            // dateTimePicker2
+            // dtpFechaAlimentacion
             // 
-            dateTimePicker2.Location = new Point(826, 105);
-            dateTimePicker2.Margin = new Padding(3, 4, 3, 4);
-            dateTimePicker2.Name = "dateTimePicker2";
-            dateTimePicker2.Size = new Size(296, 27);
-            dateTimePicker2.TabIndex = 190;
+            dtpFechaAlimentacion.Location = new Point(712, 79);
+            dtpFechaAlimentacion.Name = "dtpFechaAlimentacion";
+            dtpFechaAlimentacion.Size = new Size(260, 23);
+            dtpFechaAlimentacion.TabIndex = 190;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(582, 110);
+            label4.Location = new Point(508, 82);
             label4.Name = "label4";
-            label4.Size = new Size(242, 22);
+            label4.Size = new Size(203, 18);
             label4.TabIndex = 189;
             label4.Text = "Última fecha de alimentación:";
             // 
-            // dateTimePicker3
+            // dtpFechaRevision
             // 
-            dateTimePicker3.Location = new Point(254, 107);
-            dateTimePicker3.Margin = new Padding(3, 4, 3, 4);
-            dateTimePicker3.Name = "dateTimePicker3";
-            dateTimePicker3.Size = new Size(296, 27);
-            dateTimePicker3.TabIndex = 188;
+            dtpFechaRevision.Location = new Point(222, 80);
+            dtpFechaRevision.Name = "dtpFechaRevision";
+            dtpFechaRevision.Size = new Size(260, 23);
+            dtpFechaRevision.TabIndex = 188;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(49, 110);
+            label5.Location = new Point(49, 82);
             label5.Name = "label5";
-            label5.Size = new Size(203, 22);
+            label5.Size = new Size(170, 18);
             label5.TabIndex = 187;
             label5.Text = "Última fecha de revisión:";
             // 
-            // button1
+            // btnActualizarRevision
             // 
-            button1.BackColor = Color.FromArgb(175, 73, 73);
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            button1.ForeColor = SystemColors.ControlLightLight;
-            button1.Image = (Image)resources.GetObject("button1.Image");
-            button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(384, 151);
-            button1.Margin = new Padding(3, 4, 3, 4);
-            button1.Name = "button1";
-            button1.Size = new Size(166, 45);
-            button1.TabIndex = 191;
-            button1.Text = "Actualizar";
-            button1.TextAlign = ContentAlignment.MiddleRight;
-            button1.UseVisualStyleBackColor = false;
+            btnActualizarRevision.BackColor = Color.FromArgb(175, 73, 73);
+            btnActualizarRevision.FlatAppearance.BorderSize = 0;
+            btnActualizarRevision.FlatStyle = FlatStyle.Flat;
+            btnActualizarRevision.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnActualizarRevision.ForeColor = SystemColors.ControlLightLight;
+            btnActualizarRevision.Image = (Image)resources.GetObject("btnActualizarRevision.Image");
+            btnActualizarRevision.ImageAlign = ContentAlignment.MiddleLeft;
+            btnActualizarRevision.Location = new Point(336, 113);
+            btnActualizarRevision.Name = "btnActualizarRevision";
+            btnActualizarRevision.Size = new Size(145, 34);
+            btnActualizarRevision.TabIndex = 191;
+            btnActualizarRevision.Text = "Actualizar";
+            btnActualizarRevision.TextAlign = ContentAlignment.MiddleRight;
+            btnActualizarRevision.UseVisualStyleBackColor = false;
             // 
             // FormApiarioFecha
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1135, 769);
-            Controls.Add(button1);
-            Controls.Add(dateTimePicker2);
+            ClientSize = new Size(993, 562);
+            Controls.Add(btnActualizarRevision);
+            Controls.Add(dtpFechaAlimentacion);
             Controls.Add(label4);
-            Controls.Add(dateTimePicker3);
+            Controls.Add(dtpFechaRevision);
             Controls.Add(label5);
-            Controls.Add(buttonEditarApiario);
-            Controls.Add(comboBox2);
-            Controls.Add(comboBox1);
+            Controls.Add(btnActualizarAlimentacion);
+            Controls.Add(cbcOrdenFechas);
+            Controls.Add(cbxBuscarPor);
             Controls.Add(label3);
             Controls.Add(label2);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dtpBuscarFecha);
             Controls.Add(label1);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvFechasAp);
             Controls.Add(panelTitulo);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             Name = "FormApiarioFecha";
             Text = "ApiBee - Historial de fechas";
             panelTitulo.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvFechasAp).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -280,20 +274,20 @@
 
         private Panel panelTitulo;
         private Label labelRegistrarP;
-        private DataGridView dataGridView1;
+        private DataGridView dgvFechasAp;
         private Label label1;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtpBuscarFecha;
         private Label label2;
         private Label label3;
-        private ComboBox comboBox1;
-        private ComboBox comboBox2;
+        private ComboBox cbxBuscarPor;
+        private ComboBox cbcOrdenFechas;
         private DataGridViewTextBoxColumn ColumnRevision;
         private DataGridViewTextBoxColumn ColumnAlimentacion;
-        private Button buttonEditarApiario;
-        private DateTimePicker dateTimePicker2;
+        private Button btnActualizarAlimentacion;
+        private DateTimePicker dtpFechaAlimentacion;
         private Label label4;
-        private DateTimePicker dateTimePicker3;
+        private DateTimePicker dtpFechaRevision;
         private Label label5;
-        private Button button1;
+        private Button btnActualizarRevision;
     }
 }

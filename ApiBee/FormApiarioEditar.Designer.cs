@@ -31,25 +31,25 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormApiarioEditar));
             panelTitulo = new Panel();
             labelRegistrarP = new Label();
-            buttonGuardarApiario = new Button();
+            btnApiario = new Button();
             groupBoxGeneralApiarios = new GroupBox();
-            dateTimePickerCreacionA = new DateTimePicker();
+            dtpCreacionAp = new DateTimePicker();
             labelCreacion = new Label();
-            numericUpDownDecesos = new NumericUpDown();
+            nudDecesos = new NumericUpDown();
             labelDecesos = new Label();
-            numericUpDownCapacidadApiario = new NumericUpDown();
+            nudCapacidadAp = new NumericUpDown();
             labelNombre = new Label();
             labelUbicacion = new Label();
-            textBoxNombreA = new TextBox();
+            txtNombreAp = new TextBox();
             labelCapacidadA = new Label();
-            textBoxUbicacionA = new TextBox();
-            radioButtonNoRenta = new RadioButton();
-            radioButtonSiRenta = new RadioButton();
+            txtUbicacionAp = new TextBox();
+            rbNoRenta = new RadioButton();
+            rbSiRenta = new RadioButton();
             labelRentado = new Label();
             panelTitulo.SuspendLayout();
             groupBoxGeneralApiarios.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownDecesos).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownCapacidadApiario).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudDecesos).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).BeginInit();
             SuspendLayout();
             // 
             // panelTitulo
@@ -74,38 +74,38 @@
             labelRegistrarP.Text = "EDITAR APIARIO";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // buttonGuardarApiario
+            // btnApiario
             // 
-            buttonGuardarApiario.BackColor = Color.FromArgb(175, 73, 73);
-            buttonGuardarApiario.FlatAppearance.BorderSize = 0;
-            buttonGuardarApiario.FlatStyle = FlatStyle.Flat;
-            buttonGuardarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonGuardarApiario.ForeColor = SystemColors.ControlLightLight;
-            buttonGuardarApiario.Image = (Image)resources.GetObject("buttonGuardarApiario.Image");
-            buttonGuardarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonGuardarApiario.Location = new Point(441, 481);
-            buttonGuardarApiario.Margin = new Padding(3, 4, 3, 4);
-            buttonGuardarApiario.Name = "buttonGuardarApiario";
-            buttonGuardarApiario.Size = new Size(128, 34);
-            buttonGuardarApiario.TabIndex = 185;
-            buttonGuardarApiario.Text = "Guardar";
-            buttonGuardarApiario.TextAlign = ContentAlignment.MiddleRight;
-            buttonGuardarApiario.UseVisualStyleBackColor = false;
+            btnApiario.BackColor = Color.FromArgb(175, 73, 73);
+            btnApiario.FlatAppearance.BorderSize = 0;
+            btnApiario.FlatStyle = FlatStyle.Flat;
+            btnApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnApiario.ForeColor = SystemColors.ControlLightLight;
+            btnApiario.Image = (Image)resources.GetObject("btnApiario.Image");
+            btnApiario.ImageAlign = ContentAlignment.MiddleLeft;
+            btnApiario.Location = new Point(441, 481);
+            btnApiario.Margin = new Padding(3, 4, 3, 4);
+            btnApiario.Name = "btnApiario";
+            btnApiario.Size = new Size(128, 34);
+            btnApiario.TabIndex = 185;
+            btnApiario.Text = "Guardar";
+            btnApiario.TextAlign = ContentAlignment.MiddleRight;
+            btnApiario.UseVisualStyleBackColor = false;
             // 
             // groupBoxGeneralApiarios
             // 
-            groupBoxGeneralApiarios.Controls.Add(dateTimePickerCreacionA);
+            groupBoxGeneralApiarios.Controls.Add(dtpCreacionAp);
             groupBoxGeneralApiarios.Controls.Add(labelCreacion);
-            groupBoxGeneralApiarios.Controls.Add(numericUpDownDecesos);
+            groupBoxGeneralApiarios.Controls.Add(nudDecesos);
             groupBoxGeneralApiarios.Controls.Add(labelDecesos);
-            groupBoxGeneralApiarios.Controls.Add(numericUpDownCapacidadApiario);
+            groupBoxGeneralApiarios.Controls.Add(nudCapacidadAp);
             groupBoxGeneralApiarios.Controls.Add(labelNombre);
             groupBoxGeneralApiarios.Controls.Add(labelUbicacion);
-            groupBoxGeneralApiarios.Controls.Add(textBoxNombreA);
+            groupBoxGeneralApiarios.Controls.Add(txtNombreAp);
             groupBoxGeneralApiarios.Controls.Add(labelCapacidadA);
-            groupBoxGeneralApiarios.Controls.Add(textBoxUbicacionA);
-            groupBoxGeneralApiarios.Controls.Add(radioButtonNoRenta);
-            groupBoxGeneralApiarios.Controls.Add(radioButtonSiRenta);
+            groupBoxGeneralApiarios.Controls.Add(txtUbicacionAp);
+            groupBoxGeneralApiarios.Controls.Add(rbNoRenta);
+            groupBoxGeneralApiarios.Controls.Add(rbSiRenta);
             groupBoxGeneralApiarios.Controls.Add(labelRentado);
             groupBoxGeneralApiarios.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxGeneralApiarios.Location = new Point(27, 104);
@@ -114,31 +114,31 @@
             groupBoxGeneralApiarios.TabIndex = 184;
             groupBoxGeneralApiarios.TabStop = false;
             // 
-            // dateTimePickerCreacionA
+            // dtpCreacionAp
             // 
-            dateTimePickerCreacionA.Enabled = false;
-            dateTimePickerCreacionA.Location = new Point(180, 22);
-            dateTimePickerCreacionA.Name = "dateTimePickerCreacionA";
-            dateTimePickerCreacionA.Size = new Size(324, 32);
-            dateTimePickerCreacionA.TabIndex = 106;
+            dtpCreacionAp.Enabled = false;
+            dtpCreacionAp.Location = new Point(180, 22);
+            dtpCreacionAp.Name = "dtpCreacionAp";
+            dtpCreacionAp.Size = new Size(324, 27);
+            dtpCreacionAp.TabIndex = 106;
             // 
             // labelCreacion
             // 
             labelCreacion.AutoSize = true;
             labelCreacion.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCreacion.Location = new Point(18, 28);
+            labelCreacion.Location = new Point(28, 28);
             labelCreacion.Name = "labelCreacion";
-            labelCreacion.Size = new Size(156, 22);
+            labelCreacion.Size = new Size(130, 18);
             labelCreacion.TabIndex = 66;
             labelCreacion.Text = "Fecha de creación:";
             // 
-            // numericUpDownDecesos
+            // nudDecesos
             // 
-            numericUpDownDecesos.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            numericUpDownDecesos.Location = new Point(180, 228);
-            numericUpDownDecesos.Name = "numericUpDownDecesos";
-            numericUpDownDecesos.Size = new Size(324, 32);
-            numericUpDownDecesos.TabIndex = 178;
+            nudDecesos.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            nudDecesos.Location = new Point(180, 228);
+            nudDecesos.Name = "nudDecesos";
+            nudDecesos.Size = new Size(324, 27);
+            nudDecesos.TabIndex = 178;
             // 
             // labelDecesos
             // 
@@ -146,24 +146,24 @@
             labelDecesos.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             labelDecesos.Location = new Point(91, 230);
             labelDecesos.Name = "labelDecesos";
-            labelDecesos.Size = new Size(83, 22);
+            labelDecesos.Size = new Size(67, 18);
             labelDecesos.TabIndex = 177;
             labelDecesos.Text = "Decesos:";
             // 
-            // numericUpDownCapacidadApiario
+            // nudCapacidadAp
             // 
-            numericUpDownCapacidadApiario.Location = new Point(180, 177);
-            numericUpDownCapacidadApiario.Name = "numericUpDownCapacidadApiario";
-            numericUpDownCapacidadApiario.Size = new Size(324, 32);
-            numericUpDownCapacidadApiario.TabIndex = 109;
+            nudCapacidadAp.Location = new Point(180, 177);
+            nudCapacidadAp.Name = "nudCapacidadAp";
+            nudCapacidadAp.Size = new Size(324, 27);
+            nudCapacidadAp.TabIndex = 109;
             // 
             // labelNombre
             // 
             labelNombre.AutoSize = true;
             labelNombre.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelNombre.Location = new Point(96, 76);
+            labelNombre.Location = new Point(95, 76);
             labelNombre.Name = "labelNombre";
-            labelNombre.Size = new Size(78, 22);
+            labelNombre.Size = new Size(63, 18);
             labelNombre.TabIndex = 107;
             labelNombre.Text = "Nombre:";
             // 
@@ -171,19 +171,19 @@
             // 
             labelUbicacion.AutoSize = true;
             labelUbicacion.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelUbicacion.Location = new Point(81, 129);
+            labelUbicacion.Location = new Point(82, 129);
             labelUbicacion.Name = "labelUbicacion";
-            labelUbicacion.Size = new Size(93, 22);
+            labelUbicacion.Size = new Size(76, 18);
             labelUbicacion.TabIndex = 67;
             labelUbicacion.Text = "Ubicación:";
             // 
-            // textBoxNombreA
+            // txtNombreAp
             // 
-            textBoxNombreA.Location = new Point(180, 72);
-            textBoxNombreA.Margin = new Padding(3, 4, 3, 4);
-            textBoxNombreA.Name = "textBoxNombreA";
-            textBoxNombreA.Size = new Size(324, 32);
-            textBoxNombreA.TabIndex = 108;
+            txtNombreAp.Location = new Point(180, 72);
+            txtNombreAp.Margin = new Padding(3, 4, 3, 4);
+            txtNombreAp.Name = "txtNombreAp";
+            txtNombreAp.Size = new Size(324, 27);
+            txtNombreAp.TabIndex = 108;
             // 
             // labelCapacidadA
             // 
@@ -191,59 +191,59 @@
             labelCapacidadA.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             labelCapacidadA.Location = new Point(77, 181);
             labelCapacidadA.Name = "labelCapacidadA";
-            labelCapacidadA.Size = new Size(97, 22);
+            labelCapacidadA.Size = new Size(81, 18);
             labelCapacidadA.TabIndex = 68;
             labelCapacidadA.Text = "Capacidad:";
             // 
-            // textBoxUbicacionA
+            // txtUbicacionAp
             // 
-            textBoxUbicacionA.Location = new Point(180, 124);
-            textBoxUbicacionA.Margin = new Padding(3, 4, 3, 4);
-            textBoxUbicacionA.Name = "textBoxUbicacionA";
-            textBoxUbicacionA.Size = new Size(324, 32);
-            textBoxUbicacionA.TabIndex = 69;
+            txtUbicacionAp.Location = new Point(180, 124);
+            txtUbicacionAp.Margin = new Padding(3, 4, 3, 4);
+            txtUbicacionAp.Name = "txtUbicacionAp";
+            txtUbicacionAp.Size = new Size(324, 27);
+            txtUbicacionAp.TabIndex = 69;
             // 
-            // radioButtonNoRenta
+            // rbNoRenta
             // 
-            radioButtonNoRenta.AutoSize = true;
-            radioButtonNoRenta.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            radioButtonNoRenta.Location = new Point(317, 278);
-            radioButtonNoRenta.Name = "radioButtonNoRenta";
-            radioButtonNoRenta.Size = new Size(49, 24);
-            radioButtonNoRenta.TabIndex = 98;
-            radioButtonNoRenta.TabStop = true;
-            radioButtonNoRenta.Text = "No";
-            radioButtonNoRenta.UseVisualStyleBackColor = true;
+            rbNoRenta.AutoSize = true;
+            rbNoRenta.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            rbNoRenta.Location = new Point(317, 278);
+            rbNoRenta.Name = "rbNoRenta";
+            rbNoRenta.Size = new Size(41, 20);
+            rbNoRenta.TabIndex = 98;
+            rbNoRenta.TabStop = true;
+            rbNoRenta.Text = "No";
+            rbNoRenta.UseVisualStyleBackColor = true;
             // 
-            // radioButtonSiRenta
+            // rbSiRenta
             // 
-            radioButtonSiRenta.AutoSize = true;
-            radioButtonSiRenta.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            radioButtonSiRenta.Location = new Point(181, 278);
-            radioButtonSiRenta.Name = "radioButtonSiRenta";
-            radioButtonSiRenta.Size = new Size(43, 24);
-            radioButtonSiRenta.TabIndex = 97;
-            radioButtonSiRenta.TabStop = true;
-            radioButtonSiRenta.Text = "Si";
-            radioButtonSiRenta.UseVisualStyleBackColor = true;
+            rbSiRenta.AutoSize = true;
+            rbSiRenta.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            rbSiRenta.Location = new Point(181, 278);
+            rbSiRenta.Name = "rbSiRenta";
+            rbSiRenta.Size = new Size(36, 20);
+            rbSiRenta.TabIndex = 97;
+            rbSiRenta.TabStop = true;
+            rbSiRenta.Text = "Si";
+            rbSiRenta.UseVisualStyleBackColor = true;
             // 
             // labelRentado
             // 
             labelRentado.AutoSize = true;
             labelRentado.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelRentado.Location = new Point(94, 278);
+            labelRentado.Location = new Point(92, 278);
             labelRentado.Name = "labelRentado";
-            labelRentado.Size = new Size(80, 22);
+            labelRentado.Size = new Size(66, 18);
             labelRentado.TabIndex = 96;
             labelRentado.Text = "Rentado:";
             // 
             // FormApiarioEditar
             // 
-            AutoScaleDimensions = new SizeF(9F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(581, 545);
-            Controls.Add(buttonGuardarApiario);
+            Controls.Add(btnApiario);
             Controls.Add(groupBoxGeneralApiarios);
             Controls.Add(panelTitulo);
             Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
@@ -255,8 +255,8 @@
             panelTitulo.ResumeLayout(false);
             groupBoxGeneralApiarios.ResumeLayout(false);
             groupBoxGeneralApiarios.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownDecesos).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDownCapacidadApiario).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudDecesos).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).EndInit();
             ResumeLayout(false);
         }
 
@@ -264,20 +264,20 @@
 
         private Panel panelTitulo;
         private Label labelRegistrarP;
-        private Button buttonGuardarApiario;
+        private Button btnApiario;
         private GroupBox groupBoxGeneralApiarios;
-        private DateTimePicker dateTimePickerCreacionA;
+        private DateTimePicker dtpCreacionAp;
         private Label labelCreacion;
-        private NumericUpDown numericUpDownDecesos;
+        private NumericUpDown nudDecesos;
         private Label labelDecesos;
-        private NumericUpDown numericUpDownCapacidadApiario;
+        private NumericUpDown nudCapacidadAp;
         private Label labelNombre;
         private Label labelUbicacion;
-        private TextBox textBoxNombreA;
+        private TextBox txtNombreAp;
         private Label labelCapacidadA;
-        private TextBox textBoxUbicacionA;
-        private RadioButton radioButtonNoRenta;
-        private RadioButton radioButtonSiRenta;
+        private TextBox txtUbicacionAp;
+        private RadioButton rbNoRenta;
+        private RadioButton rbSiRenta;
         private Label labelRentado;
     }
 }

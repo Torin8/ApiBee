@@ -30,21 +30,21 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormCliente));
             labelAlimentacion = new Label();
-            textBoxPuesto = new TextBox();
-            textBoxApellidoCL = new TextBox();
+            txtRFC = new TextBox();
+            txtApellidoCL = new TextBox();
             labelNombreCL = new Label();
             labelFechaCL = new Label();
-            textBoxNombreCL = new TextBox();
-            textBoxEmpresa = new TextBox();
-            textBoxRFC = new TextBox();
-            textBoxTel = new TextBox();
-            textBoxRSocial = new TextBox();
-            textBoxCorrElec = new TextBox();
+            txtNombreCL = new TextBox();
+            txtEmpresa = new TextBox();
+            txtPuesto = new TextBox();
+            txtTel = new TextBox();
+            txtRSocial = new TextBox();
+            txtCorrElec = new TextBox();
             labelCorreoElec = new Label();
             labelTelefono = new Label();
             labelRazónS = new Label();
             label5 = new Label();
-            dateTimePickerIngresoCL = new DateTimePicker();
+            dtpIngresoCL = new DateTimePicker();
             label3 = new Label();
             label2 = new Label();
             label4 = new Label();
@@ -55,7 +55,7 @@
             groupBoxFecha = new GroupBox();
             panel1 = new Panel();
             labelRegistrarP = new Label();
-            buttonGuardarCliente = new Button();
+            btnGuardarCL = new Button();
             groupBoxCliente.SuspendLayout();
             groupBoxDatosEmpresa.SuspendLayout();
             groupBoxClienteContacto.SuspendLayout();
@@ -72,19 +72,19 @@
             labelAlimentacion.Size = new Size(0, 19);
             labelAlimentacion.TabIndex = 122;
             // 
-            // textBoxPuesto
+            // txtRFC
             // 
-            textBoxPuesto.Location = new Point(150, 91);
-            textBoxPuesto.Name = "textBoxPuesto";
-            textBoxPuesto.Size = new Size(352, 27);
-            textBoxPuesto.TabIndex = 115;
+            txtRFC.Location = new Point(150, 91);
+            txtRFC.Name = "txtRFC";
+            txtRFC.Size = new Size(352, 27);
+            txtRFC.TabIndex = 115;
             // 
-            // textBoxApellidoCL
+            // txtApellidoCL
             // 
-            textBoxApellidoCL.Location = new Point(148, 53);
-            textBoxApellidoCL.Name = "textBoxApellidoCL";
-            textBoxApellidoCL.Size = new Size(353, 27);
-            textBoxApellidoCL.TabIndex = 109;
+            txtApellidoCL.Location = new Point(148, 53);
+            txtApellidoCL.Name = "txtApellidoCL";
+            txtApellidoCL.Size = new Size(353, 27);
+            txtApellidoCL.TabIndex = 109;
             // 
             // labelNombreCL
             // 
@@ -106,47 +106,47 @@
             labelFechaCL.TabIndex = 106;
             labelFechaCL.Text = "Fecha de ingreso:";
             // 
-            // textBoxNombreCL
+            // txtNombreCL
             // 
-            textBoxNombreCL.Location = new Point(148, 17);
-            textBoxNombreCL.Name = "textBoxNombreCL";
-            textBoxNombreCL.Size = new Size(353, 27);
-            textBoxNombreCL.TabIndex = 127;
+            txtNombreCL.Location = new Point(148, 17);
+            txtNombreCL.Name = "txtNombreCL";
+            txtNombreCL.Size = new Size(353, 27);
+            txtNombreCL.TabIndex = 127;
             // 
-            // textBoxEmpresa
+            // txtEmpresa
             // 
-            textBoxEmpresa.Location = new Point(150, 22);
-            textBoxEmpresa.Name = "textBoxEmpresa";
-            textBoxEmpresa.Size = new Size(353, 27);
-            textBoxEmpresa.TabIndex = 128;
+            txtEmpresa.Location = new Point(150, 22);
+            txtEmpresa.Name = "txtEmpresa";
+            txtEmpresa.Size = new Size(353, 27);
+            txtEmpresa.TabIndex = 128;
             // 
-            // textBoxRFC
+            // txtPuesto
             // 
-            textBoxRFC.Location = new Point(150, 53);
-            textBoxRFC.Name = "textBoxRFC";
-            textBoxRFC.Size = new Size(353, 27);
-            textBoxRFC.TabIndex = 129;
+            txtPuesto.Location = new Point(150, 53);
+            txtPuesto.Name = "txtPuesto";
+            txtPuesto.Size = new Size(353, 27);
+            txtPuesto.TabIndex = 129;
             // 
-            // textBoxTel
+            // txtTel
             // 
-            textBoxTel.Location = new Point(153, 20);
-            textBoxTel.Name = "textBoxTel";
-            textBoxTel.Size = new Size(353, 27);
-            textBoxTel.TabIndex = 136;
+            txtTel.Location = new Point(153, 20);
+            txtTel.Name = "txtTel";
+            txtTel.Size = new Size(353, 27);
+            txtTel.TabIndex = 136;
             // 
-            // textBoxRSocial
+            // txtRSocial
             // 
-            textBoxRSocial.Location = new Point(149, 126);
-            textBoxRSocial.Name = "textBoxRSocial";
-            textBoxRSocial.Size = new Size(353, 27);
-            textBoxRSocial.TabIndex = 135;
+            txtRSocial.Location = new Point(149, 126);
+            txtRSocial.Name = "txtRSocial";
+            txtRSocial.Size = new Size(353, 27);
+            txtRSocial.TabIndex = 135;
             // 
-            // textBoxCorrElec
+            // txtCorrElec
             // 
-            textBoxCorrElec.Location = new Point(153, 58);
-            textBoxCorrElec.Name = "textBoxCorrElec";
-            textBoxCorrElec.Size = new Size(353, 27);
-            textBoxCorrElec.TabIndex = 134;
+            txtCorrElec.Location = new Point(153, 58);
+            txtCorrElec.Name = "txtCorrElec";
+            txtCorrElec.Size = new Size(353, 27);
+            txtCorrElec.TabIndex = 134;
             // 
             // labelCorreoElec
             // 
@@ -186,13 +186,13 @@
             label5.Size = new Size(0, 16);
             label5.TabIndex = 130;
             // 
-            // dateTimePickerIngresoCL
+            // dtpIngresoCL
             // 
-            dateTimePickerIngresoCL.Location = new Point(148, 20);
-            dateTimePickerIngresoCL.Margin = new Padding(3, 2, 3, 2);
-            dateTimePickerIngresoCL.Name = "dateTimePickerIngresoCL";
-            dateTimePickerIngresoCL.Size = new Size(353, 27);
-            dateTimePickerIngresoCL.TabIndex = 126;
+            dtpIngresoCL.Location = new Point(148, 20);
+            dtpIngresoCL.Margin = new Padding(3, 2, 3, 2);
+            dtpIngresoCL.Name = "dtpIngresoCL";
+            dtpIngresoCL.Size = new Size(353, 27);
+            dtpIngresoCL.TabIndex = 126;
             // 
             // label3
             // 
@@ -239,8 +239,8 @@
             // 
             groupBoxCliente.Controls.Add(label3);
             groupBoxCliente.Controls.Add(labelNombreCL);
-            groupBoxCliente.Controls.Add(textBoxApellidoCL);
-            groupBoxCliente.Controls.Add(textBoxNombreCL);
+            groupBoxCliente.Controls.Add(txtApellidoCL);
+            groupBoxCliente.Controls.Add(txtNombreCL);
             groupBoxCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxCliente.Location = new Point(33, 141);
             groupBoxCliente.Margin = new Padding(3, 2, 3, 2);
@@ -255,14 +255,14 @@
             // groupBoxDatosEmpresa
             // 
             groupBoxDatosEmpresa.Controls.Add(label7);
-            groupBoxDatosEmpresa.Controls.Add(textBoxPuesto);
+            groupBoxDatosEmpresa.Controls.Add(txtRFC);
             groupBoxDatosEmpresa.Controls.Add(label4);
             groupBoxDatosEmpresa.Controls.Add(labelAlimentacion);
             groupBoxDatosEmpresa.Controls.Add(label2);
-            groupBoxDatosEmpresa.Controls.Add(textBoxEmpresa);
-            groupBoxDatosEmpresa.Controls.Add(textBoxRFC);
+            groupBoxDatosEmpresa.Controls.Add(txtEmpresa);
+            groupBoxDatosEmpresa.Controls.Add(txtPuesto);
             groupBoxDatosEmpresa.Controls.Add(label5);
-            groupBoxDatosEmpresa.Controls.Add(textBoxRSocial);
+            groupBoxDatosEmpresa.Controls.Add(txtRSocial);
             groupBoxDatosEmpresa.Controls.Add(labelRazónS);
             groupBoxDatosEmpresa.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxDatosEmpresa.Location = new Point(32, 230);
@@ -276,9 +276,9 @@
             // 
             // groupBoxClienteContacto
             // 
-            groupBoxClienteContacto.Controls.Add(textBoxCorrElec);
+            groupBoxClienteContacto.Controls.Add(txtCorrElec);
             groupBoxClienteContacto.Controls.Add(labelTelefono);
-            groupBoxClienteContacto.Controls.Add(textBoxTel);
+            groupBoxClienteContacto.Controls.Add(txtTel);
             groupBoxClienteContacto.Controls.Add(labelCorreoElec);
             groupBoxClienteContacto.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxClienteContacto.Location = new Point(33, 411);
@@ -292,7 +292,7 @@
             // 
             // groupBoxFecha
             // 
-            groupBoxFecha.Controls.Add(dateTimePickerIngresoCL);
+            groupBoxFecha.Controls.Add(dtpIngresoCL);
             groupBoxFecha.Controls.Add(labelFechaCL);
             groupBoxFecha.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxFecha.Location = new Point(33, 80);
@@ -326,22 +326,22 @@
             labelRegistrarP.Text = "REGISTRAR CLIENTE";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // buttonGuardarCliente
+            // btnGuardarCL
             // 
-            buttonGuardarCliente.BackColor = Color.FromArgb(175, 73, 73);
-            buttonGuardarCliente.FlatAppearance.BorderSize = 0;
-            buttonGuardarCliente.FlatStyle = FlatStyle.Flat;
-            buttonGuardarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonGuardarCliente.ForeColor = SystemColors.ControlLightLight;
-            buttonGuardarCliente.Image = (Image)resources.GetObject("buttonGuardarCliente.Image");
-            buttonGuardarCliente.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonGuardarCliente.Location = new Point(431, 526);
-            buttonGuardarCliente.Name = "buttonGuardarCliente";
-            buttonGuardarCliente.Size = new Size(115, 34);
-            buttonGuardarCliente.TabIndex = 187;
-            buttonGuardarCliente.Text = "Guardar";
-            buttonGuardarCliente.TextAlign = ContentAlignment.MiddleRight;
-            buttonGuardarCliente.UseVisualStyleBackColor = false;
+            btnGuardarCL.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarCL.FlatAppearance.BorderSize = 0;
+            btnGuardarCL.FlatStyle = FlatStyle.Flat;
+            btnGuardarCL.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnGuardarCL.ForeColor = SystemColors.ControlLightLight;
+            btnGuardarCL.Image = (Image)resources.GetObject("btnGuardarCL.Image");
+            btnGuardarCL.ImageAlign = ContentAlignment.MiddleLeft;
+            btnGuardarCL.Location = new Point(431, 526);
+            btnGuardarCL.Name = "btnGuardarCL";
+            btnGuardarCL.Size = new Size(115, 34);
+            btnGuardarCL.TabIndex = 187;
+            btnGuardarCL.Text = "Guardar";
+            btnGuardarCL.TextAlign = ContentAlignment.MiddleRight;
+            btnGuardarCL.UseVisualStyleBackColor = false;
             // 
             // FormCliente
             // 
@@ -349,7 +349,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(578, 572);
-            Controls.Add(buttonGuardarCliente);
+            Controls.Add(btnGuardarCL);
             Controls.Add(panel1);
             Controls.Add(groupBoxFecha);
             Controls.Add(groupBoxClienteContacto);
@@ -381,25 +381,25 @@
         private RadioButton radioButtonSiA;
         private RadioButton radioButtonNoR;
         private RadioButton radioButtonSiR;
-        private TextBox textBoxPuesto;
+        private TextBox txtRFC;
         private Label labelEstado;
         private Label labelAlza;
         private Label labelReina;
-        private TextBox textBoxApellidoCL;
+        private TextBox txtApellidoCL;
         private Label labelCapacidad;
         private Label labelNombreCL;
         private Label labelFechaCL;
-        private TextBox textBoxNombreCL;
-        private TextBox textBoxEmpresa;
-        private TextBox textBoxRFC;
-        private TextBox textBoxTel;
-        private TextBox textBoxRSocial;
-        private TextBox textBoxCorrElec;
+        private TextBox txtNombreCL;
+        private TextBox txtEmpresa;
+        private TextBox txtPuesto;
+        private TextBox txtTel;
+        private TextBox txtRSocial;
+        private TextBox txtCorrElec;
         private Label labelCorreoElec;
         private Label labelTelefono;
         private Label labelRazónS;
         private Label label5;
-        private DateTimePicker dateTimePickerIngresoCL;
+        private DateTimePicker dtpIngresoCL;
         private Label label3;
         private Label label2;
         private Label label4;
@@ -410,6 +410,6 @@
         private GroupBox groupBoxFecha;
         private Panel panel1;
         private Label labelRegistrarP;
-        private Button buttonGuardarCliente;
+        private Button btnGuardarCL;
     }
 }
