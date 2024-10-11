@@ -490,7 +490,7 @@
             pictureBoxLogoApi.Image = (Image)resources.GetObject("pictureBoxLogoApi.Image");
             pictureBoxLogoApi.Location = new Point(30, 3);
             pictureBoxLogoApi.Name = "pictureBoxLogoApi";
-            pictureBoxLogoApi.Size = new Size(186, 94);
+            pictureBoxLogoApi.Size = new Size(180, 91);
             pictureBoxLogoApi.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxLogoApi.TabIndex = 0;
             pictureBoxLogoApi.TabStop = false;
