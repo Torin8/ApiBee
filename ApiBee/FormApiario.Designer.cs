@@ -55,6 +55,7 @@
             // txtUbicacionAp
             // 
             txtUbicacionAp.Location = new Point(158, 93);
+            txtUbicacionAp.MaxLength = 50;
             txtUbicacionAp.Name = "txtUbicacionAp";
             txtUbicacionAp.Size = new Size(272, 27);
             txtUbicacionAp.TabIndex = 69;
@@ -101,6 +102,7 @@
             rbNoRenta.TabStop = true;
             rbNoRenta.Text = "No";
             rbNoRenta.UseVisualStyleBackColor = true;
+            rbNoRenta.CheckedChanged += rbNoRenta_CheckedChanged;
             // 
             // rbSiRenta
             // 
@@ -114,6 +116,7 @@
             rbSiRenta.TabStop = true;
             rbSiRenta.Text = "Si";
             rbSiRenta.UseVisualStyleBackColor = true;
+            rbSiRenta.CheckedChanged += rbSiRenta_CheckedChanged;
             rbSiRenta.Click += radioButton2_CheckedChanged;
             // 
             // labelRentado
@@ -130,13 +133,16 @@
             // 
             dtpCreacionAp.Location = new Point(158, 16);
             dtpCreacionAp.Margin = new Padding(3, 2, 3, 2);
+            dtpCreacionAp.MaxDate = new DateTime(2024, 10, 14, 0, 0, 0, 0);
             dtpCreacionAp.Name = "dtpCreacionAp";
             dtpCreacionAp.Size = new Size(272, 27);
             dtpCreacionAp.TabIndex = 106;
+            dtpCreacionAp.Value = new DateTime(2024, 10, 14, 0, 0, 0, 0);
             // 
             // txtNombreAp
             // 
             txtNombreAp.Location = new Point(158, 54);
+            txtNombreAp.MaxLength = 50;
             txtNombreAp.Name = "txtNombreAp";
             txtNombreAp.Size = new Size(272, 27);
             txtNombreAp.TabIndex = 108;
@@ -259,6 +265,7 @@
             MaximizeBox = false;
             Name = "FormApiario";
             Text = "ApiBee - Agregar apiario";
+            Load += FormApiario_Load;
             groupBoxGeneralApiarios.ResumeLayout(false);
             groupBoxGeneralApiarios.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudDecesos).EndInit();

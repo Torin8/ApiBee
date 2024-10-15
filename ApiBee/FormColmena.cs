@@ -15,6 +15,11 @@ namespace ApiBee
         public FormColmena()
         {
             InitializeComponent();
+            //Condiciones
+            dtpCreacionCo.MaxDate = DateTime.Now;
+            cbxEstadoCo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxApiarioCo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxOrigenCo.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private void FormColmena_Load(object sender, EventArgs e)
@@ -22,29 +27,81 @@ namespace ApiBee
 
         }
 
-        private void monthCalendar1_DateChanged(object sender, DateRangeEventArgs e)
+        //Botones Reina
+        private void rbSiReina_CheckedChanged(object sender, EventArgs e)
         {
-
+            if (rbSiReina.Checked)
+            {
+                rbNoReina.Checked = false;
+            }
+        }
+        private void rbNoReina_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbNoReina.Checked)
+            {
+                rbSiReina.Checked = false;
+            }
         }
 
-        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        //Botones Alza
+        private void rbSiAlza_CheckedChanged(object sender, EventArgs e)
         {
-
+            if (rbSiAlza.Checked)
+            {
+                rbNoAlza.Checked = false;
+            }
+        }
+        private void rbNoAlza_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbNoAlza.Checked)
+            {
+                rbSiAlza.Checked = false;
+            }
         }
 
-        private void label3_Click(object sender, EventArgs e)
+        //GUARDAR
+        private void btnGuardarCo_Click(object sender, EventArgs e)
         {
+            {
+                // Verificar que se haya seleccionado un apiario
+                if (cbxApiarioCo.SelectedItem == null)
+                {
+                    MessageBox.Show("Debe seleccionar un apiario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
-        }
+                // Verificar que se haya seleccionado un origen
+                if (cbxOrigenCo.SelectedItem == null)
+                {
+                    MessageBox.Show("Debe seleccionar un origen.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
-        private void buttonGuardarC_Click(object sender, EventArgs e)
-        {
+                // Verificar que se haya seleccionado un estado
+                if (cbxEstadoCo.SelectedItem == null)
+                {
+                    MessageBox.Show("Debe seleccionar un estado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
-        }
+                // Verificar que se haya seleccionado una opción de abeja reina
+                if (!rbSiReina.Checked && !rbNoReina.Checked)
+                {
+                    MessageBox.Show("Debe seleccionar si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
-        private void groupBox4_Enter(object sender, EventArgs e)
-        {
+                // Verificar que se haya seleccionado una opción de alza
+                if (!rbSiAlza.Checked && !rbNoAlza.Checked)
+                {
+                    MessageBox.Show("Debe seleccionar si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
+                // Si todas las validaciones pasan, proceder con el guardado
+                MessageBox.Show("Registro guardado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            }
         }
     }
 }

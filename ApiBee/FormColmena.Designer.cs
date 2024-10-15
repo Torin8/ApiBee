@@ -121,6 +121,7 @@
             rbSiReina.TabStop = true;
             rbSiReina.Text = "Si";
             rbSiReina.UseVisualStyleBackColor = true;
+            rbSiReina.CheckedChanged += rbSiReina_CheckedChanged;
             // 
             // rbNoReina
             // 
@@ -134,6 +135,7 @@
             rbNoReina.TabStop = true;
             rbNoReina.Text = "No";
             rbNoReina.UseVisualStyleBackColor = true;
+            rbNoReina.CheckedChanged += rbNoReina_CheckedChanged;
             // 
             // rbNoAlza
             // 
@@ -147,6 +149,7 @@
             rbNoAlza.TabStop = true;
             rbNoAlza.Text = "No";
             rbNoAlza.UseVisualStyleBackColor = true;
+            rbNoAlza.CheckedChanged += rbNoAlza_CheckedChanged;
             // 
             // rbSiAlza
             // 
@@ -160,6 +163,7 @@
             rbSiAlza.TabStop = true;
             rbSiAlza.Text = "Si";
             rbSiAlza.UseVisualStyleBackColor = true;
+            rbSiAlza.CheckedChanged += rbSiAlza_CheckedChanged;
             // 
             // cbxApiarioCo
             // 
@@ -227,6 +231,7 @@
             // 
             cbxEstadoCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxEstadoCo.FormattingEnabled = true;
+            cbxEstadoCo.Items.AddRange(new object[] { "Eliminada", "Viva" });
             cbxEstadoCo.Location = new Point(150, 120);
             cbxEstadoCo.Margin = new Padding(3, 2, 3, 2);
             cbxEstadoCo.Name = "cbxEstadoCo";
@@ -314,6 +319,7 @@
             btnGuardarCo.Text = "Guardar";
             btnGuardarCo.TextAlign = ContentAlignment.MiddleRight;
             btnGuardarCo.UseVisualStyleBackColor = false;
+            btnGuardarCo.Click += btnGuardarCo_Click;
             // 
             // FormColmena
             // 

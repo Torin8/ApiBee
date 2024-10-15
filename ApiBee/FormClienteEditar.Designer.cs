@@ -102,6 +102,7 @@
             btnGuardarCL.Text = "Guardar";
             btnGuardarCL.TextAlign = ContentAlignment.MiddleRight;
             btnGuardarCL.UseVisualStyleBackColor = false;
+            btnGuardarCL.Click += btnGuardarCL_Click;
             // 
             // groupBoxFecha
             // 
@@ -154,6 +155,7 @@
             // txtCorrElec
             // 
             txtCorrElec.Location = new Point(151, 58);
+            txtCorrElec.MaxLength = 120;
             txtCorrElec.Name = "txtCorrElec";
             txtCorrElec.Size = new Size(353, 27);
             txtCorrElec.TabIndex = 134;
@@ -171,9 +173,11 @@
             // txtTel
             // 
             txtTel.Location = new Point(151, 20);
+            txtTel.MaxLength = 10;
             txtTel.Name = "txtTel";
             txtTel.Size = new Size(353, 27);
             txtTel.TabIndex = 136;
+            txtTel.KeyPress += txtTel_KeyPress;
             // 
             // labelCorreoElec
             // 
@@ -221,6 +225,7 @@
             // 
             txtRFC.Enabled = false;
             txtRFC.Location = new Point(150, 91);
+            txtRFC.MaxLength = 13;
             txtRFC.Name = "txtRFC";
             txtRFC.Size = new Size(352, 27);
             txtRFC.TabIndex = 115;
@@ -257,6 +262,7 @@
             // txtEmpresa
             // 
             txtEmpresa.Location = new Point(150, 22);
+            txtEmpresa.MaxLength = 100;
             txtEmpresa.Name = "txtEmpresa";
             txtEmpresa.Size = new Size(353, 27);
             txtEmpresa.TabIndex = 128;
@@ -264,6 +270,7 @@
             // txtPuesto
             // 
             txtPuesto.Location = new Point(150, 53);
+            txtPuesto.MaxLength = 50;
             txtPuesto.Name = "txtPuesto";
             txtPuesto.Size = new Size(353, 27);
             txtPuesto.TabIndex = 129;
@@ -279,6 +286,7 @@
             // txtRSocial
             // 
             txtRSocial.Location = new Point(149, 126);
+            txtRSocial.MaxLength = 50;
             txtRSocial.Name = "txtRSocial";
             txtRSocial.Size = new Size(353, 27);
             txtRSocial.TabIndex = 135;
@@ -333,6 +341,7 @@
             // 
             txtApellidoCL.Enabled = false;
             txtApellidoCL.Location = new Point(148, 53);
+            txtApellidoCL.MaxLength = 50;
             txtApellidoCL.Name = "txtApellidoCL";
             txtApellidoCL.Size = new Size(353, 27);
             txtApellidoCL.TabIndex = 109;
@@ -341,6 +350,7 @@
             // 
             txtNombreCL.Enabled = false;
             txtNombreCL.Location = new Point(148, 17);
+            txtNombreCL.MaxLength = 50;
             txtNombreCL.Name = "txtNombreCL";
             txtNombreCL.Size = new Size(353, 27);
             txtNombreCL.TabIndex = 127;
@@ -361,6 +371,7 @@
             MaximizeBox = false;
             Name = "FormClienteEditar";
             Text = "ApiBee - Editar cliente";
+            Load += FormClienteEditar_Load;
             panel1.ResumeLayout(false);
             groupBoxFecha.ResumeLayout(false);
             groupBoxFecha.PerformLayout();
