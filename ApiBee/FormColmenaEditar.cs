@@ -108,7 +108,7 @@ namespace ApiBee
             if (result == DialogResult.Yes)
             {
                 // Si el usuario está seguro, proceder con el guardado
-                GuardarCliente();
+                //GuardarCliente();
             }
             else
             {

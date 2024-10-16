@@ -65,7 +65,7 @@ namespace ApiBee
 
             //CORREO ELECTRÓNICO
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            if (!Regex.IsMatch(txtCorreoElectronico.Text, pattern))
+            if (!Regex.IsMatch(txtCorrElec.Text, pattern))
             {
                 MessageBox.Show("Por favor, introduce una dirección de correo electrónico válida.", "Correo Electrónico No Válido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
