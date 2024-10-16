@@ -15,6 +15,7 @@ namespace ApiBee
         public FormProductoStock()
         {
             InitializeComponent();
+            dtpFechaStock.MaxDate = DateTime.Now;
         }
 
         private void FormProductoStock_Load(object sender, EventArgs e)
