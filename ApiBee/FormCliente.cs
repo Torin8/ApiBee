@@ -20,6 +20,9 @@ namespace ApiBee
         }
 
 
+        //Condición para RFC
+
+
         //Condición para el teléfono
         private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -27,11 +30,17 @@ namespace ApiBee
             {
                 // Si no es un número ni una tecla de control, cancelar el evento
                 e.Handled = true;
-                MessageBox.Show("Introducir sólo números");
             }
         }
 
+        private void txtRFC_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
+            {
+                return;
+            }
 
+        }
 
         private void FormCliente_Load(object sender, EventArgs e)
         {
@@ -44,21 +53,18 @@ namespace ApiBee
             // Validación de que el campo "Nombre" no esté vacío
             if (string.IsNullOrWhiteSpace(txtNombreCL.Text))
             {
-                MessageBox.Show("El campo 'Nombre' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             // Validación de que el campo "Apellido" no esté vacío
             if (string.IsNullOrWhiteSpace(txtApellidoCL.Text))
             {
-                MessageBox.Show("El campo 'Apellido' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             // Validación de que el campo "Teléfono" no esté vacío
             if (string.IsNullOrWhiteSpace(txtTel.Text))
             {
-                MessageBox.Show("El campo 'Teléfono' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -67,10 +73,20 @@ namespace ApiBee
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             if (!Regex.IsMatch(txtCorrElec.Text, pattern))
             {
-                MessageBox.Show("Por favor, introduce una dirección de correo electrónico válida.", "Correo Electrónico No Válido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+        }
+
+
+        //CERRAR VENTANA
+        private void FormCliente_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.No)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }

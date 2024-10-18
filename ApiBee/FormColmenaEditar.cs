@@ -17,9 +17,7 @@ namespace ApiBee
             InitializeComponent();
             //Condiciones
             dtpCreacionCo.MaxDate = DateTime.Now;
-            cbxEstadoCo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxApiarioCo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxOrigenCo.DropDownStyle = ComboBoxStyle.DropDownList;
+
         }
 
         //Botones Reina
@@ -69,21 +67,21 @@ namespace ApiBee
             // Verificar que se haya seleccionado un apiario
             if (cbxApiarioCo.SelectedItem == null)
             {
-                MessageBox.Show("Debe seleccionar un apiario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Debe seleccionar un apiario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             // Verificar que se haya seleccionado un origen
             if (cbxOrigenCo.SelectedItem == null)
             {
-                MessageBox.Show("Debe seleccionar un origen.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // MessageBox.Show("Debe seleccionar un origen.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             // Verificar que se haya seleccionado un estado
             if (cbxEstadoCo.SelectedItem == null)
             {
-                MessageBox.Show("Debe seleccionar un estado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Debe seleccionar un estado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -114,6 +112,15 @@ namespace ApiBee
             {
                 // Si el usuario no está seguro, no hacer nada
                 MessageBox.Show("El registro no se ha guardado.", "Operación cancelada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void FormColmenaEditar_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.No)
+            {
+                e.Cancel = true;
             }
         }
     }

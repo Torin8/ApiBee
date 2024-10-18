@@ -81,5 +81,14 @@ namespace ApiBee
                 MessageBox.Show("El registro no se ha guardado.", "Operación cancelada", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
+        private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.No)
+            {
+                e.Cancel = true;
+            }
+        }
     }
 }

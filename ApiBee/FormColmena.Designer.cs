@@ -167,6 +167,7 @@
             // 
             // cbxApiarioCo
             // 
+            cbxApiarioCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxApiarioCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxApiarioCo.FormattingEnabled = true;
             cbxApiarioCo.Location = new Point(150, 58);
@@ -229,6 +230,7 @@
             // 
             // cbxEstadoCo
             // 
+            cbxEstadoCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEstadoCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxEstadoCo.FormattingEnabled = true;
             cbxEstadoCo.Items.AddRange(new object[] { "Eliminada", "Viva" });
@@ -250,6 +252,7 @@
             // 
             // cbxOrigenCo
             // 
+            cbxOrigenCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrigenCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxOrigenCo.FormattingEnabled = true;
             cbxOrigenCo.Location = new Point(150, 89);
@@ -338,6 +341,7 @@
             MaximizeBox = false;
             Name = "FormColmena";
             Text = "ApiBee - Agregar colmena";
+            FormClosing += FormColmena_FormClosing;
             Load += FormColmena_Load;
             panel1.ResumeLayout(false);
             groupBox1.ResumeLayout(false);

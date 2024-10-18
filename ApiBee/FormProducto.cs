@@ -23,21 +23,21 @@ namespace ApiBee
             // Verificar que el campo "nombre" esté lleno
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text))
             {
-                MessageBox.Show("Debe ingresar el nombre del producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Debe ingresar el nombre del producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             // Verificar que el campo "formato" tenga un valor seleccionado
             if (cbxFormatoPr.SelectedItem == null)
             {
-                MessageBox.Show("Debe seleccionar un formato para el producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //MessageBox.Show("Debe seleccionar un formato para el producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             // Verificar que el "precio unitario" sea mayor a 0
             if (nudPrecioPr.Value == 0)
             {
-                MessageBox.Show("El precio unitario debe ser mayor a 0.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Indique el precio unitario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -47,7 +47,7 @@ namespace ApiBee
             // Aquí iría el código para guardar el producto
         }
 
-        //Combo box de unidades
+        //Combo box de unidades (ml, l, gr, kl)
         private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Limpiar las opciones anteriores en el ComboBox de Unidad
@@ -59,7 +59,9 @@ namespace ApiBee
             // Dependiendo del formato seleccionado, añadir las opciones correspondientes en Unidad
             switch (formatoSelec)
             {
-                case "Chico":case "Mediano":case "Grande":
+                case "Chico":
+                case "Mediano":
+                case "Grande":
                     // Si el formato es Chico, Mediano o Grande, añadir estas unidades
                     cbxUnidadPr.Enabled = true;
                     cbxUnidadPr.Items.Clear();
@@ -69,7 +71,8 @@ namespace ApiBee
                     cbxUnidadPr.Items.Add("Kilogramos");
                     break;
 
-                case "Organismo":case "Unidad":
+                case "Organismo":
+                case "Unidad":
                     // Si el formato es Organismo o Unidad, no añadir opciones
                     cbxUnidadPr.Enabled = false;
                     break;
@@ -80,6 +83,21 @@ namespace ApiBee
                     break;
             }
 
+        }
+
+        private void FormProducto_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        //CERRAR VENTANA
+        private void FormProducto_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.No)
+            {
+                e.Cancel = true;
+            }
         }
     }
 }

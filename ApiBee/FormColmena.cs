@@ -17,9 +17,6 @@ namespace ApiBee
             InitializeComponent();
             //Condiciones
             dtpCreacionCo.MaxDate = DateTime.Now;
-            cbxEstadoCo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxApiarioCo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxOrigenCo.DropDownStyle = ComboBoxStyle.DropDownList;
         }
 
         private void FormColmena_Load(object sender, EventArgs e)
@@ -101,6 +98,15 @@ namespace ApiBee
                 // Si todas las validaciones pasan, proceder con el guardado
                 MessageBox.Show("Registro guardado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+            }
+        }
+
+        private void FormColmena_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.No)
+            {
+                e.Cancel = true;
             }
         }
     }

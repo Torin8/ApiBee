@@ -121,6 +121,7 @@
             // 
             // cbxFormatoPr
             // 
+            cbxFormatoPr.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxFormatoPr.FormattingEnabled = true;
             cbxFormatoPr.Items.AddRange(new object[] { "Chico", "Grande", "Mediano", "Organismo", "Unidad" });
             cbxFormatoPr.Location = new Point(139, 52);
@@ -182,6 +183,7 @@
             // 
             // cbxUnidadPr
             // 
+            cbxUnidadPr.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxUnidadPr.FormattingEnabled = true;
             cbxUnidadPr.Location = new Point(139, 78);
             cbxUnidadPr.Margin = new Padding(3, 2, 3, 2);
@@ -232,6 +234,8 @@
             MaximizeBox = false;
             Name = "FormProducto";
             Text = "ApiBee - Registrar producto";
+            FormClosing += FormProducto_FormClosing;
+            Load += FormProducto_Load;
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrecioPr).EndInit();

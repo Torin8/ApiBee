@@ -339,7 +339,6 @@
             // 
             // txtApellidoCL
             // 
-            txtApellidoCL.Enabled = false;
             txtApellidoCL.Location = new Point(148, 53);
             txtApellidoCL.MaxLength = 50;
             txtApellidoCL.Name = "txtApellidoCL";
@@ -348,7 +347,6 @@
             // 
             // txtNombreCL
             // 
-            txtNombreCL.Enabled = false;
             txtNombreCL.Location = new Point(148, 17);
             txtNombreCL.MaxLength = 50;
             txtNombreCL.Name = "txtNombreCL";
@@ -371,6 +369,7 @@
             MaximizeBox = false;
             Name = "FormClienteEditar";
             Text = "ApiBee - Editar cliente";
+            FormClosing += FormClienteEditar_FormClosing;
             Load += FormClienteEditar_Load;
             panel1.ResumeLayout(false);
             groupBoxFecha.ResumeLayout(false);

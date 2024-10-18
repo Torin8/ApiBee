@@ -79,6 +79,7 @@
             txtRFC.Name = "txtRFC";
             txtRFC.Size = new Size(352, 27);
             txtRFC.TabIndex = 115;
+            txtRFC.KeyPress += txtRFC_KeyPress;
             // 
             // txtApellidoCL
             // 
@@ -368,6 +369,7 @@
             MaximizeBox = false;
             Name = "FormCliente";
             Text = "ApiBee - Registrar cliente";
+            FormClosing += FormCliente_FormClosing;
             Load += FormCliente_Load;
             groupBoxCliente.ResumeLayout(false);
             groupBoxCliente.PerformLayout();
