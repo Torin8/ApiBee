@@ -57,10 +57,12 @@
             // txtCultivoRe
             // 
             txtCultivoRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtCultivoRe.Location = new Point(147, 105);
+            txtCultivoRe.Location = new Point(147, 108);
+            txtCultivoRe.MaxLength = 20;
             txtCultivoRe.Name = "txtCultivoRe";
-            txtCultivoRe.Size = new Size(242, 27);
+            txtCultivoRe.Size = new Size(303, 27);
             txtCultivoRe.TabIndex = 94;
+            txtCultivoRe.KeyPress += txtCultivoRe_KeyPress;
             // 
             // labelMonto
             // 
@@ -76,7 +78,7 @@
             // 
             labelCultivo.AutoSize = true;
             labelCultivo.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCultivo.Location = new Point(86, 110);
+            labelCultivo.Location = new Point(86, 113);
             labelCultivo.Name = "labelCultivo";
             labelCultivo.Size = new Size(58, 18);
             labelCultivo.TabIndex = 88;
@@ -85,16 +87,17 @@
             // txtLugarRe
             // 
             txtLugarRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtLugarRe.Location = new Point(147, 66);
+            txtLugarRe.Location = new Point(147, 64);
+            txtLugarRe.MaxLength = 50;
             txtLugarRe.Name = "txtLugarRe";
-            txtLugarRe.Size = new Size(243, 27);
+            txtLugarRe.Size = new Size(304, 27);
             txtLugarRe.TabIndex = 85;
             // 
             // labelLugar
             // 
             labelLugar.AutoSize = true;
             labelLugar.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelLugar.Location = new Point(95, 71);
+            labelLugar.Location = new Point(95, 69);
             labelLugar.Name = "labelLugar";
             labelLugar.Size = new Size(49, 18);
             labelLugar.TabIndex = 82;
@@ -114,10 +117,11 @@
             // 
             cbxClienteRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxClienteRe.FormattingEnabled = true;
+            cbxClienteRe.Items.AddRange(new object[] { "relleno" });
             cbxClienteRe.Location = new Point(147, 23);
             cbxClienteRe.Margin = new Padding(3, 2, 3, 2);
             cbxClienteRe.Name = "cbxClienteRe";
-            cbxClienteRe.Size = new Size(242, 24);
+            cbxClienteRe.Size = new Size(303, 24);
             cbxClienteRe.TabIndex = 112;
             // 
             // panel1
@@ -128,7 +132,7 @@
             panel1.Location = new Point(0, 0);
             panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(473, 62);
+            panel1.Size = new Size(548, 62);
             panel1.TabIndex = 175;
             // 
             // labelRegistrarP
@@ -138,7 +142,7 @@
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
-            labelRegistrarP.Size = new Size(473, 62);
+            labelRegistrarP.Size = new Size(548, 62);
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "REGISTRAR RENTA";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
@@ -160,7 +164,7 @@
             groupBox1.Margin = new Padding(3, 2, 3, 2);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(3, 2, 3, 2);
-            groupBox1.Size = new Size(407, 241);
+            groupBox1.Size = new Size(477, 241);
             groupBox1.TabIndex = 176;
             groupBox1.TabStop = false;
             groupBox1.Text = "Información general";
@@ -168,7 +172,7 @@
             // chkFacturaRe
             // 
             chkFacturaRe.AutoSize = true;
-            chkFacturaRe.Location = new Point(299, 202);
+            chkFacturaRe.Location = new Point(360, 202);
             chkFacturaRe.Name = "chkFacturaRe";
             chkFacturaRe.Size = new Size(91, 22);
             chkFacturaRe.TabIndex = 118;
@@ -189,8 +193,9 @@
             // 
             nudMontoRe.Location = new Point(147, 150);
             nudMontoRe.Margin = new Padding(3, 2, 3, 2);
+            nudMontoRe.Maximum = new decimal(new int[] { 99999999, 0, 0, 0 });
             nudMontoRe.Name = "nudMontoRe";
-            nudMontoRe.Size = new Size(242, 29);
+            nudMontoRe.Size = new Size(303, 29);
             nudMontoRe.TabIndex = 113;
             // 
             // groupBoxFechasRenta
@@ -204,7 +209,7 @@
             groupBoxFechasRenta.Margin = new Padding(3, 2, 3, 2);
             groupBoxFechasRenta.Name = "groupBoxFechasRenta";
             groupBoxFechasRenta.Padding = new Padding(3, 2, 3, 2);
-            groupBoxFechasRenta.Size = new Size(407, 94);
+            groupBoxFechasRenta.Size = new Size(477, 94);
             groupBoxFechasRenta.TabIndex = 186;
             groupBoxFechasRenta.TabStop = false;
             groupBoxFechasRenta.Text = "Fechas";
@@ -215,7 +220,7 @@
             dtpSalidaRe.Location = new Point(128, 56);
             dtpSalidaRe.Margin = new Padding(3, 2, 3, 2);
             dtpSalidaRe.Name = "dtpSalidaRe";
-            dtpSalidaRe.Size = new Size(262, 27);
+            dtpSalidaRe.Size = new Size(322, 27);
             dtpSalidaRe.TabIndex = 115;
             // 
             // label12
@@ -244,7 +249,7 @@
             dtpEntradaRe.Location = new Point(128, 22);
             dtpEntradaRe.Margin = new Padding(3, 2, 3, 2);
             dtpEntradaRe.Name = "dtpEntradaRe";
-            dtpEntradaRe.Size = new Size(262, 27);
+            dtpEntradaRe.Size = new Size(322, 27);
             dtpEntradaRe.TabIndex = 114;
             // 
             // btnGuardarRe
@@ -256,20 +261,21 @@
             btnGuardarRe.ForeColor = SystemColors.ControlLightLight;
             btnGuardarRe.Image = (Image)resources.GetObject("btnGuardarRe.Image");
             btnGuardarRe.ImageAlign = ContentAlignment.MiddleLeft;
-            btnGuardarRe.Location = new Point(330, 454);
+            btnGuardarRe.Location = new Point(400, 460);
             btnGuardarRe.Name = "btnGuardarRe";
             btnGuardarRe.Size = new Size(115, 37);
             btnGuardarRe.TabIndex = 187;
             btnGuardarRe.Text = "Guardar";
             btnGuardarRe.TextAlign = ContentAlignment.MiddleRight;
             btnGuardarRe.UseVisualStyleBackColor = false;
+            btnGuardarRe.Click += btnGuardarRe_Click;
             // 
             // FormRenta
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(473, 509);
+            ClientSize = new Size(548, 509);
             Controls.Add(btnGuardarRe);
             Controls.Add(groupBoxFechasRenta);
             Controls.Add(groupBox1);
@@ -280,6 +286,7 @@
             MaximizeBox = false;
             Name = "FormRenta";
             Text = "ApiBee - Registrar renta";
+            FormClosing += FormRenta_FormClosing;
             panel1.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
