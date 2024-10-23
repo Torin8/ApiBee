@@ -45,7 +45,7 @@ namespace ApiBee
 
         private void btnAgregarVe_Click(object sender, EventArgs e)
         {
-            
+
             if (cbxClienteVe.Text == "" | cbxProductoVe.Text == "")
             {
                 MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
@@ -64,7 +64,7 @@ namespace ApiBee
 
         private void btnGuardarVe_Click(object sender, EventArgs e)
         {
-            if(count<2)
+            if (count < 2)
             {
                 MessageBox.Show("Agrega mínimo una venta", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
             }
