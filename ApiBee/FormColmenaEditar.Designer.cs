@@ -97,6 +97,7 @@
             btnGuardarCo.Text = "Guardar";
             btnGuardarCo.TextAlign = ContentAlignment.MiddleRight;
             btnGuardarCo.UseVisualStyleBackColor = false;
+            btnGuardarCo.Click += btnGuardarCo_Click;
             // 
             // groupBox3
             // 
@@ -133,6 +134,7 @@
             rbSiAlza.TabStop = true;
             rbSiAlza.Text = "Si";
             rbSiAlza.UseVisualStyleBackColor = true;
+            rbSiAlza.CheckedChanged += rbSiAlza_CheckedChanged;
             // 
             // rbNoAlza
             // 
@@ -146,6 +148,7 @@
             rbNoAlza.TabStop = true;
             rbNoAlza.Text = "No";
             rbNoAlza.UseVisualStyleBackColor = true;
+            rbNoAlza.CheckedChanged += rbNoAlza_CheckedChanged;
             // 
             // groupBox2
             // 
@@ -172,6 +175,7 @@
             rbSiReina.TabStop = true;
             rbSiReina.Text = "Si";
             rbSiReina.UseVisualStyleBackColor = true;
+            rbSiReina.CheckedChanged += rbSiReina_CheckedChanged;
             // 
             // labelReina
             // 
@@ -196,6 +200,7 @@
             rbNoReina.TabStop = true;
             rbNoReina.Text = "No";
             rbNoReina.UseVisualStyleBackColor = true;
+            rbNoReina.CheckedChanged += rbNoReina_CheckedChanged;
             // 
             // groupBox1
             // 
@@ -219,8 +224,10 @@
             // 
             // cbxEstadoCo
             // 
+            cbxEstadoCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEstadoCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxEstadoCo.FormattingEnabled = true;
+            cbxEstadoCo.Items.AddRange(new object[] { "Eliminada", "Viva" });
             cbxEstadoCo.Location = new Point(150, 120);
             cbxEstadoCo.Margin = new Padding(3, 2, 3, 2);
             cbxEstadoCo.Name = "cbxEstadoCo";
@@ -239,6 +246,7 @@
             // 
             // cbxOrigenCo
             // 
+            cbxOrigenCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrigenCo.Enabled = false;
             cbxOrigenCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxOrigenCo.FormattingEnabled = true;
@@ -309,6 +317,7 @@
             // 
             // cbxApiarioCo
             // 
+            cbxApiarioCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxApiarioCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxApiarioCo.FormattingEnabled = true;
             cbxApiarioCo.Location = new Point(150, 58);
@@ -334,6 +343,8 @@
             MaximizeBox = false;
             Name = "FormColmenaEditar";
             Text = "ApiBee - Editar colmena";
+            FormClosing += FormColmenaEditar_FormClosing;
+            Load += FormColmenaEditar_Load;
             panel1.ResumeLayout(false);
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();

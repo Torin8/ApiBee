@@ -53,6 +53,7 @@
             // txtNombrePr
             // 
             txtNombrePr.Location = new Point(139, 23);
+            txtNombrePr.MaxLength = 50;
             txtNombrePr.Name = "txtNombrePr";
             txtNombrePr.Size = new Size(272, 27);
             txtNombrePr.TabIndex = 152;
@@ -97,7 +98,6 @@
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "REGISTRAR PRODUCTO";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
-            labelRegistrarP.Click += labelRegistrarP_Click;
             // 
             // labelFormatoP
             // 
@@ -121,12 +121,15 @@
             // 
             // cbxFormatoPr
             // 
+            cbxFormatoPr.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxFormatoPr.FormattingEnabled = true;
+            cbxFormatoPr.Items.AddRange(new object[] { "Chico", "Grande", "Mediano", "Organismo", "Unidad" });
             cbxFormatoPr.Location = new Point(139, 52);
             cbxFormatoPr.Margin = new Padding(3, 2, 3, 2);
             cbxFormatoPr.Name = "cbxFormatoPr";
             cbxFormatoPr.Size = new Size(272, 24);
             cbxFormatoPr.TabIndex = 166;
+            cbxFormatoPr.SelectedIndexChanged += cbxFormatoPr_SelectedIndexChanged;
             // 
             // groupBox2
             // 
@@ -151,14 +154,17 @@
             // 
             // nudPrecioPr
             // 
+            nudPrecioPr.DecimalPlaces = 2;
             nudPrecioPr.Location = new Point(139, 133);
             nudPrecioPr.Margin = new Padding(3, 2, 3, 2);
+            nudPrecioPr.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             nudPrecioPr.Name = "nudPrecioPr";
             nudPrecioPr.Size = new Size(271, 27);
             nudPrecioPr.TabIndex = 176;
             // 
             // nudCantidadPr
             // 
+            nudCantidadPr.DecimalPlaces = 2;
             nudCantidadPr.Location = new Point(139, 104);
             nudCantidadPr.Margin = new Padding(3, 2, 3, 2);
             nudCantidadPr.Name = "nudCantidadPr";
@@ -177,6 +183,7 @@
             // 
             // cbxUnidadPr
             // 
+            cbxUnidadPr.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxUnidadPr.FormattingEnabled = true;
             cbxUnidadPr.Location = new Point(139, 78);
             cbxUnidadPr.Margin = new Padding(3, 2, 3, 2);
@@ -210,6 +217,7 @@
             btnGuardarPr.Text = "Guardar";
             btnGuardarPr.TextAlign = ContentAlignment.MiddleRight;
             btnGuardarPr.UseVisualStyleBackColor = false;
+            btnGuardarPr.Click += btnGuardarPr_Click;
             // 
             // FormProducto
             // 
@@ -226,6 +234,7 @@
             MaximizeBox = false;
             Name = "FormProducto";
             Text = "ApiBee - Registrar producto";
+            FormClosing += FormProducto_FormClosing;
             Load += FormProducto_Load;
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();

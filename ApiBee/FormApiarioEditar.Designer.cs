@@ -91,6 +91,7 @@
             btnApiario.Text = "Guardar";
             btnApiario.TextAlign = ContentAlignment.MiddleRight;
             btnApiario.UseVisualStyleBackColor = false;
+            btnApiario.Click += btnApiario_Click;
             // 
             // groupBoxGeneralApiarios
             // 
@@ -181,6 +182,7 @@
             // 
             txtNombreAp.Location = new Point(180, 72);
             txtNombreAp.Margin = new Padding(3, 4, 3, 4);
+            txtNombreAp.MaxLength = 50;
             txtNombreAp.Name = "txtNombreAp";
             txtNombreAp.Size = new Size(324, 27);
             txtNombreAp.TabIndex = 108;
@@ -199,6 +201,7 @@
             // 
             txtUbicacionAp.Location = new Point(180, 124);
             txtUbicacionAp.Margin = new Padding(3, 4, 3, 4);
+            txtUbicacionAp.MaxLength = 50;
             txtUbicacionAp.Name = "txtUbicacionAp";
             txtUbicacionAp.Size = new Size(324, 27);
             txtUbicacionAp.TabIndex = 69;
@@ -214,6 +217,7 @@
             rbNoRenta.TabStop = true;
             rbNoRenta.Text = "No";
             rbNoRenta.UseVisualStyleBackColor = true;
+            rbNoRenta.CheckedChanged += rbNoRenta_CheckedChanged;
             // 
             // rbSiRenta
             // 
@@ -226,6 +230,7 @@
             rbSiRenta.TabStop = true;
             rbSiRenta.Text = "Si";
             rbSiRenta.UseVisualStyleBackColor = true;
+            rbSiRenta.CheckedChanged += rbSiRenta_CheckedChanged;
             // 
             // labelRentado
             // 
