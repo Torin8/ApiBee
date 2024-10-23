@@ -89,7 +89,8 @@
             // 
             nudStock.Font = new Font("Yu Gothic", 8F, FontStyle.Regular, GraphicsUnit.Point);
             nudStock.Location = new Point(127, 77);
-            nudStock.Margin = new Padding(2);
+            nudStock.Margin = new Padding(2, 2, 2, 2);
+            nudStock.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             nudStock.Name = "nudStock";
             nudStock.Size = new Size(143, 25);
             nudStock.TabIndex = 177;
@@ -149,7 +150,9 @@
             // 
             // cbxOrdenStock
             // 
+            cbxOrdenStock.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenStock.FormattingEnabled = true;
+            cbxOrdenStock.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenStock.Location = new Point(668, 118);
             cbxOrdenStock.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenStock.Name = "cbxOrdenStock";
@@ -169,9 +172,11 @@
             // dtpBuscarStock
             // 
             dtpBuscarStock.Location = new Point(91, 119);
+            dtpBuscarStock.MaxDate = new DateTime(2024, 10, 17, 0, 0, 0, 0);
             dtpBuscarStock.Name = "dtpBuscarStock";
             dtpBuscarStock.Size = new Size(229, 23);
             dtpBuscarStock.TabIndex = 185;
+            dtpBuscarStock.Value = new DateTime(2024, 10, 17, 0, 0, 0, 0);
             // 
             // label4
             // 
@@ -228,9 +233,11 @@
             // dtpFechaStock
             // 
             dtpFechaStock.Location = new Point(354, 77);
+            dtpFechaStock.MaxDate = new DateTime(2024, 10, 17, 0, 0, 0, 0);
             dtpFechaStock.Name = "dtpFechaStock";
             dtpFechaStock.Size = new Size(255, 23);
             dtpFechaStock.TabIndex = 191;
+            dtpFechaStock.Value = new DateTime(2024, 10, 17, 0, 0, 0, 0);
             // 
             // label5
             // 
