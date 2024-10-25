@@ -17,34 +17,47 @@ namespace ApiBee
             InitializeComponent();
         }
 
-        //GUARDAR
-        private void btnGuardarPr_Click(object sender, EventArgs e)
+        //Limpia campos
+        private void LimpiarCampos()
         {
-            // Verificar que el campo "nombre" esté lleno
-            if (string.IsNullOrWhiteSpace(txtNombrePr.Text))
-            {
-                //MessageBox.Show("Debe ingresar el nombre del producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
 
-            // Verificar que el campo "formato" tenga un valor seleccionado
-            if (cbxFormatoPr.SelectedItem == null)
+            txtNombrePr.Clear();
+            cbxFormatoPr.SelectedIndex = -1; 
+            cbxUnidadPr.SelectedIndex = -1;  
+            nudPrecioPr.Value = nudPrecioPr.Minimum;
+            nudCantidadPr.Value = nudCantidadPr.Minimum;
+        }
+
+        //validar campos
+        private bool validar()
+        {
+            // Verificar 
+            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) || cbxFormatoPr.SelectedItem == null || cbxUnidadPr.SelectedIndex == -1)
             {
-                //MessageBox.Show("Debe seleccionar un formato para el producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                MessageBox.Show("Debe llenar los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
 
             // Verificar que el "precio unitario" sea mayor a 0
             if (nudPrecioPr.Value == 0)
             {
                 MessageBox.Show("Indique el precio unitario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return false;
+            }
+            return true;
+        }
+
+        //GUARDAR
+        private void btnGuardarPr_Click(object sender, EventArgs e)
+        {
+            if (validar()) // Si la validación es correcta
+            {
+                //Guardar()
+                MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LimpiarCampos();
+                txtNombrePr.Focus();
             }
 
-            // Si todas las validaciones pasan, proceder con el guardado
-            MessageBox.Show("Registro guardado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // Aquí iría el código para guardar el producto
         }
 
         //Combo box de unidades (ml, l, gr, kl)
@@ -74,7 +87,8 @@ namespace ApiBee
                 case "Organismo":
                 case "Unidad":
                     // Si el formato es Organismo o Unidad, no añadir opciones
-                    cbxUnidadPr.Enabled = false;
+                    cbxUnidadPr.Items.Clear();
+                    cbxUnidadPr.Items.Add("-");
                     break;
 
                 default:
@@ -93,9 +107,28 @@ namespace ApiBee
         //CERRAR VENTANA
         private void FormProducto_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.No)
+            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.Yes)
             {
+                if (validar()) 
+                {
+                    //Guardar()
+                    MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    LimpiarCampos();
+                    txtNombrePr.Focus();
+                }
+                else
+                {
+                    e.Cancel = true;
+                }
+            }
+            else if (CerrarForm == DialogResult.No)
+            {
+                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+            }
+            else
+            {
+                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }

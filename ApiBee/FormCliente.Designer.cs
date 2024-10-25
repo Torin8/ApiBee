@@ -200,9 +200,11 @@
             // 
             dtpIngresoCL.Location = new Point(148, 20);
             dtpIngresoCL.Margin = new Padding(3, 2, 3, 2);
+            dtpIngresoCL.MaxDate = new DateTime(2024, 10, 23, 11, 31, 55, 0);
             dtpIngresoCL.Name = "dtpIngresoCL";
             dtpIngresoCL.Size = new Size(353, 27);
             dtpIngresoCL.TabIndex = 126;
+            dtpIngresoCL.Value = new DateTime(2024, 10, 23, 0, 0, 0, 0);
             // 
             // label3
             // 

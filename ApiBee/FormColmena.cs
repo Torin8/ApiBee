@@ -15,13 +15,56 @@ namespace ApiBee
         public FormColmena()
         {
             InitializeComponent();
-            //Condiciones
-            dtpCreacionCo.MaxDate = DateTime.Now;
         }
 
         private void FormColmena_Load(object sender, EventArgs e)
         {
 
+        }
+
+        //Limpiar Campos
+        private void LimpiarCampos()
+        {
+            textBoxCapacidadC.Clear();
+            rbSiReina.Checked = false;
+            rbNoReina.Checked = false;
+            rbSiAlza.Checked = false;
+            rbNoAlza.Checked = false;
+            cbxApiarioCo.SelectedIndex = -1;
+            cbxOrigenCo.SelectedIndex = -1;
+            cbxEstadoCo.SelectedIndex = -1;
+            dtpCreacionCo.Value = DateTime.Now;
+            nudBastidoresCo.Value = nudBastidoresCo.Minimum;
+        }
+
+        //Validar
+        private bool validar()
+        {
+            if (cbxApiarioCo.SelectedItem == null || cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
+            {
+                MessageBox.Show("Datos grabados exitosamente", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            //verificar bastidores
+            if (nudBastidoresCo.Value <= 0)
+            {
+                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Verificar que se haya seleccionado una opción de abeja reina
+            if (!rbSiReina.Checked && !rbNoReina.Checked)
+            {
+                MessageBox.Show("Seleccione si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            // Verificar que se haya seleccionado una opción de alza
+            if (!rbSiAlza.Checked && !rbNoAlza.Checked)
+            {
+                MessageBox.Show("Seleccione si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
         }
 
         //Botones Reina
@@ -59,53 +102,39 @@ namespace ApiBee
         //GUARDAR
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
+            if (validar()) // Si la validación es correcta
             {
-                // Verificar que se haya seleccionado un apiario
-                if (cbxApiarioCo.SelectedItem == null)
-                {
-                    MessageBox.Show("Debe seleccionar un apiario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado un origen
-                if (cbxOrigenCo.SelectedItem == null)
-                {
-                    MessageBox.Show("Debe seleccionar un origen.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado un estado
-                if (cbxEstadoCo.SelectedItem == null)
-                {
-                    MessageBox.Show("Debe seleccionar un estado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado una opción de abeja reina
-                if (!rbSiReina.Checked && !rbNoReina.Checked)
-                {
-                    MessageBox.Show("Debe seleccionar si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado una opción de alza
-                if (!rbSiAlza.Checked && !rbNoAlza.Checked)
-                {
-                    MessageBox.Show("Debe seleccionar si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Si todas las validaciones pasan, proceder con el guardado
-                MessageBox.Show("Registro guardado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                //Guardar()
+                MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LimpiarCampos();
             }
         }
 
+        //CERRAR
         private void FormColmena_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.No)
+            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+
+            if (CerrarForm == DialogResult.Yes)
             {
+                if (validar()) // Llamamos a una función que hace todas las validaciones
+                {
+                    MessageBox.Show("Datos grabados existosamente");
+                    // Aquí puedes llamar a tu función de guardado de datos si es necesario
+                }
+                else
+                {
+                    // Cancelar el cierre si hay errores
+                    e.Cancel = true;
+                }
+            }
+            else if (CerrarForm == DialogResult.No)
+            {
+                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+            }
+            else
+            {
+                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }

@@ -5,9 +5,13 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Data.SqlClient;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clConexion;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
+using System.Security.Cryptography;
 
 namespace ApiBee
 {
@@ -16,30 +20,6 @@ namespace ApiBee
         public FormCliente()
         {
             InitializeComponent();
-            dtpIngresoCL.MaxDate = DateTime.Now;
-        }
-
-
-        //Condición para RFC
-
-
-        //Condición para el teléfono
-        private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
-            {
-                // Si no es un número ni una tecla de control, cancelar el evento
-                e.Handled = true;
-            }
-        }
-
-        private void txtRFC_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
-            {
-                return;
-            }
-
         }
 
         private void FormCliente_Load(object sender, EventArgs e)
@@ -47,46 +27,108 @@ namespace ApiBee
 
         }
 
+        //valida los campos
+        private bool validar()
+        {
+            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+
+            // Validación de campos obligatorios
+            if (string.IsNullOrWhiteSpace(txtApellidoCL.Text) || string.IsNullOrWhiteSpace(txtNombreCL.Text) || string.IsNullOrWhiteSpace(txtTel.Text))
+            {
+                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Validación RFC
+            if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
+            {
+                MessageBox.Show("RFC de 12 o 13 caracteres", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Validación del correo electrónico
+            if (!Regex.IsMatch(txtCorrElec.Text, pattern))
+            {
+                MessageBox.Show("Correo electrónico inválido", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Si todo es correcto, devolvemos true
+            return true;
+        }
+
+        //limpia campos
+        private void LimpiarCampos()
+        {
+            txtRFC.Clear();
+            txtApellidoCL.Clear();
+            txtNombreCL.Clear();
+            txtEmpresa.Clear();
+            txtPuesto.Clear();
+            txtTel.Clear();
+            txtRSocial.Clear();
+            txtCorrElec.Clear();
+        }
+
         //GUARDAR
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
-            // Validación de que el campo "Nombre" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtNombreCL.Text))
+            if (validar()) // Si la validación es correcta
             {
-                return;
+                //Guardar()
+                MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LimpiarCampos();
+                txtNombreCL.Focus();
             }
-
-            // Validación de que el campo "Apellido" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtApellidoCL.Text))
-            {
-                return;
-            }
-
-            // Validación de que el campo "Teléfono" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtTel.Text))
-            {
-                return;
-            }
-
-
-            //CORREO ELECTRÓNICO
-            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            if (!Regex.IsMatch(txtCorrElec.Text, pattern))
-            {
-                return;
-            }
-
         }
-
 
         //CERRAR VENTANA
         private void FormCliente_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.No)
+            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+
+            if (CerrarForm == DialogResult.Yes)
             {
+                if (validar()) // Llamamos a una función que hace todas las validaciones
+                {
+                    MessageBox.Show("Datos grabados existosamente");
+                    // Aquí puedes llamar a tu función de guardado de datos si es necesario
+                }
+                else
+                {
+                    // Cancelar el cierre si hay errores
+                    e.Cancel = true;
+                }
+            }
+            else if (CerrarForm == DialogResult.No)
+            {
+                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+            }
+            else
+            {
+                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }
+
+        //telefono condición
+        private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        //RFC mayus
+        private void txtRFC_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsUpper(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true; 
+            }
+        }
+
     }
 }

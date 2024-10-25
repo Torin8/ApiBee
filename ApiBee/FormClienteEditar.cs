@@ -19,6 +19,8 @@ namespace ApiBee
             dtpIngresoCL.MaxDate = DateTime.Now;
         }
 
+        private bool datosGuardados = false;
+
         //Condición teléfono
         private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -35,59 +37,69 @@ namespace ApiBee
 
         }
 
+        //validar campos
+        private bool validar()
+        {
+            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+
+            // Validación de campos obligatorios
+            if (string.IsNullOrWhiteSpace(txtApellidoCL.Text) || string.IsNullOrWhiteSpace(txtNombreCL.Text) || string.IsNullOrWhiteSpace(txtTel.Text))
+            {
+                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Validación RFC
+            if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
+            {
+                MessageBox.Show("RFC de 12 o 13 caracteres", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Validación del correo electrónico
+            if (!Regex.IsMatch(txtCorrElec.Text, pattern))
+            {
+                MessageBox.Show("Correo electrónico inválido", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Si todo es correcto, devolvemos true
+            return true;
+        }
 
         //GUARDAR
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
-            // Validación de que el campo "Nombre" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtNombreCL.Text))
+            if (validar()) 
             {
-                MessageBox.Show("El campo 'Nombre' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Validación de que el campo "Apellido" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtApellidoCL.Text))
-            {
-                MessageBox.Show("El campo 'Apellido' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Validación de que el campo "Teléfono" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtTel.Text))
-            {
-                MessageBox.Show("El campo 'Teléfono' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            //CORREO ELECTRÓNICO
-            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-            if (!Regex.IsMatch(txtCorrElec.Text, pattern))
-            {
-                MessageBox.Show("Por favor, introduce una dirección de correo electrónico válida.", "Correo Electrónico No Válido", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            //Confirmación
-            DialogResult result = MessageBox.Show("¿Está seguro de que desea editar los datos?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (result == DialogResult.Yes)
-            {
-                // Si el usuario está seguro, proceder con el guardado
-                //GuardarCliente();
-            }
-            else
-            {
-                // Si el usuario no está seguro, no hacer nada
-                MessageBox.Show("El registro no se ha guardado.", "Operación cancelada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //Guardar()
+                MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                datosGuardados = true;
+                txtNombreCL.Focus();
             }
         }
 
+        //CERRAR
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.No)
+            if (!datosGuardados) // Si los cambios no han sido guardados
             {
-                e.Cancel = true;
+                DialogResult result = MessageBox.Show("¿Desea guardar los cambios antes de salir?", "Guardar Cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+
+                if (result == DialogResult.Yes)
+                {
+                    
+                    validar();
+                    //Guardar()
+                    MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    datosGuardados = true;
+                    txtNombreCL.Focus();
+                }
+                else if (result == DialogResult.Cancel)
+                {
+                    e.Cancel = true; // Cancela el cierre de la ventana si el usuario selecciona "Cancelar"
+                }
             }
         }
     }

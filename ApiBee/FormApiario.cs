@@ -15,7 +15,42 @@ namespace ApiBee
         public FormApiario()
         {
             InitializeComponent();
-            dtpCreacionAp.MaxDate = DateTime.Now;
+        }
+
+        //Limpiar Campos
+
+        //Validar
+        private bool validar()
+        {
+            if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
+            {
+                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            // Validar que el campo "Capacidad" sea mayor a 0
+            if (nudCapacidadAp.Value <= 0)
+            {
+                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            // Validar que se haya seleccionado si el apiario es rentado o no
+            if (!rbSiRenta.Checked && !rbNoRenta.Checked)
+            {
+                MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
+        }
+
+        //limpiar campos
+        private void LimpiarCampos()
+        {
+            txtUbicacionAp.Clear();
+            txtNombreAp.Clear();
+            rbNoRenta.Checked = false;
+            rbSiRenta.Checked = false;
+            nudCapacidadAp.Value = nudCapacidadAp.Minimum;
+            nudDecesos.Value = nudDecesos.Minimum;
         }
 
         //Para ir a renta
@@ -28,36 +63,13 @@ namespace ApiBee
         //GUARDAR
         private void buttonGuardarApiario_Click(object sender, EventArgs e)
         {
-            // Validar que el campo "Nombre" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtNombreAp.Text))
+            if (validar()) // Si la validación es correcta
             {
-                MessageBox.Show("El campo 'Nombre' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                //Guardar()
+                MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LimpiarCampos();
+                txtNombreAp.Focus();
             }
-
-            // Validar que el campo "Ubicación" no esté vacío
-            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
-            {
-                MessageBox.Show("El campo 'Ubicación' no puede estar vacío.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // Validar que el campo "Capacidad" sea mayor a 0
-            if (nudCapacidadAp.Value <= 0)
-            {
-                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // Validar que se haya seleccionado si el apiario es rentado o no
-            if (!rbSiRenta.Checked && !rbNoRenta.Checked)
-            {
-                MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // Si todas las validaciones pasan, proceder a guardar
-            //GuardarApiario();
         }
 
         private void FormApiario_Load(object sender, EventArgs e)
@@ -78,6 +90,34 @@ namespace ApiBee
             if (rbNoRenta.Checked)
             {
                 rbSiRenta.Checked = false;
+            }
+        }
+
+        //CERRAR
+        private void FormApiario_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.Yes)
+            {
+                if (validar()) // Llamamos a una función que hace todas las validaciones
+                {
+                    MessageBox.Show("Datos grabados existosamente");
+                    // Aquí puedes llamar a tu función de guardado de datos si es necesario
+                }
+                else
+                {
+                    // Cancelar el cierre si hay errores
+                    e.Cancel = true;
+                }
+            }
+            else if (CerrarForm == DialogResult.No)
+            {
+                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+            }
+            else
+            {
+                // Cancelar el cierre si elige "Cancelar"
+                e.Cancel = true;
             }
         }
     }

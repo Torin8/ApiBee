@@ -16,9 +16,9 @@ namespace ApiBee
         {
             InitializeComponent();
             //Condiciones
-            dtpCreacionCo.MaxDate = DateTime.Now;
-
         }
+
+        private bool datosGuardados = false;
 
         //Botones Reina
         private void rbSiReina_CheckedChanged(object sender, EventArgs e)
@@ -52,8 +52,34 @@ namespace ApiBee
             }
         }
 
-
-        //Condiciones sobre la edición (no se pueden retirar los datos... etc)
+        //Validar
+        private bool validar()
+        {
+            if (cbxApiarioCo.SelectedItem == "" || cbxOrigenCo.SelectedItem == "" || cbxEstadoCo.SelectedItem == "")
+            {
+                MessageBox.Show("Datos grabados exitosamente", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            //verificar bastidores
+            if (nudBastidoresCo.Value <= 0)
+            {
+                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            // Verificar que se haya seleccionado una opción de abeja reina
+            if (!rbSiReina.Checked && !rbNoReina.Checked)
+            {
+                MessageBox.Show("Seleccione si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            // Verificar que se haya seleccionado una opción de alza
+            if (!rbSiAlza.Checked && !rbNoAlza.Checked)
+            {
+                MessageBox.Show("Seleccione si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
+        }
 
         private void FormColmenaEditar_Load(object sender, EventArgs e)
         {
@@ -63,65 +89,35 @@ namespace ApiBee
         //GUARDAR
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
-
-            // Verificar que se haya seleccionado un apiario
-            if (cbxApiarioCo.SelectedItem == null)
+            if (validar()) // Si la validación es correcta
             {
-                //MessageBox.Show("Debe seleccionar un apiario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // Verificar que se haya seleccionado un origen
-            if (cbxOrigenCo.SelectedItem == null)
-            {
-                // MessageBox.Show("Debe seleccionar un origen.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // Verificar que se haya seleccionado un estado
-            if (cbxEstadoCo.SelectedItem == null)
-            {
-                //MessageBox.Show("Debe seleccionar un estado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // Verificar que se haya seleccionado una opción de abeja reina
-            if (!rbSiReina.Checked && !rbNoReina.Checked)
-            {
-                MessageBox.Show("Debe seleccionar si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // Verificar que se haya seleccionado una opción de alza
-            if (!rbSiAlza.Checked && !rbNoAlza.Checked)
-            {
-                MessageBox.Show("Debe seleccionar si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-
-
-            //Confirmación
-            DialogResult result = MessageBox.Show("¿Está seguro de que desea editar los datos?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (result == DialogResult.Yes)
-            {
-                // Si el usuario está seguro, proceder con el guardado
-                //GuardarCliente();
-            }
-            else
-            {
-                // Si el usuario no está seguro, no hacer nada
-                MessageBox.Show("El registro no se ha guardado.", "Operación cancelada", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //Guardar()
+                MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                datosGuardados = true;
             }
         }
 
+        //CERRAR
         private void FormColmenaEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.No)
+            if (datosGuardados == false) // Si los cambios no han sido guardados
             {
-                e.Cancel = true;
+                DialogResult result = MessageBox.Show("¿Desea guardar los cambios antes de salir?", "Guardar Cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+
+                if (result == DialogResult.Yes)
+                {
+                    //Guardar()
+                    validar();
+                    MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    datosGuardados = true;
+                }
+                else if (result == DialogResult.Cancel)
+                {
+                    e.Cancel = true; // Cancela el cierre de la ventana si el usuario selecciona "Cancelar"
+                }
             }
+           
         }
     }
+    
 }

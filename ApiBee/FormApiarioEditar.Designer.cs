@@ -122,6 +122,7 @@
             dtpCreacionAp.Name = "dtpCreacionAp";
             dtpCreacionAp.Size = new Size(324, 27);
             dtpCreacionAp.TabIndex = 106;
+            dtpCreacionAp.Value = new DateTime(2024, 10, 23, 0, 0, 0, 0);
             // 
             // labelCreacion
             // 
@@ -257,6 +258,8 @@
             MaximizeBox = false;
             Name = "FormApiarioEditar";
             Text = "ApiBee - Editar apiario";
+            FormClosing += FormApiarioEditar_FormClosing;
+            Load += FormApiarioEditar_Load;
             panelTitulo.ResumeLayout(false);
             groupBoxGeneralApiarios.ResumeLayout(false);
             groupBoxGeneralApiarios.PerformLayout();
