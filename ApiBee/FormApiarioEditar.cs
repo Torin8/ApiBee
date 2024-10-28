@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -7,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 
 namespace ApiBee
 {
@@ -52,7 +54,9 @@ namespace ApiBee
             }
         }
 
-        //GUARDAR
+
+
+        //EDITAR
         private void btnApiario_Click(object sender, EventArgs e)
         {
             if (validar())
@@ -65,12 +69,48 @@ namespace ApiBee
             }
         }
 
-
+        //CARGAR FOLIO
         private void FormApiarioEditar_Load(object sender, EventArgs e)
         {
+            void cargarfolio(int idApiario)
+            {
+                // Consulta SQL para obtener los datos de un apiario específico
+                string sql = "SELECT IdCliente, Nombre, Capacidad, Ubicacion, FechaEntrada, FechaSalida, Decesos, Renta FROM Apiarios WHERE IdApiario = @idApiario";
 
+                using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
+                {
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    // Asignación del parámetro para el IdApiario
+                    cmd.Parameters.AddWithValue("@idApiario", idApiario);
+
+                    conn.Open();
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    if (reader.Read())
+                    {
+                        // Asignar los valores de la base de datos a los controles del formulario
+                        txtNombreAp.Text = reader["Nombre"].ToString();
+                        nudCapacidadAp.Value = Convert.ToInt32(reader["Capacidad"]);
+                        txtUbicacionAp.Text = reader["Ubicacion"].ToString();
+                        dtpCreacionAp.Value = Convert.ToDateTime(reader["FechaEntrada"]);
+                        nudDecesos.Value = Convert.ToInt32(reader["Decesos"]);
+                        //según el valor de "Renta"
+                        bool renta = Convert.ToBoolean(reader["Renta"]);
+                        rbSiRenta.Checked = renta;
+                        rbNoRenta.Checked = !renta;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Registro no encontrado.");
+                    }
+
+                    reader.Close();
+                }
+            }
         }
 
+        //CERRAR
         private void FormApiarioEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
             if (!datosGuardados) // Si los cambios no han sido guardados
@@ -81,11 +121,13 @@ namespace ApiBee
 
                     if (result == DialogResult.Yes)
                     {
-                        //Guardar()
-                        validar();
-                        MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        datosGuardados = true;
-                        txtNombreAp.Focus();
+                        if (validar()) // Si la validación es correcta
+                        {
+                            //Guardar()
+                            MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            datosGuardados = true;
+                            txtNombreAp.Focus();
+                        }
                     }
                     else if (result == DialogResult.Cancel)
                     {

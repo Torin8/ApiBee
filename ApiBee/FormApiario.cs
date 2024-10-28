@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -7,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clConexion;
 
 namespace ApiBee
 {
@@ -17,7 +19,67 @@ namespace ApiBee
             InitializeComponent();
         }
 
-        //Limpiar Campos
+        //guardar
+        public bool Guardar()
+        {
+            bool guardado = false;
+            string cadenaConexion = conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para insertar en la tabla APIARIO
+                    string query = @"INSERT INTO APIARIO 
+                (ID_APIARIO, ID_CLIENTE, NOMBRE, CAPACIDAD, UBICACION, FECHA_ENTRADA, DECESOS, RENTA, MONTO_RENTA) 
+                VALUES 
+                (@IdApiario, @IdCliente, @Nombre, @Capacidad, @Ubicacion, @FechaEntrada, @Decesos, @Renta, @MontoRenta)";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        //Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdApiario", Guid.NewGuid().ToString()); // Genera un ID
+                        cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value); 
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
+                        cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
+                        cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
+                        cmd.Parameters.AddWithValue("@FechaEntrada", dtpCreacionAp.Value);
+                        cmd.Parameters.AddWithValue("@Decesos", (int)nudDecesos.Value);
+                        cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
+
+                        //Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        //Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al guardar el apiario: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos de apiario guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LimpiarCampos();
+                        txtNombreAp.Focus();
+                    }
+                }
+            }
+
+            return guardado;
+        }
 
         //Validar
         private bool validar()
@@ -65,10 +127,7 @@ namespace ApiBee
         {
             if (validar()) // Si la validación es correcta
             {
-                //Guardar()
-                MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LimpiarCampos();
-                txtNombreAp.Focus();
+                Guardar();
             }
         }
 
@@ -99,10 +158,9 @@ namespace ApiBee
             DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
             if (CerrarForm == DialogResult.Yes)
             {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                if (validar())
                 {
-                    MessageBox.Show("Datos grabados existosamente");
-                    // Aquí puedes llamar a tu función de guardado de datos si es necesario
+                    Guardar();
                 }
                 else
                 {

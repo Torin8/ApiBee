@@ -2,11 +2,13 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clConexion;
 
 namespace ApiBee
 {
@@ -47,15 +49,71 @@ namespace ApiBee
             return true;
         }
 
+        //guardar
+        public bool Guardar()
+        {
+            bool guardado = false;
+            string cadenaConexion = conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para insertar en la tabla PRODUCTO
+                    string query = @"INSERT INTO PRODUCTO 
+                (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
+                VALUES 
+                (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
+                        cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString()); 
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text); 
+                        cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value); 
+                        cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value); 
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al guardar el producto: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LimpiarCampos();
+                        txtNombrePr.Focus();
+                    }
+                }
+            }
+
+            return guardado;
+        }
+
         //GUARDAR
         private void btnGuardarPr_Click(object sender, EventArgs e)
         {
             if (validar()) // Si la validación es correcta
             {
-                //Guardar()
-                MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LimpiarCampos();
-                txtNombrePr.Focus();
+                Guardar();
             }
 
         }
@@ -112,10 +170,7 @@ namespace ApiBee
             {
                 if (validar()) 
                 {
-                    //Guardar()
-                    MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    LimpiarCampos();
-                    txtNombrePr.Focus();
+                    Guardar();
                 }
                 else
                 {

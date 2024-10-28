@@ -27,6 +27,72 @@ namespace ApiBee
 
         }
 
+        //guarda los campos
+        public bool Guardar()
+        {
+            bool guardado = false;
+            string cadenaConexion = conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para insertar el cliente en la base de datos
+                    string query = @"INSERT INTO CLIENTE 
+                        (ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL) 
+                        VALUES 
+                        (@IdCliente, @Nombre, @Apellido, @Empresa, @RFC, @Puesto, @RazonSocial, @NumeroTelefonico, @Email)";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdCliente", Guid.NewGuid().ToString());
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
+                        cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
+                        cmd.Parameters.AddWithValue("@Empresa", (object) txtEmpresa.Text ?? DBNull.Value); // Permitir valores NULL
+                        cmd.Parameters.AddWithValue("@RFC", (object)txtRFC.Text ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Puesto", (object) txtPuesto.Text ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@RazonSocial", (object) txtRSocial.Text ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@NumeroTelefonico", txtTel.Text);
+                        cmd.Parameters.AddWithValue("@Email", (object) txtCorrElec.Text ?? DBNull.Value);
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+
+                        }
+
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al guardar el cliente: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LimpiarCampos();
+                        txtNombreCL.Focus();
+                    }
+                }
+
+            }
+
+            return guardado;
+        }
+
         //valida los campos
         private bool validar()
         {
@@ -76,10 +142,7 @@ namespace ApiBee
         {
             if (validar()) // Si la validación es correcta
             {
-                //Guardar()
-                MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                LimpiarCampos();
-                txtNombreCL.Focus();
+                Guardar();
             }
         }
 
@@ -92,8 +155,7 @@ namespace ApiBee
             {
                 if (validar()) // Llamamos a una función que hace todas las validaciones
                 {
-                    MessageBox.Show("Datos grabados existosamente");
-                    // Aquí puedes llamar a tu función de guardado de datos si es necesario
+                    Guardar();
                 }
                 else
                 {

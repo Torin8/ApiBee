@@ -1,12 +1,15 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clConexion;
 
 namespace ApiBee
 {
@@ -52,6 +55,8 @@ namespace ApiBee
             }
         }
 
+
+
         //Validar
         private bool validar()
         {
@@ -81,9 +86,119 @@ namespace ApiBee
             return true;
         }
 
+        //editar
+        public bool Editar(string idColmena)
+        {
+            bool actualizado = false;
+            string cadenaConexion = conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para actualizar la tabla COLMENA
+                    string query = @"UPDATE COLMENA SET 
+                ID_APIARIO = @IdApiario,
+                FECHA_CREACION = @FechaCreacion,
+                ORIGEN = @Origen,
+                REINA = @Reina,
+                BASTIDORES = @Bastidores,
+                ESTADO = @Estado,
+                ALZA = @Alza,
+                DIVISION = @Division
+            WHERE ID_COLMENA = @IdColmena";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdColmena", idColmena); //ID_COLMENA, se pasa como argumento
+                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
+                        cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
+                        cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
+                        cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); //BASTIDORES
+                        cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); //ESTADO
+                        cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0); //ALZA tipo bit
+                                                                                        //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lógica)
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue actualizado
+                        if (filasAfectadas > 0)
+                        {
+                            actualizado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al actualizar la colmena: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos de colmena actualizados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        //cargarFolio(); ???? OTRA VEZ
+                    }
+                }
+            }
+
+            return actualizado;
+        }
+
+        //cargarFolio
         private void FormColmenaEditar_Load(object sender, EventArgs e)
         {
+            void cargarFolio(int idColmena)
+            {
+                // Consulta SQL para obtener los datos de una colmena específica
+                string sql = "SELECT ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION FROM Colmena WHERE ID_COLMENA = @idColmena";
 
+                using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
+                {
+                    SqlCommand cmd = new SqlCommand(sql, conn);
+
+                    // Asignación del parámetro para el ID_COLMENA
+                    cmd.Parameters.AddWithValue("@idColmena", idColmena);
+
+                    conn.Open();
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    if (reader.Read())
+                    {
+                        // Asignar los valores de la base de datos a los controles del formulario
+                        cbxApiarioCo.SelectedValue = reader["ID_APIARIO"].ToString();
+                        dtpCreacionCo.Value = Convert.ToDateTime(reader["FECHA_CREACION"]);
+                        cbxOrigenCo.SelectedItem = reader["ORIGEN"].ToString();
+                        nudBastidoresCo.Value = Convert.ToInt32(reader["BASTIDORES"]);
+                        cbxEstadoCo.SelectedItem = reader["ESTADO"].ToString();
+
+                        // Para el valor de REINA
+                        bool reina = Convert.ToBoolean(reader["REINA"]);
+                        rbSiReina.Checked = reina;
+                        rbNoReina.Checked = !reina;
+
+                        // Para el valor de ALZA
+                        bool alza = Convert.ToBoolean(reader["ALZA"]);
+                        rbSiAlza.Checked = alza;
+                        rbNoAlza.Checked = !alza;
+                    }
+                    else
+                    {
+                        MessageBox.Show("Registro no encontrado.");
+                    }
+
+                    reader.Close();
+                }
+            }
         }
 
         //GUARDAR
@@ -91,9 +206,7 @@ namespace ApiBee
         {
             if (validar()) // Si la validación es correcta
             {
-                //Guardar()
-                MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                datosGuardados = true;
+                //Editar(); biiii
             }
         }
 
