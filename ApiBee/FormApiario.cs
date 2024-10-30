@@ -14,9 +14,43 @@ namespace ApiBee
 {
     public partial class FormApiario : Form
     {
+        string sIdapiario;
         public FormApiario()
         {
             InitializeComponent();
+            consecutivo();
+            dtpCreacionAp.Value = DateTime.Today;
+        }
+
+        private void consecutivo()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_APIARIO),'0')+ 1) AS varchar) as consecutivo FROM APIARIO";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdapiario = Convert.ToString(dr.GetString(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+
+
         }
 
         //guardar
@@ -41,8 +75,9 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         //Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdApiario", Guid.NewGuid().ToString()); // Genera un ID
-                        cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value); 
+                        //cmd.Parameters.AddWithValue("@IdApiario", Guid.NewGuid().ToString()); // Genera un ID
+                        cmd.Parameters.AddWithValue("@IdApiario", sIdapiario);
+                        cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
@@ -113,6 +148,7 @@ namespace ApiBee
             rbSiRenta.Checked = false;
             nudCapacidadAp.Value = nudCapacidadAp.Minimum;
             nudDecesos.Value = nudDecesos.Minimum;
+            dtpCreacionAp.Value = DateTime.Today;
         }
 
         //Para ir a renta
@@ -133,7 +169,7 @@ namespace ApiBee
 
         private void FormApiario_Load(object sender, EventArgs e)
         {
-
+            consecutivo();
         }
 
         //Botones renta

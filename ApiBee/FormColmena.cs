@@ -14,13 +14,47 @@ namespace ApiBee
 {
     public partial class FormColmena : Form
     {
+        string sIdcolmena;
         public FormColmena()
         {
             InitializeComponent();
+            consecutivo();
+            dtpCreacionCo.Value = DateTime.Today;
         }
 
         private void FormColmena_Load(object sender, EventArgs e)
         {
+            consecutivo();
+        }
+
+        private void consecutivo()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_COLMENA),'0')+ 1) AS varchar) as consecutivo FROM COLMENA";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdcolmena = Convert.ToString(dr.GetString(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+
 
         }
 
@@ -46,7 +80,8 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdColmena", Guid.NewGuid().ToString()); //Genera un ID para la colmena
+                        //cmd.Parameters.AddWithValue("@IdColmena", Guid.NewGuid().ToString()); //Genera un ID para la colmena
+                        cmd.Parameters.AddWithValue("@IdColmena", sIdcolmena);
                         cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
                         cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
@@ -98,7 +133,7 @@ namespace ApiBee
             cbxApiarioCo.SelectedIndex = -1;
             cbxOrigenCo.SelectedIndex = -1;
             cbxEstadoCo.SelectedIndex = -1;
-            dtpCreacionCo.Value = DateTime.Now;
+            dtpCreacionCo.Value = DateTime.Today;
             nudBastidoresCo.Value = nudBastidoresCo.Minimum;
         }
 

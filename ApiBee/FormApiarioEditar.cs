@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
+using static ApiBee.Clases.clConexion;
 
 namespace ApiBee
 {
@@ -17,6 +18,7 @@ namespace ApiBee
         public FormApiarioEditar()
         {
             InitializeComponent();
+            //cargarfolio();
         }
 
         private bool datosGuardados = false;
@@ -54,60 +56,125 @@ namespace ApiBee
             }
         }
 
+        public void cargarfolio(int idApiario)
+        {
+            // Consulta SQL para obtener los datos de un apiario específico
+            string sql = "SELECT IdCliente, Nombre, Capacidad, Ubicacion, FechaEntrada, FechaSalida, Decesos, Renta FROM Apiarios WHERE IdApiario = @idApiario";
 
+            using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
+            {
+                SqlCommand cmd = new SqlCommand(sql, conn);
+
+                // Asignación del parámetro para el IdApiario
+                cmd.Parameters.AddWithValue("@idApiario", idApiario);
+
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    // Asignar los valores de la base de datos a los controles del formulario
+                    txtNombreAp.Text = reader["Nombre"].ToString();
+                    nudCapacidadAp.Value = Convert.ToInt32(reader["Capacidad"]);
+                    txtUbicacionAp.Text = reader["Ubicacion"].ToString();
+                    dtpCreacionAp.Value = Convert.ToDateTime(reader["FechaEntrada"]);
+                    nudDecesos.Value = Convert.ToInt32(reader["Decesos"]);
+                    //según el valor de "Renta"
+                    bool renta = Convert.ToBoolean(reader["Renta"]);
+                    rbSiRenta.Checked = renta;
+                    rbNoRenta.Checked = !renta;
+                }
+                else
+                {
+                    MessageBox.Show("Registro no encontrado.");
+                }
+
+                reader.Close();
+            }
+        }
+
+        public bool Editar(string idApiario)
+        {
+            bool editado = false;
+            string cadenaConexion = conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para actualizar la tabla APIARIO
+                    string query = @"UPDATE APIARIO SET 
+                ID_CLIENTE = @IdCliente,
+                NOMBRE = @Nombre,
+                CAPACIDAD = @Capacidad,
+                UBICACION = @Ubicacion,
+                FECHA_ENTRADA = @FechaEntrada,
+                DECESOS = @Decesos,
+                RENTA = @Renta,
+                MONTO_RENTA = @MontoRenta
+                WHERE ID_APIARIO = @IdApiario";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdApiario", idApiario); // Utiliza el ID existente
+                        cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
+                        cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
+                        cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
+                        cmd.Parameters.AddWithValue("@FechaEntrada", dtpCreacionAp.Value);
+                        cmd.Parameters.AddWithValue("@Decesos", (int)nudDecesos.Value);
+                        cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0);
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue editado
+                        if (filasAfectadas > 0)
+                        {
+                            editado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al editar el apiario: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos de apiario editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        txtNombreAp.Focus();
+                        datosGuardados = true;
+                        //cargarfolio()
+                    }
+                }
+            }
+
+            return editado;
+        }
 
         //EDITAR
         private void btnApiario_Click(object sender, EventArgs e)
         {
             if (validar())
             {
-                //Guardar()
-                MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtNombreAp.Focus();
-                datosGuardados = true;
-                //se deben actualizar los valores en tiempo real?
+                //Editar();
+                //cargarfolio();
             }
         }
 
         //CARGAR FOLIO
         private void FormApiarioEditar_Load(object sender, EventArgs e)
         {
-            void cargarfolio(int idApiario)
-            {
-                // Consulta SQL para obtener los datos de un apiario específico
-                string sql = "SELECT IdCliente, Nombre, Capacidad, Ubicacion, FechaEntrada, FechaSalida, Decesos, Renta FROM Apiarios WHERE IdApiario = @idApiario";
-
-                using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
-                {
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-
-                    // Asignación del parámetro para el IdApiario
-                    cmd.Parameters.AddWithValue("@idApiario", idApiario);
-
-                    conn.Open();
-                    SqlDataReader reader = cmd.ExecuteReader();
-
-                    if (reader.Read())
-                    {
-                        // Asignar los valores de la base de datos a los controles del formulario
-                        txtNombreAp.Text = reader["Nombre"].ToString();
-                        nudCapacidadAp.Value = Convert.ToInt32(reader["Capacidad"]);
-                        txtUbicacionAp.Text = reader["Ubicacion"].ToString();
-                        dtpCreacionAp.Value = Convert.ToDateTime(reader["FechaEntrada"]);
-                        nudDecesos.Value = Convert.ToInt32(reader["Decesos"]);
-                        //según el valor de "Renta"
-                        bool renta = Convert.ToBoolean(reader["Renta"]);
-                        rbSiRenta.Checked = renta;
-                        rbNoRenta.Checked = !renta;
-                    }
-                    else
-                    {
-                        MessageBox.Show("Registro no encontrado.");
-                    }
-
-                    reader.Close();
-                }
-            }
+            //cargarfolio();
         }
 
         //CERRAR
@@ -123,10 +190,7 @@ namespace ApiBee
                     {
                         if (validar()) // Si la validación es correcta
                         {
-                            //Guardar()
-                            MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            datosGuardados = true;
-                            txtNombreAp.Focus();
+                            //Editar();
                         }
                     }
                     else if (result == DialogResult.Cancel)

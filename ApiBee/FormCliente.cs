@@ -17,16 +17,49 @@ namespace ApiBee
 {
     public partial class FormCliente : Form
     {
+        string sIdcliente;
         public FormCliente()
         {
             InitializeComponent();
+            consecutivo();
+            dtpIngresoCL.Value = DateTime.Today;
         }
 
         private void FormCliente_Load(object sender, EventArgs e)
         {
-
+            consecutivo();
         }
 
+        private void consecutivo()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_CLIENTE),'0')+ 1) AS varchar) as consecutivo FROM CLIENTE";
+           
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdcliente = Convert.ToString(dr.GetString(0));
+                }
+                dr.Close();
+            }
+            catch(Exception ex) {
+                MessageBox.Show( "No se pudo obtener el folio " + ex.Message);
+              
+            }
+            finally
+            { 
+                con.Close();
+               
+            }
+           
+
+        }
+        
         //guarda los campos
         public bool Guardar()
         {
@@ -49,7 +82,8 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdCliente", Guid.NewGuid().ToString());
+                       // cmd.Parameters.AddWithValue("@IdCliente", Guid.NewGuid().ToString());
+                        cmd.Parameters.AddWithValue("@IdCliente", sIdcliente);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
                         cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
                         cmd.Parameters.AddWithValue("@Empresa", (object) txtEmpresa.Text ?? DBNull.Value); // Permitir valores NULL
@@ -66,7 +100,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
-
+                            consecutivo();
                         }
 
                     }
@@ -135,6 +169,7 @@ namespace ApiBee
             txtTel.Clear();
             txtRSocial.Clear();
             txtCorrElec.Clear();
+            dtpIngresoCL.Value = DateTime.Today;
         }
 
         //GUARDAR
@@ -149,6 +184,21 @@ namespace ApiBee
         //CERRAR VENTANA
         private void FormCliente_FormClosing(object sender, FormClosingEventArgs e)
         {
+            // Verificar si todos los campos están vacíos
+            if (string.IsNullOrWhiteSpace(txtRFC.Text) &&
+                string.IsNullOrWhiteSpace(txtApellidoCL.Text) &&
+                string.IsNullOrWhiteSpace(txtNombreCL.Text) &&
+                string.IsNullOrWhiteSpace(txtEmpresa.Text) &&
+                string.IsNullOrWhiteSpace(txtPuesto.Text) &&
+                string.IsNullOrWhiteSpace(txtTel.Text) &&
+                string.IsNullOrWhiteSpace(txtRSocial.Text) &&
+                string.IsNullOrWhiteSpace(txtCorrElec.Text) &&
+                dtpIngresoCL.Value == DateTime.Today) 
+            {
+                return;
+            }
+
+            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
             DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
 
             if (CerrarForm == DialogResult.Yes)

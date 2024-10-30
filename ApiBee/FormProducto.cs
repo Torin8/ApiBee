@@ -14,9 +14,42 @@ namespace ApiBee
 {
     public partial class FormProducto : Form
     {
+        string sIdproducto;
         public FormProducto()
         {
             InitializeComponent();
+            consecutivo();
+        }
+
+        private void consecutivo()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_PRODUCTO),'0')+ 1) AS varchar) as consecutivo FROM PRODUCTO";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdproducto = Convert.ToString(dr.GetString(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+
+
         }
 
         //Limpia campos
@@ -71,7 +104,8 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
+                        //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
+                        cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
                         cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString()); 
                         cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text); 
                         cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value); 
@@ -159,7 +193,7 @@ namespace ApiBee
 
         private void FormProducto_Load(object sender, EventArgs e)
         {
-
+            consecutivo();
         }
 
         //CERRAR VENTANA
