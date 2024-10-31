@@ -181,9 +181,11 @@
             dtpCreacionCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             dtpCreacionCo.Location = new Point(150, 22);
             dtpCreacionCo.Margin = new Padding(3, 2, 3, 2);
+            dtpCreacionCo.MaxDate = new DateTime(2024, 10, 23, 18, 46, 44, 0);
             dtpCreacionCo.Name = "dtpCreacionCo";
             dtpCreacionCo.Size = new Size(326, 27);
             dtpCreacionCo.TabIndex = 104;
+            dtpCreacionCo.Value = new DateTime(2024, 10, 23, 0, 0, 0, 0);
             // 
             // panel1
             // 

@@ -31,7 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormApiarioEditar));
             panelTitulo = new Panel();
             labelRegistrarP = new Label();
-            btnApiario = new Button();
+            btnGuardar = new Button();
             groupBoxGeneralApiarios = new GroupBox();
             dtpCreacionAp = new DateTimePicker();
             labelCreacion = new Label();
@@ -74,24 +74,24 @@
             labelRegistrarP.Text = "EDITAR APIARIO";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // btnApiario
+            // btnGuardar
             // 
-            btnApiario.BackColor = Color.FromArgb(175, 73, 73);
-            btnApiario.FlatAppearance.BorderSize = 0;
-            btnApiario.FlatStyle = FlatStyle.Flat;
-            btnApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            btnApiario.ForeColor = SystemColors.ControlLightLight;
-            btnApiario.Image = (Image)resources.GetObject("btnApiario.Image");
-            btnApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            btnApiario.Location = new Point(441, 481);
-            btnApiario.Margin = new Padding(3, 4, 3, 4);
-            btnApiario.Name = "btnApiario";
-            btnApiario.Size = new Size(128, 34);
-            btnApiario.TabIndex = 185;
-            btnApiario.Text = "Guardar";
-            btnApiario.TextAlign = ContentAlignment.MiddleRight;
-            btnApiario.UseVisualStyleBackColor = false;
-            btnApiario.Click += btnApiario_Click;
+            btnGuardar.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardar.FlatAppearance.BorderSize = 0;
+            btnGuardar.FlatStyle = FlatStyle.Flat;
+            btnGuardar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnGuardar.ForeColor = SystemColors.ControlLightLight;
+            btnGuardar.Image = (Image)resources.GetObject("btnGuardar.Image");
+            btnGuardar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnGuardar.Location = new Point(441, 481);
+            btnGuardar.Margin = new Padding(3, 4, 3, 4);
+            btnGuardar.Name = "btnGuardar";
+            btnGuardar.Size = new Size(128, 34);
+            btnGuardar.TabIndex = 185;
+            btnGuardar.Text = "Guardar";
+            btnGuardar.TextAlign = ContentAlignment.MiddleRight;
+            btnGuardar.UseVisualStyleBackColor = false;
+            btnGuardar.Click += btnApiario_Click;
             // 
             // groupBoxGeneralApiarios
             // 
@@ -122,6 +122,7 @@
             dtpCreacionAp.Name = "dtpCreacionAp";
             dtpCreacionAp.Size = new Size(324, 27);
             dtpCreacionAp.TabIndex = 106;
+            dtpCreacionAp.Value = new DateTime(2024, 10, 23, 0, 0, 0, 0);
             // 
             // labelCreacion
             // 
@@ -248,7 +249,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(581, 545);
-            Controls.Add(btnApiario);
+            Controls.Add(btnGuardar);
             Controls.Add(groupBoxGeneralApiarios);
             Controls.Add(panelTitulo);
             Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
@@ -257,6 +258,8 @@
             MaximizeBox = false;
             Name = "FormApiarioEditar";
             Text = "ApiBee - Editar apiario";
+            FormClosing += FormApiarioEditar_FormClosing;
+            Load += FormApiarioEditar_Load;
             panelTitulo.ResumeLayout(false);
             groupBoxGeneralApiarios.ResumeLayout(false);
             groupBoxGeneralApiarios.PerformLayout();
@@ -269,7 +272,7 @@
 
         private Panel panelTitulo;
         private Label labelRegistrarP;
-        private Button btnApiario;
+        private Button btnGuardar;
         private GroupBox groupBoxGeneralApiarios;
         private DateTimePicker dtpCreacionAp;
         private Label labelCreacion;

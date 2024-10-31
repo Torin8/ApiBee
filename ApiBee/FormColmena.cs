@@ -2,26 +2,169 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clConexion;
 
 namespace ApiBee
 {
     public partial class FormColmena : Form
     {
+        string sIdcolmena;
         public FormColmena()
         {
             InitializeComponent();
-            //Condiciones
-            dtpCreacionCo.MaxDate = DateTime.Now;
+            consecutivo();
+            dtpCreacionCo.Value = DateTime.Today;
         }
 
         private void FormColmena_Load(object sender, EventArgs e)
         {
+            consecutivo();
+        }
 
+        private void consecutivo()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_COLMENA),'0')+ 1) AS varchar) as consecutivo FROM COLMENA";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdcolmena = Convert.ToString(dr.GetString(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+
+
+        }
+
+        //guardar
+        public bool Guardar()
+        {
+            bool guardado = false;
+            string cadenaConexion = conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para insertar en la tabla COLMENA
+                    string query = @"INSERT INTO COLMENA 
+                (ID_COLMENA, ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION) 
+                VALUES 
+                (@IdColmena, @IdApiario, @FechaCreacion, @Origen, @Reina, @Bastidores, @Estado, @Alza, @Division)";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        //cmd.Parameters.AddWithValue("@IdColmena", Guid.NewGuid().ToString()); //Genera un ID para la colmena
+                        cmd.Parameters.AddWithValue("@IdColmena", sIdcolmena);
+                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
+                        cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
+                        cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
+                        cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); //BASTIDORES
+                        cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); //ESTADO
+                        cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0); //ALZA tipo bit
+                        //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lógica)
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al guardar la colmena: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos de colmena guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LimpiarCampos();
+                        cbxApiarioCo.Focus();
+                    }
+                }
+            }
+
+            return guardado;
+        }
+
+        //Limpiar Campos
+        private void LimpiarCampos()
+        {
+            textBoxCapacidadC.Clear();
+            rbSiReina.Checked = false;
+            rbNoReina.Checked = false;
+            rbSiAlza.Checked = false;
+            rbNoAlza.Checked = false;
+            cbxApiarioCo.SelectedIndex = -1;
+            cbxOrigenCo.SelectedIndex = -1;
+            cbxEstadoCo.SelectedIndex = -1;
+            dtpCreacionCo.Value = DateTime.Today;
+            nudBastidoresCo.Value = nudBastidoresCo.Minimum;
+        }
+
+        //Validar
+        private bool validar()
+        {
+            if (cbxApiarioCo.SelectedItem == null || cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
+            {
+                MessageBox.Show("Datos grabados exitosamente", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            //verificar bastidores
+            if (nudBastidoresCo.Value <= 0)
+            {
+                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Verificar que se haya seleccionado una opción de abeja reina
+            if (!rbSiReina.Checked && !rbNoReina.Checked)
+            {
+                MessageBox.Show("Seleccione si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            // Verificar que se haya seleccionado una opción de alza
+            if (!rbSiAlza.Checked && !rbNoAlza.Checked)
+            {
+                MessageBox.Show("Seleccione si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
         }
 
         //Botones Reina
@@ -59,53 +202,36 @@ namespace ApiBee
         //GUARDAR
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
+            if (validar()) // Si la validación es correcta
             {
-                // Verificar que se haya seleccionado un apiario
-                if (cbxApiarioCo.SelectedItem == null)
-                {
-                    MessageBox.Show("Debe seleccionar un apiario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado un origen
-                if (cbxOrigenCo.SelectedItem == null)
-                {
-                    MessageBox.Show("Debe seleccionar un origen.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado un estado
-                if (cbxEstadoCo.SelectedItem == null)
-                {
-                    MessageBox.Show("Debe seleccionar un estado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado una opción de abeja reina
-                if (!rbSiReina.Checked && !rbNoReina.Checked)
-                {
-                    MessageBox.Show("Debe seleccionar si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Verificar que se haya seleccionado una opción de alza
-                if (!rbSiAlza.Checked && !rbNoAlza.Checked)
-                {
-                    MessageBox.Show("Debe seleccionar si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Si todas las validaciones pasan, proceder con el guardado
-                MessageBox.Show("Registro guardado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                Guardar();
             }
         }
 
+        //CERRAR
         private void FormColmena_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.No)
+            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+
+            if (CerrarForm == DialogResult.Yes)
             {
+                if (validar()) // Llamamos a una función que hace todas las validaciones
+                {
+                    Guardar();
+                }
+                else
+                {
+                    // Cancelar el cierre si hay errores
+                    e.Cancel = true;
+                }
+            }
+            else if (CerrarForm == DialogResult.No)
+            {
+                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+            }
+            else
+            {
+                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }

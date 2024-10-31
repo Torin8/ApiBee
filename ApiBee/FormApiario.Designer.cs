@@ -133,7 +133,7 @@
             // 
             dtpCreacionAp.Location = new Point(158, 16);
             dtpCreacionAp.Margin = new Padding(3, 2, 3, 2);
-            dtpCreacionAp.MaxDate = new DateTime(2024, 10, 14, 0, 0, 0, 0);
+            dtpCreacionAp.MaxDate = new DateTime(2150, 12, 25, 23, 59, 59, 999);
             dtpCreacionAp.Name = "dtpCreacionAp";
             dtpCreacionAp.Size = new Size(272, 27);
             dtpCreacionAp.TabIndex = 106;
@@ -265,6 +265,7 @@
             MaximizeBox = false;
             Name = "FormApiario";
             Text = "ApiBee - Agregar apiario";
+            FormClosing += FormApiario_FormClosing;
             Load += FormApiario_Load;
             groupBoxGeneralApiarios.ResumeLayout(false);
             groupBoxGeneralApiarios.PerformLayout();

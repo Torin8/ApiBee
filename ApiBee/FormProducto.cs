@@ -2,49 +2,154 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clConexion;
 
 namespace ApiBee
 {
     public partial class FormProducto : Form
     {
+        string sIdproducto;
         public FormProducto()
         {
             InitializeComponent();
+            consecutivo();
         }
 
-        //GUARDAR
-        private void btnGuardarPr_Click(object sender, EventArgs e)
+        private void consecutivo()
         {
-            // Verificar que el campo "nombre" esté lleno
-            if (string.IsNullOrWhiteSpace(txtNombrePr.Text))
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_PRODUCTO),'0')+ 1) AS varchar) as consecutivo FROM PRODUCTO";
+
+            try
             {
-                //MessageBox.Show("Debe ingresar el nombre del producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdproducto = Convert.ToString(dr.GetString(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
             }
 
-            // Verificar que el campo "formato" tenga un valor seleccionado
-            if (cbxFormatoPr.SelectedItem == null)
+
+        }
+
+        //Limpia campos
+        private void LimpiarCampos()
+        {
+
+            txtNombrePr.Clear();
+            cbxFormatoPr.SelectedIndex = -1; 
+            cbxUnidadPr.SelectedIndex = -1;  
+            nudPrecioPr.Value = nudPrecioPr.Minimum;
+            nudCantidadPr.Value = nudCantidadPr.Minimum;
+        }
+
+        //validar campos
+        private bool validar()
+        {
+            // Verificar 
+            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) || cbxFormatoPr.SelectedItem == null || cbxUnidadPr.SelectedIndex == -1)
             {
-                //MessageBox.Show("Debe seleccionar un formato para el producto.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                MessageBox.Show("Debe llenar los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
 
             // Verificar que el "precio unitario" sea mayor a 0
             if (nudPrecioPr.Value == 0)
             {
                 MessageBox.Show("Indique el precio unitario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
+                return false;
+            }
+            return true;
+        }
+
+        //guardar
+        public bool Guardar()
+        {
+            bool guardado = false;
+            string cadenaConexion = conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para insertar en la tabla PRODUCTO
+                    string query = @"INSERT INTO PRODUCTO 
+                (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
+                VALUES 
+                (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
+                        cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
+                        cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString()); 
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text); 
+                        cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value); 
+                        cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value); 
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al guardar el producto: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        LimpiarCampos();
+                        txtNombrePr.Focus();
+                    }
+                }
             }
 
-            // Si todas las validaciones pasan, proceder con el guardado
-            MessageBox.Show("Registro guardado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return guardado;
+        }
 
-            // Aquí iría el código para guardar el producto
+        //GUARDAR
+        private void btnGuardarPr_Click(object sender, EventArgs e)
+        {
+            if (validar()) // Si la validación es correcta
+            {
+                Guardar();
+            }
+
         }
 
         //Combo box de unidades (ml, l, gr, kl)
@@ -74,7 +179,8 @@ namespace ApiBee
                 case "Organismo":
                 case "Unidad":
                     // Si el formato es Organismo o Unidad, no añadir opciones
-                    cbxUnidadPr.Enabled = false;
+                    cbxUnidadPr.Items.Clear();
+                    cbxUnidadPr.Items.Add("-");
                     break;
 
                 default:
@@ -87,15 +193,31 @@ namespace ApiBee
 
         private void FormProducto_Load(object sender, EventArgs e)
         {
-
+            consecutivo();
         }
 
         //CERRAR VENTANA
         private void FormProducto_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.No)
+            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+            if (CerrarForm == DialogResult.Yes)
             {
+                if (validar()) 
+                {
+                    Guardar();
+                }
+                else
+                {
+                    e.Cancel = true;
+                }
+            }
+            else if (CerrarForm == DialogResult.No)
+            {
+                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+            }
+            else
+            {
+                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }
