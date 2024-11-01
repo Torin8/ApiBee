@@ -16,6 +16,7 @@ namespace ApiBee
     public partial class FormRetiro : Form
     {
         string sIretiro;
+        decimal fac;
         public FormRetiro()
         {
             InitializeComponent();
@@ -24,22 +25,10 @@ namespace ApiBee
         }
         private void cargarCliente()
         {
-            SqlConnection conn = new SqlConnection(clasesT.conexion.clconexion.miconexion);
-            try
-            {
-                conn.Open();
-                SqlCommand cmd = new SqlCommand("select * from cliente", conn);
-                SqlDataReader rd = cmd.ExecuteReader();
-                while (rd.Read())
-                {
-                    this.cbxClienteRt.Items.Add(rd["NOMBRE"].ToString);
-                }
-            }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
-            finally
-            {
-                conn.Close();
-            }
+            clRetiro re = new clRetiro();
+            cbxClienteRt.DataSource = re.cargarCliente();
+            cbxClienteRt.DisplayMember = "nombre";
+            cbxClienteRt.ValueMember = "id_cliente";
         }
 
         private void consecutivo()
@@ -74,8 +63,9 @@ namespace ApiBee
             {
                 decimal iva = nudMontoRt.Value / 100 * 16;
                 nudMontoExtraRt.Value = iva;
+                fac = iva;
             }
-            else { nudMontoExtraRt.Value = 0; }
+            else { nudMontoExtraRt.Value = 0; fac = 0; }
 
         }
 
@@ -115,7 +105,7 @@ namespace ApiBee
 
                     SqlCommand cmd = new SqlCommand(grabar, conn);
                     cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
-                    cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
+                    cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
                     cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                     cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
                     cmd.Parameters.AddWithValue("@NumeroEnjambres", (int)nudNumEnjambresRt.Value);
@@ -123,25 +113,36 @@ namespace ApiBee
                     cmd.Parameters.AddWithValue("@GradoAvance", txtAvanceRt.Text);
                     cmd.Parameters.AddWithValue("@Estatus", cbxEstadoRt.Text);
                     cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRt.Checked ? 1 : 0);
-                    cmd.Parameters.AddWithValue("@MontoAdquirido", (int)nudMontoRt.Value);
-                    cmd.Parameters.AddWithValue("@DineroExtra", (int)nudMontoExtraRt.Value);
-                    cmd.Parameters.AddWithValue("@Factura", DBNull.Value);
+                    cmd.Parameters.AddWithValue("@MontoAdquirido", (decimal)nudMontoRt.Value);
+                    cmd.Parameters.AddWithValue("@DineroExtra", (decimal)nudMontoExtraRt.Value);
+                    cmd.Parameters.AddWithValue("@Factura", fac);
 
-                    conn.Close();
-                    cmd.ExecuteNonQuery();
+                    int filasAfectadas = cmd.ExecuteNonQuery();
+
+                    if (filasAfectadas > 0)
+                    {
+                        guardado = true;
+                        consecutivo();
+                    }
+                    
                 }
                 catch (Exception ex)
                 {
-
+                    MessageBox.Show(ex.Message);
                 }
                 finally
                 {
+                    if (conn.State == System.Data.ConnectionState.Open)
+                    {
+                        conn.Close();
+                        MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        limpiar();
 
+                    }
                 }
 
 
             }
-            MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void limpiar()
         {
@@ -227,6 +228,7 @@ namespace ApiBee
         private void FormRetiro_Load(object sender, EventArgs e)
         {
             cargarCliente();
+            cbxClienteRt.SelectedIndex = -1;
         }
     }
 }
