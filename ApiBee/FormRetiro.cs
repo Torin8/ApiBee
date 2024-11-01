@@ -19,15 +19,35 @@ namespace ApiBee
         public FormRetiro()
         {
             InitializeComponent();
-
+            consecutivo();
             dtpFechaRt.MaxDate = DateTime.Now;
         }
+        private void cargarCliente()
+        {
+            SqlConnection conn = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            try
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand("select * from cliente", conn);
+                SqlDataReader rd = cmd.ExecuteReader();
+                while (rd.Read())
+                {
+                    this.cbxClienteRt.Items.Add(rd["NOMBRE"].ToString);
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
         private void consecutivo()
         {
-            SqlConnection con = new SqlConnection(clasesT.conexion.miconexion);
+            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_REIRO),'0')+ 1) AS varchar) as consecutivo FROM RETIRO";
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_RETIRO),'0')+ 1) AS varchar) as consecutivo FROM RETIRO";
             try
             {
                 con.Open();
@@ -46,6 +66,17 @@ namespace ApiBee
             {
                 con.Close();
             }
+        }
+
+        private void iva()
+        {
+            if (chkFacturaRt.Checked == true)
+            {
+                decimal iva = nudMontoRt.Value / 100 * 16;
+                nudMontoExtraRt.Value = iva;
+            }
+            else { nudMontoExtraRt.Value = 0; }
+
         }
 
         private bool validar()
@@ -68,20 +99,22 @@ namespace ApiBee
 
         private void guardar()
         {
-            string grabar = "INSERT INTO RETIRO(ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, "
-                + "ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA)"
-                + "VALUES(@IdRetiro, @IdCliente, @Ubicacion, @FechaRetiro, @NumeroEnjambres, " +
-                "@Estructura, @GradoAvance, @Estatus, @Cobrado, @MontoAdquirido, @DineroExtra, @Factura)";
+            bool guardado;
 
-            try
+
+            using (SqlConnection conn = new SqlConnection(clasesT.conexion.clconexion.miconexion))
             {
-                using (SqlConnection conn = new SqlConnection(clasesT.conexion.miconexion))
+                try
                 {
                     conn.Open();
 
-                    SqlCommand cmd = new SqlCommand(grabar, conn);
+                    string grabar = "INSERT INTO RETIRO(ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, "
+                    + "ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA)"
+                    + "VALUES(@IdRetiro, @IdCliente, @Ubicacion, @FechaRetiro, @NumeroEnjambres, " +
+                    "@Estructura, @GradoAvance, @Estatus, @Cobrado, @MontoAdquirido, @DineroExtra, @Factura)";
 
-                    cmd.Parameters.AddWithValue("@IdRetiro", Guid.NewGuid().ToString()); // Genera un ID
+                    SqlCommand cmd = new SqlCommand(grabar, conn);
+                    cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
                     cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
                     cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                     cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
@@ -97,9 +130,18 @@ namespace ApiBee
                     conn.Close();
                     cmd.ExecuteNonQuery();
                 }
-                MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                catch (Exception ex)
+                {
+
+                }
+                finally
+                {
+
+                }
+
+
             }
-            catch (Exception ex) { MessageBox.Show("Error", ex.Message); }
+            MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         private void limpiar()
         {
@@ -136,17 +178,7 @@ namespace ApiBee
             {
                 if (validar()) // Llamamos a una función que hace todas las validaciones
                 {
-                    MessageBox.Show("Datos grabados existosamente");
-                    try
-                    {
-                        using (SqlConnection conn = new SqlConnection(clasesT.conexion.miconexion))
-                        {
 
-                        }
-
-
-                    }
-                    catch (Exception ex) { MessageBox.Show(ex.Message); }
                 }
                 else
                 {
@@ -180,6 +212,21 @@ namespace ApiBee
                 nudMontoRt.Value = 0;
                 nudMontoExtraRt.Value = 0;
             }
+        }
+
+        private void chkFacturaRt_CheckedChanged(object sender, EventArgs e)
+        {
+            iva();
+        }
+
+        private void nudMontoRt_ValueChanged(object sender, EventArgs e)
+        {
+            iva();
+        }
+
+        private void FormRetiro_Load(object sender, EventArgs e)
+        {
+            cargarCliente();
         }
     }
 }

@@ -9,11 +9,15 @@ namespace ApiBee.clasesT
 {
     internal class conexion
     {
-        public static string miconexion;
-        public conexion()
+        public static class clconexion
         {
-           miconexion = "Data Source=PC2\\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
-
+            //cambio para probar
+            static public string dbn = "APIBEE";
+            static public string server = "COMPU1";
+            static public string Password = "";
+            static public string seguridad = "Integrated Security=True";
+            static public string UserID = "Administrador";
+            static public string miconexion = "Data Source=PC2\\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
         }
     }
 }
