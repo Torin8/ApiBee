@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,8 +23,17 @@ namespace ApiBee
             dtpCreacionCo.Value = DateTime.Today;
         }
 
+        private void cargarApiario()
+        {
+            clColmena re = new clColmena();
+            cbxApiarioCo.DataSource = re.cargarApiario();
+            cbxApiarioCo.DisplayMember = "nombre";
+            cbxApiarioCo.ValueMember = "id_apiario";
+        }
+
         private void FormColmena_Load(object sender, EventArgs e)
         {
+            cargarApiario();
             consecutivo();
         }
 

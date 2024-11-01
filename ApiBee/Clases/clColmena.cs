@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -32,6 +34,14 @@ namespace ApiBee.Clases
         public bool Division1 { get => Division; set => Division = value; }
         public DateTime FechaRevision1 { get => FechaRevision; set => FechaRevision = value; }
         public DateTime FechaAlimentacion1 { get => FechaAlimentacion; set => FechaAlimentacion = value; }
+
+        public DataTable cargarApiario()
+        {
+            SqlDataAdapter da = new SqlDataAdapter("select id_APIARIO,nombre from APIARIO", Clases.clConexion.conexion.miconexion);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt;
+        }
 
         public clColmena() { } //constructor vacío
 

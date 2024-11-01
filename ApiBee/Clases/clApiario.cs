@@ -32,6 +32,8 @@ namespace ApiBee.Clases
         public bool Renta1 { get => Renta; set => Renta = value; }
         public decimal MontoRenta1 { get => MontoRenta; set => MontoRenta = value; }
 
+
+
         public clApiario() { } //constructor vacío
 
         //METODOS

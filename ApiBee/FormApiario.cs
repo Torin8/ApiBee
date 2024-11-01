@@ -77,7 +77,6 @@ namespace ApiBee
                         //Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdApiario", Guid.NewGuid().ToString()); // Genera un ID
                         cmd.Parameters.AddWithValue("@IdApiario", sIdapiario);
-                        cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
