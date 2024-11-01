@@ -213,6 +213,21 @@ namespace ApiBee
         //CERRAR
         private void FormColmenaEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
+
+            // Verificar si todos los campos están vacíos
+            if (
+                !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
+                !rbSiAlza.Checked && !rbNoAlza.Checked &&
+                cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
+                dtpCreacionCo.Value == dtpCreacionCo.MinDate &&
+                nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
+                cbxOrigenCo.SelectedIndex == -1 &&
+                cbxEstadoCo.SelectedIndex == -1)
+            {
+                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                return;
+            }
+
             if (datosGuardados == false) // Si los cambios no han sido guardados
             {
                 DialogResult result = MessageBox.Show("¿Desea guardar los cambios antes de salir?", "Guardar Cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);

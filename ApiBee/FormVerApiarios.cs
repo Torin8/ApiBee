@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 using System.Xml.Serialization;
 
@@ -13,9 +14,46 @@ namespace ApiBee
 {
     public partial class FormVerApiarios : Form
     {
+        
+
+
         public FormVerApiarios()
         {
             InitializeComponent();
+            CargarDatos();
+        }
+
+        private void CargarDatos()
+        {
+            using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
+            {
+                string query = "SELECT ID_APIARIO, NOMBRE, UBICACION, CAPACIDAD, FECHA_ENTRADA, DECESOS, RENTA, MONTO_RENTA FROM APIARIO";
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
+                DataTable dataTable = new DataTable();
+
+                try
+                {
+                    connection.Open();
+                    adapter.Fill(dataTable);
+
+                    // Asignación de columnas del DataTable a cada columna del DataGridView
+                    idapiario.DataPropertyName = "ID_APIARIO"; //ID
+                    nombreapi.DataPropertyName = "NOMBRE"; //Nombre
+                    ubicacionap.DataPropertyName = "UBICACION"; //Ubicación
+                    capacidadcolmenasap.DataPropertyName = "CAPACIDAD"; //capacidad de colmenas
+                    fechadecreacionap.DataPropertyName = "FECHA_ENTRADA"; //Fecha de creación
+                    ColumnColmenasMuertas.DataPropertyName = "DECESOS"; //colmenas muertas
+                    ColumnRentado.DataPropertyName = "RENTA"; 
+                    //ColumnEspacioColmena.DataPropertyName = "MONTO_RENTA";
+
+                    // Asigna el DataTable como fuente de datos del DataGridView
+                    dgvAp.DataSource = dataTable;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cargar los datos: " + ex.Message);
+                }
+            }
         }
 
         private void dataGridViewApiario_CellClick(object sender, DataGridViewCellEventArgs e)

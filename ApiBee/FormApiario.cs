@@ -77,7 +77,6 @@ namespace ApiBee
                         //Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdApiario", Guid.NewGuid().ToString()); // Genera un ID
                         cmd.Parameters.AddWithValue("@IdApiario", sIdapiario);
-                        cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
@@ -191,16 +190,29 @@ namespace ApiBee
         //CERRAR
         private void FormApiario_FormClosing(object sender, FormClosingEventArgs e)
         {
+            // Verificar si todos los campos están vacíos
+            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
+                !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
+                dtpCreacionAp.Value == dtpCreacionAp.MinDate &&
+                string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
+                nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
+                nudDecesos.Value == nudDecesos.Minimum)
+            {
+                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                return;
+            }
+
+            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
             DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+
             if (CerrarForm == DialogResult.Yes)
             {
-                if (validar())
+                if (validar()) // Llamamos a una función que hace todas las validaciones
                 {
                     Guardar();
                 }
                 else
                 {
-                    // Cancelar el cierre si hay errores
                     e.Cancel = true;
                 }
             }
@@ -210,7 +222,6 @@ namespace ApiBee
             }
             else
             {
-                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }
