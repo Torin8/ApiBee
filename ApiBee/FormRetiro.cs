@@ -144,6 +144,16 @@ namespace ApiBee
 
             }
         }
+        private bool evitarGuardar()
+        {
+            if((cbxClienteRt.Text == "" | cbxClienteRt.SelectedIndex == -1) & txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
+                txtEstructuraRt.Text=="" & txtAvanceRt.Text=="" & cbxEstadoRt.Text=="" & nudMontoRt.Value == 0 & nudMontoExtraRt.Value==0 &
+                chkCobradoRt.Checked == false & chkFacturaRt.Checked == false)
+            {
+                return true;
+            }
+            return false;
+        }
         private void limpiar()
         {
             txtLugarRt.Clear();
@@ -174,27 +184,32 @@ namespace ApiBee
 
         private void FormRetiro_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.Yes)
+            if(evitarGuardar() == false)
             {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+                if (CerrarForm == DialogResult.Yes)
                 {
-
+                    if (validar()) // Llamamos a una función que hace todas las validaciones
+                    {
+                        guardar();
+                        limpiar();
+                        this.Close();
+                    }
+                    else
+                    {
+                        // Cancelar el cierre si hay errores
+                        e.Cancel = true;
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
                 }
                 else
                 {
-                    // Cancelar el cierre si hay errores
+                    // Cancelar el cierre si elige "Cancelar"
                     e.Cancel = true;
                 }
-            }
-            else if (CerrarForm == DialogResult.No)
-            {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                // Cancelar el cierre si elige "Cancelar"
-                e.Cancel = true;
             }
         }
 

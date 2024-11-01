@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.clasesT;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
@@ -19,6 +20,14 @@ namespace ApiBee
         {
             InitializeComponent();
             fechaHoy();
+        }
+        private void cargarCliente()
+        {
+            clRetiro re = new clRetiro();
+            cbxClienteRe.DataSource = re.cargarCliente();
+            cbxClienteRe.DisplayMember = "nombre";
+            cbxClienteRe.ValueMember = "id_cliente";
+
         }
         private void fechaHoy()
         {
@@ -97,10 +106,14 @@ namespace ApiBee
             if (evitarGuardar() == false)
             {
                 //Pregunta al usuario si desea cerrar el form
-                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
                 if (CerrarForm == DialogResult.No)
                 {
                     e.Cancel = true;
+                }
+                else
+                {
+
                 }
             }
         }
@@ -116,7 +129,8 @@ namespace ApiBee
 
         private void FormRenta_Load(object sender, EventArgs e)
         {
-
+            cargarCliente();
+            cbxClienteRe.SelectedIndex = -1;
         }
     }
 }
