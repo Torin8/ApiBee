@@ -211,6 +211,21 @@ namespace ApiBee
         //CERRAR
         private void FormColmena_FormClosing(object sender, FormClosingEventArgs e)
         {
+            // Verificar si todos los campos están vacíos
+            if (string.IsNullOrWhiteSpace(textBoxCapacidadC.Text) &&
+                !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
+                !rbSiAlza.Checked && !rbNoAlza.Checked &&
+                cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
+                dtpCreacionCo.Value == dtpCreacionCo.MinDate &&
+                nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
+                cbxOrigenCo.SelectedIndex == -1 &&
+                cbxEstadoCo.SelectedIndex == -1)
+            {
+                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                return;
+            }
+
+            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
             DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
 
             if (CerrarForm == DialogResult.Yes)
@@ -221,7 +236,6 @@ namespace ApiBee
                 }
                 else
                 {
-                    // Cancelar el cierre si hay errores
                     e.Cancel = true;
                 }
             }
@@ -231,7 +245,6 @@ namespace ApiBee
             }
             else
             {
-                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }

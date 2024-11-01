@@ -93,6 +93,8 @@ namespace ApiBee
             }
         }
 
+        //public void buscar()
+
         public bool Editar(string idApiario)
         {
             bool editado = false;
@@ -180,6 +182,17 @@ namespace ApiBee
         //CERRAR
         private void FormApiarioEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
+                !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
+                dtpCreacionAp.Value == dtpCreacionAp.MinDate &&
+                string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
+                nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
+                nudDecesos.Value == nudDecesos.Minimum)
+            {
+                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                return;
+            }
+
             if (!datosGuardados) // Si los cambios no han sido guardados
             {
                 if (datosGuardados == false) // Si los cambios no han sido guardados
