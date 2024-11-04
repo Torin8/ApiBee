@@ -57,7 +57,7 @@ namespace ApiBee
         {
 
             txtNombrePr.Clear();
-            cbxFormatoPr.SelectedIndex = -1; 
+            //cbxFormatoPr.SelectedIndex = -1; 
             cbxUnidadPr.SelectedIndex = -1;  
             nudPrecioPr.Value = nudPrecioPr.Minimum;
             nudCantidadPr.Value = nudCantidadPr.Minimum;
@@ -118,6 +118,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
+                            consecutivo();
                         }
                     }
                 }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -13,10 +14,53 @@ namespace ApiBee
 {
     public partial class FormClienteEditar : Form
     {
-        public FormClienteEditar()
+        string idcliente = "";
+        public FormClienteEditar(string sIdcliente)
         {
             InitializeComponent();
             dtpIngresoCL.MaxDate = DateTime.Now;
+            idcliente = sIdcliente;
+            cargarcliente(idcliente);
+        }
+
+        private void cargarcliente(string id_cliente)
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL FROM Cliente WHERE ID_CLIENTE='" + id_cliente +"'";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txtNombreCL.Text = Convert.ToString(dr.GetString(0));
+                    txtApellidoCL.Text = Convert.ToString(dr.GetString(1));
+                    txtEmpresa.Text = Convert.ToString(dr.GetString(2));
+                    txtRFC.Text = Convert.ToString(dr.GetString(3));
+                    txtPuesto.Text = Convert.ToString(dr.GetString(4));
+                    txtRSocial.Text = Convert.ToString(dr.GetString(5));
+                    txtTel.Text = Convert.ToString(dr.GetString(6));
+                    txtCorrElec.Text = Convert.ToString(dr.GetString(7));
+                    //dtpIngresoCL.Value= (dr.GetDateTime(8));
+
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+
+
         }
 
         private bool datosGuardados = false;

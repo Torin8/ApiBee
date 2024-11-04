@@ -22,12 +22,8 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            dtpIngresoCL.MaxDate = DateTime.Today;
             dtpIngresoCL.Value = DateTime.Today;
-        }
-
-        private void FormCliente_Load(object sender, EventArgs e)
-        {
-            consecutivo();
         }
 
         private void consecutivo()
@@ -36,7 +32,7 @@ namespace ApiBee
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_CLIENTE),'0')+ 1) AS varchar) as consecutivo FROM CLIENTE";
-           
+
             try
             {
                 con.Open();
@@ -47,18 +43,26 @@ namespace ApiBee
                 }
                 dr.Close();
             }
-            catch(Exception ex) {
-                MessageBox.Show( "No se pudo obtener el folio " + ex.Message);
-              
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
             }
             finally
-            { 
+            {
                 con.Close();
-               
+
             }
-           
+
 
         }
+
+        private void FormCliente_Load(object sender, EventArgs e)
+        {
+            consecutivo();
+        }
+
+       
         
         //guarda los campos
         public bool Guardar()
@@ -116,7 +120,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos grabados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Cliente grabado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombreCL.Focus();
                     }

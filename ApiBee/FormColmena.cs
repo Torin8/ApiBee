@@ -20,6 +20,7 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
         }
 
@@ -34,6 +35,7 @@ namespace ApiBee
         private void FormColmena_Load(object sender, EventArgs e)
         {
             cargarApiario();
+            cbxApiarioCo.SelectedIndex = -1;
             consecutivo();
         }
 
@@ -108,6 +110,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
+                            consecutivo();
                         }
                     }
                 }
@@ -135,7 +138,6 @@ namespace ApiBee
         //Limpiar Campos
         private void LimpiarCampos()
         {
-            textBoxCapacidadC.Clear();
             rbSiReina.Checked = false;
             rbNoReina.Checked = false;
             rbSiAlza.Checked = false;
@@ -221,8 +223,9 @@ namespace ApiBee
         //CERRAR
         private void FormColmena_FormClosing(object sender, FormClosingEventArgs e)
         {
+            bool limpio = false;
             // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(textBoxCapacidadC.Text) &&
+            if (nudBastidoresCo.Value == 0 &&
                 !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
                 !rbSiAlza.Checked && !rbNoAlza.Checked &&
                 cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
@@ -231,32 +234,42 @@ namespace ApiBee
                 cbxOrigenCo.SelectedIndex == -1 &&
                 cbxEstadoCo.SelectedIndex == -1)
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
-                return;
+                limpio = true;
+                 
             }
-
-            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-
-            if (CerrarForm == DialogResult.Yes)
+            if(limpio==false)
             {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                // Mostrar mensaje de confirmación si hay datos en alguno de los campos
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+
+                if (CerrarForm == DialogResult.Yes)
                 {
-                    Guardar();
+                    if (validar()) // Llamamos a una función que hace todas las validaciones
+                    {
+                        Guardar();
+                        LimpiarCampos();
+                    }
+                    else
+                    {
+                        e.Cancel = true;
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
                 }
                 else
                 {
                     e.Cancel = true;
                 }
             }
-            else if (CerrarForm == DialogResult.No)
-            {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                e.Cancel = true;
-            }
+            else { }
+            
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

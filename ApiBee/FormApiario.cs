@@ -68,9 +68,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla APIARIO
                     string query = @"INSERT INTO APIARIO 
-                (ID_APIARIO, ID_CLIENTE, NOMBRE, CAPACIDAD, UBICACION, FECHA_ENTRADA, DECESOS, RENTA, MONTO_RENTA) 
+                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_ENTRADA, DECESOS, RENTA) 
                 VALUES 
-                (@IdApiario, @IdCliente, @Nombre, @Capacidad, @Ubicacion, @FechaEntrada, @Decesos, @Renta, @MontoRenta)";
+                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaEntrada, @Decesos, @Renta)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -91,6 +91,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
+                            consecutivo();
                         }
                     }
                 }
@@ -105,7 +106,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de apiario guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Apiario guardado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombreAp.Focus();
                     }

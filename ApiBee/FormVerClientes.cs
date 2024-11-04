@@ -13,6 +13,7 @@ namespace ApiBee
 {
     public partial class FormVerClientes : Form
     {
+        string iIdcte = "";
         public FormVerClientes()
         {
             InitializeComponent();
@@ -55,13 +56,23 @@ namespace ApiBee
 
         private void buttonEditarCliente_Click(object sender, EventArgs e)
         {
-            FormClienteEditar formClienteEditar = new FormClienteEditar();
+            FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
             formClienteEditar.Show();
         }
 
         private void FormVerClientes_Load(object sender, EventArgs e)
         {
             CargarDatos();
+        }
+
+        private void dgvCL_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            iIdcte = (dgvCL.Rows[e.RowIndex].Cells[0].Value).ToString();
+        }
+
+        private void dgvCL_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }
