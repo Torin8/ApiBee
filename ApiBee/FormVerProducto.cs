@@ -71,5 +71,10 @@ namespace ApiBee
             FormProductoStock formProductoStock = new FormProductoStock();
             formProductoStock.Show();
         }
+
+        private void dgvPr_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

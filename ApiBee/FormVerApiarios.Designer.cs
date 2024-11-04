@@ -58,7 +58,9 @@
             label5 = new Label();
             buttonVerRenta = new Button();
             button1 = new Button();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
+            flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // dgvAp
@@ -85,7 +87,7 @@
             dgvAp.RowHeadersVisible = false;
             dgvAp.RowHeadersWidth = 51;
             dgvAp.RowTemplate.Height = 25;
-            dgvAp.Size = new Size(1334, 554);
+            dgvAp.Size = new Size(989, 554);
             dgvAp.TabIndex = 14;
             dgvAp.CellDoubleClick += dataGridViewApiario_CellDoubleClick;
             // 
@@ -190,7 +192,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(549, 89);
+            label2.Location = new Point(345, 64);
             label2.Name = "label2";
             label2.Size = new Size(89, 18);
             label2.TabIndex = 16;
@@ -199,7 +201,7 @@
             // cbxVerAp
             // 
             cbxVerAp.FormattingEnabled = true;
-            cbxVerAp.Location = new Point(646, 86);
+            cbxVerAp.Location = new Point(345, 84);
             cbxVerAp.Margin = new Padding(3, 2, 3, 2);
             cbxVerAp.Name = "cbxVerAp";
             cbxVerAp.Size = new Size(155, 23);
@@ -210,7 +212,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(824, 89);
+            label3.Location = new Point(506, 64);
             label3.Name = "label3";
             label3.Size = new Size(89, 18);
             label3.TabIndex = 18;
@@ -219,7 +221,7 @@
             // cbxOrdenarAp
             // 
             cbxOrdenarAp.FormattingEnabled = true;
-            cbxOrdenarAp.Location = new Point(920, 87);
+            cbxOrdenarAp.Location = new Point(506, 84);
             cbxOrdenarAp.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenarAp.Name = "cbxOrdenarAp";
             cbxOrdenarAp.Size = new Size(166, 23);
@@ -229,7 +231,7 @@
             // cbxOrdenAp
             // 
             cbxOrdenAp.FormattingEnabled = true;
-            cbxOrdenAp.Location = new Point(1188, 88);
+            cbxOrdenAp.Location = new Point(678, 84);
             cbxOrdenAp.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenAp.Name = "cbxOrdenAp";
             cbxOrdenAp.Size = new Size(166, 23);
@@ -240,7 +242,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(1123, 90);
+            label1.Location = new Point(678, 64);
             label1.Name = "label1";
             label1.Size = new Size(51, 18);
             label1.TabIndex = 20;
@@ -255,7 +257,7 @@
             buttonEditarApiario.ForeColor = SystemColors.ControlLightLight;
             buttonEditarApiario.Image = (Image)resources.GetObject("buttonEditarApiario.Image");
             buttonEditarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarApiario.Location = new Point(1250, 698);
+            buttonEditarApiario.Location = new Point(3, 3);
             buttonEditarApiario.Name = "buttonEditarApiario";
             buttonEditarApiario.Size = new Size(103, 34);
             buttonEditarApiario.TabIndex = 86;
@@ -273,7 +275,7 @@
             buttonInhabilitarApiario.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarApiario.Image = (Image)resources.GetObject("buttonInhabilitarApiario.Image");
             buttonInhabilitarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarApiario.Location = new Point(1100, 698);
+            buttonInhabilitarApiario.Location = new Point(112, 3);
             buttonInhabilitarApiario.Name = "buttonInhabilitarApiario";
             buttonInhabilitarApiario.Size = new Size(131, 34);
             buttonInhabilitarApiario.TabIndex = 87;
@@ -290,7 +292,7 @@
             buttonHistorialFechas.ForeColor = SystemColors.ControlLightLight;
             buttonHistorialFechas.Image = (Image)resources.GetObject("buttonHistorialFechas.Image");
             buttonHistorialFechas.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonHistorialFechas.Location = new Point(676, 698);
+            buttonHistorialFechas.Location = new Point(249, 3);
             buttonHistorialFechas.Name = "buttonHistorialFechas";
             buttonHistorialFechas.Size = new Size(135, 34);
             buttonHistorialFechas.TabIndex = 88;
@@ -303,7 +305,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(19, 88);
+            label4.Location = new Point(19, 64);
             label4.Name = "label4";
             label4.Size = new Size(57, 18);
             label4.TabIndex = 89;
@@ -311,7 +313,7 @@
             // 
             // txtBuscarAp
             // 
-            txtBuscarAp.Location = new Point(86, 86);
+            txtBuscarAp.Location = new Point(19, 84);
             txtBuscarAp.Margin = new Padding(3, 2, 3, 2);
             txtBuscarAp.Name = "txtBuscarAp";
             txtBuscarAp.Size = new Size(159, 23);
@@ -320,7 +322,7 @@
             // cbxBuscarPorAp
             // 
             cbxBuscarPorAp.FormattingEnabled = true;
-            cbxBuscarPorAp.Location = new Point(367, 86);
+            cbxBuscarPorAp.Location = new Point(184, 84);
             cbxBuscarPorAp.Margin = new Padding(3, 2, 3, 2);
             cbxBuscarPorAp.Name = "cbxBuscarPorAp";
             cbxBuscarPorAp.Size = new Size(155, 23);
@@ -331,7 +333,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(270, 88);
+            label5.Location = new Point(184, 64);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 91;
@@ -346,7 +348,7 @@
             buttonVerRenta.ForeColor = SystemColors.ControlLightLight;
             buttonVerRenta.Image = (Image)resources.GetObject("buttonVerRenta.Image");
             buttonVerRenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonVerRenta.Location = new Point(947, 698);
+            buttonVerRenta.Location = new Point(390, 3);
             buttonVerRenta.Name = "buttonVerRenta";
             buttonVerRenta.Size = new Size(139, 34);
             buttonVerRenta.TabIndex = 93;
@@ -364,7 +366,7 @@
             button1.ForeColor = SystemColors.ControlLightLight;
             button1.Image = (Image)resources.GetObject("button1.Image");
             button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(824, 698);
+            button1.Location = new Point(535, 3);
             button1.Name = "button1";
             button1.Size = new Size(108, 34);
             button1.TabIndex = 94;
@@ -372,21 +374,30 @@
             button1.TextAlign = ContentAlignment.MiddleRight;
             button1.UseVisualStyleBackColor = false;
             // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Controls.Add(buttonEditarApiario);
+            flowLayoutPanel1.Controls.Add(buttonInhabilitarApiario);
+            flowLayoutPanel1.Controls.Add(buttonHistorialFechas);
+            flowLayoutPanel1.Controls.Add(buttonVerRenta);
+            flowLayoutPanel1.Controls.Add(button1);
+            flowLayoutPanel1.Dock = DockStyle.Bottom;
+            flowLayoutPanel1.Location = new Point(0, 705);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(1386, 41);
+            flowLayoutPanel1.TabIndex = 95;
+            // 
             // FormVerApiarios
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1386, 746);
-            Controls.Add(button1);
-            Controls.Add(buttonVerRenta);
+            Controls.Add(flowLayoutPanel1);
             Controls.Add(cbxBuscarPorAp);
             Controls.Add(label5);
             Controls.Add(txtBuscarAp);
             Controls.Add(label4);
-            Controls.Add(buttonHistorialFechas);
-            Controls.Add(buttonInhabilitarApiario);
-            Controls.Add(buttonEditarApiario);
             Controls.Add(cbxOrdenAp);
             Controls.Add(label1);
             Controls.Add(cbxOrdenarAp);
@@ -399,6 +410,7 @@
             Name = "FormVerApiarios";
             Text = "FormVerApiarios";
             ((System.ComponentModel.ISupportInitialize)dgvAp).EndInit();
+            flowLayoutPanel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -433,6 +445,7 @@
         private DataGridViewTextBoxColumn ColumnFechaRevision;
         private DataGridViewTextBoxColumn ColumnRentado;
         private Button button1;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 
     /*private DataGridView dgvAp;

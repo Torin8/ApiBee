@@ -153,7 +153,7 @@
             // cbxBuscarPorCL
             // 
             cbxBuscarPorCL.FormattingEnabled = true;
-            cbxBuscarPorCL.Location = new Point(213, 78);
+            cbxBuscarPorCL.Location = new Point(201, 107);
             cbxBuscarPorCL.Margin = new Padding(3, 2, 3, 2);
             cbxBuscarPorCL.Name = "cbxBuscarPorCL";
             cbxBuscarPorCL.Size = new Size(155, 23);
@@ -164,7 +164,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(213, 58);
+            label5.Location = new Point(201, 87);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 101;
@@ -172,7 +172,7 @@
             // 
             // txtBuscarCL
             // 
-            txtBuscarCL.Location = new Point(32, 78);
+            txtBuscarCL.Location = new Point(20, 107);
             txtBuscarCL.Margin = new Padding(3, 2, 3, 2);
             txtBuscarCL.Name = "txtBuscarCL";
             txtBuscarCL.Size = new Size(159, 23);
@@ -182,7 +182,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(32, 58);
+            label4.Location = new Point(20, 87);
             label4.Name = "label4";
             label4.Size = new Size(57, 18);
             label4.TabIndex = 99;
@@ -211,7 +211,7 @@
             // cbxOrdenarCL
             // 
             cbxOrdenarCL.FormattingEnabled = true;
-            cbxOrdenarCL.Location = new Point(553, 78);
+            cbxOrdenarCL.Location = new Point(541, 107);
             cbxOrdenarCL.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenarCL.Name = "cbxOrdenarCL";
             cbxOrdenarCL.Size = new Size(166, 23);
@@ -222,7 +222,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(553, 58);
+            label3.Location = new Point(541, 87);
             label3.Name = "label3";
             label3.Size = new Size(89, 18);
             label3.TabIndex = 95;
@@ -231,7 +231,7 @@
             // cbxVerCL
             // 
             cbxVerCL.FormattingEnabled = true;
-            cbxVerCL.Location = new Point(381, 78);
+            cbxVerCL.Location = new Point(369, 107);
             cbxVerCL.Margin = new Padding(3, 2, 3, 2);
             cbxVerCL.Name = "cbxVerCL";
             cbxVerCL.Size = new Size(155, 23);
@@ -242,7 +242,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(381, 58);
+            label6.Location = new Point(369, 87);
             label6.Name = "label6";
             label6.Size = new Size(88, 18);
             label6.TabIndex = 93;
