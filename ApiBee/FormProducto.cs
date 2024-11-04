@@ -199,10 +199,24 @@ namespace ApiBee
         //CERRAR VENTANA
         private void FormProducto_FormClosing(object sender, FormClosingEventArgs e)
         {
+            // Verificar si todos los campos están vacíos
+            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
+                cbxFormatoPr.SelectedIndex == -1 &&
+                dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
+                cbxUnidadPr.SelectedIndex == -1 &&
+                nudPrecioPr.Value == nudPrecioPr.Minimum &&
+                nudCantidadPr.Value == nudCantidadPr.Minimum)
+            {
+                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                return;
+            }
+
+            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
             DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+
             if (CerrarForm == DialogResult.Yes)
             {
-                if (validar()) 
+                if (validar()) // Llamamos a una función que hace todas las validaciones
                 {
                     Guardar();
                 }
@@ -217,7 +231,6 @@ namespace ApiBee
             }
             else
             {
-                // Cancelar el cierre si elige "Cancelar"
                 e.Cancel = true;
             }
         }

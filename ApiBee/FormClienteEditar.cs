@@ -83,6 +83,20 @@ namespace ApiBee
         //CERRAR
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
+            // Verificar si todos los campos están vacíos
+            if (string.IsNullOrWhiteSpace(txtRFC.Text) &&
+                string.IsNullOrWhiteSpace(txtApellidoCL.Text) &&
+                string.IsNullOrWhiteSpace(txtNombreCL.Text) &&
+                string.IsNullOrWhiteSpace(txtEmpresa.Text) &&
+                string.IsNullOrWhiteSpace(txtPuesto.Text) &&
+                string.IsNullOrWhiteSpace(txtTel.Text) &&
+                string.IsNullOrWhiteSpace(txtRSocial.Text) &&
+                string.IsNullOrWhiteSpace(txtCorrElec.Text) &&
+                dtpIngresoCL.Value == DateTime.Today)
+            {
+                return;
+            }
+
             if (!datosGuardados) // Si los cambios no han sido guardados
             {
                 DialogResult result = MessageBox.Show("¿Desea guardar los cambios antes de salir?", "Guardar Cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -15,12 +16,52 @@ namespace ApiBee
         public FormVerClientes()
         {
             InitializeComponent();
+            CargarDatos();
+        }
+
+        private void CargarDatos()
+        {
+            using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
+            {
+                // Query para seleccionar las columnas necesarias de la tabla CLIENTE
+                string query = "SELECT ID_CLIENTE, NOMBRE, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL FROM CLIENTE";
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
+                DataTable dataTable = new DataTable();
+
+                try
+                {
+                    connection.Open();
+                    adapter.Fill(dataTable);
+
+                    // Mapeo de columnas del DataTable a las columnas del DataGridView
+                    ColumnIdCliente.DataPropertyName = "ID_CLIENTE";
+                    ColumnNombreCliente.DataPropertyName = "NOMBRE";
+                    ColumnEmpresa.DataPropertyName = "EMPRESA";
+                    ColumnPuestoCliente.DataPropertyName = "PUESTO";
+                    ColumnRazonSocial.DataPropertyName = "RAZON_SOCIAL";
+                    ColumnRFC.DataPropertyName = "RFC";
+                    ColumnTelCliente.DataPropertyName = "NUMERO_TELEFONICO";
+                    ColumnCorreoCliente.DataPropertyName = "EMAIL";
+
+                    // Asigna el DataTable como fuente de datos del DataGridView
+                    dgvCL.DataSource = dataTable;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error al cargar los datos: " + ex.Message);
+                }
+            }
         }
 
         private void buttonEditarCliente_Click(object sender, EventArgs e)
         {
             FormClienteEditar formClienteEditar = new FormClienteEditar();
             formClienteEditar.Show();
+        }
+
+        private void FormVerClientes_Load(object sender, EventArgs e)
+        {
+            CargarDatos();
         }
     }
 }

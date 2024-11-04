@@ -87,12 +87,12 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@IdCliente", sIdcliente);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
                         cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
-                        cmd.Parameters.AddWithValue("@Empresa", (object) txtEmpresa.Text ?? DBNull.Value); // Permitir valores NULL
-                        cmd.Parameters.AddWithValue("@RFC", (object)txtRFC.Text ?? DBNull.Value);
-                        cmd.Parameters.AddWithValue("@Puesto", (object) txtPuesto.Text ?? DBNull.Value);
-                        cmd.Parameters.AddWithValue("@RazonSocial", (object) txtRSocial.Text ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Empresa", (object) txtEmpresa.Text); // Permitir valores NULL
+                        cmd.Parameters.AddWithValue("@RFC", (object)txtRFC.Text);
+                        cmd.Parameters.AddWithValue("@Puesto", (object) txtPuesto.Text);
+                        cmd.Parameters.AddWithValue("@RazonSocial", (object) txtRSocial.Text);
                         cmd.Parameters.AddWithValue("@NumeroTelefonico", txtTel.Text);
-                        cmd.Parameters.AddWithValue("@Email", (object) txtCorrElec.Text ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@Email", (object) txtCorrElec.Text);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();

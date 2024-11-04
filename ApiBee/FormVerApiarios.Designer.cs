@@ -378,7 +378,9 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1577, 1007);
+
+            ClientSize = new Size(1386, 746);
+
             Controls.Add(button1);
             Controls.Add(buttonVerRenta);
             Controls.Add(cbxBuscarPorAp);
@@ -434,4 +436,31 @@
         private DataGridViewTextBoxColumn ColumnRentado;
         private Button button1;
     }
+
+    /*private DataGridView dgvAp;
+    
+    private ComboBox cbxVerAp;
+    private ComboBox cbxOrdenarAp;
+    private ComboBox cbxOrdenAp;
+    private Button buttonEditarApiario;
+    private Button buttonInhabilitarApiario;
+    private Button buttonHistorialFechas;
+    private TextBox txtBuscarAp;
+    private ComboBox cbxBuscarPorAp;
+    private Button buttonVerRenta;
+
+    private DataGridViewTextBoxColumn idapiario;
+    private DataGridViewTextBoxColumn nombreapi;
+    private DataGridViewTextBoxColumn fechadecreacionap;
+    private DataGridViewTextBoxColumn ubicacionap;
+    private DataGridViewTextBoxColumn capacidadcolmenasap;
+    private DataGridViewTextBoxColumn ColumnNumeroColmena;
+    private DataGridViewTextBoxColumn ColumnColmenasVivas;
+    private DataGridViewTextBoxColumn ColumnColmenasMuertas;
+    private DataGridViewTextBoxColumn ColumnEspacioColmena;
+    private DataGridViewTextBoxColumn ColumnFechaAlimentación;
+    private DataGridViewTextBoxColumn ColumnFechaRevision;
+    private DataGridViewTextBoxColumn ColumnRentado;
+    private Button button1;
+    */
 }
