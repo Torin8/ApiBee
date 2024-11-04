@@ -324,6 +324,7 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "FormVerColmenas";
             Text = "FormVerColmenas";
+            Load += FormVerColmenas_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCo).EndInit();
             ResumeLayout(false);
             PerformLayout();

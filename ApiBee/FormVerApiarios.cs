@@ -14,7 +14,7 @@ namespace ApiBee
 {
     public partial class FormVerApiarios : Form
     {
-        
+
 
 
         public FormVerApiarios()
@@ -39,12 +39,16 @@ namespace ApiBee
                     // Asignación de columnas del DataTable a cada columna del DataGridView
                     idapiario.DataPropertyName = "ID_APIARIO"; //ID
                     nombreapi.DataPropertyName = "NOMBRE"; //Nombre
+                    fechadecreacionap.DataPropertyName = "FECHA_ENTRADA"; //Fecha de creación
                     ubicacionap.DataPropertyName = "UBICACION"; //Ubicación
                     capacidadcolmenasap.DataPropertyName = "CAPACIDAD"; //capacidad de colmenas
-                    fechadecreacionap.DataPropertyName = "FECHA_ENTRADA"; //Fecha de creación
+                    //numero de colmenas
+                    //colmenas vivas
                     ColumnColmenasMuertas.DataPropertyName = "DECESOS"; //colmenas muertas
-                    ColumnRentado.DataPropertyName = "RENTA"; 
-                    //ColumnEspacioColmena.DataPropertyName = "MONTO_RENTA";
+                    //espacios libres
+                    //fecha alimentacion
+                    //fecha revision
+                    ColumnRentado.DataPropertyName = "RENTA";
 
                     // Asigna el DataTable como fuente de datos del DataGridView
                     dgvAp.DataSource = dataTable;
