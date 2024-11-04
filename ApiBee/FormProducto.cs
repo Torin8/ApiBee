@@ -147,8 +147,7 @@ namespace ApiBee
         private bool limpio()
         {
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
-                cbxFormatoPr.SelectedIndex == -1 &&
-                dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
+                //dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
                 cbxUnidadPr.SelectedIndex == -1 &&
                 nudPrecioPr.Value == nudPrecioPr.Minimum &&
                 nudCantidadPr.Value == nudCantidadPr.Minimum)

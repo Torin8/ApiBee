@@ -156,7 +156,6 @@ namespace ApiBee
                 !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
                 !rbSiAlza.Checked && !rbNoAlza.Checked &&
                 cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
-                dtpCreacionCo.Value == dtpCreacionCo.MinDate &&
                 nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
                 cbxOrigenCo.SelectedIndex == -1 &&
                 cbxEstadoCo.SelectedIndex == -1)

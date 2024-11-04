@@ -184,8 +184,8 @@ namespace ApiBee
                 string.IsNullOrWhiteSpace(txtPuesto.Text) &&
                 string.IsNullOrWhiteSpace(txtTel.Text) &&
                 string.IsNullOrWhiteSpace(txtRSocial.Text) &&
-                string.IsNullOrWhiteSpace(txtCorrElec.Text) &&
-                dtpIngresoCL.Value == DateTime.Today)
+                string.IsNullOrWhiteSpace(txtCorrElec.Text)
+                )
             {
                 // Todos los campos están vacíos, cerrar
                 return true;

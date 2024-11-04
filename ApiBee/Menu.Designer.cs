@@ -512,7 +512,7 @@
             pictureBoxLogoMelanica.Image = (Image)resources.GetObject("pictureBoxLogoMelanica.Image");
             pictureBoxLogoMelanica.Location = new Point(309, 190);
             pictureBoxLogoMelanica.Name = "pictureBoxLogoMelanica";
-            pictureBoxLogoMelanica.Size = new Size(399, 279);
+            pictureBoxLogoMelanica.Size = new Size(381, 279);
             pictureBoxLogoMelanica.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxLogoMelanica.TabIndex = 0;
             pictureBoxLogoMelanica.TabStop = false;
