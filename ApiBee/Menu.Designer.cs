@@ -488,9 +488,9 @@
             // 
             pictureBoxLogoApi.BackColor = Color.FromArgb(247, 225, 196);
             pictureBoxLogoApi.Image = (Image)resources.GetObject("pictureBoxLogoApi.Image");
-            pictureBoxLogoApi.Location = new Point(30, 4);
+            pictureBoxLogoApi.Location = new Point(38, 3);
             pictureBoxLogoApi.Name = "pictureBoxLogoApi";
-            pictureBoxLogoApi.Size = new Size(180, 91);
+            pictureBoxLogoApi.Size = new Size(169, 91);
             pictureBoxLogoApi.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxLogoApi.TabIndex = 0;
             pictureBoxLogoApi.TabStop = false;
@@ -510,9 +510,9 @@
             // 
             pictureBoxLogoMelanica.Anchor = AnchorStyles.None;
             pictureBoxLogoMelanica.Image = (Image)resources.GetObject("pictureBoxLogoMelanica.Image");
-            pictureBoxLogoMelanica.Location = new Point(289, 180);
+            pictureBoxLogoMelanica.Location = new Point(309, 190);
             pictureBoxLogoMelanica.Name = "pictureBoxLogoMelanica";
-            pictureBoxLogoMelanica.Size = new Size(413, 279);
+            pictureBoxLogoMelanica.Size = new Size(399, 279);
             pictureBoxLogoMelanica.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxLogoMelanica.TabIndex = 0;
             pictureBoxLogoMelanica.TabStop = false;

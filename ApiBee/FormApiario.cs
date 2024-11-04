@@ -19,6 +19,7 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            dtpCreacionAp.MaxDate = DateTime.Today;
             dtpCreacionAp.Value = DateTime.Today;
         }
 
@@ -139,6 +140,25 @@ namespace ApiBee
             return true;
         }
 
+        //verifica que este vacío
+        private bool limpio()
+        {
+            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
+                    !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
+                    string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
+                    nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
+                    nudDecesos.Value == nudDecesos.Minimum)
+            {
+                // Todos los campos están vacíos, cerrar
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+
         //limpiar campos
         private void LimpiarCampos()
         {
@@ -188,42 +208,53 @@ namespace ApiBee
             }
         }
 
+        
+
         //CERRAR
         private void FormApiario_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
-                !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
-                dtpCreacionAp.Value == dtpCreacionAp.MinDate &&
-                string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
-                nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
-                nudDecesos.Value == nudDecesos.Minimum)
+            try
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
-                return;
-            }
-
-            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-
-            if (CerrarForm == DialogResult.Yes)
-            {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                if (limpio())
                 {
-                    Guardar();
+                    return; //CIERRA
+                }
+
+                // Si hay datos
+                DialogResult CerrarForm = MessageBox.Show(
+                    "Los datos se perderán. ¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
+
+                //Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
+                {
+                    if (validar()) // Si la validación pasa
+                    {
+                        Guardar();
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Permitir el cierre sin guardar.
+                    // e.Cancel queda en false
                 }
                 else
                 {
-                    e.Cancel = true;
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
-            else if (CerrarForm == DialogResult.No)
+            catch (Exception ex)
             {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                e.Cancel = true;
+                // Manejar excepciones que puedan ocurrir durante el cierre
+                MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
+                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
         }
     }
