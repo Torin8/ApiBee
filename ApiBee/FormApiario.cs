@@ -158,7 +158,6 @@ namespace ApiBee
             }
         }
 
-
         //limpiar campos
         private void LimpiarCampos()
         {
@@ -208,8 +207,6 @@ namespace ApiBee
             }
         }
 
-        
-
         //CERRAR
         private void FormApiario_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -222,7 +219,7 @@ namespace ApiBee
 
                 // Si hay datos
                 DialogResult CerrarForm = MessageBox.Show(
-                    "Los datos se perderán. ¿Desea guardar el registro?",
+                    "¿Desea guardar el registro?",
                     "Advertencia",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Exclamation

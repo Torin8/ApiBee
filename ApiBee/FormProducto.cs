@@ -143,6 +143,25 @@ namespace ApiBee
             return guardado;
         }
 
+        //verifica que esté vacío
+        private bool limpio()
+        {
+            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
+                cbxFormatoPr.SelectedIndex == -1 &&
+                dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
+                cbxUnidadPr.SelectedIndex == -1 &&
+                nudPrecioPr.Value == nudPrecioPr.Minimum &&
+                nudCantidadPr.Value == nudCantidadPr.Minimum)
+            {
+                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
         //GUARDAR
         private void btnGuardarPr_Click(object sender, EventArgs e)
         {
@@ -200,39 +219,48 @@ namespace ApiBee
         //CERRAR VENTANA
         private void FormProducto_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
-                cbxFormatoPr.SelectedIndex == -1 &&
-                dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
-                cbxUnidadPr.SelectedIndex == -1 &&
-                nudPrecioPr.Value == nudPrecioPr.Minimum &&
-                nudCantidadPr.Value == nudCantidadPr.Minimum)
+            try
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
-                return;
-            }
-
-            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-
-            if (CerrarForm == DialogResult.Yes)
-            {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                if (limpio())
                 {
-                    Guardar();
+                    return; //CIERRA
+                }
+
+                // Si hay datos
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
+
+                //Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
+                {
+                    if (validar()) // Si la validación pasa
+                    {
+                        Guardar();
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Permitir el cierre sin guardar.
+                    // e.Cancel queda en false
                 }
                 else
                 {
-                    e.Cancel = true;
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
-            else if (CerrarForm == DialogResult.No)
+            catch (Exception ex)
             {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                e.Cancel = true;
+                // Manejar excepciones que puedan ocurrir durante el cierre
+                MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
+                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
         }
     }

@@ -229,7 +229,7 @@
             groupBox1.Size = new Size(504, 183);
             groupBox1.TabIndex = 176;
             groupBox1.TabStop = false;
-            groupBox1.Enter += groupBox1_Enter;
+            
             // 
             // cbxEstadoCo
             // 

@@ -62,8 +62,6 @@ namespace ApiBee
             consecutivo();
         }
 
-       
-        
         //guarda los campos
         public bool Guardar()
         {
@@ -176,6 +174,29 @@ namespace ApiBee
             dtpIngresoCL.Value = DateTime.Today;
         }
 
+        //verifica que esté vacío
+        private bool limpio()
+        {
+            if (string.IsNullOrWhiteSpace(txtRFC.Text) &&
+                string.IsNullOrWhiteSpace(txtApellidoCL.Text) &&
+                string.IsNullOrWhiteSpace(txtNombreCL.Text) &&
+                string.IsNullOrWhiteSpace(txtEmpresa.Text) &&
+                string.IsNullOrWhiteSpace(txtPuesto.Text) &&
+                string.IsNullOrWhiteSpace(txtTel.Text) &&
+                string.IsNullOrWhiteSpace(txtRSocial.Text) &&
+                string.IsNullOrWhiteSpace(txtCorrElec.Text) &&
+                dtpIngresoCL.Value == DateTime.Today)
+            {
+                // Todos los campos están vacíos, cerrar
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+
+        }
+
         //GUARDAR
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
@@ -188,43 +209,48 @@ namespace ApiBee
         //CERRAR VENTANA
         private void FormCliente_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(txtRFC.Text) &&
-                string.IsNullOrWhiteSpace(txtApellidoCL.Text) &&
-                string.IsNullOrWhiteSpace(txtNombreCL.Text) &&
-                string.IsNullOrWhiteSpace(txtEmpresa.Text) &&
-                string.IsNullOrWhiteSpace(txtPuesto.Text) &&
-                string.IsNullOrWhiteSpace(txtTel.Text) &&
-                string.IsNullOrWhiteSpace(txtRSocial.Text) &&
-                string.IsNullOrWhiteSpace(txtCorrElec.Text) &&
-                dtpIngresoCL.Value == DateTime.Today) 
+            try
             {
-                return;
-            }
-
-            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-
-            if (CerrarForm == DialogResult.Yes)
-            {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                if (limpio())
                 {
-                    Guardar();
+                    return; //CIERRA
+                }
+
+                // Si hay datos
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
+
+                //Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
+                {
+                    if (validar()) // Si la validación pasa
+                    {
+                        Guardar();
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Permitir el cierre sin guardar.
+                    // e.Cancel queda en false
                 }
                 else
                 {
-                    // Cancelar el cierre si hay errores
-                    e.Cancel = true;
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
-            else if (CerrarForm == DialogResult.No)
+            catch (Exception ex)
             {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                // Cancelar el cierre si elige "Cancelar"
-                e.Cancel = true;
+                // Manejar excepciones que puedan ocurrir durante el cierre
+                MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
+                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
         }
 
