@@ -300,6 +300,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "FormVerClientes";
             Text = "FormVerClientes";
+            Load += FormVerClientes_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCL).EndInit();
             ResumeLayout(false);
             PerformLayout();
