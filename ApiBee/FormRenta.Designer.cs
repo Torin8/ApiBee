@@ -191,6 +191,7 @@
             // 
             // nudMontoRe
             // 
+            nudMontoRe.DecimalPlaces = 2;
             nudMontoRe.Location = new Point(168, 200);
             nudMontoRe.Maximum = new decimal(new int[] { 99999999, 0, 0, 0 });
             nudMontoRe.Name = "nudMontoRe";

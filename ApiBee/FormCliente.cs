@@ -22,6 +22,7 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            dtpIngresoCL.MaxDate = DateTime.Today;
             dtpIngresoCL.Value = DateTime.Today;
         }
 

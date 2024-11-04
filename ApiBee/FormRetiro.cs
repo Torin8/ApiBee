@@ -16,6 +16,7 @@ namespace ApiBee
     public partial class FormRetiro : Form
     {
         string sIretiro;
+        decimal fac;
         public FormRetiro()
         {
             InitializeComponent();
@@ -24,22 +25,10 @@ namespace ApiBee
         }
         private void cargarCliente()
         {
-            SqlConnection conn = new SqlConnection(clasesT.conexion.clconexion.miconexion);
-            try
-            {
-                conn.Open();
-                SqlCommand cmd = new SqlCommand("select * from cliente", conn);
-                SqlDataReader rd = cmd.ExecuteReader();
-                while (rd.Read())
-                {
-                    this.cbxClienteRt.Items.Add(rd["NOMBRE"].ToString);
-                }
-            }
-            catch (Exception ex) { MessageBox.Show(ex.Message); }
-            finally
-            {
-                conn.Close();
-            }
+            clRetiro re = new clRetiro();
+            cbxClienteRt.DataSource = re.cargarCliente();
+            cbxClienteRt.DisplayMember = "nombre";
+            cbxClienteRt.ValueMember = "id_cliente";
         }
 
         private void consecutivo()
@@ -74,8 +63,9 @@ namespace ApiBee
             {
                 decimal iva = nudMontoRt.Value / 100 * 16;
                 nudMontoExtraRt.Value = iva;
+                fac = iva;
             }
-            else { nudMontoExtraRt.Value = 0; }
+            else { nudMontoExtraRt.Value = 0; fac = 0; }
 
         }
 
@@ -115,7 +105,7 @@ namespace ApiBee
 
                     SqlCommand cmd = new SqlCommand(grabar, conn);
                     cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
-                    cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
+                    cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
                     cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                     cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
                     cmd.Parameters.AddWithValue("@NumeroEnjambres", (int)nudNumEnjambresRt.Value);
@@ -123,25 +113,46 @@ namespace ApiBee
                     cmd.Parameters.AddWithValue("@GradoAvance", txtAvanceRt.Text);
                     cmd.Parameters.AddWithValue("@Estatus", cbxEstadoRt.Text);
                     cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRt.Checked ? 1 : 0);
-                    cmd.Parameters.AddWithValue("@MontoAdquirido", (int)nudMontoRt.Value);
-                    cmd.Parameters.AddWithValue("@DineroExtra", (int)nudMontoExtraRt.Value);
-                    cmd.Parameters.AddWithValue("@Factura", DBNull.Value);
+                    cmd.Parameters.AddWithValue("@MontoAdquirido", (decimal)nudMontoRt.Value);
+                    cmd.Parameters.AddWithValue("@DineroExtra", (decimal)nudMontoExtraRt.Value);
+                    cmd.Parameters.AddWithValue("@Factura", fac);
 
-                    conn.Close();
-                    cmd.ExecuteNonQuery();
+                    int filasAfectadas = cmd.ExecuteNonQuery();
+
+                    if (filasAfectadas > 0)
+                    {
+                        guardado = true;
+                        consecutivo();
+                    }
+                    
                 }
                 catch (Exception ex)
                 {
-
+                    MessageBox.Show(ex.Message);
                 }
                 finally
                 {
+                    if (conn.State == System.Data.ConnectionState.Open)
+                    {
+                        conn.Close();
+                        MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        limpiar();
 
+                    }
                 }
 
 
             }
-            MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        private bool evitarGuardar()
+        {
+            if((cbxClienteRt.Text == "" | cbxClienteRt.SelectedIndex == -1) & txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
+                txtEstructuraRt.Text=="" & txtAvanceRt.Text=="" & cbxEstadoRt.Text=="" & nudMontoRt.Value == 0 & nudMontoExtraRt.Value==0 &
+                chkCobradoRt.Checked == false & chkFacturaRt.Checked == false)
+            {
+                return true;
+            }
+            return false;
         }
         private void limpiar()
         {
@@ -173,27 +184,32 @@ namespace ApiBee
 
         private void FormRetiro_FormClosing(object sender, FormClosingEventArgs e)
         {
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-            if (CerrarForm == DialogResult.Yes)
+            if(evitarGuardar() == false)
             {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+                if (CerrarForm == DialogResult.Yes)
                 {
-
+                    if (validar()) // Llamamos a una función que hace todas las validaciones
+                    {
+                        guardar();
+                        limpiar();
+                        this.Close();
+                    }
+                    else
+                    {
+                        // Cancelar el cierre si hay errores
+                        e.Cancel = true;
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
                 }
                 else
                 {
-                    // Cancelar el cierre si hay errores
+                    // Cancelar el cierre si elige "Cancelar"
                     e.Cancel = true;
                 }
-            }
-            else if (CerrarForm == DialogResult.No)
-            {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                // Cancelar el cierre si elige "Cancelar"
-                e.Cancel = true;
             }
         }
 
@@ -227,6 +243,7 @@ namespace ApiBee
         private void FormRetiro_Load(object sender, EventArgs e)
         {
             cargarCliente();
+            cbxClienteRt.SelectedIndex = -1;
         }
     }
 }

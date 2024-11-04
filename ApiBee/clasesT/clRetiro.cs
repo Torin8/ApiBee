@@ -28,6 +28,14 @@ namespace ApiBee.clasesT
             
         }
 
+        public DataTable cargarCliente()
+        {
+            SqlDataAdapter da = new SqlDataAdapter("select id_cliente,nombre from cliente", clasesT.conexion.clconexion.miconexion);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt;
+        }
+
         public string RetiroID { get => retiroID; set => retiroID = value; }
         public string ClienteID { get => clienteID; set => clienteID = value; }
         public string UbicacionRetiro { get => ubicacionRetiro; set => ubicacionRetiro = value; }
