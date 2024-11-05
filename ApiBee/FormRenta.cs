@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.clasesT;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
@@ -18,50 +19,101 @@ namespace ApiBee
         public FormRenta()
         {
             InitializeComponent();
+            fechaHoy();
+        }
+        private void cargarCliente()
+        {
+            clRetiro re = new clRetiro();
+            cbxClienteRe.DataSource = re.cargarCliente();
+            cbxClienteRe.DisplayMember = "nombre";
+            cbxClienteRe.ValueMember = "id_cliente";
+
+        }
+        private void fechaHoy()
+        {
+            dtpEntradaRe.MinDate = DateTime.MinValue;
+            dtpSalidaRe.MaxDate = DateTime.MaxValue;
+            dtpSalidaRe.Value = DateTime.Today;
+            dtpEntradaRe.Value = DateTime.Today;
+        }
+        private bool validar()
+        {
+            if (cbxClienteRe.Text == "" | txtLugarRe.Text == "")
+            {
+                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            if (nudMontoRe.Value <= 0)
+            {
+                MessageBox.Show("Ingresa un monto adquirido", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            if (dtpEntradaRe.Value == dtpSalidaRe.Value)
+            {
+                MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            if (dtpEntradaRe.Value > dtpSalidaRe.Value)
+            {
+                MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+        private bool evitarGuardar()
+        {
+            if (cbxClienteRe.Text == "" & txtLugarRe.Text == "" & txtCultivoRe.Text == "" & nudMontoRe.Value == 0
+                & chkCobradoRe.Checked == false & chkFacturaRe.Checked == false)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        private void guardar()
+        {
+            MessageBox.Show("Renta registrada exitosamente", "Renta", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void limpiar()
+        {
+            cbxClienteRe.SelectedIndex = -1;
+            txtLugarRe.Clear();
+            txtCultivoRe.Clear();
+            nudMontoRe.Value = 0;
+            chkCobradoRe.Checked = false;
+            chkFacturaRe.Checked = false;
+            fechaHoy();
         }
 
         private void btnGuardarRe_Click(object sender, EventArgs e)
         {
-            //Si esta variable llega a ser igual a 
-            int count = 0;
-            //Validando que los campos se llenen
-            if (cbxClienteRe.Text == "" | txtLugarRe.Text == "")
+            if (validar())
             {
-                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
+                guardar();
+                limpiar();
+                this.Close();
             }
-            count++;
-            if (nudMontoRe.Value == 0)
-            {
-                MessageBox.Show("Ingresa un monto adquirido", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
-            }
-            count++;
-            if (dtpEntradaRe.Value == dtpSalidaRe.Value)
-            {
-                MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
-            }
-            count++;
-            if (dtpEntradaRe.Value > dtpSalidaRe.Value)
-            {
-                MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
-            }
-            count++;
-            if (count == 4)
-            {
-                MessageBox.Show("Renta registrada exitosamente", "Renta", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                val = true; this.Close();
-            }
+
         }
 
         private void FormRenta_FormClosing(object sender, FormClosingEventArgs e)
         {
             //se ejecutará el MessageBox si el usuario cierra el form y no se guardaron los datos
-            if (val == false)
+            if (evitarGuardar() == false)
             {
                 //Pregunta al usuario si desea cerrar el form
-                DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
                 if (CerrarForm == DialogResult.No)
                 {
                     e.Cancel = true;
+                }
+                else
+                {
+
                 }
             }
         }
@@ -73,6 +125,12 @@ namespace ApiBee
                 // Cancelar la entrada si no es una letra
                 e.Handled = true;
             }
+        }
+
+        private void FormRenta_Load(object sender, EventArgs e)
+        {
+            cargarCliente();
+            cbxClienteRe.SelectedIndex = -1;
         }
     }
 }
