@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
 using static ApiBee.Clases.clConexion;
+using System.Data;
 
 namespace ApiBee.Clases
 {
@@ -40,6 +41,14 @@ namespace ApiBee.Clases
         public string editar()
         {
             return ("sp_editar_cliente");
+        }
+
+        public DataTable cargarCliente()
+        {
+            SqlDataAdapter da = new SqlDataAdapter("select id_cliente,nombre from cliente", clasesT.conexion.clconexion.miconexion);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt;
         }
     }
 }

@@ -376,12 +376,14 @@
             // 
             // cbxClienteRe
             // 
+            cbxClienteRe.DisplayMember = "-";
             cbxClienteRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxClienteRe.FormattingEnabled = true;
             cbxClienteRe.Location = new Point(168, 70);
             cbxClienteRe.Name = "cbxClienteRe";
             cbxClienteRe.Size = new Size(346, 28);
             cbxClienteRe.TabIndex = 112;
+            cbxClienteRe.ValueMember = "-";
             // 
             // txtCultivoRe
             // 
@@ -407,7 +409,7 @@
             // 
             labelMonto.AutoSize = true;
             labelMonto.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelMonto.Location = new Point(29, 192);
+            labelMonto.Location = new Point(29, 188);
             labelMonto.Name = "labelMonto";
             labelMonto.Size = new Size(145, 22);
             labelMonto.TabIndex = 90;
