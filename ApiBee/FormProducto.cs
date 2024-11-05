@@ -97,19 +97,19 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string query = @"INSERT INTO PRODUCTO 
-                (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
-                VALUES 
-                (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
+        (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
+        VALUES 
+        (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
                         cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
-                        cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString()); 
-                        cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text); 
-                        cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value); 
-                        cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value); 
+                        cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString());
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
+                        cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value);
+                        cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();

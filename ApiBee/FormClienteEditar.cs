@@ -15,10 +15,10 @@ namespace ApiBee
     public partial class FormClienteEditar : Form
     {
         string idcliente = "";
+        bool editado = false;
         public FormClienteEditar(string sIdcliente)
         {
             InitializeComponent();
-            dtpIngresoCL.MaxDate = DateTime.Now;
             idcliente = sIdcliente;
             cargarcliente(idcliente);
         }
@@ -28,7 +28,8 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL FROM Cliente WHERE ID_CLIENTE='" + id_cliente +"'";
+            cmd.CommandText = "SELECT NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, " +
+                "NUMERO_TELEFONICO, EMAIL FROM Cliente WHERE ID_CLIENTE='" + id_cliente +"'";
 
             try
             {
@@ -112,53 +113,57 @@ namespace ApiBee
             return true;
         }
 
-        //GUARDAR
+        //EDITAR
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
             if (validar()) 
             {
-                //Guardar()
-                MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                datosGuardados = true;
-                txtNombreCL.Focus();
+                //editar
+                //CARGAR CLIENTE FAC
             }
         }
 
         //CERRAR
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(txtRFC.Text) &&
-                string.IsNullOrWhiteSpace(txtApellidoCL.Text) &&
-                string.IsNullOrWhiteSpace(txtNombreCL.Text) &&
-                string.IsNullOrWhiteSpace(txtEmpresa.Text) &&
-                string.IsNullOrWhiteSpace(txtPuesto.Text) &&
-                string.IsNullOrWhiteSpace(txtTel.Text) &&
-                string.IsNullOrWhiteSpace(txtRSocial.Text) &&
-                string.IsNullOrWhiteSpace(txtCorrElec.Text) &&
-                dtpIngresoCL.Value == DateTime.Today)
+
+            if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {
+                e.Cancel = false; // Permitir el cierre
                 return;
             }
-
-            if (!datosGuardados) // Si los cambios no han sido guardados
+            else
             {
-                DialogResult result = MessageBox.Show("¿Desea guardar los cambios antes de salir?", "Guardar Cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                // Si no está editado, preguntar al usuario
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
 
-                if (result == DialogResult.Yes)
+                // Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
                 {
-                    
-                    validar();
-                    //Guardar()
-                    MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    datosGuardados = true;
-                    txtNombreCL.Focus();
+                    if (validar()) // Si la validación pasa
+                    {
+                        //editar(); // Aquí llamas al método que guarda los cambios
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
                 }
-                else if (result == DialogResult.Cancel)
+                else if (CerrarForm == DialogResult.No)
                 {
-                    e.Cancel = true; // Cancela el cierre de la ventana si el usuario selecciona "Cancelar"
+                    e.Cancel = false; // Permitir el cierre sin guardar
+                }
+                else
+                {
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
+
         }
     }
 }

@@ -16,7 +16,7 @@ namespace ApiBee
     {
 
 
-
+        string Idapi = "";
         public FormVerApiarios()
         {
             InitializeComponent();
@@ -39,10 +39,10 @@ namespace ApiBee
                     // Asignación de columnas del DataTable a cada columna del DataGridView
                     idapiario.DataPropertyName = "ID_APIARIO"; //ID
                     nombreapi.DataPropertyName = "NOMBRE"; //Nombre
-                    fechadecreacionap.DataPropertyName = "FECHA_ENTRADA"; //Fecha de creación
+                    //fechadecreacionap.DataPropertyName = "FECHA_ENTRADA"; //Fecha de ENTRADA RENTA
                     ubicacionap.DataPropertyName = "UBICACION"; //Ubicación
-                    capacidadcolmenasap.DataPropertyName = "CAPACIDAD"; //capacidad de colmenas
-                    //numero de colmenas
+                    ColumnNumeroColmena.DataPropertyName = "CAPACIDAD"; //numero de colmenas
+                    //capacidad de colemnas
                     //colmenas vivas
                     ColumnColmenasMuertas.DataPropertyName = "DECESOS"; //colmenas muertas
                     //espacios libres
@@ -60,10 +60,15 @@ namespace ApiBee
             }
         }
 
+        private void buttonEditarApiario_Click(object sender, EventArgs e)
+        {
+            FormApiarioEditar formApiarioEditar = new FormApiarioEditar(Idapi);
+            formApiarioEditar.Show();
+        }
+
         private void dataGridViewApiario_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            FormVerColmenas formVerColmenas = new FormVerColmenas();
-            formVerColmenas.Show();
+            Idapi = (dgvAp.Rows[e.RowIndex].Cells[0].Value).ToString();
         }
 
         private void dataGridViewApiario_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -72,11 +77,7 @@ namespace ApiBee
             formVerColmenas.Show();
         }
 
-        private void buttonEditarApiario_Click(object sender, EventArgs e)
-        {
-            FormApiarioEditar formApiarioEditar = new FormApiarioEditar();
-            formApiarioEditar.Show();
-        }
+
 
         private void buttonHistorialFechas_Click(object sender, EventArgs e)
         {

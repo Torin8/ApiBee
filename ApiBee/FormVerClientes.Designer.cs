@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerClientes));
             dgvCL = new DataGridView();
             ColumnIdCliente = new DataGridViewTextBoxColumn();
@@ -62,14 +62,14 @@
             dgvCL.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvCL.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvCL.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvCL.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvCL.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCL.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCL.Columns.AddRange(new DataGridViewColumn[] { ColumnIdCliente, ColumnNombreCliente, ColumnEmpresa, ColumnPuestoCliente, ColumnRazonSocial, ColumnRFC, ColumnTelCliente, ColumnCorreoCliente });
             dgvCL.EnableHeadersVisualStyles = false;
@@ -257,7 +257,7 @@
             buttonInhabilitarCliente.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarCliente.Image = (Image)resources.GetObject("buttonInhabilitarCliente.Image");
             buttonInhabilitarCliente.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarCliente.Location = new Point(3, 3);
+            buttonInhabilitarCliente.Location = new Point(112, 3);
             buttonInhabilitarCliente.Name = "buttonInhabilitarCliente";
             buttonInhabilitarCliente.Size = new Size(135, 34);
             buttonInhabilitarCliente.TabIndex = 104;
@@ -274,7 +274,7 @@
             buttonEditarCliente.ForeColor = SystemColors.ControlLightLight;
             buttonEditarCliente.Image = (Image)resources.GetObject("buttonEditarCliente.Image");
             buttonEditarCliente.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarCliente.Location = new Point(144, 3);
+            buttonEditarCliente.Location = new Point(3, 3);
             buttonEditarCliente.Name = "buttonEditarCliente";
             buttonEditarCliente.Size = new Size(103, 34);
             buttonEditarCliente.TabIndex = 103;
@@ -285,8 +285,8 @@
             // 
             // flowLayoutPanel1
             // 
-            flowLayoutPanel1.Controls.Add(buttonInhabilitarCliente);
             flowLayoutPanel1.Controls.Add(buttonEditarCliente);
+            flowLayoutPanel1.Controls.Add(buttonInhabilitarCliente);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
             flowLayoutPanel1.Location = new Point(0, 734);
             flowLayoutPanel1.Name = "flowLayoutPanel1";

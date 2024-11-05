@@ -87,7 +87,7 @@
             dgvAp.RowHeadersVisible = false;
             dgvAp.RowHeadersWidth = 51;
             dgvAp.RowTemplate.Height = 25;
-            dgvAp.Size = new Size(989, 554);
+            dgvAp.Size = new Size(1026, 554);
             dgvAp.TabIndex = 14;
             dgvAp.CellDoubleClick += dataGridViewApiario_CellDoubleClick;
             // 
