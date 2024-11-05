@@ -19,6 +19,7 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            dtpCreacionAp.MaxDate = DateTime.Today;
             dtpCreacionAp.Value = DateTime.Today;
         }
 
@@ -68,9 +69,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla APIARIO
                     string query = @"INSERT INTO APIARIO 
-                (ID_APIARIO, ID_CLIENTE, NOMBRE, CAPACIDAD, UBICACION, FECHA_ENTRADA, DECESOS, RENTA, MONTO_RENTA) 
+                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_ENTRADA, DECESOS, RENTA) 
                 VALUES 
-                (@IdApiario, @IdCliente, @Nombre, @Capacidad, @Ubicacion, @FechaEntrada, @Decesos, @Renta, @MontoRenta)";
+                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaEntrada, @Decesos, @Renta)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -91,6 +92,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
+                            consecutivo();
                         }
                     }
                 }
@@ -105,7 +107,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de apiario guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Apiario guardado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombreAp.Focus();
                     }
@@ -136,6 +138,24 @@ namespace ApiBee
                 return false;
             }
             return true;
+        }
+
+        //verifica que este vacío
+        private bool limpio()
+        {
+            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
+                    !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
+                    string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
+                    nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
+                    nudDecesos.Value == nudDecesos.Minimum)
+            {
+                // Todos los campos están vacíos, cerrar
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         //limpiar campos
@@ -190,39 +210,48 @@ namespace ApiBee
         //CERRAR
         private void FormApiario_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
-                !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
-                dtpCreacionAp.Value == dtpCreacionAp.MinDate &&
-                string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
-                nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
-                nudDecesos.Value == nudDecesos.Minimum)
+            try
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
-                return;
-            }
-
-            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-
-            if (CerrarForm == DialogResult.Yes)
-            {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                if (limpio())
                 {
-                    Guardar();
+                    return; //CIERRA
+                }
+
+                // Si hay datos
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
+
+                //Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
+                {
+                    if (validar()) // Si la validación pasa
+                    {
+                        Guardar();
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Permitir el cierre sin guardar.
+                    // e.Cancel queda en false
                 }
                 else
                 {
-                    e.Cancel = true;
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
-            else if (CerrarForm == DialogResult.No)
+            catch (Exception ex)
             {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                e.Cancel = true;
+                // Manejar excepciones que puedan ocurrir durante el cierre
+                MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
+                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
         }
     }

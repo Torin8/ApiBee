@@ -57,7 +57,7 @@ namespace ApiBee
         {
 
             txtNombrePr.Clear();
-            cbxFormatoPr.SelectedIndex = -1; 
+            //cbxFormatoPr.SelectedIndex = -1; 
             cbxUnidadPr.SelectedIndex = -1;  
             nudPrecioPr.Value = nudPrecioPr.Minimum;
             nudCantidadPr.Value = nudCantidadPr.Minimum;
@@ -97,19 +97,19 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string query = @"INSERT INTO PRODUCTO 
-                (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
-                VALUES 
-                (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
+        (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
+        VALUES 
+        (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
                         cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
-                        cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString()); 
-                        cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text); 
-                        cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value); 
-                        cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value); 
+                        cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString());
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
+                        cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value);
+                        cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -118,6 +118,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
+                            consecutivo();
                         }
                     }
                 }
@@ -140,6 +141,24 @@ namespace ApiBee
             }
 
             return guardado;
+        }
+
+        //verifica que esté vacío
+        private bool limpio()
+        {
+            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
+                //dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
+                cbxUnidadPr.SelectedIndex == -1 &&
+                nudPrecioPr.Value == nudPrecioPr.Minimum &&
+                nudCantidadPr.Value == nudCantidadPr.Minimum)
+            {
+                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
         //GUARDAR
@@ -199,39 +218,48 @@ namespace ApiBee
         //CERRAR VENTANA
         private void FormProducto_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
-                cbxFormatoPr.SelectedIndex == -1 &&
-                dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
-                cbxUnidadPr.SelectedIndex == -1 &&
-                nudPrecioPr.Value == nudPrecioPr.Minimum &&
-                nudCantidadPr.Value == nudCantidadPr.Minimum)
+            try
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
-                return;
-            }
-
-            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-
-            if (CerrarForm == DialogResult.Yes)
-            {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                if (limpio())
                 {
-                    Guardar();
+                    return; //CIERRA
+                }
+
+                // Si hay datos
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
+
+                //Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
+                {
+                    if (validar()) // Si la validación pasa
+                    {
+                        Guardar();
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Permitir el cierre sin guardar.
+                    // e.Cancel queda en false
                 }
                 else
                 {
-                    e.Cancel = true;
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
-            else if (CerrarForm == DialogResult.No)
+            catch (Exception ex)
             {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
-            }
-            else
-            {
-                e.Cancel = true;
+                // Manejar excepciones que puedan ocurrir durante el cierre
+                MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
+                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
         }
     }

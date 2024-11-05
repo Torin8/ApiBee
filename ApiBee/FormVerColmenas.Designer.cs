@@ -52,7 +52,9 @@
             cbxBuscarPorCo = new ComboBox();
             label5 = new Label();
             buttonDivision = new Button();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)dgvCo).BeginInit();
+            flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // dgvCo
@@ -151,7 +153,7 @@
             // cbxVerCo
             // 
             cbxVerCo.FormattingEnabled = true;
-            cbxVerCo.Location = new Point(645, 88);
+            cbxVerCo.Location = new Point(359, 91);
             cbxVerCo.Margin = new Padding(3, 2, 3, 2);
             cbxVerCo.Name = "cbxVerCo";
             cbxVerCo.Size = new Size(166, 23);
@@ -162,7 +164,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(543, 90);
+            label3.Location = new Point(359, 71);
             label3.Name = "label3";
             label3.Size = new Size(99, 18);
             label3.TabIndex = 24;
@@ -171,7 +173,7 @@
             // cbxOrdenarCo
             // 
             cbxOrdenarCo.FormattingEnabled = true;
-            cbxOrdenarCo.Location = new Point(923, 89);
+            cbxOrdenarCo.Location = new Point(534, 92);
             cbxOrdenarCo.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenarCo.Name = "cbxOrdenarCo";
             cbxOrdenarCo.Size = new Size(166, 23);
@@ -182,7 +184,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(831, 91);
+            label2.Location = new Point(534, 71);
             label2.Name = "label2";
             label2.Size = new Size(89, 18);
             label2.TabIndex = 26;
@@ -191,7 +193,7 @@
             // cbxOrdenCo
             // 
             cbxOrdenCo.FormattingEnabled = true;
-            cbxOrdenCo.Location = new Point(1182, 89);
+            cbxOrdenCo.Location = new Point(706, 92);
             cbxOrdenCo.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenCo.Name = "cbxOrdenCo";
             cbxOrdenCo.Size = new Size(166, 23);
@@ -202,7 +204,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(1128, 91);
+            label4.Location = new Point(706, 71);
             label4.Name = "label4";
             label4.Size = new Size(51, 18);
             label4.TabIndex = 28;
@@ -217,7 +219,7 @@
             buttonEditarColmena.ForeColor = SystemColors.ControlLightLight;
             buttonEditarColmena.Image = (Image)resources.GetObject("buttonEditarColmena.Image");
             buttonEditarColmena.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarColmena.Location = new Point(1249, 694);
+            buttonEditarColmena.Location = new Point(3, 2);
             buttonEditarColmena.Margin = new Padding(3, 2, 3, 2);
             buttonEditarColmena.Name = "buttonEditarColmena";
             buttonEditarColmena.Size = new Size(99, 34);
@@ -236,7 +238,7 @@
             buttonInhabilitarColmena.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarColmena.Image = (Image)resources.GetObject("buttonInhabilitarColmena.Image");
             buttonInhabilitarColmena.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarColmena.Location = new Point(1097, 694);
+            buttonInhabilitarColmena.Location = new Point(108, 2);
             buttonInhabilitarColmena.Margin = new Padding(3, 2, 3, 2);
             buttonInhabilitarColmena.Name = "buttonInhabilitarColmena";
             buttonInhabilitarColmena.Size = new Size(135, 34);
@@ -249,7 +251,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(33, 90);
+            label1.Location = new Point(28, 68);
             label1.Name = "label1";
             label1.Size = new Size(57, 18);
             label1.TabIndex = 32;
@@ -257,7 +259,7 @@
             // 
             // txtBuscarCo
             // 
-            txtBuscarCo.Location = new Point(93, 88);
+            txtBuscarCo.Location = new Point(28, 88);
             txtBuscarCo.Margin = new Padding(3, 2, 3, 2);
             txtBuscarCo.Name = "txtBuscarCo";
             txtBuscarCo.Size = new Size(153, 23);
@@ -266,7 +268,7 @@
             // cbxBuscarPorCo
             // 
             cbxBuscarPorCo.FormattingEnabled = true;
-            cbxBuscarPorCo.Location = new Point(361, 88);
+            cbxBuscarPorCo.Location = new Point(187, 89);
             cbxBuscarPorCo.Margin = new Padding(3, 2, 3, 2);
             cbxBuscarPorCo.Name = "cbxBuscarPorCo";
             cbxBuscarPorCo.Size = new Size(166, 23);
@@ -277,7 +279,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(276, 90);
+            label5.Location = new Point(187, 69);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 34;
@@ -292,7 +294,7 @@
             buttonDivision.ForeColor = SystemColors.ControlLightLight;
             buttonDivision.Image = (Image)resources.GetObject("buttonDivision.Image");
             buttonDivision.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonDivision.Location = new Point(965, 694);
+            buttonDivision.Location = new Point(249, 3);
             buttonDivision.Name = "buttonDivision";
             buttonDivision.Size = new Size(115, 34);
             buttonDivision.TabIndex = 188;
@@ -300,19 +302,28 @@
             buttonDivision.TextAlign = ContentAlignment.MiddleRight;
             buttonDivision.UseVisualStyleBackColor = false;
             // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Controls.Add(buttonEditarColmena);
+            flowLayoutPanel1.Controls.Add(buttonInhabilitarColmena);
+            flowLayoutPanel1.Controls.Add(buttonDivision);
+            flowLayoutPanel1.Dock = DockStyle.Bottom;
+            flowLayoutPanel1.Location = new Point(0, 708);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(1370, 41);
+            flowLayoutPanel1.TabIndex = 189;
+            // 
             // FormVerColmenas
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1370, 749);
-            Controls.Add(buttonDivision);
+            Controls.Add(flowLayoutPanel1);
             Controls.Add(cbxBuscarPorCo);
             Controls.Add(label5);
             Controls.Add(txtBuscarCo);
             Controls.Add(label1);
-            Controls.Add(buttonInhabilitarColmena);
-            Controls.Add(buttonEditarColmena);
             Controls.Add(cbxOrdenCo);
             Controls.Add(label4);
             Controls.Add(cbxOrdenarCo);
@@ -326,6 +337,7 @@
             Text = "FormVerColmenas";
             Load += FormVerColmenas_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCo).EndInit();
+            flowLayoutPanel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -354,5 +366,6 @@
         private ComboBox cbxBuscarPorCo;
         private Label label5;
         private Button buttonDivision;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }

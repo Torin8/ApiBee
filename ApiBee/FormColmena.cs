@@ -20,6 +20,7 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
         }
 
@@ -34,6 +35,7 @@ namespace ApiBee
         private void FormColmena_Load(object sender, EventArgs e)
         {
             cargarApiario();
+            cbxApiarioCo.SelectedIndex = -1;
             consecutivo();
         }
 
@@ -108,6 +110,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
+                            consecutivo();
                         }
                     }
                 }
@@ -135,7 +138,6 @@ namespace ApiBee
         //Limpiar Campos
         private void LimpiarCampos()
         {
-            textBoxCapacidadC.Clear();
             rbSiReina.Checked = false;
             rbNoReina.Checked = false;
             rbSiAlza.Checked = false;
@@ -145,6 +147,26 @@ namespace ApiBee
             cbxEstadoCo.SelectedIndex = -1;
             dtpCreacionCo.Value = DateTime.Today;
             nudBastidoresCo.Value = nudBastidoresCo.Minimum;
+        }
+
+        //verifica que esté vacío
+        private bool limpio()
+        {
+            if (nudBastidoresCo.Value == 0 &&
+                !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
+                !rbSiAlza.Checked && !rbNoAlza.Checked &&
+                cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
+                nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
+                cbxOrigenCo.SelectedIndex == -1 &&
+                cbxEstadoCo.SelectedIndex == -1)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+
         }
 
         //Validar
@@ -221,42 +243,50 @@ namespace ApiBee
         //CERRAR
         private void FormColmena_FormClosing(object sender, FormClosingEventArgs e)
         {
-            // Verificar si todos los campos están vacíos
-            if (string.IsNullOrWhiteSpace(textBoxCapacidadC.Text) &&
-                !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
-                !rbSiAlza.Checked && !rbNoAlza.Checked &&
-                cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
-                dtpCreacionCo.Value == dtpCreacionCo.MinDate &&
-                nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
-                cbxOrigenCo.SelectedIndex == -1 &&
-                cbxEstadoCo.SelectedIndex == -1)
+            try
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
-                return;
-            }
-
-            // Mostrar mensaje de confirmación si hay datos en alguno de los campos
-            DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
-
-            if (CerrarForm == DialogResult.Yes)
-            {
-                if (validar()) // Llamamos a una función que hace todas las validaciones
+                if (limpio())
                 {
-                    Guardar();
+                    return; //CIERRA
+                }
+
+                // Si hay datos
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
+
+                //Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
+                {
+                    if (validar()) // Si la validación pasa
+                    {
+                        Guardar();
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Permitir el cierre sin guardar.
+                    // e.Cancel queda en false
                 }
                 else
                 {
-                    e.Cancel = true;
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
-            else if (CerrarForm == DialogResult.No)
+            catch (Exception ex)
             {
-                // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+                // Manejar excepciones que puedan ocurrir durante el cierre
+                MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
+                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
-            else
-            {
-                e.Cancel = true;
-            }
+
         }
     }
 }

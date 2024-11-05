@@ -10,18 +10,57 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 using static ApiBee.Clases.clConexion;
+using ApiBee.Clases;
 
 namespace ApiBee
 {
     public partial class FormApiarioEditar : Form
     {
-        public FormApiarioEditar()
+        string Idapi = "";
+        bool editado = false;
+        public FormApiarioEditar(string sIdapi)
         {
             InitializeComponent();
-            //cargarfolio();
+            Idapi = sIdapi;
+            cargarfolio(Idapi);
         }
 
-        private bool datosGuardados = false;
+        public void cargarfolio(string id_apiario)
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT Nombre, Capacidad, Ubicacion, Decesos, Renta FROM " +
+                "Apiario WHERE Id_Apiario='" + id_apiario + "'";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txtNombreAp.Text = Convert.ToString(dr.GetString(1)); // Nombre
+                    nudCapacidadAp.Value = dr.GetInt32(2); // Capacidad
+                    txtUbicacionAp.Text = Convert.ToString(dr.GetString(3)); // Ubicación
+                    nudDecesos.Value = dr.GetInt32(4); // Decesos
+                    //dtpCreacionAp.Value = (dr.GetDateTime(5)); // FechaCreación
+                    bool esRenta = dr.GetBoolean(5); // Renta
+                    rbSiRenta.Checked = esRenta;
+                    rbNoRenta.Checked = !esRenta;
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+        }
 
         //validar campos
         private bool validar()
@@ -56,46 +95,11 @@ namespace ApiBee
             }
         }
 
-        public void cargarfolio(int idApiario)
-        {
-            // Consulta SQL para obtener los datos de un apiario específico
-            string sql = "SELECT IdCliente, Nombre, Capacidad, Ubicacion, FechaEntrada, FechaSalida, Decesos, Renta FROM Apiarios WHERE IdApiario = @idApiario";
+        
 
-            using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
-            {
-                SqlCommand cmd = new SqlCommand(sql, conn);
+        private bool datosGuardados = false;
 
-                // Asignación del parámetro para el IdApiario
-                cmd.Parameters.AddWithValue("@idApiario", idApiario);
-
-                conn.Open();
-                SqlDataReader reader = cmd.ExecuteReader();
-
-                if (reader.Read())
-                {
-                    // Asignar los valores de la base de datos a los controles del formulario
-                    txtNombreAp.Text = reader["Nombre"].ToString();
-                    nudCapacidadAp.Value = Convert.ToInt32(reader["Capacidad"]);
-                    txtUbicacionAp.Text = reader["Ubicacion"].ToString();
-                    dtpCreacionAp.Value = Convert.ToDateTime(reader["FechaEntrada"]);
-                    nudDecesos.Value = Convert.ToInt32(reader["Decesos"]);
-                    //según el valor de "Renta"
-                    bool renta = Convert.ToBoolean(reader["Renta"]);
-                    rbSiRenta.Checked = renta;
-                    rbNoRenta.Checked = !renta;
-                }
-                else
-                {
-                    MessageBox.Show("Registro no encontrado.");
-                }
-
-                reader.Close();
-            }
-        }
-
-        //public void buscar()
-
-        public bool Editar(string idApiario)
+        public bool Editar(string id_apiario)
         {
             bool editado = false;
             string cadenaConexion = conexion.miconexion;
@@ -122,7 +126,7 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdApiario", idApiario); // Utiliza el ID existente
+                        cmd.Parameters.AddWithValue("@IdApiario", id_apiario); //tualiza eel ID existente 
                         cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
@@ -154,8 +158,8 @@ namespace ApiBee
                         con.Close();
                         MessageBox.Show("Datos de apiario editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreAp.Focus();
-                        datosGuardados = true;
-                        //cargarfolio()
+                        editado = true;
+                       //argarfolio();
                     }
                 }
             }
@@ -170,6 +174,7 @@ namespace ApiBee
             {
                 //Editar();
                 //cargarfolio();
+                editado = true;
             }
         }
 
@@ -177,39 +182,46 @@ namespace ApiBee
         private void FormApiarioEditar_Load(object sender, EventArgs e)
         {
             //cargarfolio();
+
         }
 
         //CERRAR
         private void FormApiarioEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
-                !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
-                dtpCreacionAp.Value == dtpCreacionAp.MinDate &&
-                string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
-                nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
-                nudDecesos.Value == nudDecesos.Minimum)
+            if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                e.Cancel = false; // Permitir el cierre
                 return;
             }
-
-            if (!datosGuardados) // Si los cambios no han sido guardados
+            else
             {
-                if (datosGuardados == false) // Si los cambios no han sido guardados
-                {
-                    DialogResult result = MessageBox.Show("¿Desea guardar los cambios antes de salir?", "Guardar Cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                // Si no está editado, preguntar al usuario
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
 
-                    if (result == DialogResult.Yes)
+                // Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
+                {
+                    if (validar()) // Si la validación pasa
                     {
-                        if (validar()) // Si la validación es correcta
-                        {
-                            //Editar();
-                        }
+                        //editar(); // Aquí llamas al método que guarda los cambios
                     }
-                    else if (result == DialogResult.Cancel)
+                    else
                     {
-                        e.Cancel = true; // Cancela el cierre de la ventana si el usuario selecciona "Cancelar"
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
                     }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    e.Cancel = false; // Permitir el cierre sin guardar
+                }
+                else
+                {
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
         }
