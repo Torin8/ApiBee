@@ -23,7 +23,7 @@ namespace ApiBee
         }
         private void cargarCliente()
         {
-            clRetiro re = new clRetiro();
+            Clases.clCliente re = new Clases.clCliente();
             cbxClienteRe.DataSource = re.cargarCliente();
             cbxClienteRe.DisplayMember = "nombre";
             cbxClienteRe.ValueMember = "id_cliente";

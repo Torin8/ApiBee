@@ -9,6 +9,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ApiBee.Clases.clConexion;
+using System.Runtime.InteropServices;
+using ApiBee.clasesT;
 
 namespace ApiBee
 {
@@ -19,8 +21,35 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            apiarioInicial();
+            cargarCliente();
+            cbxClienteRe.SelectedIndex = -1;
+
+        }
+        private void apiarioInicial()
+        {
             dtpCreacionAp.MaxDate = DateTime.Today;
             dtpCreacionAp.Value = DateTime.Today;
+            this.Size = new Size(575, 578);
+            btnGuardarAp.Location = new Point(400, 459);
+            groupBoxRenta.Visible = false;
+            groupBoxFechasRenta.Visible = false;
+        }
+
+        private void mostrarRenta()
+        {
+            this.Size = new Size(1159, 686);
+            btnGuardarAp.Location = new Point(962, 576);
+            groupBoxFechasRenta.Visible = true;
+            groupBoxRenta.Visible = true;
+        }
+
+        private void cargarCliente()
+        {
+            Clases.clCliente re = new Clases.clCliente();
+            cbxClienteRe.DataSource = re.cargarCliente();
+            cbxClienteRe.DisplayMember = "nombre";
+            cbxClienteRe.ValueMember = "id_cliente";
         }
 
         private void consecutivo()
@@ -58,7 +87,7 @@ namespace ApiBee
         public bool Guardar()
         {
             bool guardado = false;
-            string cadenaConexion = conexion.miconexion;
+            string cadenaConexion = Clases.clConexion.conexion.miconexion;
 
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
@@ -69,9 +98,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla APIARIO
                     string query = @"INSERT INTO APIARIO 
-                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_ENTRADA, DECESOS, RENTA) 
+                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_INGRESO, DECESOS, RENTA, ID_CLIENTE, CULTIVO, MONTO_RENTA, FECHA_ENTRADA, FECHA_SALIDA, COBRADO) 
                 VALUES 
-                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaEntrada, @Decesos, @Renta)";
+                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaIngreso, @Decesos, @Renta, @IdCliente, @Cultivo, @MontoRenta, @FechaEntrada, @FechaSalida, @Cobrado)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -81,9 +110,16 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
-                        cmd.Parameters.AddWithValue("@FechaEntrada", dtpCreacionAp.Value);
+                        cmd.Parameters.AddWithValue("@FechaIngreso", dtpCreacionAp.Value);
                         cmd.Parameters.AddWithValue("@Decesos", (int)nudDecesos.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
+                        cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRe.SelectedValue?.ToString() ?? "-");
+                        cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
+                        cmd.Parameters.AddWithValue("@MontoRenta", nudMontoRe.Value);
+                        cmd.Parameters.AddWithValue("@FechaEntrada", dtpEntradaRe.Value);
+                        cmd.Parameters.AddWithValue("@FechaSalida", dtpSalidaRe.Value);
+                        cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRe.Checked ? 1 : 0);
+
 
                         //Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -118,27 +154,69 @@ namespace ApiBee
         }
 
         //Validar
-        private bool validar()
+        private bool validarApiario()
         {
-            if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
+            if(rbSiRenta.Checked == true)
             {
-                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
+                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | cbxClienteRe.Text == "")
+                {
+                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+
+                if (nudMontoRe.Value <= 0)
+                {
+                    MessageBox.Show("Ingresa un monto adquirido", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                // Validar que el campo "Capacidad" sea mayor a 0
+                if (nudCapacidadAp.Value <= 0)
+                {
+                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                // Validar que se haya seleccionado si el apiario es rentado o no
+                if (!rbSiRenta.Checked && !rbNoRenta.Checked)
+                {
+                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                if (dtpEntradaRe.Value == dtpSalidaRe.Value)
+                {
+                    MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+                if (dtpEntradaRe.Value > dtpSalidaRe.Value)
+                {
+                    MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
             }
-            // Validar que el campo "Capacidad" sea mayor a 0
-            if (nudCapacidadAp.Value <= 0)
+            else
             {
-                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
+                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
+                {
+                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                // Validar que el campo "Capacidad" sea mayor a 0
+                if (nudCapacidadAp.Value <= 0)
+                {
+                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                // Validar que se haya seleccionado si el apiario es rentado o no
+                if (!rbSiRenta.Checked && !rbNoRenta.Checked)
+                {
+                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
             }
-            // Validar que se haya seleccionado si el apiario es rentado o no
-            if (!rbSiRenta.Checked && !rbNoRenta.Checked)
-            {
-                MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
+            
             return true;
         }
+
 
         //verifica que este vacío
         private bool limpio()
@@ -168,22 +246,30 @@ namespace ApiBee
             nudCapacidadAp.Value = nudCapacidadAp.Minimum;
             nudDecesos.Value = nudDecesos.Minimum;
             dtpCreacionAp.Value = DateTime.Today;
+            cbxClienteRe.SelectedIndex = -1;
+            txtCultivoRe.Clear();
+            nudMontoRe.Value = 0;
+            chkCobradoRe.Checked = false;
+            chkFacturaRe.Checked = false;
+            dtpEntradaRe.Value = DateTime.Today;
+            dtpSalidaRe.Value = DateTime.Today;
         }
 
         //Para ir a renta
         private void radioButton2_CheckedChanged(object sender, EventArgs e)
         {
-            FormRenta formRenta = new FormRenta();
-            formRenta.Show();
+            mostrarRenta();
         }
 
         //GUARDAR
         private void buttonGuardarApiario_Click(object sender, EventArgs e)
         {
-            if (validar()) // Si la validación es correcta
+            if (validarApiario()) // Si la validación es correcta
             {
                 Guardar();
             }
+
+
         }
 
         private void FormApiario_Load(object sender, EventArgs e)
@@ -194,17 +280,11 @@ namespace ApiBee
         //Botones renta
         private void rbSiRenta_CheckedChanged(object sender, EventArgs e)
         {
-            if (rbSiRenta.Checked)
-            {
-                rbNoRenta.Checked = false;
-            }
+
         }
         private void rbNoRenta_CheckedChanged(object sender, EventArgs e)
         {
-            if (rbNoRenta.Checked)
-            {
-                rbSiRenta.Checked = false;
-            }
+            apiarioInicial();
         }
 
         //CERRAR
@@ -228,7 +308,7 @@ namespace ApiBee
                 //Según respuesta del usuario
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validar()) // Si la validación pasa
+                    if (validarApiario()) // Si la validación pasa
                     {
                         Guardar();
                     }
