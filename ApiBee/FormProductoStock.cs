@@ -15,12 +15,54 @@ namespace ApiBee
         public FormProductoStock()
         {
             InitializeComponent();
-            dtpFechaStock.MaxDate = DateTime.Now;
+            fechaHoy();
+        }
+
+        private bool validar()
+        {
+            if (nudStock.Value <= 0)
+            {
+                MessageBox.Show("Ingresa el stock", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            return true;
+        }
+
+        private void fechaHoy()
+        {
+            dtpFechaStock.MaxDate = DateTime.Today;
+            dtpBuscarDeStock.MaxDate = DateTime.Today;
+            dtpBuscarHastaStock.MaxDate = DateTime.Today;
+            dtpFechaStock.Value = DateTime.Today;
+            dtpBuscarDeStock.Value = DateTime.Today;
+            dtpBuscarHastaStock.Value = DateTime.Today;
+
+        }
+        private void guardar()
+        {
+            MessageBox.Show("Stock registrado exitosamente", "Stock", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        private void buscar()
+        {
+
+        }
+        private void limpiar()
+        {
+            nudStock.Value = 0;
         }
 
         private void FormProductoStock_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnAgregarStock_Click(object sender, EventArgs e)
+        {
+            if(validar())
+            {
+                guardar();
+                limpiar();
+            }
         }
     }
 }

@@ -2,54 +2,212 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ApiBee.clasesT;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 
 namespace ApiBee
 {
     public partial class FormRetiro : Form
     {
-        //variable que no permite que el MessageBox del evento closing se ejecute
-        private bool val = false;
+        string sIretiro;
+        decimal fac;
         public FormRetiro()
         {
             InitializeComponent();
+            consecutivo();
+            dtpFechaRt.MaxDate = DateTime.Now;
+        }
+        private void cargarCliente()
+        {
+            clRetiro re = new clRetiro();
+            cbxClienteRt.DataSource = re.cargarCliente();
+            cbxClienteRt.DisplayMember = "nombre";
+            cbxClienteRt.ValueMember = "id_cliente";
         }
 
-        private void btnGuardarRt_Click(object sender, EventArgs e)
+        private void consecutivo()
         {
-            //Si esta variable llega a ser igual a 
-            int count = 0;
+            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_RETIRO),'0')+ 1) AS varchar) as consecutivo FROM RETIRO";
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIretiro = Convert.ToString(dr.GetString(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        private void iva()
+        {
+            if (chkFacturaRt.Checked == true)
+            {
+                decimal iva = nudMontoRt.Value / 100 * 16;
+                nudMontoExtraRt.Value = iva;
+                fac = iva;
+            }
+            else { nudMontoExtraRt.Value = 0; fac = 0; }
+
+        }
+
+        private bool validar()
+        {
+
             //Validando que los campos se llenen
             if (cbxClienteRt.Text == "" | txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "")
             {
-                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
+                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
-            count++;
+
             if (nudNumEnjambresRt.Value == 0)
             {
-                MessageBox.Show("Ingresa el número de ejambres retirados", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
+                MessageBox.Show("Ingresa el número de ejambres retirados", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
-            count++;
-            if (count == 2)
+            return true;
+        }
+
+        private void guardar()
+        {
+            bool guardado;
+
+
+            using (SqlConnection conn = new SqlConnection(clasesT.conexion.clconexion.miconexion))
             {
-                MessageBox.Show("Renta registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                val = true; this.Close();
+                try
+                {
+                    conn.Open();
+
+                    string grabar = "INSERT INTO RETIRO(ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, "
+                    + "ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA)"
+                    + "VALUES(@IdRetiro, @IdCliente, @Ubicacion, @FechaRetiro, @NumeroEnjambres, " +
+                    "@Estructura, @GradoAvance, @Estatus, @Cobrado, @MontoAdquirido, @DineroExtra, @Factura)";
+
+                    SqlCommand cmd = new SqlCommand(grabar, conn);
+                    cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
+                    cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
+                    cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
+                    cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
+                    cmd.Parameters.AddWithValue("@NumeroEnjambres", (int)nudNumEnjambresRt.Value);
+                    cmd.Parameters.AddWithValue("@Estructura", txtEstructuraRt.Text);
+                    cmd.Parameters.AddWithValue("@GradoAvance", txtAvanceRt.Text);
+                    cmd.Parameters.AddWithValue("@Estatus", cbxEstadoRt.Text);
+                    cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRt.Checked ? 1 : 0);
+                    cmd.Parameters.AddWithValue("@MontoAdquirido", (decimal)nudMontoRt.Value);
+                    cmd.Parameters.AddWithValue("@DineroExtra", (decimal)nudMontoExtraRt.Value);
+                    cmd.Parameters.AddWithValue("@Factura", fac);
+
+                    int filasAfectadas = cmd.ExecuteNonQuery();
+
+                    if (filasAfectadas > 0)
+                    {
+                        guardado = true;
+                        consecutivo();
+                    }
+                    
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+                finally
+                {
+                    if (conn.State == System.Data.ConnectionState.Open)
+                    {
+                        conn.Close();
+                        MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        limpiar();
+
+                    }
+                }
+
+
             }
+        }
+        private bool evitarGuardar()
+        {
+            if((cbxClienteRt.Text == "" | cbxClienteRt.SelectedIndex == -1) & txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
+                txtEstructuraRt.Text=="" & txtAvanceRt.Text=="" & cbxEstadoRt.Text=="" & nudMontoRt.Value == 0 & nudMontoExtraRt.Value==0 &
+                chkCobradoRt.Checked == false & chkFacturaRt.Checked == false)
+            {
+                return true;
+            }
+            return false;
+        }
+        private void limpiar()
+        {
+            txtLugarRt.Clear();
+            chkFacturaRt.Checked = false;
+            chkCobradoRt.Checked = false;
+            txtEstructuraRt.Clear();
+            txtLugarRt.Clear();
+            cbxClienteRt.Text = "";
+            cbxClienteRt.SelectedIndex = -1;
+            cbxClienteRt.SelectedIndex = -1;
+            cbxEstadoRt.SelectedIndex = -1;
+            txtAvanceRt.Clear();
+            nudNumEnjambresRt.Value = 0;
+            nudMontoRt.Value = 0;
+            nudMontoExtraRt.Value = 0;
+            dtpFechaRt.MaxDate = DateTime.Now;
+
+        }
+        private void btnGuardarRt_Click(object sender, EventArgs e)
+        {
+            if (validar())
+            {
+                guardar();
+                limpiar();
+            }
+
         }
 
         private void FormRetiro_FormClosing(object sender, FormClosingEventArgs e)
         {
-            //se ejecutará el MessageBox si el usuario cierra el form y no se guardaron los datos
-            if (val == false)
+            if(evitarGuardar() == false)
             {
-                //Pregunta al usuario si desea cerrar el form
-                DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
-                if (CerrarForm == DialogResult.No)
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+                if (CerrarForm == DialogResult.Yes)
                 {
+                    if (validar()) // Llamamos a una función que hace todas las validaciones
+                    {
+                        guardar();
+                        limpiar();
+                        this.Close();
+                    }
+                    else
+                    {
+                        // Cancelar el cierre si hay errores
+                        e.Cancel = true;
+                    }
+                }
+                else if (CerrarForm == DialogResult.No)
+                {
+                    // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
+                }
+                else
+                {
+                    // Cancelar el cierre si elige "Cancelar"
                     e.Cancel = true;
                 }
             }
@@ -70,6 +228,22 @@ namespace ApiBee
                 nudMontoRt.Value = 0;
                 nudMontoExtraRt.Value = 0;
             }
+        }
+
+        private void chkFacturaRt_CheckedChanged(object sender, EventArgs e)
+        {
+            iva();
+        }
+
+        private void nudMontoRt_ValueChanged(object sender, EventArgs e)
+        {
+            iva();
+        }
+
+        private void FormRetiro_Load(object sender, EventArgs e)
+        {
+            cargarCliente();
+            cbxClienteRt.SelectedIndex = -1;
         }
     }
 }
