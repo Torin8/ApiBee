@@ -283,6 +283,8 @@
             nudBastidoresCo.Name = "nudBastidoresCo";
             nudBastidoresCo.Size = new Size(326, 27);
             nudBastidoresCo.TabIndex = 105;
+
+            nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
             // 
             // groupBox2
             // 

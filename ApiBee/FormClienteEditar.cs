@@ -23,13 +23,31 @@ namespace ApiBee
             cargarcliente(idcliente);
         }
 
+
+        //- - - - - - - - - - - - - - CONDICIONES
+
+        //Condición teléfono
+        private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                // Si no es un número ni una tecla de control, cancelar el evento
+                e.Handled = true;
+                MessageBox.Show("Introducir únicamente números");
+            }
+        }
+
+
+
+        //- - - - - - - - - - - - - - METODOS
+
         private void cargarcliente(string id_cliente)
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, " +
-                "NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM Cliente WHERE ID_CLIENTE='" + id_cliente +"'";
+                "NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM Cliente WHERE ID_CLIENTE='" + id_cliente + "'";
 
             try
             {
@@ -45,7 +63,7 @@ namespace ApiBee
                     txtRSocial.Text = Convert.ToString(dr.GetString(5));
                     txtTel.Text = Convert.ToString(dr.GetString(6));
                     txtCorrElec.Text = Convert.ToString(dr.GetString(7));
-                    dtpIngresoCL.Value= (dr.GetDateTime(8));
+                    dtpIngresoCL.Value = (dr.GetDateTime(8));
 
                 }
                 dr.Close();
@@ -64,7 +82,35 @@ namespace ApiBee
 
         }
 
-        private bool datosGuardados = false;
+        private bool validar()
+        {
+            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+
+
+            // Validación de campos obligatorios
+            if (string.IsNullOrWhiteSpace(txtApellidoCL.Text) || string.IsNullOrWhiteSpace(txtNombreCL.Text) || string.IsNullOrWhiteSpace(txtTel.Text))
+            {
+                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Validación RFC
+            if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
+            {
+                MessageBox.Show("RFC de 12 o 13 caracteres", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Validación del correo electrónico
+            if (!Regex.IsMatch(txtCorrElec.Text, pattern))
+            {
+                MessageBox.Show("Correo electrónico inválido", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+
+            // Si todo es correcto, devolvemos true
+            return true;
+        }
 
         public bool Editar(string id_cliente)
         {
@@ -95,7 +141,7 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdCliente", id_cliente); //tualiza eel ID existente 
+                        cmd.Parameters.AddWithValue("@IdCliente", id_cliente); 
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
                         cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
                         cmd.Parameters.AddWithValue("@Empresa", txtEmpresa.Text);
@@ -129,8 +175,8 @@ namespace ApiBee
                         MessageBox.Show("Datos de cliente editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreCL.Focus();
                         editado = true;
-                        
-                        
+
+
                     }
                 }
             }
@@ -138,66 +184,25 @@ namespace ApiBee
             return editado;
         }
 
-        //Condición teléfono
-        private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
-            {
-                // Si no es un número ni una tecla de control, cancelar el evento
-                e.Handled = true;
-                MessageBox.Show("Introducir únicamente números");
-            }
-        }
+
+
+        //- - - - - - - - - - - - - - EVENTOS
 
         private void FormClienteEditar_Load(object sender, EventArgs e)
         {
             cargarcliente(idcliente);
         }
 
-        //validar campos
-        private bool validar()
-        {
-            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-
-
-            // Validación de campos obligatorios
-            if (string.IsNullOrWhiteSpace(txtApellidoCL.Text) || string.IsNullOrWhiteSpace(txtNombreCL.Text) || string.IsNullOrWhiteSpace(txtTel.Text))
-            {
-                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-            // Validación RFC
-            if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
-            {
-                MessageBox.Show("RFC de 12 o 13 caracteres", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-            // Validación del correo electrónico
-            if (!Regex.IsMatch(txtCorrElec.Text, pattern))
-            {
-                MessageBox.Show("Correo electrónico inválido", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
-            }
-
-            // Si todo es correcto, devolvemos true
-            return true;
-        }
-
-        //EDITAR
+        //Botón Editar
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
             if (validar()) 
             {
                 Editar(idcliente);
-                
-                //this.Close();
-                //FormPrincipal a = new FormPrincipal();
-                //a.abrirPanel(new FormVerClientes());
+
 
                 this.Close();
-                Form nuevoForm = new FormVerClientes(); // Reemplaza NombreDelFormulario con el nombre de tu form.
+                Form nuevoForm = new FormVerClientes();
                 nuevoForm.Show();
 
             }

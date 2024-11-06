@@ -22,7 +22,10 @@ namespace ApiBee
             consecutivo();
             dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
+            nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
         }
+
+        //- - - - - - - - - - MÉTODOS
 
         private void cargarApiario()
         {
@@ -30,13 +33,6 @@ namespace ApiBee
             cbxApiarioCo.DataSource = re.cargarApiario();
             cbxApiarioCo.DisplayMember = "nombre";
             cbxApiarioCo.ValueMember = "id_apiario";
-        }
-
-        private void FormColmena_Load(object sender, EventArgs e)
-        {
-            cargarApiario();
-            cbxApiarioCo.SelectedIndex = -1;
-            consecutivo();
         }
 
         private void consecutivo()
@@ -70,7 +66,6 @@ namespace ApiBee
 
         }
 
-        //guardar
         public bool Guardar()
         {
             bool guardado = false;
@@ -138,7 +133,6 @@ namespace ApiBee
             return guardado;
         }
 
-        //Limpiar Campos
         private void LimpiarCampos()
         {
             rbSiReina.Checked = false;
@@ -152,8 +146,7 @@ namespace ApiBee
             nudBastidoresCo.Value = nudBastidoresCo.Minimum;
         }
 
-        //verifica que esté vacío
-        private bool limpio()
+        private bool limpio() //verifica que esté vacío 
         {
             if (nudBastidoresCo.Value == 0 &&
                 !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
@@ -172,7 +165,6 @@ namespace ApiBee
 
         }
 
-        //Validar
         private bool validar()
         {
             if (cbxApiarioCo.SelectedItem == null || cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
@@ -201,6 +193,9 @@ namespace ApiBee
             }
             return true;
         }
+
+
+        //- - - - - - - - - - CONDICIONES
 
         //Botones Reina
         private void rbSiReina_CheckedChanged(object sender, EventArgs e)
@@ -234,7 +229,36 @@ namespace ApiBee
             }
         }
 
-        //GUARDAR
+        //num bastidores
+        private void nudBastidoresCo_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Guardar el valor actual del NumericUpDown
+            string currentText = nudBastidoresCo.Text;
+            string newText = currentText + e.KeyChar;
+            if (int.TryParse(newText, out int newValue))
+            {
+                // Si el nuevo valor es mayor que el máximo, cancela la entrada
+                if (newValue > 25)
+                {
+                    e.Handled = true;
+                }
+            }
+        }
+
+
+
+
+        //- - - - - - - - - - EVENTOS
+
+        //Cargar
+        private void FormColmena_Load(object sender, EventArgs e)
+        {
+            cargarApiario();
+            cbxApiarioCo.SelectedIndex = -1;
+            consecutivo();
+        }
+
+        //Botón Guardar
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
             if (validar()) // Si la validación es correcta
@@ -291,5 +315,10 @@ namespace ApiBee
             }
 
         }
+
+
+        //- - - - - - - - - - PENDIENTES
+            //No sé si sea buena idea la limitación de bastidores
+
     }
 }

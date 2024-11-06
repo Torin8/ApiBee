@@ -21,15 +21,11 @@ namespace ApiBee
             CargarDatos();
         }
 
-        //Carga
-        private void FormVerColmenas_Load(object sender, EventArgs e)
-        {
-            CargarDatos();
-        }
+       
 
 
 
-        //          MÉTODOS
+        //- - - - - - - - - MÉTODOS
 
         private void CargarDatos()
         {
@@ -73,15 +69,21 @@ namespace ApiBee
             }
         }
 
-        
 
 
-        //        EVENTOS CLICK
+
+        //- - - - - - - - - EVENTOS
+
+        //Carga
+        private void FormVerColmenas_Load(object sender, EventArgs e)
+        {
+            CargarDatos();
+        }
 
         //Botón editar
         private void buttonEditarColmena_Click(object sender, EventArgs e)
         {
-            FormColmenaEditar formColmenaEditar = new FormColmenaEditar();
+            FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
             formColmenaEditar.Show();
         }
 
@@ -104,12 +106,14 @@ namespace ApiBee
             FormColmena formColmena = new FormColmena();
             formColmena.Show();
         }
-    
-    
-        //          PENDIENTES
 
-            //dividir
-            //
-    
+
+
+        //- - - - - - - - - PENDIENTES
+
+        //dividir
+        //filtros de búsqueda
+        //que sólo se abran las colmenas pertenecientes al apiario seleccionado
+
     }
 }

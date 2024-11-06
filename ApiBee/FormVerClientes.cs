@@ -20,6 +20,9 @@ namespace ApiBee
             CargarDatos();
         }
 
+
+        //- - - - - - - - - MÉTODOS
+
         private void CargarDatos()
         {
             using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
@@ -56,6 +59,9 @@ namespace ApiBee
             }
         }
 
+
+        //- - - - - - - - - EVENTOS
+
         private void buttonEditarCliente_Click(object sender, EventArgs e)
         {
             FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
@@ -83,5 +89,14 @@ namespace ApiBee
         {
 
         }
+
+        //- - - - - - - - - PENDIENTES
+
+        
+        //filtros de búsqueda
+        
+
+
+
     }
 }

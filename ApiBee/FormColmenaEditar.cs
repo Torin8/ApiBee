@@ -15,13 +15,16 @@ namespace ApiBee
 {
     public partial class FormColmenaEditar : Form
     {
-        public FormColmenaEditar()
+        string idcol = "";
+        bool editado = false;
+        public FormColmenaEditar(string sIdcol)
         {
             InitializeComponent();
-            //Condiciones
+            idcol = sIdcol;
+            cargarFolio(idcol);
         }
 
-        private bool datosGuardados = false;
+        //- - - - - - - - - - - - - - CONDICIONES
 
         //Botones Reina
         private void rbSiReina_CheckedChanged(object sender, EventArgs e)
@@ -57,7 +60,9 @@ namespace ApiBee
 
 
 
-        //Validar
+
+        //- - - - - - - - - - - - - - METODOS
+
         private bool validar()
         {
             if (cbxApiarioCo.SelectedItem == "" || cbxOrigenCo.SelectedItem == "" || cbxEstadoCo.SelectedItem == "")
@@ -86,11 +91,13 @@ namespace ApiBee
             return true;
         }
 
-        //editar
         public bool Editar(string idColmena)
         {
-            bool actualizado = false;
+            bool editado = false;
             string cadenaConexion = conexion.miconexion;
+
+
+
 
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
@@ -130,7 +137,7 @@ namespace ApiBee
                         // Verificar si el registro fue actualizado
                         if (filasAfectadas > 0)
                         {
-                            actualizado = true;
+                            editado = true;
                         }
                     }
                 }
@@ -146,67 +153,81 @@ namespace ApiBee
                     {
                         con.Close();
                         MessageBox.Show("Datos de colmena actualizados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        //cargarFolio(); ???? OTRA VEZ
+                        editado = true;
                     }
                 }
             }
 
-            return actualizado;
+            return editado;
         }
+        private void cargarFolio(string idColmena)
+        {
+
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            // Consulta SQL para obtener los datos de una colmena específica
+            cmd.CommandText = "SELECT ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION FROM Colmena WHERE ID_COLMENA ='" + idColmena + "'";
+
+                try
+                {
+                    con.Open();
+                    dr = cmd.ExecuteReader();
+                    if (dr.Read())
+                    {
+                    // Asignar los valores de la base de datos a los controles del formulario
+                    cbxApiarioCo.SelectedValue = dr["ID_APIARIO"].ToString();
+                    dtpCreacionCo.Value = Convert.ToDateTime(dr["FECHA_CREACION"]);
+                    cbxOrigenCo.SelectedItem = dr["ORIGEN"].ToString();
+                    nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
+                    cbxEstadoCo.SelectedItem = dr["ESTADO"].ToString();
+
+                    // Para el valor de REINA
+                    bool reina = Convert.ToBoolean(dr["REINA"]);
+                    rbSiReina.Checked = reina;
+                    rbNoReina.Checked = !reina;
+
+                    // Para el valor de ALZA
+                    bool alza = Convert.ToBoolean(dr["ALZA"]);
+                    rbSiAlza.Checked = alza;
+                    rbNoAlza.Checked = !alza;
+
+                }
+                    dr.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+                }
+                finally
+                {
+                    con.Close();
+
+                }
+
+            }
+        
+
+        //- - - - - - - - - - - - - - EVENTOS
 
         //cargarFolio
         private void FormColmenaEditar_Load(object sender, EventArgs e)
         {
-            void cargarFolio(int idColmena)
-            {
-                // Consulta SQL para obtener los datos de una colmena específica
-                string sql = "SELECT ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION FROM Colmena WHERE ID_COLMENA = @idColmena";
-
-                using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
-                {
-                    SqlCommand cmd = new SqlCommand(sql, conn);
-
-                    // Asignación del parámetro para el ID_COLMENA
-                    cmd.Parameters.AddWithValue("@idColmena", idColmena);
-
-                    conn.Open();
-                    SqlDataReader reader = cmd.ExecuteReader();
-
-                    if (reader.Read())
-                    {
-                        // Asignar los valores de la base de datos a los controles del formulario
-                        cbxApiarioCo.SelectedValue = reader["ID_APIARIO"].ToString();
-                        dtpCreacionCo.Value = Convert.ToDateTime(reader["FECHA_CREACION"]);
-                        cbxOrigenCo.SelectedItem = reader["ORIGEN"].ToString();
-                        nudBastidoresCo.Value = Convert.ToInt32(reader["BASTIDORES"]);
-                        cbxEstadoCo.SelectedItem = reader["ESTADO"].ToString();
-
-                        // Para el valor de REINA
-                        bool reina = Convert.ToBoolean(reader["REINA"]);
-                        rbSiReina.Checked = reina;
-                        rbNoReina.Checked = !reina;
-
-                        // Para el valor de ALZA
-                        bool alza = Convert.ToBoolean(reader["ALZA"]);
-                        rbSiAlza.Checked = alza;
-                        rbNoAlza.Checked = !alza;
-                    }
-                    else
-                    {
-                        MessageBox.Show("Registro no encontrado.");
-                    }
-
-                    reader.Close();
-                }
-            }
+            cargarFolio(idcol);
         }
 
-        //GUARDAR
+        //Botón editar
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
-            if (validar()) // Si la validación es correcta
+            if (validar())
             {
-                //Editar(); biiii
+                Editar(idcol);
+
+                this.Close();
+                Form nuevoForm = new FormVerColmenas();
+                nuevoForm.Show();
+
             }
         }
 
@@ -214,38 +235,51 @@ namespace ApiBee
         private void FormColmenaEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            // Verificar si todos los campos están vacíos
-            if (
-                !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
-                !rbSiAlza.Checked && !rbNoAlza.Checked &&
-                cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
-                dtpCreacionCo.Value == dtpCreacionCo.MinDate &&
-                nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
-                cbxOrigenCo.SelectedIndex == -1 &&
-                cbxEstadoCo.SelectedIndex == -1)
+            if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                e.Cancel = false; // Permitir el cierre
                 return;
             }
-
-            if (datosGuardados == false) // Si los cambios no han sido guardados
+            else
             {
-                DialogResult result = MessageBox.Show("¿Desea guardar los cambios antes de salir?", "Guardar Cambios", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                // Si no está editado, preguntar al usuario
+                DialogResult CerrarForm = MessageBox.Show(
+                    "¿Desea guardar el registro?",
+                    "Advertencia",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Exclamation
+                );
 
-                if (result == DialogResult.Yes)
+                // Según respuesta del usuario
+                if (CerrarForm == DialogResult.Yes)
                 {
-                    //Guardar()
-                    validar();
-                    MessageBox.Show("Datos editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    datosGuardados = true;
+                    if (validar()) // Si la validación pasa
+                    {
+                        Editar(idcol);
+                    }
+                    else
+                    {
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                    }
                 }
-                else if (result == DialogResult.Cancel)
+                else if (CerrarForm == DialogResult.No)
                 {
-                    e.Cancel = true; // Cancela el cierre de la ventana si el usuario selecciona "Cancelar"
+                    e.Cancel = false; // Permitir el cierre sin guardar
+                }
+                else
+                {
+                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
                 }
             }
-           
+
         }
+
+
+        //- - - - - - - - - - - - - - Pendientes
+
+            //faltan las fechas de revisión y alimentacion
+            //Que edite, el problema está dentro del if
+
     }
-    
+
 }
