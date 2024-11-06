@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -18,6 +19,52 @@ namespace ApiBee
         public FormVentaP()
         {
             InitializeComponent();
+            cargarCliente();
+            cargarProducto();
+            cbxProductoVe.SelectedIndex = -1;
+            cbxClienteVe.SelectedIndex = -1;
+        }
+        private void cargarProducto()
+        {
+            Clases.clProducto producto = new Clases.clProducto();
+            cbxProductoVe.DataSource = producto.cargarProducto();
+            cbxProductoVe.DisplayMember = "nombre";
+            cbxProductoVe.ValueMember = "id_producto";
+        }
+        private void cargarCliente()
+        {
+            Clases.clCliente re = new Clases.clCliente();
+            cbxClienteVe.DataSource = re.cargarCliente();
+            cbxClienteVe.DisplayMember = "nombre";
+            cbxClienteVe.ValueMember = "id_cliente";
+        }
+
+        private void ventaTemporal()
+        {
+
+        }
+
+        private bool validarAgregar()
+        {
+            if (cbxClienteVe.Text == "" | cbxProductoVe.Text == "")
+            {
+                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
+            }
+
+            if (nudCantidadProductoVe.Value == 0)
+            {
+                MessageBox.Show("Ingresa la cantidad", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
+            }
+            return true;
+        }
+
+        private bool validarGuardar()
+        {
+            if (validarAgregar() == false)
+            {
+                MessageBox.Show("Agrega mínimo una venta", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
+            }
+            return true;
         }
 
         private void FormVentaP_Load(object sender, EventArgs e)
@@ -25,10 +72,6 @@ namespace ApiBee
 
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
-        }
 
         private void FormVentaP_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -45,40 +88,51 @@ namespace ApiBee
 
         private void btnAgregarVe_Click(object sender, EventArgs e)
         {
+            validarAgregar();
 
-            if (cbxClienteVe.Text == "" | cbxProductoVe.Text == "")
-            {
-                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
-            }
-            count++;
-            if (nudCantidadProductoVe.Value == 0)
-            {
-                MessageBox.Show("Ingresa la cantidad", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
-            }
-            count++;
-            if (count == 2)
-            {
-                MessageBox.Show("listo");
-            }
         }
 
         private void btnGuardarVe_Click(object sender, EventArgs e)
         {
-            if (count < 2)
-            {
-                MessageBox.Show("Agrega mínimo una venta", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return;
-            }
+            validarGuardar();
+        }
 
-            DialogResult CerrarForm = MessageBox.Show("¿Seguro de guardar la venta?", "Venta", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (CerrarForm == DialogResult.No)
+
+        private void cbxProductoVe_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            string query = "select precio_unitario from PRODUCTO where ID_PRODUCTO = " + cbxProductoVe.SelectedValue + "";
+            using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
-                return;
+                SqlCommand cmd = new SqlCommand(query, conn);
+                SqlDataReader reader;
+
+                try
+                {
+                    conn.Open();
+                    reader = cmd.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        txtPrecioProductoVe.Text = reader["PRECIO_UNITARIO"].ToString();
+                    }
+                    reader.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+
+                }
+                finally
+                {
+                    conn.Close();
+
+                }
             }
-            else
-            {
-                MessageBox.Show("Venta registrada exitosamente", "Venta", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                val = true; this.Close();
-            }
+        }
+
+        private void nudCantidadProductoVe_ValueChanged(object sender, EventArgs e)
+        {
+            decimal total = nudCantidadProductoVe.Value * decimal.Parse(txtPrecioProductoVe.Text);
+            txtTotalProductoVe.Text = total.ToString();
         }
     }
 }

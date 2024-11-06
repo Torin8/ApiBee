@@ -267,6 +267,7 @@ namespace ApiBee
             if (validarApiario()) // Si la validación es correcta
             {
                 Guardar();
+                apiarioInicial();
             }
 
 
@@ -311,6 +312,7 @@ namespace ApiBee
                     if (validarApiario()) // Si la validación pasa
                     {
                         Guardar();
+                        apiarioInicial();
                     }
                     else
                     {
