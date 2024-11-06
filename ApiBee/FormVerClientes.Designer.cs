@@ -31,6 +31,16 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerClientes));
             dgvCL = new DataGridView();
+            ColumnIdCliente = new DataGridViewTextBoxColumn();
+            ColumnNombreCliente = new DataGridViewTextBoxColumn();
+            ColumnApellido = new DataGridViewTextBoxColumn();
+            ColumnFechaIngreso = new DataGridViewTextBoxColumn();
+            ColumnEmpresa = new DataGridViewTextBoxColumn();
+            ColumnPuestoCliente = new DataGridViewTextBoxColumn();
+            ColumnRazonSocial = new DataGridViewTextBoxColumn();
+            ColumnRFC = new DataGridViewTextBoxColumn();
+            ColumnTelCliente = new DataGridViewTextBoxColumn();
+            ColumnCorreoCliente = new DataGridViewTextBoxColumn();
             cbxBuscarPorCL = new ComboBox();
             label5 = new Label();
             txtBuscarCL = new TextBox();
@@ -44,15 +54,6 @@
             buttonInhabilitarCliente = new Button();
             buttonEditarCliente = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            ColumnIdCliente = new DataGridViewTextBoxColumn();
-            ColumnNombreCliente = new DataGridViewTextBoxColumn();
-            ColumnFechaIngreso = new DataGridViewTextBoxColumn();
-            ColumnEmpresa = new DataGridViewTextBoxColumn();
-            ColumnPuestoCliente = new DataGridViewTextBoxColumn();
-            ColumnRazonSocial = new DataGridViewTextBoxColumn();
-            ColumnRFC = new DataGridViewTextBoxColumn();
-            ColumnTelCliente = new DataGridViewTextBoxColumn();
-            ColumnCorreoCliente = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvCL).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -72,7 +73,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvCL.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCL.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCL.Columns.AddRange(new DataGridViewColumn[] { ColumnIdCliente, ColumnNombreCliente, ColumnFechaIngreso, ColumnEmpresa, ColumnPuestoCliente, ColumnRazonSocial, ColumnRFC, ColumnTelCliente, ColumnCorreoCliente });
+            dgvCL.Columns.AddRange(new DataGridViewColumn[] { ColumnIdCliente, ColumnNombreCliente, ColumnApellido, ColumnFechaIngreso, ColumnEmpresa, ColumnPuestoCliente, ColumnRazonSocial, ColumnRFC, ColumnTelCliente, ColumnCorreoCliente });
             dgvCL.EnableHeadersVisualStyles = false;
             dgvCL.GridColor = Color.FromArgb(247, 225, 202);
             dgvCL.Location = new Point(19, 135);
@@ -81,10 +82,87 @@
             dgvCL.RowHeadersVisible = false;
             dgvCL.RowHeadersWidth = 51;
             dgvCL.RowTemplate.Height = 25;
-            dgvCL.Size = new Size(875, 338);
+            dgvCL.Size = new Size(991, 338);
             dgvCL.TabIndex = 3;
             dgvCL.CellClick += dgvCL_CellClick;
             dgvCL.CellContentClick += dgvCL_CellContentClick;
+            // 
+            // ColumnIdCliente
+            // 
+            ColumnIdCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnIdCliente.HeaderText = "ID ";
+            ColumnIdCliente.MinimumWidth = 6;
+            ColumnIdCliente.Name = "ColumnIdCliente";
+            ColumnIdCliente.ReadOnly = true;
+            ColumnIdCliente.Visible = false;
+            // 
+            // ColumnNombreCliente
+            // 
+            ColumnNombreCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnNombreCliente.HeaderText = "Nombre";
+            ColumnNombreCliente.MinimumWidth = 6;
+            ColumnNombreCliente.Name = "ColumnNombreCliente";
+            ColumnNombreCliente.ReadOnly = true;
+            // 
+            // ColumnApellido
+            // 
+            ColumnApellido.HeaderText = "Apellido";
+            ColumnApellido.Name = "ColumnApellido";
+            ColumnApellido.ReadOnly = true;
+            // 
+            // ColumnFechaIngreso
+            // 
+            ColumnFechaIngreso.HeaderText = "Fecha de Ingreso";
+            ColumnFechaIngreso.Name = "ColumnFechaIngreso";
+            ColumnFechaIngreso.ReadOnly = true;
+            // 
+            // ColumnEmpresa
+            // 
+            ColumnEmpresa.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnEmpresa.HeaderText = "Empresa";
+            ColumnEmpresa.MinimumWidth = 6;
+            ColumnEmpresa.Name = "ColumnEmpresa";
+            ColumnEmpresa.ReadOnly = true;
+            // 
+            // ColumnPuestoCliente
+            // 
+            ColumnPuestoCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnPuestoCliente.HeaderText = "Puesto";
+            ColumnPuestoCliente.MinimumWidth = 6;
+            ColumnPuestoCliente.Name = "ColumnPuestoCliente";
+            ColumnPuestoCliente.ReadOnly = true;
+            // 
+            // ColumnRazonSocial
+            // 
+            ColumnRazonSocial.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnRazonSocial.HeaderText = "Razón social";
+            ColumnRazonSocial.MinimumWidth = 6;
+            ColumnRazonSocial.Name = "ColumnRazonSocial";
+            ColumnRazonSocial.ReadOnly = true;
+            // 
+            // ColumnRFC
+            // 
+            ColumnRFC.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnRFC.HeaderText = "RFC";
+            ColumnRFC.MinimumWidth = 6;
+            ColumnRFC.Name = "ColumnRFC";
+            ColumnRFC.ReadOnly = true;
+            // 
+            // ColumnTelCliente
+            // 
+            ColumnTelCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnTelCliente.HeaderText = "Teléfono";
+            ColumnTelCliente.MinimumWidth = 6;
+            ColumnTelCliente.Name = "ColumnTelCliente";
+            ColumnTelCliente.ReadOnly = true;
+            // 
+            // ColumnCorreoCliente
+            // 
+            ColumnCorreoCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnCorreoCliente.HeaderText = "Correo electrónico";
+            ColumnCorreoCliente.MinimumWidth = 6;
+            ColumnCorreoCliente.Name = "ColumnCorreoCliente";
+            ColumnCorreoCliente.ReadOnly = true;
             // 
             // cbxBuscarPorCL
             // 
@@ -229,77 +307,6 @@
             flowLayoutPanel1.Size = new Size(1041, 54);
             flowLayoutPanel1.TabIndex = 105;
             // 
-            // ColumnIdCliente
-            // 
-            ColumnIdCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnIdCliente.HeaderText = "ID ";
-            ColumnIdCliente.MinimumWidth = 6;
-            ColumnIdCliente.Name = "ColumnIdCliente";
-            ColumnIdCliente.ReadOnly = true;
-            ColumnIdCliente.Width = 48;
-            // 
-            // ColumnNombreCliente
-            // 
-            ColumnNombreCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnNombreCliente.HeaderText = "Nombre";
-            ColumnNombreCliente.MinimumWidth = 6;
-            ColumnNombreCliente.Name = "ColumnNombreCliente";
-            ColumnNombreCliente.ReadOnly = true;
-            // 
-            // ColumnFechaIngreso
-            // 
-            ColumnFechaIngreso.HeaderText = "Fecha de Ingreso";
-            ColumnFechaIngreso.Name = "ColumnFechaIngreso";
-            ColumnFechaIngreso.ReadOnly = true;
-            // 
-            // ColumnEmpresa
-            // 
-            ColumnEmpresa.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEmpresa.HeaderText = "Empresa";
-            ColumnEmpresa.MinimumWidth = 6;
-            ColumnEmpresa.Name = "ColumnEmpresa";
-            ColumnEmpresa.ReadOnly = true;
-            // 
-            // ColumnPuestoCliente
-            // 
-            ColumnPuestoCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnPuestoCliente.HeaderText = "Puesto";
-            ColumnPuestoCliente.MinimumWidth = 6;
-            ColumnPuestoCliente.Name = "ColumnPuestoCliente";
-            ColumnPuestoCliente.ReadOnly = true;
-            // 
-            // ColumnRazonSocial
-            // 
-            ColumnRazonSocial.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnRazonSocial.HeaderText = "Razón social";
-            ColumnRazonSocial.MinimumWidth = 6;
-            ColumnRazonSocial.Name = "ColumnRazonSocial";
-            ColumnRazonSocial.ReadOnly = true;
-            // 
-            // ColumnRFC
-            // 
-            ColumnRFC.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnRFC.HeaderText = "RFC";
-            ColumnRFC.MinimumWidth = 6;
-            ColumnRFC.Name = "ColumnRFC";
-            ColumnRFC.ReadOnly = true;
-            // 
-            // ColumnTelCliente
-            // 
-            ColumnTelCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnTelCliente.HeaderText = "Teléfono";
-            ColumnTelCliente.MinimumWidth = 6;
-            ColumnTelCliente.Name = "ColumnTelCliente";
-            ColumnTelCliente.ReadOnly = true;
-            // 
-            // ColumnCorreoCliente
-            // 
-            ColumnCorreoCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCorreoCliente.HeaderText = "Correo electrónico";
-            ColumnCorreoCliente.MinimumWidth = 6;
-            ColumnCorreoCliente.Name = "ColumnCorreoCliente";
-            ColumnCorreoCliente.ReadOnly = true;
-            // 
             // FormVerClientes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -346,6 +353,7 @@
         private FlowLayoutPanel flowLayoutPanel1;
         private DataGridViewTextBoxColumn ColumnIdCliente;
         private DataGridViewTextBoxColumn ColumnNombreCliente;
+        private DataGridViewTextBoxColumn ColumnApellido;
         private DataGridViewTextBoxColumn ColumnFechaIngreso;
         private DataGridViewTextBoxColumn ColumnEmpresa;
         private DataGridViewTextBoxColumn ColumnPuestoCliente;

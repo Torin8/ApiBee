@@ -29,7 +29,7 @@ namespace ApiBee
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, " +
-                "NUMERO_TELEFONICO, EMAIL FROM Cliente WHERE ID_CLIENTE='" + id_cliente +"'";
+                "NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM Cliente WHERE ID_CLIENTE='" + id_cliente +"'";
 
             try
             {
@@ -71,6 +71,8 @@ namespace ApiBee
             bool editado = false;
             string cadenaConexion = Clases.clConexion.conexion.miconexion;
 
+
+
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
                 try
@@ -80,15 +82,15 @@ namespace ApiBee
 
                     // Consulta SQL para actualizar la tabla APIARIO
                     string query = @"UPDATE CLIENTE SET 
-                ID_CLIENTE = @IdCliente,
-                NOMBRE = @Nombre,
-                APELLIDO = @Apellido,
-                EMPRESA = @Empresa,
-                RFC = @RFC,
-                RAZON_SOCIAL = @RS,
-                NUMERO_TELEFONICO = @NT,
-                EMAIL = @Email
-                FECHA_INGRESO = @FI";
+                             NOMBRE = @Nombre,
+                             APELLIDO = @Apellido,
+                             EMPRESA = @Empresa,
+                             RFC = @RFC,
+                             RAZON_SOCIAL = @RS,
+                             NUMERO_TELEFONICO = @NT,
+                             EMAIL = @Email,
+                             FECHA_INGRESO = @FI
+                             WHERE ID_CLIENTE = @IdCliente";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -101,7 +103,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@RS", txtRSocial.Text);
                         cmd.Parameters.AddWithValue("@NT", txtTel.Text);
                         cmd.Parameters.AddWithValue("@Email", txtCorrElec.Text);
-                        cmd.Parameters.AddWithValue("@fi", dtpIngresoCL.Value);
+                        cmd.Parameters.AddWithValue("@FI", dtpIngresoCL.Value);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -127,7 +129,8 @@ namespace ApiBee
                         MessageBox.Show("Datos de cliente editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreCL.Focus();
                         editado = true;
-                        cargarcliente(id_cliente);
+                        
+                        
                     }
                 }
             }
@@ -148,7 +151,7 @@ namespace ApiBee
 
         private void FormClienteEditar_Load(object sender, EventArgs e)
         {
-
+            cargarcliente(idcliente);
         }
 
         //validar campos
@@ -188,12 +191,23 @@ namespace ApiBee
             if (validar()) 
             {
                 Editar(idcliente);
+                
+                //this.Close();
+                //FormPrincipal a = new FormPrincipal();
+                //a.abrirPanel(new FormVerClientes());
+
+                this.Close();
+                Form nuevoForm = new FormVerClientes(); // Reemplaza NombreDelFormulario con el nombre de tu form.
+                nuevoForm.Show();
+
             }
         }
 
         //CERRAR
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
+
+           
 
             if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {

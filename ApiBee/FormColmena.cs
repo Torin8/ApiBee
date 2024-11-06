@@ -94,13 +94,15 @@ namespace ApiBee
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdColmena", Guid.NewGuid().ToString()); //Genera un ID para la colmena
                         cmd.Parameters.AddWithValue("@IdColmena", sIdcolmena);
-                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
+                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedValue); //ES LLAVE FORANEA
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
-                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString()); //ORIGEN
                         cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
                         cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); //BASTIDORES
-                        cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); //ESTADO
-                        cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0); //ALZA tipo bit
+                        cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString()); //ESTADO
+                        cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@Division", 0);
+                        //ALZA tipo bit
                         //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lógica)
 
                         // Ejecutar la consulta SQL
@@ -128,6 +130,7 @@ namespace ApiBee
                         MessageBox.Show("Datos de colmena guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         cbxApiarioCo.Focus();
+                        guardado = true;
                     }
                 }
             }
@@ -272,8 +275,8 @@ namespace ApiBee
                 }
                 else if (CerrarForm == DialogResult.No)
                 {
-                    // Permitir el cierre sin guardar.
-                    // e.Cancel queda en false
+                    //Permitir el cierre sin guardar.
+                    //e.Cancel queda en false
                 }
                 else
                 {

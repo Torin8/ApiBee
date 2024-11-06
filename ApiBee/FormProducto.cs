@@ -96,22 +96,22 @@ namespace ApiBee
                     // Abrir la conexión
                     con.Open();
 
-                    string query = @"INSERT INTO PRESENTACION
+                    /*string query = @"INSERT INTO PRESENTACION
         (ID_PRESENTACION, UNIDAD, FORMATO) 
         VALUES 
-        (@IdPresentacion, @Unidad, @Formato)";
+        (@IdPresentacion, @Unidad, @Formato)";*/
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string queryp = @"INSERT INTO PRODUCTO 
-        (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
+        (ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
         VALUES 
-        (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
+        (@IdProducto , @Nombre, @Cantidad, @PrecioUnitario)";
 
-                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
-                        cmd.Parameters.AddWithValue("@IdPresentacion", sIdpresentacion);
+                        cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
                         cmd.Parameters.AddWithValue("@Unidad", cbxUnidadPr.SelectedItem.ToString());
                         cmd.Parameters.AddWithValue("@Formato", cbxFormatoPr.SelectedItem.ToString());
 
@@ -129,9 +129,8 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
                         // Parámetros para la consulta SQL
-                        //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
                         cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
-                        cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString());
+                        //cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString());
                         cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
                         cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value);
                         cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value);
@@ -172,8 +171,7 @@ namespace ApiBee
         private bool limpio()
         {
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
-                //dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
-                cbxUnidadPr.SelectedIndex == -1 &&
+                //cbxUnidadPr.SelectedIndex == -1 &&
                 nudPrecioPr.Value == nudPrecioPr.Minimum &&
                 nudCantidadPr.Value == nudCantidadPr.Minimum)
             {
