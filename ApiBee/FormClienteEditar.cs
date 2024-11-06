@@ -45,7 +45,7 @@ namespace ApiBee
                     txtRSocial.Text = Convert.ToString(dr.GetString(5));
                     txtTel.Text = Convert.ToString(dr.GetString(6));
                     txtCorrElec.Text = Convert.ToString(dr.GetString(7));
-                    //dtpIngresoCL.Value= (dr.GetDateTime(8));
+                    dtpIngresoCL.Value= (dr.GetDateTime(8));
 
                 }
                 dr.Close();
@@ -65,6 +65,75 @@ namespace ApiBee
         }
 
         private bool datosGuardados = false;
+
+        public bool Editar(string id_cliente)
+        {
+            bool editado = false;
+            string cadenaConexion = Clases.clConexion.conexion.miconexion;
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para actualizar la tabla APIARIO
+                    string query = @"UPDATE CLIENTE SET 
+                ID_CLIENTE = @IdCliente,
+                NOMBRE = @Nombre,
+                APELLIDO = @Apellido,
+                EMPRESA = @Empresa,
+                RFC = @RFC,
+                RAZON_SOCIAL = @RS,
+                NUMERO_TELEFONICO = @NT,
+                EMAIL = @Email
+                FECHA_INGRESO = @FI";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdCliente", id_cliente); //tualiza eel ID existente 
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
+                        cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
+                        cmd.Parameters.AddWithValue("@Empresa", txtEmpresa.Text);
+                        cmd.Parameters.AddWithValue("@RFC", txtRFC.Text);
+                        cmd.Parameters.AddWithValue("@RS", txtRSocial.Text);
+                        cmd.Parameters.AddWithValue("@NT", txtTel.Text);
+                        cmd.Parameters.AddWithValue("@Email", txtCorrElec.Text);
+                        cmd.Parameters.AddWithValue("@fi", dtpIngresoCL.Value);
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue editado
+                        if (filasAfectadas > 0)
+                        {
+                            editado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al editar el cliente: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos de cliente editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        txtNombreCL.Focus();
+                        editado = true;
+                        cargarcliente(id_cliente);
+                    }
+                }
+            }
+
+            return editado;
+        }
 
         //Condición teléfono
         private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
@@ -118,8 +187,7 @@ namespace ApiBee
         {
             if (validar()) 
             {
-                //editar
-                //CARGAR CLIENTE FAC
+                Editar(idcliente);
             }
         }
 
@@ -147,7 +215,7 @@ namespace ApiBee
                 {
                     if (validar()) // Si la validación pasa
                     {
-                        //editar(); // Aquí llamas al método que guarda los cambios
+                        Editar(idcliente);
                     }
                     else
                     {

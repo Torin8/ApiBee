@@ -25,7 +25,7 @@ namespace ApiBee
             using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
                 // Query para seleccionar las columnas necesarias de la tabla CLIENTE
-                string query = "SELECT ID_CLIENTE, NOMBRE, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL FROM CLIENTE";
+                string query = "SELECT ID_CLIENTE, NOMBRE, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM CLIENTE";
                 SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
                 DataTable dataTable = new DataTable();
 
@@ -43,6 +43,7 @@ namespace ApiBee
                     ColumnRFC.DataPropertyName = "RFC";
                     ColumnTelCliente.DataPropertyName = "NUMERO_TELEFONICO";
                     ColumnCorreoCliente.DataPropertyName = "EMAIL";
+                    ColumnFechaIngreso.DataPropertyName = "FECHA_INGRESO";
 
                     // Asigna el DataTable como fuente de datos del DataGridView
                     dgvCL.DataSource = dataTable;
@@ -67,7 +68,15 @@ namespace ApiBee
 
         private void dgvCL_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            iIdcte = (dgvCL.Rows[e.RowIndex].Cells[0].Value).ToString();
+            try
+            {
+                iIdcte = (dgvCL.Rows[e.RowIndex].Cells[0].Value).ToString();
+            }
+            catch
+            {
+
+            }
+             
         }
 
         private void dgvCL_CellContentClick(object sender, DataGridViewCellEventArgs e)
