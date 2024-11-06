@@ -22,7 +22,10 @@ namespace ApiBee
             consecutivo();
             dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
+            nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
         }
+
+        //- - - - - - - - - - MÉTODOS
 
         private void cargarApiario()
         {
@@ -30,13 +33,6 @@ namespace ApiBee
             cbxApiarioCo.DataSource = re.cargarApiario();
             cbxApiarioCo.DisplayMember = "nombre";
             cbxApiarioCo.ValueMember = "id_apiario";
-        }
-
-        private void FormColmena_Load(object sender, EventArgs e)
-        {
-            cargarApiario();
-            cbxApiarioCo.SelectedIndex = -1;
-            consecutivo();
         }
 
         private void consecutivo()
@@ -70,7 +66,6 @@ namespace ApiBee
 
         }
 
-        //guardar
         public bool Guardar()
         {
             bool guardado = false;
@@ -94,13 +89,15 @@ namespace ApiBee
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdColmena", Guid.NewGuid().ToString()); //Genera un ID para la colmena
                         cmd.Parameters.AddWithValue("@IdColmena", sIdcolmena);
-                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
+                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedValue); //ES LLAVE FORANEA
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
-                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString()); //ORIGEN
                         cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
                         cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); //BASTIDORES
-                        cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); //ESTADO
-                        cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0); //ALZA tipo bit
+                        cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString()); //ESTADO
+                        cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@Division", 0);
+                        //ALZA tipo bit
                         //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lógica)
 
                         // Ejecutar la consulta SQL
@@ -128,6 +125,7 @@ namespace ApiBee
                         MessageBox.Show("Datos de colmena guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         cbxApiarioCo.Focus();
+                        guardado = true;
                     }
                 }
             }
@@ -135,7 +133,6 @@ namespace ApiBee
             return guardado;
         }
 
-        //Limpiar Campos
         private void LimpiarCampos()
         {
             rbSiReina.Checked = false;
@@ -149,8 +146,7 @@ namespace ApiBee
             nudBastidoresCo.Value = nudBastidoresCo.Minimum;
         }
 
-        //verifica que esté vacío
-        private bool limpio()
+        private bool limpio() //verifica que esté vacío 
         {
             if (nudBastidoresCo.Value == 0 &&
                 !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
@@ -169,7 +165,6 @@ namespace ApiBee
 
         }
 
-        //Validar
         private bool validar()
         {
             if (cbxApiarioCo.SelectedItem == null || cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
@@ -198,6 +193,9 @@ namespace ApiBee
             }
             return true;
         }
+
+
+        //- - - - - - - - - - CONDICIONES
 
         //Botones Reina
         private void rbSiReina_CheckedChanged(object sender, EventArgs e)
@@ -231,7 +229,36 @@ namespace ApiBee
             }
         }
 
-        //GUARDAR
+        //num bastidores
+        private void nudBastidoresCo_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Guardar el valor actual del NumericUpDown
+            string currentText = nudBastidoresCo.Text;
+            string newText = currentText + e.KeyChar;
+            if (int.TryParse(newText, out int newValue))
+            {
+                // Si el nuevo valor es mayor que el máximo, cancela la entrada
+                if (newValue > 25)
+                {
+                    e.Handled = true;
+                }
+            }
+        }
+
+
+
+
+        //- - - - - - - - - - EVENTOS
+
+        //Cargar
+        private void FormColmena_Load(object sender, EventArgs e)
+        {
+            cargarApiario();
+            cbxApiarioCo.SelectedIndex = -1;
+            consecutivo();
+        }
+
+        //Botón Guardar
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
             if (validar()) // Si la validación es correcta
@@ -272,8 +299,8 @@ namespace ApiBee
                 }
                 else if (CerrarForm == DialogResult.No)
                 {
-                    // Permitir el cierre sin guardar.
-                    // e.Cancel queda en false
+                    //Permitir el cierre sin guardar.
+                    //e.Cancel queda en false
                 }
                 else
                 {
@@ -288,5 +315,10 @@ namespace ApiBee
             }
 
         }
+
+
+        //- - - - - - - - - - PENDIENTES
+            //No sé si sea buena idea la limitación de bastidores
+
     }
 }

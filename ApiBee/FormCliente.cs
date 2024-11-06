@@ -77,9 +77,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar el cliente en la base de datos
                     string query = @"INSERT INTO CLIENTE 
-                        (ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL) 
+                        (ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO) 
                         VALUES 
-                        (@IdCliente, @Nombre, @Apellido, @Empresa, @RFC, @Puesto, @RazonSocial, @NumeroTelefonico, @Email)";
+                        (@IdCliente, @Nombre, @Apellido, @Empresa, @RFC, @Puesto, @RazonSocial, @NumeroTelefonico, @Email, @FechaIngreso)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -94,6 +94,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@RazonSocial", (object) txtRSocial.Text);
                         cmd.Parameters.AddWithValue("@NumeroTelefonico", txtTel.Text);
                         cmd.Parameters.AddWithValue("@Email", (object) txtCorrElec.Text);
+                        cmd.Parameters.AddWithValue("@FechaIngreso", (object)dtpIngresoCL.Text);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();

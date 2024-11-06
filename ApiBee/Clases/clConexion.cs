@@ -10,9 +10,6 @@ namespace ApiBee.Clases
 {
     internal class clConexion
     {
-        private SqlConnection conn;
-        private SqlCommand cmd;
-        private string sentencia1;
 
         public static class conexion
         {

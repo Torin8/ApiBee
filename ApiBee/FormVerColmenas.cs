@@ -8,23 +8,35 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clConexion;
 
 namespace ApiBee
 {
     public partial class FormVerColmenas : Form
     {
+        string iIdcol = "";
         public FormVerColmenas()
         {
             InitializeComponent();
             CargarDatos();
         }
 
+       
+
+
+
+        //- - - - - - - - - MÉTODOS
+
         private void CargarDatos()
         {
             using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
-                // Query para seleccionar las columnas necesarias de la tabla COLMENA
-                string query = "SELECT ID_COLMENA, FECHA_REVISION AS FECHA_AGREGADO, ID_APIARIO AS LUGAR_APIARIO, DIVISION AS ORIGEN, CAPACIDAD AS BASTIDORES, REINA, ALZA, ESTADO FROM COLMENA";
+                string query = @"
+            SELECT COLMENA.ID_COLMENA, COLMENA.FECHA_CREACION, APIARIO.NOMBRE AS NombreApiario,
+                   COLMENA.ORIGEN, COLMENA.BASTIDORES, COLMENA.REINA, COLMENA.ALZA, COLMENA.ESTADO
+            FROM COLMENA
+            INNER JOIN APIARIO ON COLMENA.ID_APIARIO = APIARIO.ID_APIARIO";
+
                 SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
                 DataTable dataTable = new DataTable();
 
@@ -33,14 +45,18 @@ namespace ApiBee
                     connection.Open();
                     adapter.Fill(dataTable);
 
+                    // Crear columnas adicionales para mostrar "Sí" o "No"
+                    dataTable.Columns.Add("ReinaText", typeof(string));
+                    dataTable.Columns.Add("AlzaText", typeof(string));
+
                     // Mapeo de columnas del DataTable a las columnas del DataGridView
                     ColumnIdColmena.DataPropertyName = "ID_COLMENA";
-                    ColumnFechaAgregado.DataPropertyName = "FECHA_AGREGADO";
-                    ColumnLugarApiario.DataPropertyName = "LUGAR_APIARIO";
+                    ColumnFechaAgregado.DataPropertyName = "FECHA_CREACION";
+                    ColumnLugarApiario.DataPropertyName = "NombreApiario";
                     ColumnOrigen.DataPropertyName = "ORIGEN";
                     ColumnBastidores.DataPropertyName = "BASTIDORES";
-                    ColumnReina.DataPropertyName = "REINA";
-                    ColumnAlza.DataPropertyName = "ALZA";
+                    ColumnReina.DataPropertyName = "ReinaText"; // Usar columna de texto
+                    ColumnAlza.DataPropertyName = "AlzaText";   // Usar columna de texto
                     ColumnEstado.DataPropertyName = "ESTADO";
 
                     // Asigna el DataTable como fuente de datos del DataGridView
@@ -55,20 +71,49 @@ namespace ApiBee
 
 
 
-        private void dataGridViewColmenas_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
 
-        }
+        //- - - - - - - - - EVENTOS
 
-        private void buttonEditarColmena_Click(object sender, EventArgs e)
-        {
-            FormColmenaEditar formColmenaEditar = new FormColmenaEditar();
-            formColmenaEditar.Show();
-        }
-
+        //Carga
         private void FormVerColmenas_Load(object sender, EventArgs e)
         {
             CargarDatos();
         }
+
+        //Botón editar
+        private void buttonEditarColmena_Click(object sender, EventArgs e)
+        {
+            FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
+            formColmenaEditar.Show();
+        }
+
+        //celda de tabla
+        private void dgvCo_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                iIdcol = (dgvCo.Rows[e.RowIndex].Cells[0].Value).ToString();
+            }
+            catch
+            {
+
+            }
+        }
+
+        //Botón dividir
+        private void buttonDivision_Click(object sender, EventArgs e)
+        {
+            FormColmena formColmena = new FormColmena();
+            formColmena.Show();
+        }
+
+
+
+        //- - - - - - - - - PENDIENTES
+
+        //dividir
+        //filtros de búsqueda
+        //que sólo se abran las colmenas pertenecientes al apiario seleccionado
+
     }
 }

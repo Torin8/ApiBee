@@ -23,13 +23,31 @@ namespace ApiBee
             cargarcliente(idcliente);
         }
 
+
+        //- - - - - - - - - - - - - - CONDICIONES
+
+        //Condición teléfono
+        private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                // Si no es un número ni una tecla de control, cancelar el evento
+                e.Handled = true;
+                MessageBox.Show("Introducir únicamente números");
+            }
+        }
+
+
+
+        //- - - - - - - - - - - - - - METODOS
+
         private void cargarcliente(string id_cliente)
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, " +
-                "NUMERO_TELEFONICO, EMAIL FROM Cliente WHERE ID_CLIENTE='" + id_cliente +"'";
+                "NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM Cliente WHERE ID_CLIENTE='" + id_cliente + "'";
 
             try
             {
@@ -45,7 +63,7 @@ namespace ApiBee
                     txtRSocial.Text = Convert.ToString(dr.GetString(5));
                     txtTel.Text = Convert.ToString(dr.GetString(6));
                     txtCorrElec.Text = Convert.ToString(dr.GetString(7));
-                    //dtpIngresoCL.Value= (dr.GetDateTime(8));
+                    dtpIngresoCL.Value = (dr.GetDateTime(8));
 
                 }
                 dr.Close();
@@ -64,25 +82,6 @@ namespace ApiBee
 
         }
 
-        private bool datosGuardados = false;
-
-        //Condición teléfono
-        private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
-            {
-                // Si no es un número ni una tecla de control, cancelar el evento
-                e.Handled = true;
-                MessageBox.Show("Introducir únicamente números");
-            }
-        }
-
-        private void FormClienteEditar_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        //validar campos
         private bool validar()
         {
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
@@ -113,19 +112,107 @@ namespace ApiBee
             return true;
         }
 
-        //EDITAR
+        public bool Editar(string id_cliente)
+        {
+            bool editado = false;
+            string cadenaConexion = Clases.clConexion.conexion.miconexion;
+
+
+
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para actualizar la tabla APIARIO
+                    string query = @"UPDATE CLIENTE SET 
+                             NOMBRE = @Nombre,
+                             APELLIDO = @Apellido,
+                             EMPRESA = @Empresa,
+                             RFC = @RFC,
+                             RAZON_SOCIAL = @RS,
+                             NUMERO_TELEFONICO = @NT,
+                             EMAIL = @Email,
+                             FECHA_INGRESO = @FI
+                             WHERE ID_CLIENTE = @IdCliente";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdCliente", id_cliente); 
+                        cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
+                        cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
+                        cmd.Parameters.AddWithValue("@Empresa", txtEmpresa.Text);
+                        cmd.Parameters.AddWithValue("@RFC", txtRFC.Text);
+                        cmd.Parameters.AddWithValue("@RS", txtRSocial.Text);
+                        cmd.Parameters.AddWithValue("@NT", txtTel.Text);
+                        cmd.Parameters.AddWithValue("@Email", txtCorrElec.Text);
+                        cmd.Parameters.AddWithValue("@FI", dtpIngresoCL.Value);
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue editado
+                        if (filasAfectadas > 0)
+                        {
+                            editado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al editar el cliente: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos de cliente editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        txtNombreCL.Focus();
+                        editado = true;
+
+
+                    }
+                }
+            }
+
+            return editado;
+        }
+
+
+
+        //- - - - - - - - - - - - - - EVENTOS
+
+        private void FormClienteEditar_Load(object sender, EventArgs e)
+        {
+            cargarcliente(idcliente);
+        }
+
+        //Botón Editar
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
             if (validar()) 
             {
-                //editar
-                //CARGAR CLIENTE FAC
+                Editar(idcliente);
+
+
+                this.Close();
+                Form nuevoForm = new FormVerClientes();
+                nuevoForm.Show();
+
             }
         }
 
         //CERRAR
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
+
+           
 
             if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {
@@ -147,7 +234,7 @@ namespace ApiBee
                 {
                     if (validar()) // Si la validación pasa
                     {
-                        //editar(); // Aquí llamas al método que guarda los cambios
+                        Editar(idcliente);
                     }
                     else
                     {
