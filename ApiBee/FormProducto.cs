@@ -15,6 +15,7 @@ namespace ApiBee
     public partial class FormProducto : Form
     {
         string sIdproducto;
+        string sIdpresentacion;
         public FormProducto()
         {
             InitializeComponent();
@@ -95,13 +96,37 @@ namespace ApiBee
                     // Abrir la conexión
                     con.Open();
 
+                    string query = @"INSERT INTO PRESENTACION
+        (ID_PRESENTACION, UNIDAD, FORMATO) 
+        VALUES 
+        (@IdPresentacion, @Unidad, @Formato)";
+
                     // Consulta SQL para insertar en la tabla PRODUCTO
-                    string query = @"INSERT INTO PRODUCTO 
+                    string queryp = @"INSERT INTO PRODUCTO 
         (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
         VALUES 
         (@IdProducto, @IdPresentacion, @Nombre, @Cantidad, @PrecioUnitario)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
+                        cmd.Parameters.AddWithValue("@IdPresentacion", sIdpresentacion);
+                        cmd.Parameters.AddWithValue("@Unidad", cbxUnidadPr.SelectedItem.ToString());
+                        cmd.Parameters.AddWithValue("@Formato", cbxFormatoPr.SelectedItem.ToString());
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+                            consecutivo();
+                        }
+                    }
+
+                    using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto
