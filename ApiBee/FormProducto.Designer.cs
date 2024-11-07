@@ -52,20 +52,19 @@
             // 
             // txtNombrePr
             // 
-            txtNombrePr.Location = new Point(159, 31);
-            txtNombrePr.Margin = new Padding(3, 4, 3, 4);
+            txtNombrePr.Location = new Point(139, 23);
             txtNombrePr.MaxLength = 50;
             txtNombrePr.Name = "txtNombrePr";
-            txtNombrePr.Size = new Size(310, 32);
+            txtNombrePr.Size = new Size(272, 27);
             txtNombrePr.TabIndex = 152;
             // 
             // labelPreciounitario
             // 
             labelPreciounitario.AutoSize = true;
             labelPreciounitario.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelPreciounitario.Location = new Point(33, 181);
+            labelPreciounitario.Location = new Point(29, 136);
             labelPreciounitario.Name = "labelPreciounitario";
-            labelPreciounitario.Size = new Size(128, 22);
+            labelPreciounitario.Size = new Size(107, 18);
             labelPreciounitario.TabIndex = 145;
             labelPreciounitario.Text = "Precio unitario:";
             // 
@@ -73,18 +72,18 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(61, 284);
+            label6.Location = new Point(53, 213);
             label6.Name = "label6";
-            label6.Size = new Size(0, 20);
+            label6.Size = new Size(0, 16);
             label6.TabIndex = 143;
             // 
             // labelNombreP
             // 
             labelNombreP.AutoSize = true;
             labelNombreP.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelNombreP.Location = new Point(83, 35);
+            labelNombreP.Location = new Point(73, 26);
             labelNombreP.Name = "labelNombreP";
-            labelNombreP.Size = new Size(78, 22);
+            labelNombreP.Size = new Size(63, 18);
             labelNombreP.TabIndex = 139;
             labelNombreP.Text = "Nombre:";
             // 
@@ -95,7 +94,7 @@
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
-            labelRegistrarP.Size = new Size(617, 83);
+            labelRegistrarP.Size = new Size(540, 62);
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "REGISTRAR PRODUCTO";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
@@ -104,9 +103,9 @@
             // 
             labelFormatoP.AutoSize = true;
             labelFormatoP.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelFormatoP.Location = new Point(80, 72);
+            labelFormatoP.Location = new Point(70, 54);
             labelFormatoP.Name = "labelFormatoP";
-            labelFormatoP.Size = new Size(80, 22);
+            labelFormatoP.Size = new Size(66, 18);
             labelFormatoP.TabIndex = 162;
             labelFormatoP.Text = "Formato:";
             // 
@@ -114,9 +113,9 @@
             // 
             labelUnidadP.AutoSize = true;
             labelUnidadP.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelUnidadP.Location = new Point(89, 105);
+            labelUnidadP.Location = new Point(78, 79);
             labelUnidadP.Name = "labelUnidadP";
-            labelUnidadP.Size = new Size(71, 22);
+            labelUnidadP.Size = new Size(58, 18);
             labelUnidadP.TabIndex = 164;
             labelUnidadP.Text = "Unidad:";
             // 
@@ -125,9 +124,10 @@
             cbxFormatoPr.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxFormatoPr.FormattingEnabled = true;
             cbxFormatoPr.Items.AddRange(new object[] { "Nueva presentación" });
-            cbxFormatoPr.Location = new Point(159, 69);
+            cbxFormatoPr.Location = new Point(139, 52);
+            cbxFormatoPr.Margin = new Padding(3, 2, 3, 2);
             cbxFormatoPr.Name = "cbxFormatoPr";
-            cbxFormatoPr.Size = new Size(310, 28);
+            cbxFormatoPr.Size = new Size(272, 24);
             cbxFormatoPr.TabIndex = 166;
             cbxFormatoPr.SelectedIndexChanged += cbxFormatoPr_SelectedIndexChanged;
             // 
@@ -144,46 +144,49 @@
             groupBox2.Controls.Add(labelUnidadP);
             groupBox2.Controls.Add(labelNombreP);
             groupBox2.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            groupBox2.Location = new Point(58, 100);
+            groupBox2.Location = new Point(51, 75);
+            groupBox2.Margin = new Padding(3, 2, 3, 2);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(506, 235);
+            groupBox2.Padding = new Padding(3, 2, 3, 2);
+            groupBox2.Size = new Size(443, 176);
             groupBox2.TabIndex = 172;
             groupBox2.TabStop = false;
             // 
             // txtUnidad
             // 
             txtUnidad.Enabled = false;
-            txtUnidad.Location = new Point(159, 101);
-            txtUnidad.Margin = new Padding(3, 4, 3, 4);
+            txtUnidad.Location = new Point(139, 76);
             txtUnidad.MaxLength = 50;
             txtUnidad.Name = "txtUnidad";
-            txtUnidad.Size = new Size(310, 32);
+            txtUnidad.Size = new Size(272, 27);
             txtUnidad.TabIndex = 177;
             // 
             // nudPrecioPr
             // 
             nudPrecioPr.DecimalPlaces = 2;
-            nudPrecioPr.Location = new Point(159, 177);
+            nudPrecioPr.Location = new Point(139, 133);
+            nudPrecioPr.Margin = new Padding(3, 2, 3, 2);
             nudPrecioPr.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
             nudPrecioPr.Name = "nudPrecioPr";
-            nudPrecioPr.Size = new Size(310, 32);
+            nudPrecioPr.Size = new Size(271, 27);
             nudPrecioPr.TabIndex = 176;
             // 
             // nudCantidadPr
             // 
             nudCantidadPr.DecimalPlaces = 2;
-            nudCantidadPr.Location = new Point(159, 139);
+            nudCantidadPr.Location = new Point(139, 104);
+            nudCantidadPr.Margin = new Padding(3, 2, 3, 2);
             nudCantidadPr.Name = "nudCantidadPr";
-            nudCantidadPr.Size = new Size(310, 32);
+            nudCantidadPr.Size = new Size(271, 27);
             nudCantidadPr.TabIndex = 175;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(74, 141);
+            label1.Location = new Point(65, 106);
             label1.Name = "label1";
-            label1.Size = new Size(85, 22);
+            label1.Size = new Size(71, 18);
             label1.TabIndex = 175;
             label1.Text = "Cantidad:";
             // 
@@ -192,8 +195,9 @@
             panel1.BackColor = Color.FromArgb(135, 66, 58);
             panel1.Controls.Add(labelRegistrarP);
             panel1.Location = new Point(-1, 0);
+            panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(617, 83);
+            panel1.Size = new Size(540, 62);
             panel1.TabIndex = 174;
             // 
             // btnGuardarPr
@@ -205,10 +209,9 @@
             btnGuardarPr.ForeColor = SystemColors.ControlLightLight;
             btnGuardarPr.Image = (Image)resources.GetObject("btnGuardarPr.Image");
             btnGuardarPr.ImageAlign = ContentAlignment.MiddleLeft;
-            btnGuardarPr.Location = new Point(433, 356);
-            btnGuardarPr.Margin = new Padding(3, 4, 3, 4);
+            btnGuardarPr.Location = new Point(379, 267);
             btnGuardarPr.Name = "btnGuardarPr";
-            btnGuardarPr.Size = new Size(131, 41);
+            btnGuardarPr.Size = new Size(115, 31);
             btnGuardarPr.TabIndex = 183;
             btnGuardarPr.Text = "Guardar";
             btnGuardarPr.TextAlign = ContentAlignment.MiddleRight;
@@ -217,17 +220,16 @@
             // 
             // FormProducto
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(611, 413);
+            ClientSize = new Size(535, 310);
             Controls.Add(btnGuardarPr);
             Controls.Add(panel1);
             Controls.Add(groupBox2);
             Controls.Add(label6);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             Name = "FormProducto";
             Text = "ApiBee - Registrar producto";
