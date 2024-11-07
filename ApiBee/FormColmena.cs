@@ -25,7 +25,16 @@ namespace ApiBee
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
         }
 
+        public FormColmena(string División) //Para cuado sea division
+        {
+            InitializeComponent();
 
+            // Asignar el valor fijo al combo box
+            cbxOrigenCo.SelectedItem = División;
+            dtpCreacionCo.MaxDate = DateTime.Today;
+            dtpCreacionCo.Value = DateTime.Today;
+            nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
+        }
 
 
         //- - - - - - - - - - MÉTODOS
@@ -145,7 +154,7 @@ namespace ApiBee
             cbxApiarioCo.SelectedIndex = -1;
             cbxOrigenCo.SelectedIndex = -1;
             cbxEstadoCo.SelectedIndex = -1;
-            dtpCreacionCo.Value = DateTime.Today;
+            //dtpCreacionCo.Value = DateTime.Today;
             nudBastidoresCo.Value = nudBastidoresCo.Minimum;
         }
 
@@ -156,7 +165,6 @@ namespace ApiBee
                 !rbSiAlza.Checked && !rbNoAlza.Checked &&
                 cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
                 nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
-                cbxOrigenCo.SelectedIndex == -1 &&
                 cbxEstadoCo.SelectedIndex == -1)
             {
                 return true;
@@ -235,16 +243,28 @@ namespace ApiBee
         //num bastidores
         private void nudBastidoresCo_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // Guardar el valor actual del NumericUpDown
-            string currentText = nudBastidoresCo.Text;
-            string newText = currentText + e.KeyChar;
-            if (int.TryParse(newText, out int newValue))
+            if (char.IsControl(e.KeyChar))
             {
-                // Si el nuevo valor es mayor que el máximo, cancela la entrada
-                if (newValue > 25)
+                return; // Permite la tecla de control sin aplicar más restricciones
+            }
+
+            // Si el valor supera 10, lo limita a 10
+            if (nudBastidoresCo.Value > 10)
+            {
+                nudBastidoresCo.Value = 10;
+
+                // Coloca el cursor al final del texto después de que se haya actualizado el valor
+                BeginInvoke((MethodInvoker)delegate
                 {
-                    e.Handled = true;
-                }
+                    nudBastidoresCo.Select(nudBastidoresCo.Text.Length, 0);
+                });
+            }
+
+            // Limitar a dos dígitos
+            if (nudBastidoresCo.Text.Length >= 2 && char.IsDigit(e.KeyChar))
+            {
+                nudBastidoresCo.Value = 10;
+                e.Handled = true; // Evita que el tercer dígito se agregue
             }
         }
 
@@ -267,6 +287,7 @@ namespace ApiBee
             if (validar()) // Si la validación es correcta
             {
                 Guardar();
+                this.Close();
             }
         }
 
@@ -321,7 +342,7 @@ namespace ApiBee
 
 
         //- - - - - - - - - - PENDIENTES
-            //No sé si sea buena idea la limitación de bastidores
+        //No sé si sea buena idea la limitación de bastidores de esa forma
 
     }
 }

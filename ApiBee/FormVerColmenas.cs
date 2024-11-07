@@ -69,7 +69,8 @@ namespace ApiBee
             }
         }
 
-
+        //restabasti() el método que hará que al dividir se reste un bastidor de la colmena
+        //original
 
 
         //- - - - - - - - - EVENTOS
@@ -103,7 +104,10 @@ namespace ApiBee
         //Botón dividir
         private void buttonDivision_Click(object sender, EventArgs e)
         {
-            FormColmena formColmena = new FormColmena();
+             //poner el método que hará que a bastidores se le reste uno, pero sólo hasta que el formcolmena se cierre
+            
+            string División = "División"; 
+            FormColmena formColmena = new FormColmena(División);
             formColmena.Show();
         }
 
@@ -111,10 +115,11 @@ namespace ApiBee
 
         //- - - - - - - - - PENDIENTES
 
-        //dividir
+        //al dividir tengo que hacer que la colmena de la que se dividió se le reste un bastidor
         //filtros de búsqueda
-        //que sólo se abran las colmenas pertenecientes al apiario seleccionado
+        //se ve raro cuando recarga la tabla
+        //que sólo se abran las colmenas pertenecientes al apiario seleccionado aaagggggg
         //que al abrir una colmena se carguen todos los datos en el form editar, y no solo unos cuantos
-
+        //debería poder editarse al dar doble click en la tabla??
     }
 }
