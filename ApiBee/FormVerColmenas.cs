@@ -114,6 +114,7 @@ namespace ApiBee
         //dividir
         //filtros de búsqueda
         //que sólo se abran las colmenas pertenecientes al apiario seleccionado
+        //que al abrir una colmena se carguen todos los datos en el form editar, y no solo unos cuantos
 
     }
 }
