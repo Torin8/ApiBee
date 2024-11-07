@@ -25,6 +25,9 @@ namespace ApiBee
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
         }
 
+
+
+
         //- - - - - - - - - - MÉTODOS
 
         private void cargarApiario()
