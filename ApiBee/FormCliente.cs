@@ -26,6 +26,10 @@ namespace ApiBee
             dtpIngresoCL.Value = DateTime.Today;
         }
 
+  
+
+        //- - - - - - - - - METODOS
+
         private void consecutivo()
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
@@ -57,12 +61,6 @@ namespace ApiBee
 
         }
 
-        private void FormCliente_Load(object sender, EventArgs e)
-        {
-            consecutivo();
-        }
-
-        //guarda los campos
         public bool Guardar()
         {
             bool guardado = false;
@@ -77,9 +75,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar el cliente en la base de datos
                     string query = @"INSERT INTO CLIENTE 
-                        (ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL) 
+                        (ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO) 
                         VALUES 
-                        (@IdCliente, @Nombre, @Apellido, @Empresa, @RFC, @Puesto, @RazonSocial, @NumeroTelefonico, @Email)";
+                        (@IdCliente, @Nombre, @Apellido, @Empresa, @RFC, @Puesto, @RazonSocial, @NumeroTelefonico, @Email, @FechaIngreso)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -94,6 +92,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@RazonSocial", (object) txtRSocial.Text);
                         cmd.Parameters.AddWithValue("@NumeroTelefonico", txtTel.Text);
                         cmd.Parameters.AddWithValue("@Email", (object) txtCorrElec.Text);
+                        cmd.Parameters.AddWithValue("@FechaIngreso", (object)dtpIngresoCL.Text);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -129,7 +128,6 @@ namespace ApiBee
             return guardado;
         }
 
-        //valida los campos
         private bool validar()
         {
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
@@ -160,7 +158,6 @@ namespace ApiBee
             return true;
         }
 
-        //limpia campos
         private void LimpiarCampos()
         {
             txtRFC.Clear();
@@ -174,8 +171,7 @@ namespace ApiBee
             dtpIngresoCL.Value = DateTime.Today;
         }
 
-        //verifica que esté vacío
-        private bool limpio()
+        private bool limpio() //verifica que esté vacío
         {
             if (string.IsNullOrWhiteSpace(txtRFC.Text) &&
                 string.IsNullOrWhiteSpace(txtApellidoCL.Text) &&
@@ -197,7 +193,10 @@ namespace ApiBee
 
         }
 
-        //GUARDAR
+
+        //- - - - - - - - - EVENTOS
+
+        //Botón Guardar
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
             if (validar()) // Si la validación es correcta
@@ -206,7 +205,7 @@ namespace ApiBee
             }
         }
 
-        //CERRAR VENTANA
+        //CERRAR
         private void FormCliente_FormClosing(object sender, FormClosingEventArgs e)
         {
             try
@@ -253,6 +252,14 @@ namespace ApiBee
                 e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
         }
+
+        private void FormCliente_Load(object sender, EventArgs e)
+        {
+            consecutivo();
+        }
+
+
+        //- - - - - - - - - CONDICIONES
 
         //telefono condición
         private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
