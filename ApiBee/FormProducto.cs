@@ -58,7 +58,6 @@ namespace ApiBee
 
             txtNombrePr.Clear();
             //cbxFormatoPr.SelectedIndex = -1; 
-            cbxUnidadPr.SelectedIndex = -1;  
             nudPrecioPr.Value = nudPrecioPr.Minimum;
             nudCantidadPr.Value = nudCantidadPr.Minimum;
         }
@@ -67,7 +66,7 @@ namespace ApiBee
         private bool validar()
         {
             // Verificar 
-            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) || cbxFormatoPr.SelectedItem == null || cbxUnidadPr.SelectedIndex == -1)
+            if (string.IsNullOrWhiteSpace(txtNombrePr.Text) || cbxFormatoPr.SelectedItem == null)
             {
                 MessageBox.Show("Debe llenar los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
@@ -148,7 +147,7 @@ namespace ApiBee
         {
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
                 //dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
-                cbxUnidadPr.SelectedIndex == -1 &&
+
                 nudPrecioPr.Value == nudPrecioPr.Minimum &&
                 nudCantidadPr.Value == nudCantidadPr.Minimum)
             {
@@ -175,38 +174,18 @@ namespace ApiBee
         private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Limpiar las opciones anteriores en el ComboBox de Unidad
-            cbxUnidadPr.Items.Clear();
+            //cbxUnidadPr.Items.Clear();
 
-            // Obtener la opción seleccionada en el ComboBox de Formato
-            string formatoSelec = cbxFormatoPr.SelectedItem.ToString();
-
-            // Dependiendo del formato seleccionado, añadir las opciones correspondientes en Unidad
-            switch (formatoSelec)
+            if(cbxFormatoPr.SelectedIndex == 0)
             {
-                case "Chico":
-                case "Mediano":
-                case "Grande":
-                    // Si el formato es Chico, Mediano o Grande, añadir estas unidades
-                    cbxUnidadPr.Enabled = true;
-                    cbxUnidadPr.Items.Clear();
-                    cbxUnidadPr.Items.Add("Litros");
-                    cbxUnidadPr.Items.Add("Mililitros");
-                    cbxUnidadPr.Items.Add("Gramos");
-                    cbxUnidadPr.Items.Add("Kilogramos");
-                    break;
-
-                case "Organismo":
-                case "Unidad":
-                    // Si el formato es Organismo o Unidad, no añadir opciones
-                    cbxUnidadPr.Items.Clear();
-                    cbxUnidadPr.Items.Add("-");
-                    break;
-
-                default:
-                    // En caso de que no haya una selección válida
-                    MessageBox.Show("Formato no válido.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    break;
+                cbxFormatoPr.SelectedIndex = -1;
+                FormPresentacion formPresentacion = new FormPresentacion();
+                formPresentacion.ShowDialog();
             }
+            
+
+            
+            
 
         }
 
