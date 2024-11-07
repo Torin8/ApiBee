@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ApiBee
 {
-    public partial class FormApiarioUltimaFecha : Form
+    public partial class FormPresentacion : Form
     {
-        public FormApiarioUltimaFecha()
+        public FormPresentacion()
         {
             InitializeComponent();
         }
