@@ -22,6 +22,7 @@ namespace ApiBee
             InitializeComponent();
             idcol = sIdcol;
             cargarFolio(idcol);
+            cargarApiario(idcol);
         }
 
         //- - - - - - - - - - - - - - CONDICIONES
@@ -90,7 +91,13 @@ namespace ApiBee
             }
             return true;
         }
-
+        private void cargarApiario(string idColmena) //para que ponga el apiario no?
+        {
+            clColmena re = new clColmena();
+            cbxApiarioCo.DataSource = re.cargarApiario();
+            cbxApiarioCo.DisplayMember = "nombre";
+            cbxApiarioCo.ValueMember = "id_apiario";
+        }
         public bool Editar(string idColmena)
         {
             bool editado = false;
@@ -215,6 +222,7 @@ namespace ApiBee
         private void FormColmenaEditar_Load(object sender, EventArgs e)
         {
             cargarFolio(idcol);
+            cargarApiario(idcol);
         }
 
         //Botón editar
@@ -277,8 +285,9 @@ namespace ApiBee
 
         //- - - - - - - - - - - - - - Pendientes
 
-            //faltan las fechas de revisión y alimentacion
+            
             //Que edite, el problema está dentro del if
+            //al abrirse no sale ni el apiario ni el origen wtfffff
 
     }
 

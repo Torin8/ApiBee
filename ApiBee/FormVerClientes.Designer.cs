@@ -278,6 +278,7 @@
             buttonInhabilitarCliente.Text = "Inhabilitar";
             buttonInhabilitarCliente.TextAlign = ContentAlignment.MiddleRight;
             buttonInhabilitarCliente.UseVisualStyleBackColor = false;
+            buttonInhabilitarCliente.Click += buttonInhabilitarCliente_Click;
             // 
             // buttonEditarCliente
             // 

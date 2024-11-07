@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.clasesT;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -59,11 +60,63 @@ namespace ApiBee
             }
         }
 
+        private void Condena(int idCliente, bool activo) //cambia el estado del cliente
+        {
+            // Cadena de conexión a la base de datos
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Comando SQL para actualizar el campo ACTIVO
+                string query = "UPDATE CLIENTE SET ACTIVO = @Activo WHERE ID_CLIENTE = @IdCliente";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // Parámetros de la consulta
+                    command.Parameters.AddWithValue("@Activo", activo ? 1 : 0);
+                    command.Parameters.AddWithValue("@IdCliente", idCliente);
+
+                    // Abre la conexión, ejecuta la consulta y cierra
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        private void Matar() //inhabilita el cliente cuando ya está condenado
+        {
+            if (dgvCL.SelectedRows.Count > 0)
+            {
+                // Captura el ID del cliente de la fila seleccionada
+                int idCliente = Convert.ToInt32(dgvCL.SelectedRows[0].Cells["ColumnIdCliente"].Value);
+
+                // Llama al método para actualizar en la base de datos
+                Condena(idCliente, false);
+
+                // Después de inhabilitarlo, actualiza la vista del DataGridView
+                foreach (DataGridViewRow row in dgvCL.Rows)
+                {
+                    if (Convert.ToInt32(row.Cells["ColumnIdCliente"].Value) == idCliente)
+                    {
+                        // Oculta la fila inhabilitada
+                        row.Visible = false;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Seleccione un cliente para inhabilitar.");
+            }
+        }
+
+
+
 
         //- - - - - - - - - EVENTOS
 
         private void buttonEditarCliente_Click(object sender, EventArgs e)
         {
+            
             FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
             formClienteEditar.Show();
         }
@@ -90,11 +143,20 @@ namespace ApiBee
 
         }
 
+        private void buttonInhabilitarCliente_Click(object sender, EventArgs e)
+        {
+            Matar();
+        }
+
+
+
+
+
         //- - - - - - - - - PENDIENTES
 
-        
+        //se ve raro cuando recarga la tabla
         //filtros de búsqueda
-        
+        //inhabilitar
 
 
 
