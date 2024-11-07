@@ -111,7 +111,7 @@ namespace ApiBee
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
                         cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
-                        cmd.Parameters.AddWithValue("@Unidad", cbxUnidadPr.SelectedItem.ToString());
+                        cmd.Parameters.AddWithValue("@Unidad", txtUnidad.Text);
                         cmd.Parameters.AddWithValue("@Formato", cbxFormatoPr.SelectedItem.ToString());
 
                         // Ejecutar la consulta SQL
