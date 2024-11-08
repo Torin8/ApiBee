@@ -21,13 +21,14 @@ namespace ApiBee
         {
             InitializeComponent();
             CargarDatos();
+            dgvAp.ClearSelection();
         }
 
         private void CargarDatos()
         {
             using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
-                string query = "SELECT ID_APIARIO, NOMBRE, UBICACION, CAPACIDAD, FECHA_ENTRADA, DECESOS, RENTA, MONTO_RENTA FROM APIARIO";
+                string query = "SELECT ID_APIARIO, NOMBRE, UBICACION, CAPACIDAD, FECHA_INGRESO, DECESOS, RENTA FROM APIARIO";
                 SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
                 DataTable dataTable = new DataTable();
 
@@ -39,10 +40,10 @@ namespace ApiBee
                     // Asignación de columnas del DataTable a cada columna del DataGridView
                     idapiario.DataPropertyName = "ID_APIARIO"; //ID
                     nombreapi.DataPropertyName = "NOMBRE"; //Nombre
-                    //fechadecreacionap.DataPropertyName = "FECHA_ENTRADA"; //Fecha de ENTRADA RENTA
+                    fechadecreacionap.DataPropertyName = "FECHA_INGRESO"; //Fecha de creación del apiario
                     ubicacionap.DataPropertyName = "UBICACION"; //Ubicación
-                    ColumnNumeroColmena.DataPropertyName = "CAPACIDAD"; //numero de colmenas
-                    //capacidad de colemnas
+                                                                //numero de colmenas
+                    capacidadcolmenasap.DataPropertyName = "CAPACIDAD";//capacidad de colemnas
                     //colmenas vivas
                     ColumnColmenasMuertas.DataPropertyName = "DECESOS"; //colmenas muertas
                     //espacios libres
@@ -68,7 +69,7 @@ namespace ApiBee
 
         private void dataGridViewApiario_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            Idapi = (dgvAp.Rows[e.RowIndex].Cells[0].Value).ToString();
+
         }
 
         private void dataGridViewApiario_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -89,6 +90,20 @@ namespace ApiBee
         {
             FormVerRenta formVerRenta = new FormVerRenta();
             formVerRenta.Show();
+        }
+
+        private void dgvAp_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            
+        }
+
+        private void dgvAp_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                Idapi = dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value.ToString();
+            }
+            catch { }
         }
     }
 }

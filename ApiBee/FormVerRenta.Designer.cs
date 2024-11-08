@@ -196,7 +196,7 @@
             panelBarra.Dock = DockStyle.Top;
             panelBarra.Location = new Point(0, 0);
             panelBarra.Name = "panelBarra";
-            panelBarra.Size = new Size(1213, 57);
+            panelBarra.Size = new Size(1375, 57);
             panelBarra.TabIndex = 179;
             // 
             // buttonRendo
@@ -337,7 +337,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1213, 591);
+            ClientSize = new Size(1375, 591);
             Controls.Add(cbxBuscarPorRe);
             Controls.Add(label5);
             Controls.Add(txtBuscarRe);
