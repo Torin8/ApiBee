@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,13 +16,14 @@ namespace ApiBee
     public partial class FormProducto : Form
     {
         string sIdproducto;
-        string sIdpresentacion;
         public FormProducto()
         {
             InitializeComponent();
             consecutivo();
+            cbxFormatoPr.SelectedIndexChanged += cbxFormatoPr_SelectedIndexChanged;
         }
 
+        //- - - - - - - - - - MÉTODOS
         private void consecutivo()
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
@@ -53,17 +55,24 @@ namespace ApiBee
 
         }
 
-        //Limpia campos
+        private void cargarPre() //carga la presentación
+        {
+            clProducto re = new clProducto();
+            cbxFormatoPr.DataSource = re.cargarPre();
+            cbxFormatoPr.DisplayMember = "Formato";
+            
+            cbxFormatoPr.ValueMember = "id_presentacion";
+        }
+
         private void LimpiarCampos()
         {
 
             txtNombrePr.Clear();
-            //cbxFormatoPr.SelectedIndex = -1; 
+            cbxFormatoPr.SelectedIndex = -1;
             nudPrecioPr.Value = nudPrecioPr.Minimum;
             nudCantidadPr.Value = nudCantidadPr.Minimum;
         }
 
-        //validar campos
         private bool validar()
         {
             // Verificar 
@@ -82,7 +91,6 @@ namespace ApiBee
             return true;
         }
 
-        //guardar
         public bool Guardar()
         {
             bool guardado = false;
@@ -102,37 +110,20 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string queryp = @"INSERT INTO PRODUCTO 
-        (ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
+        (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
         VALUES 
-        (@IdProducto , @Nombre, @Cantidad, @PrecioUnitario)";
+        (@IdProducto, @IdPre @Nombre, @Cantidad, @PrecioUni)";
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
                         cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
-                        cmd.Parameters.AddWithValue("@Unidad", txtUnidad.Text);
-                        cmd.Parameters.AddWithValue("@Formato", cbxFormatoPr.SelectedItem.ToString());
-
-                        // Ejecutar la consulta SQL
-                        int filasAfectadas = cmd.ExecuteNonQuery();
-
-                        // Verificar si el registro fue insertado
-                        if (filasAfectadas > 0)
-                        {
-                            guardado = true;
-                            consecutivo();
-                        }
-                    }
-
-                    using (SqlCommand cmd = new SqlCommand(queryp, con))
-                    {
-                        // Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
-                        //cmd.Parameters.AddWithValue("@IdPresentacion", cbxFormatoPr.SelectedItem.ToString());
+                        cmd.Parameters.AddWithValue("@IdPre", cbxFormatoPr.SelectedValue);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
-                        cmd.Parameters.AddWithValue("@Cantidad", nudCantidadPr.Value);
-                        cmd.Parameters.AddWithValue("@PrecioUnitario", nudPrecioPr.Value);
+                        cmd.Parameters.AddWithValue("@Unidad", txtUnidad.Text);
+                        cmd.Parameters.AddWithValue("@Cantidad", (int)nudCantidadPr.Value);
+                        cmd.Parameters.AddWithValue("@PrecioUni", (int)nudPrecioPr.Value);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -144,6 +135,7 @@ namespace ApiBee
                             consecutivo();
                         }
                     }
+
                 }
                 catch (Exception ex)
                 {
@@ -156,7 +148,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombrePr.Focus();
                     }
@@ -166,14 +158,10 @@ namespace ApiBee
             return guardado;
         }
 
-        //verifica que esté vacío
         private bool limpio()
         {
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
-
                 //dateTimePickerAgregarP.Value == dateTimePickerAgregarP.MinDate &&
-
-
                 nudPrecioPr.Value == nudPrecioPr.Minimum &&
                 nudCantidadPr.Value == nudCantidadPr.Minimum)
             {
@@ -184,8 +172,11 @@ namespace ApiBee
             {
                 return false;
             }
-        }
+        }  //verifica que esté vacío
 
+
+
+        //- - - - - - - - - - EVENTOS
         //GUARDAR
         private void btnGuardarPr_Click(object sender, EventArgs e)
         {
@@ -196,7 +187,7 @@ namespace ApiBee
 
         }
 
-        //Combo box de unidades (ml, l, gr, kl)
+        /*/Combo box de unidades (ml, l, gr, kl)
         private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Limpiar las opciones anteriores en el ComboBox de Unidad
@@ -213,10 +204,12 @@ namespace ApiBee
             
             
 
-        }
+        }*/
 
         private void FormProducto_Load(object sender, EventArgs e)
         {
+            cargarPre();
+            cbxFormatoPr.SelectedIndex = -1;
             consecutivo();
         }
 
@@ -267,5 +260,28 @@ namespace ApiBee
                 e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
             }
         }
+
+        private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Verificar si hay un elemento seleccionado
+            if (cbxFormatoPr.SelectedIndex >0)
+            {
+                // Obtener la fila seleccionada
+                DataRowView filaSeleccionada = cbxFormatoPr.SelectedItem as DataRowView;
+
+                if (filaSeleccionada != null)
+                {
+                    // Mostrar el valor de "uNIDAD" en el TextBox
+                    txtUnidad.Text = filaSeleccionada["Unidad"].ToString();
+                }
+            }
+        }
+
+
+
+        //- - - - - - - - - - PENDIENTES
+
+        //que añada unidad automatica
+
     }
 }
