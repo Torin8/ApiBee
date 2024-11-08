@@ -131,7 +131,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@IdColmena", idColmena); //ID_COLMENA, se pasa como argumento
                         cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
-                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString()); //ORIGEN
                         cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
                         cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); //BASTIDORES
                         cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); //ESTADO
@@ -183,9 +183,9 @@ namespace ApiBee
                     if (dr.Read())
                     {
                     // Asignar los valores de la base de datos a los controles del formulario
-                    cbxApiarioCo.SelectedValue = dr["ID_APIARIO"].ToString();
+                    cbxApiarioCo.SelectedValue = Convert.ToString(dr.GetString(0));
                     dtpCreacionCo.Value = Convert.ToDateTime(dr["FECHA_CREACION"]);
-                    cbxOrigenCo.SelectedItem = dr["ORIGEN"].ToString();
+                    cbxOrigenCo.SelectedItem = Convert.ToString(dr.GetString(2));
                     nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
                     cbxEstadoCo.SelectedItem = dr["ESTADO"].ToString();
 
@@ -199,8 +199,12 @@ namespace ApiBee
                     rbSiAlza.Checked = alza;
                     rbNoAlza.Checked = !alza;
 
-                }
-                    dr.Close();
+                    }
+                        else
+                        {
+                            dr.Close();
+                        }
+                    
                 }
                 catch (Exception ex)
                 {
@@ -223,6 +227,7 @@ namespace ApiBee
         {
             cargarFolio(idcol);
             cargarApiario(idcol);
+           
         }
 
         //Botón editar
@@ -287,7 +292,7 @@ namespace ApiBee
 
             
             //Que edite, el problema está dentro del if
-            //al abrirse no sale ni el apiario ni el origen wtfffff
+            //al abrirse no sale el origen wtfffff
 
     }
 

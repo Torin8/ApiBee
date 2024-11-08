@@ -15,6 +15,7 @@ namespace ApiBee
     public partial class FormPresentacion : Form
     {
         string sIdp;
+        bool guardado = false;
         public FormPresentacion()
         {
             InitializeComponent();
@@ -88,6 +89,8 @@ namespace ApiBee
                         {
                             guardado = true;
                             consecutivo();
+                            LimpiarCampos();
+                            this.Close();
                         }
 
                     }
@@ -106,6 +109,8 @@ namespace ApiBee
                         MessageBox.Show("Presentación grabada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombrePr.Focus();
+                        guardado = true;
+                        this.Close();
                     }
                 }
 
@@ -126,8 +131,8 @@ namespace ApiBee
 
         private void LimpiarCampos()
         {
-            txtNombrePr.Clear();
-            txtUnidad.Clear();
+            txtNombrePr.Text = "";
+            txtUnidad.Text = "";
         }
 
         private bool limpio() //verifica que esté vacío
@@ -166,36 +171,39 @@ namespace ApiBee
                 {
                     return; //CIERRA
                 }
-
-                // Si hay datos
-                DialogResult CerrarForm = MessageBox.Show(
-                    "¿Desea guardar el registro?",
-                    "Advertencia",
-                    MessageBoxButtons.YesNoCancel,
-                    MessageBoxIcon.Exclamation
-                );
-
-                //Según respuesta del usuario
-                if (CerrarForm == DialogResult.Yes)
+                else
                 {
-                    if (validar()) // Si la validación pasa
+                    // Si hay datos
+                    DialogResult CerrarForm = MessageBox.Show(
+                        "¿Desea guardar el registro?",
+                        "Advertencia",
+                        MessageBoxButtons.YesNoCancel,
+                        MessageBoxIcon.Exclamation
+                    );
+
+                    //Según respuesta del usuario
+                    if (CerrarForm == DialogResult.Yes)
                     {
-                        Guardar();
+                        if (validar()) // Si la validación pasa
+                        {
+                            Guardar();
+                        }
+                        else
+                        {
+                            e.Cancel = true; // Cancelamos el cierre si la validación falla
+                        }
+                    }
+                    else if (CerrarForm == DialogResult.No)
+                    {
+                        // Permitir el cierre sin guardar.
+                        // e.Cancel queda en false
                     }
                     else
                     {
-                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                        e.Cancel = true; // Elige Cancel y evitamos el cierre.
                     }
                 }
-                else if (CerrarForm == DialogResult.No)
-                {
-                    // Permitir el cierre sin guardar.
-                    // e.Cancel queda en false
-                }
-                else
-                {
-                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
-                }
+                
             }
             catch (Exception ex)
             {

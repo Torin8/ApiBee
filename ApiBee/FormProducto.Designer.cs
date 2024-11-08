@@ -44,6 +44,7 @@
             label1 = new Label();
             panel1 = new Panel();
             btnGuardarPr = new Button();
+            btnAgregarPresentacion = new Button();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrecioPr).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudCantidadPr).BeginInit();
@@ -123,9 +124,11 @@
             // 
             cbxFormatoPr.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxFormatoPr.FormattingEnabled = true;
-            cbxFormatoPr.Items.AddRange(new object[] { "Nueva presentación" });
+            cbxFormatoPr.ItemHeight = 16;
+            cbxFormatoPr.Items.AddRange(new object[] { "nURKGLJSHELKGJEH" });
             cbxFormatoPr.Location = new Point(139, 52);
             cbxFormatoPr.Margin = new Padding(3, 2, 3, 2);
+            cbxFormatoPr.MaxDropDownItems = 100;
             cbxFormatoPr.Name = "cbxFormatoPr";
             cbxFormatoPr.Size = new Size(272, 24);
             cbxFormatoPr.TabIndex = 166;
@@ -218,12 +221,31 @@
             btnGuardarPr.UseVisualStyleBackColor = false;
             btnGuardarPr.Click += btnGuardarPr_Click;
             // 
+            // btnAgregarPresentacion
+            // 
+            btnAgregarPresentacion.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarPresentacion.FlatAppearance.BorderSize = 0;
+            btnAgregarPresentacion.FlatStyle = FlatStyle.Flat;
+            btnAgregarPresentacion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnAgregarPresentacion.ForeColor = SystemColors.ControlLightLight;
+            btnAgregarPresentacion.Image = (Image)resources.GetObject("btnAgregarPresentacion.Image");
+            btnAgregarPresentacion.ImageAlign = ContentAlignment.MiddleLeft;
+            btnAgregarPresentacion.Location = new Point(162, 267);
+            btnAgregarPresentacion.Name = "btnAgregarPresentacion";
+            btnAgregarPresentacion.Size = new Size(211, 31);
+            btnAgregarPresentacion.TabIndex = 184;
+            btnAgregarPresentacion.Text = "Agregar presentación";
+            btnAgregarPresentacion.TextAlign = ContentAlignment.MiddleRight;
+            btnAgregarPresentacion.UseVisualStyleBackColor = false;
+            btnAgregarPresentacion.Click += btnAgregarPresentacion_Click;
+            // 
             // FormProducto
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(535, 310);
+            Controls.Add(btnAgregarPresentacion);
             Controls.Add(btnGuardarPr);
             Controls.Add(panel1);
             Controls.Add(groupBox2);
@@ -262,5 +284,6 @@
         private NumericUpDown nudCantidadPr;
         private Button btnGuardarPr;
         private TextBox txtUnidad;
+        private Button btnAgregarPresentacion;
     }
 }

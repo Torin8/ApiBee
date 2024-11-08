@@ -300,36 +300,39 @@ namespace ApiBee
                 {
                     return; //CIERRA
                 }
-
-                // Si hay datos
-                DialogResult CerrarForm = MessageBox.Show(
-                    "¿Desea guardar el registro?",
-                    "Advertencia",
-                    MessageBoxButtons.YesNoCancel,
-                    MessageBoxIcon.Exclamation
-                );
-
-                //Según respuesta del usuario
-                if (CerrarForm == DialogResult.Yes)
+                else
                 {
-                    if (validar()) // Si la validación pasa
+                    // Si hay datos
+                    DialogResult CerrarForm = MessageBox.Show(
+                        "¿Desea guardar el registro?",
+                        "Advertencia",
+                        MessageBoxButtons.YesNoCancel,
+                        MessageBoxIcon.Exclamation
+                    );
+
+                    //Según respuesta del usuario
+                    if (CerrarForm == DialogResult.Yes)
                     {
-                        Guardar();
+                        if (validar()) // Si la validación pasa
+                        {
+                            Guardar();
+                        }
+                        else
+                        {
+                            e.Cancel = true; // Cancelamos el cierre si la validación falla
+                        }
+                    }
+                    else if (CerrarForm == DialogResult.No)
+                    {
+                        //Permitir el cierre sin guardar.
+                        //e.Cancel queda en false
                     }
                     else
                     {
-                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                        e.Cancel = true; // Elige Cancel y evitamos el cierre.
                     }
                 }
-                else if (CerrarForm == DialogResult.No)
-                {
-                    //Permitir el cierre sin guardar.
-                    //e.Cancel queda en false
-                }
-                else
-                {
-                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
-                }
+                
             }
             catch (Exception ex)
             {
@@ -340,9 +343,6 @@ namespace ApiBee
 
         }
 
-
-        //- - - - - - - - - - PENDIENTES
-        //No sé si sea buena idea la limitación de bastidores de esa forma
 
     }
 }

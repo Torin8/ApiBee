@@ -17,8 +17,11 @@ namespace ApiBee
         {
             InitializeComponent();
             CargarDatos();
+            dgvPr.ClearSelection();
         }
 
+
+        //- - - - - - - - - MÉTODOS
         private void CargarDatos()
         {
             using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
@@ -61,9 +64,13 @@ namespace ApiBee
             }
         }
 
+
+
+        //- - - - - - - - - EVENTOS
         private void FormVerProducto_Load(object sender, EventArgs e)
         {
             CargarDatos();
+            dgvPr.ClearSelection();
         }
 
         private void buttonStockProducto_Click(object sender, EventArgs e)
@@ -76,5 +83,10 @@ namespace ApiBee
         {
 
         }
+
+
+        //- - - - - - - - - PENDIENTES
+            
+
     }
 }
