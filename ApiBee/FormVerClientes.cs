@@ -19,6 +19,7 @@ namespace ApiBee
         {
             InitializeComponent();
             CargarDatos();
+            dgvCL.ClearSelection();
         }
 
 
@@ -124,6 +125,7 @@ namespace ApiBee
         private void FormVerClientes_Load(object sender, EventArgs e)
         {
             CargarDatos();
+            dgvCL.ClearSelection();
         }
 
         private void dgvCL_CellClick(object sender, DataGridViewCellEventArgs e)

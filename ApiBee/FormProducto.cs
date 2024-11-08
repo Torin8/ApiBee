@@ -60,8 +60,7 @@ namespace ApiBee
             clProducto re = new clProducto();
             cbxFormatoPr.DataSource = re.cargarPre();
             cbxFormatoPr.DisplayMember = "Formato";
-            
-            cbxFormatoPr.ValueMember = "id_presentacion";
+            cbxFormatoPr.ValueMember = "Formato";
         }
 
         private void LimpiarCampos()
@@ -259,24 +258,32 @@ namespace ApiBee
         private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Verificar si hay un elemento seleccionado
-            if (cbxFormatoPr.SelectedIndex >0)
+            if (cbxFormatoPr.SelectedIndex > 0)
             {
                 // Obtener la fila seleccionada
                 DataRowView filaSeleccionada = cbxFormatoPr.SelectedItem as DataRowView;
 
                 if (filaSeleccionada != null)
                 {
+
                     // Mostrar el valor de "uNIDAD" en el TextBox
                     txtUnidad.Text = filaSeleccionada["Unidad"].ToString();
                 }
             }
         }
 
+        private void btnAgregarPresentacion_Click(object sender, EventArgs e)
+        {
+            FormPresentacion presentacion = new FormPresentacion();
+            presentacion.ShowDialog();
+        }
+
 
 
         //- - - - - - - - - - PENDIENTES
 
-        //que añada unidad automatica
-
+        //Que añada todas las presentaciones registradas al cbx (solo aparecen unas pocas)
+        //además la primera opción del cbx no carga la unidad, pero las demás sí
+        //Y QUE GUARDE
     }
 }
