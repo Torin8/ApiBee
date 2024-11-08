@@ -15,7 +15,17 @@ namespace ApiBee
     public partial class FormPresentacion : Form
     {
         string sIdp;
-        bool guardado = false;
+        
+        /*
+        private FormProducto _formProducto;
+        // Constructor que recibe una referencia a FormProducto
+        public FormPresentacion(FormProducto formProducto)
+        {
+            InitializeComponent();
+            _formProducto = formProducto;
+        }
+        */
+
         public FormPresentacion()
         {
             InitializeComponent();
@@ -151,7 +161,9 @@ namespace ApiBee
 
         }
 
+      
 
+       
 
         //- - - - - - - - - EVENTOS
 
@@ -184,13 +196,14 @@ namespace ApiBee
                     //Según respuesta del usuario
                     if (CerrarForm == DialogResult.Yes)
                     {
-                        if (validar()) // Si la validación pasa
+                        if (validar())
                         {
                             Guardar();
+                            //_formProducto.Actualizarcbx();
                         }
                         else
                         {
-                            e.Cancel = true; // Cancelamos el cierre si la validación falla
+                            e.Cancel = true; // Cancelar el cierre si la validación falla
                         }
                     }
                     else if (CerrarForm == DialogResult.No)
@@ -203,14 +216,27 @@ namespace ApiBee
                         e.Cancel = true; // Elige Cancel y evitamos el cierre.
                     }
                 }
-                
+
             }
             catch (Exception ex)
             {
-                // Manejar excepciones que puedan ocurrir durante el cierre
+
                 MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
-                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
+                e.Cancel = true; // Cancelar el cierre si hay un error inesperado
             }
         }
+
+        private void FormPresentacion_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            
+        }
+
+
+
+
+        //- - - - - - - - - PRENDIENTES
+        //Cuando se cierre el form, el combobox del form producto debe recargarse
+        //para que se le añadan las nuevas opciones y no tener que reiniciar y 
+        //volverlo tedioso
     }
 }

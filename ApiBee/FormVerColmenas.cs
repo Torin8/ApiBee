@@ -119,6 +119,7 @@ namespace ApiBee
 
         //al dividir tengo que hacer que la colmena de la que se dividió se le reste un bastidor
         //filtros de búsqueda
+        //Inhabilitar
         //si una colmena está eliminada, al editarla debe deshabilitarse el estado y además prohibiri que se divida (???)
         //se ve raro cuando recarga la tabla
         //que sólo se abran las colmenas pertenecientes al apiario seleccionado aaagggggg

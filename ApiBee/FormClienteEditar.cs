@@ -200,8 +200,7 @@ namespace ApiBee
             {
                 Editar(idcliente);
 
-
-                this.Close();
+                this.Refresh();
                 Form nuevoForm = new FormVerClientes();
                 nuevoForm.Show();
 

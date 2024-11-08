@@ -23,9 +23,9 @@ namespace ApiBee.Clases
             return dt;
         }
 
-        public DataTable cargarPre()
+        public DataTable cargarPre() //CARGA LA PRESENTACIÓN
         {
-            SqlDataAdapter da = new SqlDataAdapter("select FORMATO, UNIDAD from PRESENTACION", Clases.clConexion.conexion.miconexion);
+            SqlDataAdapter da = new SqlDataAdapter("select ID_PRESENTACION, FORMATO, UNIDAD from PRESENTACION", Clases.clConexion.conexion.miconexion);
             DataTable dt = new DataTable();
             da.Fill(dt);
             return dt;

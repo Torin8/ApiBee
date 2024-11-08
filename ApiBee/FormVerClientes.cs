@@ -119,7 +119,7 @@ namespace ApiBee
         {
             
             FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
-            formClienteEditar.Show();
+            formClienteEditar.Show(); //para que abra el form editar
         }
 
         private void FormVerClientes_Load(object sender, EventArgs e)

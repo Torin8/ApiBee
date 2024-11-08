@@ -256,6 +256,7 @@
             Name = "FormProducto";
             Text = "ApiBee - Registrar producto";
             FormClosing += FormProducto_FormClosing;
+            FormClosed += FormProducto_FormClosed;
             Load += FormProducto_Load;
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();

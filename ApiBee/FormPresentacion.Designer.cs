@@ -135,6 +135,7 @@
             Name = "FormPresentacion";
             Text = "ApiBee - Registrar presentación";
             FormClosing += FormPresentacion_FormClosing;
+            FormClosed += FormPresentacion_FormClosed;
             panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
