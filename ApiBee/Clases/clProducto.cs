@@ -22,5 +22,15 @@ namespace ApiBee.Clases
             da.Fill(dt);
             return dt;
         }
+
+        public DataTable cargarPre()
+        {
+            SqlDataAdapter da = new SqlDataAdapter("select FORMATO, UNIDAD from PRESENTACION", Clases.clConexion.conexion.miconexion);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt;
+        }
+
+
     }
 }
