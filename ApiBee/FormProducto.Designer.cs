@@ -256,6 +256,7 @@
             Name = "FormProducto";
             Text = "ApiBee - Registrar producto";
             FormClosing += FormProducto_FormClosing;
+            FormClosed += FormProducto_FormClosed;
             Load += FormProducto_Load;
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
@@ -275,7 +276,7 @@
         private Label labelRegistrarP;
         private Label labelFormatoP;
         private Label labelUnidadP;
-        private ComboBox cbxFormatoPr;
+        public ComboBox cbxFormatoPr;
         private DateTimePicker dateTimePickerAgregarP;
         private GroupBox groupBox2;
         private Label label1;

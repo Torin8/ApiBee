@@ -10,18 +10,23 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ApiBee.Clases.clConexion;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 
 namespace ApiBee
 {
     public partial class FormProducto : Form
     {
         string sIdproducto;
+
+
         public FormProducto()
         {
             InitializeComponent();
             consecutivo();
             cbxFormatoPr.SelectedIndexChanged += cbxFormatoPr_SelectedIndexChanged;
         }
+
+
 
         //- - - - - - - - - - MÉTODOS
         private void consecutivo()
@@ -57,6 +62,7 @@ namespace ApiBee
 
         private void cargarPre() //carga la presentación
         {
+            
             clProducto re = new clProducto();
             cbxFormatoPr.DataSource = re.cargarPre();
             cbxFormatoPr.DisplayMember = "Formato";
@@ -106,7 +112,7 @@ namespace ApiBee
                     string queryp = @"INSERT INTO PRODUCTO 
         (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
         VALUES 
-        (@IdProducto, @IdPre @Nombre, @Cantidad, @PrecioUni)";
+        (@IdProducto, @IdPre, @Nombre, @Cantidad, @PrecioUni)";
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
@@ -166,11 +172,36 @@ namespace ApiBee
             {
                 return false;
             }
-        }  //verifica que esté vacío
+        }  //verifica que el form esté vacío
 
+        /*
+        public void Actualizarcbx()
+        {
+            string connectionString = conexion.miconexion;  // Reemplaza con tu cadena de conexión
 
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Consulta para seleccionar los datos de la tabla PRESENTACION
+                string query = "SELECT Formato FROM PRESENTACION ORDER BY ID_PRESENTACION";
+                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
+                DataTable dataTable = new DataTable();
+
+                connection.Open();
+                adapter.Fill(dataTable);
+                connection.Close();
+
+                // Configura el ComboBox para mostrar los formatos
+                cbxFormatoPr.DataSource = dataTable;
+                cbxFormatoPr.DisplayMember = "Formato";  // El campo que se muestra en el ComboBox
+                cbxFormatoPr.ValueMember = "Formato";    // El valor del ComboBox
+                cbxFormatoPr.Refresh();  // Refresca visualmente el ComboBox
+            }
+        }
+        */
+     
 
         //- - - - - - - - - - EVENTOS
+
         //GUARDAR
         private void btnGuardarPr_Click(object sender, EventArgs e)
         {
@@ -180,25 +211,6 @@ namespace ApiBee
             }
 
         }
-
-        /*/Combo box de unidades (ml, l, gr, kl)
-        private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            // Limpiar las opciones anteriores en el ComboBox de Unidad
-            //cbxUnidadPr.Items.Clear();
-
-            if(cbxFormatoPr.SelectedIndex == 0)
-            {
-                cbxFormatoPr.SelectedIndex = -1;
-                FormPresentacion formPresentacion = new FormPresentacion();
-                formPresentacion.ShowDialog();
-            }
-            
-
-            
-            
-
-        }*/
 
         private void FormProducto_Load(object sender, EventArgs e)
         {
@@ -231,6 +243,7 @@ namespace ApiBee
                     if (validar()) // Si la validación pasa
                     {
                         Guardar();
+
                     }
                     else
                     {
@@ -258,9 +271,20 @@ namespace ApiBee
         private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Verificar si hay un elemento seleccionado
-            if (cbxFormatoPr.SelectedIndex > 0)
+            if (cbxFormatoPr.SelectedIndex == - 1)
             {
                 // Obtener la fila seleccionada
+                DataRowView filaSeleccionada = cbxFormatoPr.SelectedItem as DataRowView;
+
+                if (filaSeleccionada != null)
+                {
+
+                    // Mostrar el valor de "uNIDAD" en el TextBox
+                    txtUnidad.Text = filaSeleccionada["Unidad"].ToString();
+                }
+            }
+            else
+            {
                 DataRowView filaSeleccionada = cbxFormatoPr.SelectedItem as DataRowView;
 
                 if (filaSeleccionada != null)
@@ -275,15 +299,20 @@ namespace ApiBee
         private void btnAgregarPresentacion_Click(object sender, EventArgs e)
         {
             FormPresentacion presentacion = new FormPresentacion();
+            this.Close();
             presentacion.ShowDialog();
+        }
+
+        private void FormProducto_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            
         }
 
 
 
         //- - - - - - - - - - PENDIENTES
 
-        //Que añada todas las presentaciones registradas al cbx (solo aparecen unas pocas)
-        //además la primera opción del cbx no carga la unidad, pero las demás sí
+        //
         //Y QUE GUARDE
     }
 }

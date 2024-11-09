@@ -91,7 +91,7 @@ namespace ApiBee
             }
             return true;
         }
-        private void cargarApiario(string idColmena) //para que ponga el apiario no?
+        private void cargarApiario(string idColmena) //para que ponga el apiario
         {
             clColmena re = new clColmena();
             cbxApiarioCo.DataSource = re.cargarApiario();
@@ -102,9 +102,6 @@ namespace ApiBee
         {
             bool editado = false;
             string cadenaConexion = conexion.miconexion;
-
-
-
 
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
@@ -237,8 +234,8 @@ namespace ApiBee
             {
                 Editar(idcol);
 
-                this.Close();
-                Form nuevoForm = new FormVerColmenas();
+                this.Refresh();
+                Form nuevoForm = new FormVerColmenas("");
                 nuevoForm.Show();
 
             }
@@ -291,8 +288,8 @@ namespace ApiBee
         //- - - - - - - - - - - - - - Pendientes
 
             
-            //Que edite, el problema está dentro del if
-            //al abrirse no sale el origen wtfffff
+            //Que edite, el problema está dentro del if (el problema está en origen)
+            //al abrirse no sale el origen en el form aaaa
 
     }
 

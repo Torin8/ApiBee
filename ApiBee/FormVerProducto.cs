@@ -86,7 +86,7 @@ namespace ApiBee
 
 
         //- - - - - - - - - PENDIENTES
-            
+            //Primero que guarde producto, después ver esto
 
     }
 }

@@ -9,13 +9,24 @@ using System.Text;
 using System.Threading.Tasks;
 using static ApiBee.Clases.clConexion;
 using System.Windows.Forms;
+using ApiBee.Clases;
 
 namespace ApiBee
 {
     public partial class FormPresentacion : Form
     {
-        string sIdp;
-        bool guardado = false;
+        int sIdp;
+        
+        /*
+        private FormProducto _formProducto;
+        // Constructor que recibe una referencia a FormProducto
+        public FormPresentacion(FormProducto formProducto)
+        {
+            InitializeComponent();
+            _formProducto = formProducto;
+        }
+        */
+
         public FormPresentacion()
         {
             InitializeComponent();
@@ -28,7 +39,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_PRESENTACION),'0')+ 1) AS varchar) as consecutivo FROM PRESENTACION";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_PRESENTACION), 0)+ 1 as consecutivo FROM PRESENTACION\r\n";
 
             try
             {
@@ -36,7 +47,7 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    sIdp = Convert.ToString(dr.GetString(0));
+                    sIdp =  dr.GetInt32(0);
                 }
                 dr.Close();
             }
@@ -151,7 +162,9 @@ namespace ApiBee
 
         }
 
+      
 
+       
 
         //- - - - - - - - - EVENTOS
 
@@ -160,6 +173,13 @@ namespace ApiBee
             if (validar()) // Si la validación es correcta
             {
                 Guardar();
+
+                    clProducto re = new clProducto();
+                  
+                
+                FormProducto Producto = new FormProducto();
+                this.Close();
+                Producto.ShowDialog();
             }
         }
 
@@ -184,13 +204,14 @@ namespace ApiBee
                     //Según respuesta del usuario
                     if (CerrarForm == DialogResult.Yes)
                     {
-                        if (validar()) // Si la validación pasa
+                        if (validar())
                         {
                             Guardar();
+                            //_formProducto.Actualizarcbx();
                         }
                         else
                         {
-                            e.Cancel = true; // Cancelamos el cierre si la validación falla
+                            e.Cancel = true; // Cancelar el cierre si la validación falla
                         }
                     }
                     else if (CerrarForm == DialogResult.No)
@@ -203,14 +224,27 @@ namespace ApiBee
                         e.Cancel = true; // Elige Cancel y evitamos el cierre.
                     }
                 }
-                
+
             }
             catch (Exception ex)
             {
-                // Manejar excepciones que puedan ocurrir durante el cierre
+
                 MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
-                e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
+                e.Cancel = true; // Cancelar el cierre si hay un error inesperado
             }
         }
+
+        private void FormPresentacion_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            
+        }
+
+
+
+
+        //- - - - - - - - - PRENDIENTES
+        //Cuando se cierre el form, el combobox del form producto debe recargarse
+        //para que se le añadan las nuevas opciones y no tener que reiniciar y 
+        //volverlo tedioso
     }
 }
