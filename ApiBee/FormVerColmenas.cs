@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,20 +16,23 @@ namespace ApiBee
     public partial class FormVerColmenas : Form
     {
         string iIdcol = "";
-        public FormVerColmenas()
+        string idAP;
+        public FormVerColmenas(string idapia)
         {
             InitializeComponent();
-            CargarDatos();
+            CargarDatos(idapia);
             dgvCo.ClearSelection();
+            idapia = idAP;
         }
 
-       
+
 
 
 
         //- - - - - - - - - MÉTODOS
 
-        private void CargarDatos()
+
+        private void CargarDatos(string idapia)
         {
             using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
@@ -36,7 +40,7 @@ namespace ApiBee
             SELECT COLMENA.ID_COLMENA, COLMENA.FECHA_CREACION, APIARIO.NOMBRE AS NombreApiario,
                    COLMENA.ORIGEN, COLMENA.BASTIDORES, COLMENA.REINA, COLMENA.ALZA, COLMENA.ESTADO
             FROM COLMENA
-            INNER JOIN APIARIO ON COLMENA.ID_APIARIO = APIARIO.ID_APIARIO";
+            INNER JOIN APIARIO ON COLMENA.ID_APIARIO = APIARIO.ID_APIARIO WHERE ID_APIARIO = '" + idapia + "'";
 
                 SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
                 DataTable dataTable = new DataTable();
@@ -79,7 +83,7 @@ namespace ApiBee
         //Carga
         private void FormVerColmenas_Load(object sender, EventArgs e)
         {
-            CargarDatos();
+            CargarDatos(idAP);
             dgvCo.ClearSelection();
         }
 

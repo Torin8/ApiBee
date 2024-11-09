@@ -276,7 +276,7 @@
         private Label labelRegistrarP;
         private Label labelFormatoP;
         private Label labelUnidadP;
-        private ComboBox cbxFormatoPr;
+        public ComboBox cbxFormatoPr;
         private DateTimePicker dateTimePickerAgregarP;
         private GroupBox groupBox2;
         private Label label1;

@@ -235,7 +235,7 @@ namespace ApiBee
                 Editar(idcol);
 
                 this.Refresh();
-                Form nuevoForm = new FormVerColmenas();
+                Form nuevoForm = new FormVerColmenas("");
                 nuevoForm.Show();
 
             }

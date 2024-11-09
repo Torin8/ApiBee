@@ -9,12 +9,13 @@ using System.Text;
 using System.Threading.Tasks;
 using static ApiBee.Clases.clConexion;
 using System.Windows.Forms;
+using ApiBee.Clases;
 
 namespace ApiBee
 {
     public partial class FormPresentacion : Form
     {
-        string sIdp;
+        int sIdp;
         
         /*
         private FormProducto _formProducto;
@@ -38,7 +39,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_PRESENTACION),'0')+ 1) AS varchar) as consecutivo FROM PRESENTACION";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_PRESENTACION), 0)+ 1 as consecutivo FROM PRESENTACION\r\n";
 
             try
             {
@@ -46,7 +47,7 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    sIdp = Convert.ToString(dr.GetString(0));
+                    sIdp =  dr.GetInt32(0);
                 }
                 dr.Close();
             }
@@ -172,6 +173,13 @@ namespace ApiBee
             if (validar()) // Si la validación es correcta
             {
                 Guardar();
+
+                    clProducto re = new clProducto();
+                  
+                
+                FormProducto Producto = new FormProducto();
+                this.Close();
+                Producto.ShowDialog();
             }
         }
 

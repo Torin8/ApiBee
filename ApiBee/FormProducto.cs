@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ApiBee.Clases.clConexion;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 
 namespace ApiBee
 {
@@ -61,6 +62,7 @@ namespace ApiBee
 
         private void cargarPre() //carga la presentación
         {
+            
             clProducto re = new clProducto();
             cbxFormatoPr.DataSource = re.cargarPre();
             cbxFormatoPr.DisplayMember = "Formato";
@@ -269,9 +271,20 @@ namespace ApiBee
         private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Verificar si hay un elemento seleccionado
-            if (cbxFormatoPr.SelectedIndex > 0)
+            if (cbxFormatoPr.SelectedIndex == - 1)
             {
                 // Obtener la fila seleccionada
+                DataRowView filaSeleccionada = cbxFormatoPr.SelectedItem as DataRowView;
+
+                if (filaSeleccionada != null)
+                {
+
+                    // Mostrar el valor de "uNIDAD" en el TextBox
+                    txtUnidad.Text = filaSeleccionada["Unidad"].ToString();
+                }
+            }
+            else
+            {
                 DataRowView filaSeleccionada = cbxFormatoPr.SelectedItem as DataRowView;
 
                 if (filaSeleccionada != null)
@@ -286,6 +299,7 @@ namespace ApiBee
         private void btnAgregarPresentacion_Click(object sender, EventArgs e)
         {
             FormPresentacion presentacion = new FormPresentacion();
+            this.Close();
             presentacion.ShowDialog();
         }
 
@@ -298,8 +312,7 @@ namespace ApiBee
 
         //- - - - - - - - - - PENDIENTES
 
-        //Que añada todas las presentaciones registradas al cbx (solo aparecen unas pocas)
-        //además la primera opción del cbx no carga la unidad, pero las demás sí
+        //
         //Y QUE GUARDE
     }
 }

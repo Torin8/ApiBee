@@ -73,7 +73,7 @@ namespace ApiBee
 
         private void dataGridViewApiario_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            FormVerColmenas formVerColmenas = new FormVerColmenas();
+            FormVerColmenas formVerColmenas = new FormVerColmenas(Idapi);
             formVerColmenas.Show();
         }
 
