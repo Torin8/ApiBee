@@ -21,7 +21,8 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
-            dtpFechaRt.MaxDate = DateTime.Now;
+            dtpFechaRt.MaxDate = DateTime.Today;
+            dtpFechaRt.Value = DateTime.Today;
         }
         private void cargarCliente()
         {
