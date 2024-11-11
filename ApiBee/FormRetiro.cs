@@ -70,7 +70,7 @@ namespace ApiBee
 
         }
 
-        private bool validar()
+        public bool validar()
         {
 
             //Validando que los campos se llenen

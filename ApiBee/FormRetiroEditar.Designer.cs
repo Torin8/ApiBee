@@ -236,6 +236,7 @@
             btnGuardarRt.Text = "Guardar";
             btnGuardarRt.TextAlign = ContentAlignment.MiddleRight;
             btnGuardarRt.UseVisualStyleBackColor = false;
+            btnGuardarRt.Click += btnGuardarRt_Click;
             // 
             // groupBox2
             // 
@@ -253,6 +254,7 @@
             // 
             // nudMontoRt
             // 
+            nudMontoRt.DecimalPlaces = 2;
             nudMontoRt.Enabled = false;
             nudMontoRt.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             nudMontoRt.Location = new Point(115, 22);
@@ -283,6 +285,7 @@
             // 
             // nudMontoExtraRt
             // 
+            nudMontoExtraRt.DecimalPlaces = 2;
             nudMontoExtraRt.Enabled = false;
             nudMontoExtraRt.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             nudMontoExtraRt.Location = new Point(115, 49);
