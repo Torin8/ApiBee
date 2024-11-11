@@ -370,6 +370,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "FormCliente";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "ApiBee - Registrar cliente";
             FormClosing += FormCliente_FormClosing;
             Load += FormCliente_Load;

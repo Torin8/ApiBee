@@ -17,6 +17,7 @@ namespace ApiBee
 
 
         string Idapi = "";
+        string Idapia = "";
         public FormVerApiarios()
         {
             InitializeComponent();
@@ -73,8 +74,19 @@ namespace ApiBee
 
         private void dataGridViewApiario_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            FormVerColmenas formVerColmenas = new FormVerColmenas(Idapi);
-            formVerColmenas.Show();
+
+            try
+            {
+                Idapia = (dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value).ToString();
+                FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
+                formColmenas.Show();
+            }
+            catch
+            {
+
+            }
+            
+            
         }
 
 

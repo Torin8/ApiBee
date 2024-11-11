@@ -22,8 +22,9 @@ namespace ApiBee
             InitializeComponent();
             idcol = sIdcol;
             cargarFolio(idcol);
-            cargarApiario(idcol);
+            cargarApiario();//para que cargue el apiario
         }
+
 
         //- - - - - - - - - - - - - - CONDICIONES
 
@@ -59,7 +60,33 @@ namespace ApiBee
             }
         }
 
+        //num bastidores
+        private void nudBastidoresCo_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+            {
+                return; // Permite la tecla de control sin aplicar más restricciones
+            }
 
+            // Si el valor supera 10, lo limita a 10
+            if (nudBastidoresCo.Value > 10)
+            {
+                nudBastidoresCo.Value = 10;
+
+                // Coloca el cursor al final del texto después de que se haya actualizado el valor
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    nudBastidoresCo.Select(nudBastidoresCo.Text.Length, 0);
+                });
+            }
+
+            // Limitar a dos dígitos
+            if (nudBastidoresCo.Text.Length >= 2 && char.IsDigit(e.KeyChar))
+            {
+                nudBastidoresCo.Value = 10;
+                e.Handled = true; // Evita que el tercer dígito se agregue
+            }
+        }
 
 
         //- - - - - - - - - - - - - - METODOS
@@ -91,7 +118,7 @@ namespace ApiBee
             }
             return true;
         }
-        private void cargarApiario(string idColmena) //para que ponga el apiario
+        private void cargarApiario()
         {
             clColmena re = new clColmena();
             cbxApiarioCo.DataSource = re.cargarApiario();
@@ -118,17 +145,16 @@ namespace ApiBee
                 REINA = @Reina,
                 BASTIDORES = @Bastidores,
                 ESTADO = @Estado,
-                ALZA = @Alza,
-                DIVISION = @Division
+                ALZA = @Alza
             WHERE ID_COLMENA = @IdColmena";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
                         cmd.Parameters.AddWithValue("@IdColmena", idColmena); //ID_COLMENA, se pasa como argumento
-                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
+                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString().Substring(0, 1)); //ID_APIARIO
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
-                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString()); //ORIGEN
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
                         cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
                         cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); //BASTIDORES
                         cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); //ESTADO
@@ -167,20 +193,20 @@ namespace ApiBee
         private void cargarFolio(string idColmena)
         {
 
-            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlConnection con = new SqlConnection(conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             // Consulta SQL para obtener los datos de una colmena específica
             cmd.CommandText = "SELECT ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION FROM Colmena WHERE ID_COLMENA ='" + idColmena + "'";
 
-                try
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
                 {
-                    con.Open();
-                    dr = cmd.ExecuteReader();
-                    if (dr.Read())
-                    {
                     // Asignar los valores de la base de datos a los controles del formulario
-                    cbxApiarioCo.SelectedValue = Convert.ToString(dr.GetString(0));
+                    cbxApiarioCo.SelectedValue = dr["ID_APIARIO"].ToString();
                     dtpCreacionCo.Value = Convert.ToDateTime(dr["FECHA_CREACION"]);
                     cbxOrigenCo.SelectedItem = Convert.ToString(dr.GetString(2));
                     nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
@@ -196,26 +222,27 @@ namespace ApiBee
                     rbSiAlza.Checked = alza;
                     rbNoAlza.Checked = !alza;
 
-                    }
-                        else
-                        {
-                            dr.Close();
-                        }
-                    
                 }
-                catch (Exception ex)
+                else
                 {
-                    MessageBox.Show("No se pudo obtener el folio " + ex.Message);
-
-                }
-                finally
-                {
-                    con.Close();
-
+                    dr.Close();
                 }
 
             }
-        
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+
+        }
+
+
 
         //- - - - - - - - - - - - - - EVENTOS
 
@@ -223,8 +250,8 @@ namespace ApiBee
         private void FormColmenaEditar_Load(object sender, EventArgs e)
         {
             cargarFolio(idcol);
-            cargarApiario(idcol);
-           
+            cargarApiario();
+
         }
 
         //Botón editar
@@ -287,10 +314,17 @@ namespace ApiBee
 
         //- - - - - - - - - - - - - - Pendientes
 
-            
-            //Que edite, el problema está dentro del if (el problema está en origen)
-            //al abrirse no sale el origen en el form aaaa
 
+        //no carga bien el apiario, no lee el dato como debe hacerlo
+
+        //String or binary data would be truncated in table
+        //'APIBEE.dbo.COLMENA', column 'ID_APIARIO'. Truncated value: 'System.Data.Dat'.
+
+        //'The UPDATE statement conflicted with the FOREIGN KEY constraint
+        //"FK__COLMENA__ID_APIA__5165187F".
+        //The conflict occurred in database "APIBEE", table "dbo.APIARIO", column 'ID_APIARIO'.
+
+        //ta todo feo lo de abajo
     }
 
 }

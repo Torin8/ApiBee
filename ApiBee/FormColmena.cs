@@ -31,9 +31,13 @@ namespace ApiBee
 
             // Asignar el valor fijo al combo box
             cbxOrigenCo.SelectedItem = División;
+            cbxOrigenCo.Enabled = false;
             dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
+            // Si hay datos
+            MessageBox.Show("Se restará un bastidor a la colmena original.");
+            
         }
 
 

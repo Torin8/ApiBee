@@ -12,7 +12,7 @@ namespace ApiBee.Clases
     {
         //CAMPOS
         private string IdColmena;
-        private string IdApiario;
+        //private string IdApiario;
         private DateTime FechaCreacion;
         private char Origen;
         private bool Reina;
@@ -24,7 +24,7 @@ namespace ApiBee.Clases
         private DateTime FechaAlimentacion;
 
         public string IdColmena1 { get => IdColmena; set => IdColmena = value; }
-        public string IdApiario1 { get => IdApiario; set => IdApiario = value; }
+        //public string IdApiario1 { get => IdApiario; set => IdApiario = value; }
         public DateTime FechaCreacion1 { get => FechaCreacion; set => FechaCreacion = value; }
         public char Origen1 { get => Origen; set => Origen = value; }
         public bool Reina1 { get => Reina; set => Reina = value; }
@@ -35,13 +35,15 @@ namespace ApiBee.Clases
         public DateTime FechaRevision1 { get => FechaRevision; set => FechaRevision = value; }
         public DateTime FechaAlimentacion1 { get => FechaAlimentacion; set => FechaAlimentacion = value; }
 
-        public DataTable cargarApiario()
+        public DataTable cargarApiario() //carga los apiarios en las opciones (crear)
         {
-            SqlDataAdapter da = new SqlDataAdapter("select id_APIARIO,nombre from APIARIO", Clases.clConexion.conexion.miconexion);
+            SqlDataAdapter da = new SqlDataAdapter("select id_APIARIO,nombre from APIARIO", clConexion.conexion.miconexion);
             DataTable dt = new DataTable();
             da.Fill(dt);
             return dt;
         }
+
+        
 
         public clColmena() { } //constructor vacío
 

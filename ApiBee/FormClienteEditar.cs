@@ -41,7 +41,7 @@ namespace ApiBee
 
         //- - - - - - - - - - - - - - METODOS
 
-        private void cargarcliente(string id_cliente)
+        private void cargarcliente(string id_cliente) //CARGA EL FOLIO
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -141,7 +141,7 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
-                        cmd.Parameters.AddWithValue("@IdCliente", id_cliente); 
+                        cmd.Parameters.AddWithValue("@IdCliente", id_cliente);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
                         cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
                         cmd.Parameters.AddWithValue("@Empresa", txtEmpresa.Text);
@@ -196,13 +196,12 @@ namespace ApiBee
         //Botón Editar
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
-            if (validar()) 
+            if (validar())
             {
                 Editar(idcliente);
 
                 this.Refresh();
-                Form nuevoForm = new FormVerClientes();
-                nuevoForm.Show();
+
 
             }
         }
@@ -211,7 +210,7 @@ namespace ApiBee
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-           
+
 
             if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {
@@ -234,6 +233,8 @@ namespace ApiBee
                     if (validar()) // Si la validación pasa
                     {
                         Editar(idcliente);
+                        FormPrincipal Menu = new FormPrincipal();
+                        Menu.Close();
                     }
                     else
                     {
@@ -251,5 +252,15 @@ namespace ApiBee
             }
 
         }
+
+        private void FormClienteEditar_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            FormPrincipal VerC = new FormPrincipal();
+            VerC.Show();
+            VerC.abrirPanel(new FormVerClientes());
+            
+        }
     }
+
+    //que al terminar de editar se refresque sólo la tabla
 }

@@ -17,7 +17,7 @@ namespace ApiBee
     public partial class FormProducto : Form
     {
         string sIdproducto;
-
+        bool guardado = false;
 
         public FormProducto()
         {
@@ -98,7 +98,7 @@ namespace ApiBee
 
         public bool Guardar()
         {
-            bool guardado = false;
+            guardado = false;
             string cadenaConexion = conexion.miconexion;
 
             using (SqlConnection con = new SqlConnection(cadenaConexion))
@@ -110,18 +110,18 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string queryp = @"INSERT INTO PRODUCTO 
-        (ID_PRODUCTO, ID_PRESENTACION, NOMBRE, CANTIDAD, PRECIO_UNITARIO) 
-        VALUES 
-        (@IdProducto, @IdPre, @Nombre, @Cantidad, @PrecioUni)";
+(ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP) 
+VALUES 
+(@IdProducto, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP)";
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
                         cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
-                        cmd.Parameters.AddWithValue("@IdPre", cbxFormatoPr.SelectedValue);
+                        cmd.Parameters.AddWithValue("@FORMATOP", cbxFormatoPr.SelectedValue);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
-                        cmd.Parameters.AddWithValue("@Unidad", txtUnidad.Text);
+                        cmd.Parameters.AddWithValue("@UNIDADP", txtUnidad.Text);
                         cmd.Parameters.AddWithValue("@Cantidad", (int)nudCantidadPr.Value);
                         cmd.Parameters.AddWithValue("@PrecioUni", (int)nudPrecioPr.Value);
 
@@ -165,8 +165,9 @@ namespace ApiBee
                 nudPrecioPr.Value == nudPrecioPr.Minimum &&
                 nudCantidadPr.Value == nudCantidadPr.Minimum)
             {
-                // Todos los campos están vacíos, cerrar la ventana sin preguntar
+                
                 return true;
+                guardado = false;
             }
             else
             {
@@ -174,31 +175,7 @@ namespace ApiBee
             }
         }  //verifica que el form esté vacío
 
-        /*
-        public void Actualizarcbx()
-        {
-            string connectionString = conexion.miconexion;  // Reemplaza con tu cadena de conexión
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                // Consulta para seleccionar los datos de la tabla PRESENTACION
-                string query = "SELECT Formato FROM PRESENTACION ORDER BY ID_PRESENTACION";
-                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
-                DataTable dataTable = new DataTable();
-
-                connection.Open();
-                adapter.Fill(dataTable);
-                connection.Close();
-
-                // Configura el ComboBox para mostrar los formatos
-                cbxFormatoPr.DataSource = dataTable;
-                cbxFormatoPr.DisplayMember = "Formato";  // El campo que se muestra en el ComboBox
-                cbxFormatoPr.ValueMember = "Formato";    // El valor del ComboBox
-                cbxFormatoPr.Refresh();  // Refresca visualmente el ComboBox
-            }
-        }
-        */
-     
+      
 
         //- - - - - - - - - - EVENTOS
 
@@ -243,7 +220,7 @@ namespace ApiBee
                     if (validar()) // Si la validación pasa
                     {
                         Guardar();
-
+                        return;
                     }
                     else
                     {
@@ -252,8 +229,7 @@ namespace ApiBee
                 }
                 else if (CerrarForm == DialogResult.No)
                 {
-                    // Permitir el cierre sin guardar.
-                    // e.Cancel queda en false
+                    return;
                 }
                 else
                 {
@@ -300,7 +276,7 @@ namespace ApiBee
         {
             FormPresentacion presentacion = new FormPresentacion();
             this.Close();
-            presentacion.ShowDialog();
+            presentacion.Show();
         }
 
         private void FormProducto_FormClosed(object sender, FormClosedEventArgs e)
@@ -313,6 +289,7 @@ namespace ApiBee
         //- - - - - - - - - - PENDIENTES
 
         //
-        //Y QUE GUARDE
+        //QUE GUARDE, el problema está en "txtunidad". 
+        //Conversion failed when converting the nvarchar value 'c' to data type int.
     }
 }
