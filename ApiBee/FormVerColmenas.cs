@@ -16,14 +16,15 @@ namespace ApiBee
 {
     public partial class FormVerColmenas : Form
     {
-        string iIdcol = "";
+        string iIdcol = ""; //toma el id de la colmena
         string Idapia;
+        string IDA = ""; //toma el id del apiario de la colmena
         public FormVerColmenas(string ApSelec)
         {
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
 
-            
+
             CargarDatos();
 
         }
@@ -41,7 +42,7 @@ namespace ApiBee
             {
                 DataTable dataTable = new DataTable();
 
-                string query = "SELECT C.ID_COLMENA, C.FECHA_CREACION, C.REINA, " +
+                string query = "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
                     "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
                     "A.NOMBRE AS NOMBRE_APIARIO FROM COLMENA C JOIN APIARIO " +
                     "A ON C.ID_APIARIO = A.ID_APIARIO WHERE A.ID_APIARIO = '" + Idapia + "'";
@@ -60,11 +61,11 @@ namespace ApiBee
 
                 // Mapeo de columnas del DataTable a las columnas del DataGridView
                 ColumnIdColmena.DataPropertyName = "ID_COLMENA";
+                ColumnIdApiario.DataPropertyName = "ID_APIARIO"; //ID APIARIO
                 ColumnFechaAgregado.DataPropertyName = "FECHA_CREACION";
                 ColumnReina.DataPropertyName = "ReinaText"; // Usar columna de texto
                 ColumnBastidores.DataPropertyName = "BASTIDORES";
                 ColumnAlza.DataPropertyName = "AlzaText";   // Usar columna de texto
-                ColumnIdApiario.DataPropertyName = Idapia; //ID APIARIO
                 ColumnEstado.DataPropertyName = "ESTADO";
                 ColumnOrigen.DataPropertyName = "ORIGEN";
                 ColumnLugarApiario.DataPropertyName = "NOMBRE_APIARIO"; //VER el nombre del apiario
@@ -95,7 +96,7 @@ namespace ApiBee
             InitializeComponent();
             CargarDatos();
             dgvCo.ClearSelection();
-            
+
         }
 
         //Botón editar
@@ -112,7 +113,7 @@ namespace ApiBee
             dgvCo.ClearSelection();
             try
             {
-                iIdcol = (dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value).ToString();
+                iIdcol = (dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value).ToString(); 
             }
             catch
             {
@@ -123,11 +124,10 @@ namespace ApiBee
         //Botón dividir
         private void buttonDivision_Click(object sender, EventArgs e)
         {
-            //poner el método que hará que a bastidores se le reste uno,
-            //pero sólo hasta que el formcolmena se cierre
 
-            string División = "División";
-            FormColmena formColmena = new FormColmena(División);
+            string coldivi = iIdcol.ToString(); //TOMA EL ID de la colmena dividida
+            string Division = "División";
+            FormColmena formColmena = new FormColmena(Division);
             formColmena.Show();
         }
 
@@ -140,8 +140,8 @@ namespace ApiBee
         //Inhabilitar
         //si una colmena está eliminada, al editarla debe deshabilitarse el estado y además prohibiri que se divida (???)
         //se ve raro cuando recarga la tabla
-        //opción de abrir todas las colmenas????
-       
+        //opción de abrir todas las colmenas?????
+        //REFRESCAR LA TABLAAA
         //no permite editar de buenas a primeras la primera columna
         //poner en un txt el apiario perteneciente en vez de ponerlo en la tabla??
 

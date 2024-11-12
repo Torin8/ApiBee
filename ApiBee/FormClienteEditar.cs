@@ -16,6 +16,9 @@ namespace ApiBee
     {
         string idcliente = "";
         bool editado = false;
+        public event Action RegistroEditado;
+
+
         public FormClienteEditar(string sIdcliente)
         {
             InitializeComponent();
@@ -200,7 +203,11 @@ namespace ApiBee
             {
                 Editar(idcliente);
 
-                this.Refresh();
+                RegistroEditado?.Invoke(); // notificar que se debe refrescar dgvCL
+
+                this.Refresh(); //REFRESCA EL REGISTRO
+
+               
 
 
             }
@@ -255,12 +262,9 @@ namespace ApiBee
 
         private void FormClienteEditar_FormClosed(object sender, FormClosedEventArgs e)
         {
-            FormPrincipal VerC = new FormPrincipal();
-            VerC.Show();
-            VerC.abrirPanel(new FormVerClientes());
             
         }
     }
 
-    //que al terminar de editar se refresque sólo la tabla
+    
 }

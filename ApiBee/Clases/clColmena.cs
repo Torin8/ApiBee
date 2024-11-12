@@ -35,15 +35,38 @@ namespace ApiBee.Clases
         public DateTime FechaRevision1 { get => FechaRevision; set => FechaRevision = value; }
         public DateTime FechaAlimentacion1 { get => FechaAlimentacion; set => FechaAlimentacion = value; }
 
-        public DataTable cargarApiario() //carga los apiarios en las opciones (crear)
+        public DataTable cargarApiario(string idcol) //carga los apiarios en las opciones (crear)
         {
-            SqlDataAdapter da = new SqlDataAdapter("select id_APIARIO,nombre from APIARIO", clConexion.conexion.miconexion);
+            SqlDataAdapter da = new SqlDataAdapter("select id_APIARIO,nombre from APIARIO WHERE ID_APIARIO LIKE '%" + idcol + "%'", clConexion.conexion.miconexion);
             DataTable dt = new DataTable();
             da.Fill(dt);
             return dt;
         }
 
-        
+        public DataTable cargarApiario1()
+        {
+            DataTable dtApiarios = new DataTable();
+            using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
+            {
+                string query = "SELECT ID_APIARIO, NOMBRE FROM APIARIO";
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                da.Fill(dtApiarios);
+            }
+            return dtApiarios;
+        }
+
+
+
+        public DataTable TomaApi(string IDA) //carga los apiarios en las opciones (crear)
+        {
+            SqlDataAdapter da = new SqlDataAdapter("select id_APIARIO from COLMENA WHERE ID_APIARIO = '" + IDA + "'", clConexion.conexion.miconexion);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            return dt;
+        }
+
+
+
 
         public clColmena() { } //constructor vacío
 

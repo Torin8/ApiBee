@@ -46,7 +46,7 @@ namespace ApiBee
         private void cargarApiario()
         {
             clColmena re = new clColmena();
-            cbxApiarioCo.DataSource = re.cargarApiario();
+            cbxApiarioCo.DataSource = re.cargarApiario("");
             cbxApiarioCo.DisplayMember = "nombre";
             cbxApiarioCo.ValueMember = "id_apiario";
         }
@@ -148,6 +148,9 @@ namespace ApiBee
 
             return guardado;
         }
+
+        //aquí debería ir el método de restarle un bastidor a la colmena
+        //que se dividió, y ponerlo en guardar click y en closing
 
         private void LimpiarCampos()
         {

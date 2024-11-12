@@ -22,6 +22,13 @@ namespace ApiBee
             CargarPro();
 
             dgvPr.ClearSelection();
+            /*dgvPr.Columns["ID"].DisplayIndex = 0;
+            dgvPr.Columns["Nombre"].DisplayIndex = 1;
+            dgvPr.Columns["Formato"].DisplayIndex = 2;
+            dgvPr.Columns["Contenido"].DisplayIndex = 3;
+            dgvPr.Columns["Unidades"].DisplayIndex = 4;
+            dgvPr.Columns["Precio Unitario"].DisplayIndex = 5;
+            dgvPr.Columns["Stock"].DisplayIndex = 6;*/
         }
 
 
@@ -32,7 +39,7 @@ namespace ApiBee
             using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
                 // Query para seleccionar las columnas necesarias de la tabla CLIENTE
-                string query = "SELECT * FROM PRODUCTO";
+                string query = "SELECT ID_PRODUCTO, NOMBRE, FORMATOP, UNIDADP, CANTIDAD,  PRECIO_UNITARIO FROM PRODUCTO";
                 SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
                 DataTable dataTable = new DataTable();
 
@@ -59,6 +66,9 @@ namespace ApiBee
             }
 
         }
+
+
+
 
         //- - - - - - - - - EVENTOS
         private void FormVerProducto_Load(object sender, EventArgs e)
@@ -93,7 +103,7 @@ namespace ApiBee
 
         //- - - - - - - - - PENDIENTES
         //Que actualice la tabla después de grabar otro producto
-        //La tabla se ordena como le da la gana
+        
 
     }
 }

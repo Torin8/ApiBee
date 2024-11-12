@@ -110,7 +110,12 @@ namespace ApiBee
             }
         }
 
-
+        private void RefrescarTabla()
+        {
+            // Aquí va la lógica para recargar los datos en dgvCL
+            // Por ejemplo, si tienes un método CargarClientes() para llenar el DataGridView:
+            CargarDatos();
+        }
 
 
         //- - - - - - - - - EVENTOS
@@ -119,6 +124,9 @@ namespace ApiBee
         {
             
             FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
+
+            formClienteEditar.RegistroEditado += RefrescarTabla;
+
             formClienteEditar.Show(); //para que abra el form editar
         }
 
@@ -160,7 +168,7 @@ namespace ApiBee
         //(se ve dos veces o más)??? pero es en el form editar
 
 
-        //filtros de búsqueda
+        //filtros de búsquedaa
         //inhabilitar
 
 

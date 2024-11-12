@@ -246,9 +246,9 @@
             flowLayoutPanel1.Controls.Add(buttonInhabilitarColmena);
             flowLayoutPanel1.Controls.Add(buttonDivision);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.Location = new Point(0, 576);
+            flowLayoutPanel1.Location = new Point(0, 573);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1230, 40);
+            flowLayoutPanel1.Size = new Size(1230, 43);
             flowLayoutPanel1.TabIndex = 189;
             // 
             // ColumnIdColmena

@@ -110,9 +110,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string queryp = @"INSERT INTO PRODUCTO 
-(ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP) 
-VALUES 
-(@IdProducto, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP)";
+                    (ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP) 
+                    VALUES 
+                    (@IdProducto, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP)";
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
@@ -288,8 +288,6 @@ VALUES
 
         //- - - - - - - - - - PENDIENTES
 
-        //
-        //QUE GUARDE, el problema está en "txtunidad". 
-        //Conversion failed when converting the nvarchar value 'c' to data type int.
+        //que acomode bien la tabla al ejecutar (en ver producto)
     }
 }
