@@ -112,8 +112,7 @@ namespace ApiBee
 
         private void RefrescarTabla()
         {
-            // Aquí va la lógica para recargar los datos en dgvCL
-            // Por ejemplo, si tienes un método CargarClientes() para llenar el DataGridView:
+            
             CargarDatos();
         }
 
@@ -164,9 +163,7 @@ namespace ApiBee
 
         //- - - - - - - - - PENDIENTES
 
-        //cuando se edita, se vuelve a abrir todo el programa
-        //(se ve dos veces o más)??? pero es en el form editar
-
+        //recuerda la fila invisible del inicio, mexicanadaa
 
         //filtros de búsquedaa
         //inhabilitar

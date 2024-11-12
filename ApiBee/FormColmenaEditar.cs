@@ -229,7 +229,7 @@ namespace ApiBee
                 BASTIDORES = @Bastidores,
                 ESTADO = @Estado,
                 ALZA = @Alza
-            WHERE ID_COLMENA = @IdColmena";
+            WHERE ID_COLMENA = '" + idColmena + "'";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -401,7 +401,6 @@ namespace ApiBee
 
         //No edita y ya
 
-        //ta todo feo lo de abajoo
     }
 
 }

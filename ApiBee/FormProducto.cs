@@ -18,6 +18,7 @@ namespace ApiBee
     {
         string sIdproducto;
         bool guardado = false;
+        public event Action Registrado;
 
         public FormProducto()
         {
@@ -151,6 +152,8 @@ namespace ApiBee
                         MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombrePr.Focus();
+                        FormVerProducto.ActualizarDgvPr?.Invoke();
+
                     }
                 }
             }
@@ -185,6 +188,7 @@ namespace ApiBee
             if (validar()) // Si la validación es correcta
             {
                 Guardar();
+                
             }
 
         }
@@ -286,8 +290,8 @@ namespace ApiBee
 
 
 
-        //- - - - - - - - - - PENDIENTES
 
-        //que acomode bien la tabla al ejecutar (en ver producto)
+
+        
     }
 }

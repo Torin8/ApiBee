@@ -240,8 +240,7 @@ namespace ApiBee
                     if (validar()) // Si la validación pasa
                     {
                         Editar(idcliente);
-                        FormPrincipal Menu = new FormPrincipal();
-                        Menu.Close();
+                        RegistroEditado?.Invoke();
                     }
                     else
                     {

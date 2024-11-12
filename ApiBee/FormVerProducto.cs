@@ -16,19 +16,14 @@ namespace ApiBee
     public partial class FormVerProducto : Form
     {
         string iIdp = "";
+        public static Action ActualizarDgvPr;
+
         public FormVerProducto()
         {
             InitializeComponent();
             CargarPro();
-
+            ActualizarDgvPr = RefrescarTabla;
             dgvPr.ClearSelection();
-            /*dgvPr.Columns["ID"].DisplayIndex = 0;
-            dgvPr.Columns["Nombre"].DisplayIndex = 1;
-            dgvPr.Columns["Formato"].DisplayIndex = 2;
-            dgvPr.Columns["Contenido"].DisplayIndex = 3;
-            dgvPr.Columns["Unidades"].DisplayIndex = 4;
-            dgvPr.Columns["Precio Unitario"].DisplayIndex = 5;
-            dgvPr.Columns["Stock"].DisplayIndex = 6;*/
         }
 
 
@@ -67,7 +62,10 @@ namespace ApiBee
 
         }
 
-
+        private void RefrescarTabla()
+        {
+            CargarPro();
+        }
 
 
         //- - - - - - - - - EVENTOS
@@ -100,9 +98,10 @@ namespace ApiBee
             }
         }
 
-
         //- - - - - - - - - PENDIENTES
-        //Que actualice la tabla después de grabar otro producto
+        //inhabilitar
+        //stock
+        //filtrow de busqieda
         
 
     }

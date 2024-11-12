@@ -18,23 +18,20 @@ namespace ApiBee
     {
         string iIdcol = ""; //toma el id de la colmena
         string Idapia;
-        string IDA = ""; //toma el id del apiario de la colmena
         public FormVerColmenas(string ApSelec)
         {
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
+            dgvCo.ClearSelection();
 
-
+            
             CargarDatos();
 
+            
         }
 
 
-
-
-
         //- - - - - - - - - MÉTODOS
-
 
         private void CargarDatos()
         {
@@ -94,9 +91,14 @@ namespace ApiBee
         private void FormVerColmenas_Load(object sender, EventArgs e)
         {
             InitializeComponent();
-            CargarDatos();
             dgvCo.ClearSelection();
+            
+            
+            
 
+            CargarDatos();
+
+            
         }
 
         //Botón editar
@@ -140,10 +142,11 @@ namespace ApiBee
         //Inhabilitar
         //si una colmena está eliminada, al editarla debe deshabilitarse el estado y además prohibiri que se divida (???)
         //se ve raro cuando recarga la tabla
+        //se ve feo abajo
         //opción de abrir todas las colmenas?????
         //REFRESCAR LA TABLAAA
-        //no permite editar de buenas a primeras la primera columna
-        //poner en un txt el apiario perteneciente en vez de ponerlo en la tabla??
+        //poner en un txt el apiario perteneciente en vez de ponerlo en la tabla??s
+        //que seleccione la primera fila de buenas a primeras
 
     }
 }
