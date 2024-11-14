@@ -61,7 +61,7 @@ namespace ApiBee
             }
         }
 
-        private void Condena(int idCliente, bool activo) //cambia el estado del cliente
+        private void Condenar(int idCliente, bool activo) //cambia el estado del cliente
         {
             // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
@@ -91,7 +91,7 @@ namespace ApiBee
                 int idCliente = Convert.ToInt32(dgvCL.SelectedRows[0].Cells["ColumnIdCliente"].Value);
 
                 // Llama al método para actualizar en la base de datos
-                Condena(idCliente, false);
+                Condenar(idCliente, false);
 
                 // Después de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvCL.Rows)
@@ -110,7 +110,11 @@ namespace ApiBee
             }
         }
 
-
+        private void RefrescarTabla()
+        {
+            
+            CargarDatos();
+        }
 
 
         //- - - - - - - - - EVENTOS
@@ -119,6 +123,9 @@ namespace ApiBee
         {
             
             FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
+
+            formClienteEditar.RegistroEditado += RefrescarTabla;
+
             formClienteEditar.Show(); //para que abra el form editar
         }
 
@@ -132,7 +139,7 @@ namespace ApiBee
         {
             try
             {
-                iIdcte = (dgvCL.Rows[e.RowIndex].Cells[0].Value).ToString();
+                iIdcte = (dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value).ToString();
             }
             catch
             {
@@ -156,8 +163,9 @@ namespace ApiBee
 
         //- - - - - - - - - PENDIENTES
 
-        //se ve raro cuando recarga la tabla
-        //filtros de búsqueda
+        //recuerda la fila invisible del inicio, mexicanadaa
+
+        //filtros de búsquedaa
         //inhabilitar
 
 

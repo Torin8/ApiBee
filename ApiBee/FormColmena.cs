@@ -31,9 +31,13 @@ namespace ApiBee
 
             // Asignar el valor fijo al combo box
             cbxOrigenCo.SelectedItem = División;
+            cbxOrigenCo.Enabled = false;
             dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
+            // Si hay datos
+            MessageBox.Show("Se restará un bastidor a la colmena original.");
+            
         }
 
 
@@ -42,7 +46,7 @@ namespace ApiBee
         private void cargarApiario()
         {
             clColmena re = new clColmena();
-            cbxApiarioCo.DataSource = re.cargarApiario();
+            cbxApiarioCo.DataSource = re.cargarApiario("");
             cbxApiarioCo.DisplayMember = "nombre";
             cbxApiarioCo.ValueMember = "id_apiario";
         }
@@ -144,6 +148,9 @@ namespace ApiBee
 
             return guardado;
         }
+
+        //aquí debería ir el método de restarle un bastidor a la colmena
+        //que se dividió, y ponerlo en guardar click y en closing
 
         private void LimpiarCampos()
         {

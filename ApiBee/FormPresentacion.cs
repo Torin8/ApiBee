@@ -16,16 +16,7 @@ namespace ApiBee
     public partial class FormPresentacion : Form
     {
         int sIdp;
-        
-        /*
-        private FormProducto _formProducto;
-        // Constructor que recibe una referencia a FormProducto
-        public FormPresentacion(FormProducto formProducto)
-        {
-            InitializeComponent();
-            _formProducto = formProducto;
-        }
-        */
+        bool guardado = false;
 
         public FormPresentacion()
         {
@@ -68,7 +59,7 @@ namespace ApiBee
 
         public bool Guardar()
         {
-            bool guardado = false;
+            
             string cadenaConexion = conexion.miconexion;
 
             using (SqlConnection con = new SqlConnection(cadenaConexion))
@@ -98,11 +89,12 @@ namespace ApiBee
                         // Verificar si el registro fue insertado
                         if (filasAfectadas > 0)
                         {
-                            guardado = true;
+                            
                             consecutivo();
-                            LimpiarCampos();
-                            this.Close();
+                            guardado = true;
+
                         }
+                        
 
                     }
                 }
@@ -119,9 +111,9 @@ namespace ApiBee
                         con.Close();
                         MessageBox.Show("Presentación grabada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
-                        txtNombrePr.Focus();
                         guardado = true;
                         this.Close();
+                        
                     }
                 }
 
@@ -162,9 +154,14 @@ namespace ApiBee
 
         }
 
-      
+        public void AbrirProd()
+        {
+            clProducto re = new clProducto();
+            FormProducto Producto = new FormProducto();
+            Producto.ShowDialog();
+        }
 
-       
+
 
         //- - - - - - - - - EVENTOS
 
@@ -173,13 +170,10 @@ namespace ApiBee
             if (validar()) // Si la validación es correcta
             {
                 Guardar();
-
-                    clProducto re = new clProducto();
-                  
-                
+                clProducto re = new clProducto();
                 FormProducto Producto = new FormProducto();
-                this.Close();
-                Producto.ShowDialog();
+                Producto.Close();
+                
             }
         }
 
@@ -207,7 +201,9 @@ namespace ApiBee
                         if (validar())
                         {
                             Guardar();
-                            //_formProducto.Actualizarcbx();
+                            clProducto re = new clProducto();
+                            FormProducto Producto = new FormProducto();
+                            Producto.Close();
                         }
                         else
                         {
@@ -236,15 +232,11 @@ namespace ApiBee
 
         private void FormPresentacion_FormClosed(object sender, FormClosedEventArgs e)
         {
-            
+            clProducto re = new clProducto();
+            FormProducto Producto = new FormProducto();
+            Producto.ShowDialog();
         }
 
-
-
-
-        //- - - - - - - - - PRENDIENTES
-        //Cuando se cierre el form, el combobox del form producto debe recargarse
-        //para que se le añadan las nuevas opciones y no tener que reiniciar y 
-        //volverlo tedioso
+   
     }
 }

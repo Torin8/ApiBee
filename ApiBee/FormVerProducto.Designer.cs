@@ -31,12 +31,6 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerProducto));
             dgvPr = new DataGridView();
-            idpr = new DataGridViewTextBoxColumn();
-            nombrep = new DataGridViewTextBoxColumn();
-            preciounitariop = new DataGridViewTextBoxColumn();
-            ColumnFormato = new DataGridViewTextBoxColumn();
-            ColumnUnidad = new DataGridViewTextBoxColumn();
-            cantidadstockp = new DataGridViewTextBoxColumn();
             buttonInhabilitarProducto = new Button();
             buttonStockProducto = new Button();
             cbxOrdenPr = new ComboBox();
@@ -50,6 +44,13 @@
             cbxBuscarPorPr = new ComboBox();
             label5 = new Label();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            idpr = new DataGridViewTextBoxColumn();
+            nombrep = new DataGridViewTextBoxColumn();
+            ColumnFormato = new DataGridViewTextBoxColumn();
+            ColumnUnidad = new DataGridViewTextBoxColumn();
+            ColumnCa = new DataGridViewTextBoxColumn();
+            preciounitariop = new DataGridViewTextBoxColumn();
+            cantidadstockp = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvPr).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -68,7 +69,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvPr.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvPr.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPr.Columns.AddRange(new DataGridViewColumn[] { idpr, nombrep, preciounitariop, ColumnFormato, ColumnUnidad, cantidadstockp });
+            dgvPr.Columns.AddRange(new DataGridViewColumn[] { idpr, nombrep, ColumnFormato, ColumnUnidad, ColumnCa, preciounitariop, cantidadstockp });
             dgvPr.EnableHeadersVisualStyles = false;
             dgvPr.GridColor = Color.FromArgb(220, 173, 141);
             dgvPr.Location = new Point(27, 175);
@@ -80,56 +81,8 @@
             dgvPr.RowTemplate.Height = 25;
             dgvPr.Size = new Size(978, 523);
             dgvPr.TabIndex = 11;
+            dgvPr.CellClick += dgvPr_CellClick;
             dgvPr.CellContentClick += dgvPr_CellContentClick;
-            // 
-            // idpr
-            // 
-            idpr.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            idpr.HeaderText = "ID";
-            idpr.MinimumWidth = 6;
-            idpr.Name = "idpr";
-            idpr.ReadOnly = true;
-            idpr.Width = 45;
-            // 
-            // nombrep
-            // 
-            nombrep.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            nombrep.HeaderText = "Nombre";
-            nombrep.MinimumWidth = 6;
-            nombrep.Name = "nombrep";
-            nombrep.ReadOnly = true;
-            // 
-            // preciounitariop
-            // 
-            preciounitariop.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            preciounitariop.HeaderText = "Precio unitario";
-            preciounitariop.MinimumWidth = 6;
-            preciounitariop.Name = "preciounitariop";
-            preciounitariop.ReadOnly = true;
-            // 
-            // ColumnFormato
-            // 
-            ColumnFormato.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnFormato.HeaderText = "Formato";
-            ColumnFormato.MinimumWidth = 6;
-            ColumnFormato.Name = "ColumnFormato";
-            ColumnFormato.ReadOnly = true;
-            // 
-            // ColumnUnidad
-            // 
-            ColumnUnidad.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnUnidad.HeaderText = "Unidad";
-            ColumnUnidad.MinimumWidth = 6;
-            ColumnUnidad.Name = "ColumnUnidad";
-            ColumnUnidad.ReadOnly = true;
-            // 
-            // cantidadstockp
-            // 
-            cantidadstockp.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            cantidadstockp.HeaderText = "Cantidad en Stock";
-            cantidadstockp.MinimumWidth = 6;
-            cantidadstockp.Name = "cantidadstockp";
-            cantidadstockp.ReadOnly = true;
             // 
             // buttonInhabilitarProducto
             // 
@@ -264,17 +217,72 @@
             flowLayoutPanel1.Controls.Add(buttonStockProducto);
             flowLayoutPanel1.Controls.Add(buttonInhabilitarProducto);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.Location = new Point(0, 735);
+            flowLayoutPanel1.Location = new Point(0, 696);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1386, 53);
+            flowLayoutPanel1.Size = new Size(1370, 53);
             flowLayoutPanel1.TabIndex = 44;
+            // 
+            // idpr
+            // 
+            idpr.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            idpr.HeaderText = "ID";
+            idpr.MinimumWidth = 6;
+            idpr.Name = "idpr";
+            idpr.ReadOnly = true;
+            idpr.Width = 45;
+            // 
+            // nombrep
+            // 
+            nombrep.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            nombrep.HeaderText = "Nombre";
+            nombrep.MinimumWidth = 6;
+            nombrep.Name = "nombrep";
+            nombrep.ReadOnly = true;
+            // 
+            // ColumnFormato
+            // 
+            ColumnFormato.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFormato.HeaderText = "Formato";
+            ColumnFormato.MinimumWidth = 6;
+            ColumnFormato.Name = "ColumnFormato";
+            ColumnFormato.ReadOnly = true;
+            // 
+            // ColumnUnidad
+            // 
+            ColumnUnidad.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnUnidad.HeaderText = "Contenido";
+            ColumnUnidad.MinimumWidth = 6;
+            ColumnUnidad.Name = "ColumnUnidad";
+            ColumnUnidad.ReadOnly = true;
+            // 
+            // ColumnCa
+            // 
+            ColumnCa.HeaderText = "Unidades";
+            ColumnCa.Name = "ColumnCa";
+            ColumnCa.ReadOnly = true;
+            // 
+            // preciounitariop
+            // 
+            preciounitariop.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            preciounitariop.HeaderText = "Precio unitario";
+            preciounitariop.MinimumWidth = 6;
+            preciounitariop.Name = "preciounitariop";
+            preciounitariop.ReadOnly = true;
+            // 
+            // cantidadstockp
+            // 
+            cantidadstockp.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            cantidadstockp.HeaderText = "Stock";
+            cantidadstockp.MinimumWidth = 6;
+            cantidadstockp.Name = "cantidadstockp";
+            cantidadstockp.ReadOnly = true;
             // 
             // FormVerProducto
             // 
             AutoScaleDimensions = new SizeF(7F, 16F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1386, 788);
+            ClientSize = new Size(1370, 749);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(cbxBuscarPorPr);
             Controls.Add(label5);
@@ -301,12 +309,6 @@
         #endregion
 
         private DataGridView dgvPr;
-        private DataGridViewTextBoxColumn idpr;
-        private DataGridViewTextBoxColumn nombrep;
-        private DataGridViewTextBoxColumn preciounitariop;
-        private DataGridViewTextBoxColumn ColumnFormato;
-        private DataGridViewTextBoxColumn ColumnUnidad;
-        private DataGridViewTextBoxColumn cantidadstockp;
         private Button buttonInhabilitarProducto;
         private Button buttonStockProducto;
         private ComboBox cbxOrdenPr;
@@ -320,5 +322,12 @@
         private ComboBox cbxBuscarPorPr;
         private Label label5;
         private FlowLayoutPanel flowLayoutPanel1;
+        private DataGridViewTextBoxColumn idpr;
+        private DataGridViewTextBoxColumn nombrep;
+        private DataGridViewTextBoxColumn ColumnFormato;
+        private DataGridViewTextBoxColumn ColumnUnidad;
+        private DataGridViewTextBoxColumn ColumnCa;
+        private DataGridViewTextBoxColumn preciounitariop;
+        private DataGridViewTextBoxColumn cantidadstockp;
     }
 }

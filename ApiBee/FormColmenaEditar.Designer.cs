@@ -250,6 +250,7 @@
             cbxOrigenCo.Enabled = false;
             cbxOrigenCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxOrigenCo.FormattingEnabled = true;
+            cbxOrigenCo.Items.AddRange(new object[] { "División", "Retiro", "Añadido" });
             cbxOrigenCo.Location = new Point(150, 89);
             cbxOrigenCo.Margin = new Padding(3, 2, 3, 2);
             cbxOrigenCo.Name = "cbxOrigenCo";
@@ -271,6 +272,7 @@
             nudBastidoresCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             nudBastidoresCo.Location = new Point(150, 150);
             nudBastidoresCo.Margin = new Padding(3, 2, 3, 2);
+            nudBastidoresCo.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
             nudBastidoresCo.Name = "nudBastidoresCo";
             nudBastidoresCo.Size = new Size(326, 27);
             nudBastidoresCo.TabIndex = 105;

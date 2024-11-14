@@ -368,8 +368,10 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "FormClienteEditar";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "ApiBee - Editar cliente";
             FormClosing += FormClienteEditar_FormClosing;
+            FormClosed += FormClienteEditar_FormClosed;
             Load += FormClienteEditar_Load;
             panel1.ResumeLayout(false);
             groupBoxFecha.ResumeLayout(false);

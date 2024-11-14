@@ -26,7 +26,7 @@ namespace ApiBee
             dtpIngresoCL.Value = DateTime.Today;
         }
 
-  
+
 
         //- - - - - - - - - METODOS
 
@@ -82,17 +82,17 @@ namespace ApiBee
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
-                       // cmd.Parameters.AddWithValue("@IdCliente", Guid.NewGuid().ToString());
+                        // cmd.Parameters.AddWithValue("@IdCliente", Guid.NewGuid().ToString());
                         cmd.Parameters.AddWithValue("@IdCliente", sIdcliente);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
                         cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
-                        cmd.Parameters.AddWithValue("@Empresa", (object) txtEmpresa.Text); // Permitir valores NULL
+                        cmd.Parameters.AddWithValue("@Empresa", (object)txtEmpresa.Text); // Permitir valores NULL
                         cmd.Parameters.AddWithValue("@RFC", (object)txtRFC.Text);
-                        cmd.Parameters.AddWithValue("@Puesto", (object) txtPuesto.Text);
-                        cmd.Parameters.AddWithValue("@RazonSocial", (object) txtRSocial.Text);
+                        cmd.Parameters.AddWithValue("@Puesto", (object)txtPuesto.Text);
+                        cmd.Parameters.AddWithValue("@RazonSocial", (object)txtRSocial.Text);
                         cmd.Parameters.AddWithValue("@NumeroTelefonico", txtTel.Text);
-                        cmd.Parameters.AddWithValue("@Email", (object) txtCorrElec.Text);
-                        cmd.Parameters.AddWithValue("@FechaIngreso", (object)dtpIngresoCL.Text);
+                        cmd.Parameters.AddWithValue("@Email", (object)txtCorrElec.Text);
+                        cmd.Parameters.AddWithValue("@FechaIngreso", (object)dtpIngresoCL.Value);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -100,7 +100,7 @@ namespace ApiBee
                         // Verificar si el registro fue insertado
                         if (filasAfectadas > 0)
                         {
-                            guardado = true;
+
                             consecutivo();
                         }
 
@@ -275,9 +275,11 @@ namespace ApiBee
         {
             if (!char.IsDigit(e.KeyChar) && !char.IsUpper(e.KeyChar) && !char.IsControl(e.KeyChar))
             {
-                e.Handled = true; 
+                e.Handled = true;
             }
         }
+
+
 
     }
 }

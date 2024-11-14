@@ -10,20 +10,24 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ApiBee.Clases.clConexion;
+using static System.ComponentModel.Design.ObjectSelectorEditor;
 
 namespace ApiBee
 {
     public partial class FormColmenaEditar : Form
     {
-        string idcol = "";
+        string idcol = ""; //ID de la colmena seleccionada
+        string IDA; 
         bool editado = false;
         public FormColmenaEditar(string sIdcol)
         {
             InitializeComponent();
             idcol = sIdcol;
-            cargarFolio(idcol);
-            cargarApiario(idcol);
+            CargarApiario1();//para que cargue el apiario
+            cargarFolio1(idcol);
+            
         }
+
 
         //- - - - - - - - - - - - - - CONDICIONES
 
@@ -59,7 +63,33 @@ namespace ApiBee
             }
         }
 
+        //num bastidores
+        private void nudBastidoresCo_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar))
+            {
+                return; // Permite la tecla de control sin aplicar más restricciones
+            }
 
+            // Si el valor supera 10, lo limita a 10
+            if (nudBastidoresCo.Value > 10)
+            {
+                nudBastidoresCo.Value = 10;
+
+                // Coloca el cursor al final del texto después de que se haya actualizado el valor
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    nudBastidoresCo.Select(nudBastidoresCo.Text.Length, 0);
+                });
+            }
+
+            // Limitar a dos dígitos
+            if (nudBastidoresCo.Text.Length >= 2 && char.IsDigit(e.KeyChar))
+            {
+                nudBastidoresCo.Value = 10;
+                e.Handled = true; // Evita que el tercer dígito se agregue
+            }
+        }
 
 
         //- - - - - - - - - - - - - - METODOS
@@ -91,14 +121,17 @@ namespace ApiBee
             }
             return true;
         }
-        private void cargarApiario(string idColmena) //para que ponga el apiario
+       
+
+        private void CargarApiario1()
         {
             clColmena re = new clColmena();
-            cbxApiarioCo.DataSource = re.cargarApiario();
-            cbxApiarioCo.DisplayMember = "nombre";
-            cbxApiarioCo.ValueMember = "id_apiario";
+            cbxApiarioCo.DataSource = re.cargarApiario1(); // Eliminar parámetro vacío
+            cbxApiarioCo.DisplayMember = "NOMBRE";
+            cbxApiarioCo.ValueMember = "ID_APIARIO";
         }
-        public bool Editar(string idColmena)
+
+        public bool Editar0(string idColmena)
         {
             bool editado = false;
             string cadenaConexion = conexion.miconexion;
@@ -118,17 +151,16 @@ namespace ApiBee
                 REINA = @Reina,
                 BASTIDORES = @Bastidores,
                 ESTADO = @Estado,
-                ALZA = @Alza,
-                DIVISION = @Division
+                ALZA = @Alza
             WHERE ID_COLMENA = @IdColmena";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
                         cmd.Parameters.AddWithValue("@IdColmena", idColmena); //ID_COLMENA, se pasa como argumento
-                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString()); //ID_APIARIO
+                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedItem.ToString().Substring(0, 1)); //ID_APIARIO
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
-                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString()); //ORIGEN
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); //ORIGEN
                         cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
                         cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); //BASTIDORES
                         cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); //ESTADO
@@ -164,67 +196,147 @@ namespace ApiBee
 
             return editado;
         }
-        private void cargarFolio(string idColmena)
+
+        public bool Editar1(string idColmena)
         {
+            bool editado = false;
+            string cadenaConexion = conexion.miconexion;
 
-            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
-            SqlCommand cmd = new SqlCommand("", con);
-            SqlDataReader dr;
-            // Consulta SQL para obtener los datos de una colmena específica
-            cmd.CommandText = "SELECT ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION FROM Colmena WHERE ID_COLMENA ='" + idColmena + "'";
-
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
                 try
                 {
+                    // Abrir la conexión
                     con.Open();
-                    dr = cmd.ExecuteReader();
-                    if (dr.Read())
-                    {
-                    // Asignar los valores de la base de datos a los controles del formulario
-                    cbxApiarioCo.SelectedValue = Convert.ToString(dr.GetString(0));
-                    dtpCreacionCo.Value = Convert.ToDateTime(dr["FECHA_CREACION"]);
-                    cbxOrigenCo.SelectedItem = Convert.ToString(dr.GetString(2));
-                    nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
-                    cbxEstadoCo.SelectedItem = dr["ESTADO"].ToString();
 
-                    // Para el valor de REINA
+                    // Primero, obtener el ID_APIARIO usando el nombre seleccionado en el ComboBox
+                    string nombreApiario = cbxApiarioCo.SelectedItem.ToString();
+                    string queryIdApiario = "SELECT ID_APIARIO FROM APIARIO WHERE NombreApiario = @NombreApiario";
+
+                    int idApiario;
+                    using (SqlCommand cmdApiario = new SqlCommand(queryIdApiario, con))
+                    {
+                        cmdApiario.Parameters.AddWithValue("@NombreApiario", nombreApiario);
+                        idApiario = (int)cmdApiario.ExecuteScalar();
+                    }
+
+                    // Consulta SQL para actualizar la tabla COLMENA
+                    string query = @"UPDATE COLMENA SET 
+                ID_APIARIO = @IdApiario,
+                FECHA_CREACION = @FechaCreacion,
+                ORIGEN = @Origen,
+                REINA = @Reina,
+                BASTIDORES = @Bastidores,
+                ESTADO = @Estado,
+                ALZA = @Alza
+            WHERE ID_COLMENA = '" + idColmena + "'";
+
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        // Parámetros para la consulta SQL
+                        cmd.Parameters.AddWithValue("@IdColmena", idColmena); // ID_COLMENA
+                        cmd.Parameters.AddWithValue("@IdApiario", idApiario); // ID_APIARIO obtenido con la consulta anterior
+                        cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); // FECHA_CREACION
+                        cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString().Substring(0, 1)); // ORIGEN
+                        cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); // REINA
+                        cmd.Parameters.AddWithValue("@Bastidores", (int)nudBastidoresCo.Value); // BASTIDORES
+                        cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString().Substring(0, 1)); // ESTADO
+                        cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0); // ALZA tipo bit
+
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue actualizado
+                        if (filasAfectadas > 0)
+                        {
+                            editado = true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al actualizar la colmena: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Datos de colmena actualizados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        editado = true;
+                    }
+                }
+            }
+
+            return editado;
+        }
+
+        private void cargarFolio1(string idColmena)
+        {
+            SqlConnection con = new SqlConnection(conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+
+            cmd.CommandText = "SELECT C.ID_APIARIO, A.NOMBRE AS NOMBRE_APIARIO, C.FECHA_CREACION, C.ORIGEN, C.REINA, C.BASTIDORES, C.ALZA, C.ESTADO " +
+                              "FROM COLMENA C " +
+                              "INNER JOIN APIARIO A ON C.ID_APIARIO = A.ID_APIARIO " +
+                              "WHERE C.ID_COLMENA = @idColmena";
+            cmd.Parameters.AddWithValue("@idColmena", idColmena);
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    // Cargar todos los apiarios antes de establecer el valor seleccionado
+                    CargarApiario1();
+
+                    // Establece el apiario correspondiente como seleccionado en el ComboBox
+                    cbxApiarioCo.SelectedValue = dr["ID_APIARIO"];
+                    dtpCreacionCo.Value = Convert.ToDateTime(dr["FECHA_CREACION"]);
+                    cbxOrigenCo.SelectedItem = dr["ORIGEN"].ToString();
+                    nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
+
+                    // Configuración de REINA
                     bool reina = Convert.ToBoolean(dr["REINA"]);
                     rbSiReina.Checked = reina;
                     rbNoReina.Checked = !reina;
 
-                    // Para el valor de ALZA
+                    // Configuración de ALZA
                     bool alza = Convert.ToBoolean(dr["ALZA"]);
                     rbSiAlza.Checked = alza;
                     rbNoAlza.Checked = !alza;
 
-                    }
-                        else
-                        {
-                            dr.Close();
-                        }
-                    
+                    cbxEstadoCo.SelectedItem = dr["ESTADO"].ToString();
                 }
-                catch (Exception ex)
+                else
                 {
-                    MessageBox.Show("No se pudo obtener el folio " + ex.Message);
-
+                    dr.Close();
                 }
-                finally
-                {
-                    con.Close();
-
-                }
-
             }
-        
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
 
         //- - - - - - - - - - - - - - EVENTOS
 
         //cargarFolio
         private void FormColmenaEditar_Load(object sender, EventArgs e)
         {
-            cargarFolio(idcol);
-            cargarApiario(idcol);
-           
+            CargarApiario1();
+            cargarFolio1(idcol);
+            
+
         }
 
         //Botón editar
@@ -232,11 +344,10 @@ namespace ApiBee
         {
             if (validar())
             {
-                Editar(idcol);
+                Editar1(idcol);
 
                 this.Refresh();
-                Form nuevoForm = new FormVerColmenas("");
-                nuevoForm.Show();
+                
 
             }
         }
@@ -265,7 +376,7 @@ namespace ApiBee
                 {
                     if (validar()) // Si la validación pasa
                     {
-                        Editar(idcol);
+                        Editar1(idcol);
                     }
                     else
                     {
@@ -287,9 +398,8 @@ namespace ApiBee
 
         //- - - - - - - - - - - - - - Pendientes
 
-            
-            //Que edite, el problema está dentro del if (el problema está en origen)
-            //al abrirse no sale el origen en el form aaaa
+
+        //No edita y ya
 
     }
 
