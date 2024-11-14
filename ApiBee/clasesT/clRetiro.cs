@@ -13,6 +13,7 @@ namespace ApiBee.clasesT
     {
         private string retiroID;
         private string clienteID;
+        private string clienteN;
         private string ubicacionRetiro;
         private DateTime fechaRetiro;
         private int numeroEnjambres;
@@ -32,6 +33,7 @@ namespace ApiBee.clasesT
 
         public string RetiroID { get => retiroID; set => retiroID = value; }
         public string ClienteID { get => clienteID; set => clienteID = value; }
+        public string ClienteN { get => clienteN; set => clienteN = value; }
         public string UbicacionRetiro { get => ubicacionRetiro; set => ubicacionRetiro = value; }
         public DateTime FechaRetiro { get => fechaRetiro; set => fechaRetiro = value; }
         public int NumeroEnjambres { get => numeroEnjambres; set => numeroEnjambres = value; }
@@ -42,5 +44,6 @@ namespace ApiBee.clasesT
         public decimal MontoAdquirido { get => montoAdquirido; set => montoAdquirido = value; }
         public decimal MontoExtra { get => montoExtra; set => montoExtra = value; }
         public decimal Factura { get => factura; set => factura = value; }
+        
     }
 }

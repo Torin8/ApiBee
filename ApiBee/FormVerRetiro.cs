@@ -18,87 +18,24 @@ namespace ApiBee
     {
         clRetiro r = new clRetiro();
         string idRetiro;
+        string dato = "%%";
         public FormVerRetiro()
         {
             InitializeComponent();
-            cargar();
+            cbxBuscarPorRt.Text = "ID";
+            cbxVerRt.Text = "Todos";
+            cbxOrdenarRt.Text = "ID";
+            cbxOrdenRt.Text = "Ascendente";
+            cargar(dato);
 
         }
-        private void cargar()
+        private void cargar(string dato)
         {
-            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
-            SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = "select * from retiro";
-            SqlDataReader reader;
-            try
-            {
-                con.Open();
-                reader = cmd.ExecuteReader();
-                while (reader.Read())
-                {
-                    r.RetiroID = reader.GetValue(0).ToString();
-                    r.ClienteID = reader.GetValue(1).ToString();
-                    r.UbicacionRetiro = reader.GetValue(2).ToString();
-                    r.FechaRetiro = Convert.ToDateTime(reader.GetValue(3));
-                    r.NumeroEnjambres = reader.GetInt32(4);
-                    r.Estructura = reader.GetValue(5).ToString();
-                    r.GradoAvance = reader.GetString(6).ToString();
-                    r.Estatus = Convert.ToChar(reader.GetValue(7));
-                    r.Cobrado = Convert.ToBoolean(reader.GetValue(8));
-                    r.MontoAdquirido = reader.GetDecimal(9);
-                    r.MontoExtra = reader.GetDecimal(10);
-                    r.Factura = reader.GetDecimal(11);
-                    dgvRt.Rows.Add(r.RetiroID, r.ClienteID, r.FechaRetiro, r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, r.Estatus, r.Cobrado, r.Factura, r.MontoAdquirido, r.MontoExtra);
-                }
 
-            }
-            catch (SqlException ex) { MessageBox.Show(ex.Message); }
-        }
-
-        private void cargarRetiros()
-        {
-            string query = "SELECT * FROM RETIRO";
-            using (SqlConnection conn = new SqlConnection(clConexion.conexion.miconexion))
-            {
-                SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
-                DataTable dataTable = new DataTable();
-                try
-                {
-                    conn.Open();
-                    adapter.Fill(dataTable);
-
-                    // Mapeo de columnas del DataTable a las columnas del DataGridView
-                    ColumnIdRetiro.DataPropertyName = "ID_RETIRO";
-                    ColumnCliente.DataPropertyName = "ID_CLIENTE";
-                    ColumnFecha.DataPropertyName = "FECHA_RETIRO";
-                    ColumnEnjambresRetirados.DataPropertyName = "NUMERO_ENJAMBRES";
-                    ColumnUbicacion.DataPropertyName = "UBICACION";
-                    ColumnEstructura.DataPropertyName = "ESTRUCTURA";
-                    ColumnGradoAvance.DataPropertyName = "GRADO_AVANCE";
-                    ColumnEstatus.DataPropertyName = "ESTATUS";
-                    ColumnCobrado.DataPropertyName = "COBRADO";
-                    ColumnMontoAdquirido.DataPropertyName = "MONTO_ADQUIRIDO";
-                    ColumnMontoExtra.DataPropertyName = "DINERO_EXTRA";
-                    ColumnFactura.DataPropertyName = "FACTURA";
-
-                    // Asigna el DataTable como fuente de datos del DataGridView
-                    dgvRt.DataSource = dataTable;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error al cargar los datos: " + ex.Message);
-                }
-
-            }
-        }
-
-        private void buscar(string dato)
-        {
             dgvRt.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = "SELECT * FROM RETIRO WHERE ID_RETIRO LIKE '"+ dato.ToString() + "' or id_cliente like '" + dato.ToString() + "' or ubicacion like '" + dato.ToString()
-                + "' or monto_adquirido like '" + dato.ToString()+"'";
+            cmd.CommandText = filtros();
             SqlDataReader reader;
             try
             {
@@ -108,26 +45,96 @@ namespace ApiBee
                 {
                     r.RetiroID = reader.GetValue(0).ToString();
                     r.ClienteID = reader.GetValue(1).ToString();
-                    r.UbicacionRetiro = reader.GetValue(2).ToString();
-                    r.FechaRetiro = Convert.ToDateTime(reader.GetValue(3));
-                    r.NumeroEnjambres = reader.GetInt32(4);
-                    r.Estructura = reader.GetValue(5).ToString();
-                    r.GradoAvance = reader.GetString(6).ToString();
-                    r.Estatus = Convert.ToChar(reader.GetValue(7));
-                    r.Cobrado = Convert.ToBoolean(reader.GetValue(8));
-                    r.MontoAdquirido = reader.GetDecimal(9);
-                    r.MontoExtra = reader.GetDecimal(10);
-                    r.Factura = reader.GetDecimal(11);
-                    dgvRt.Rows.Add(r.RetiroID, r.ClienteID, r.FechaRetiro, r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, r.Estatus, r.Cobrado, r.Factura, r.MontoAdquirido, r.MontoExtra);
+                    r.ClienteN = reader.GetValue(2).ToString();
+                    r.UbicacionRetiro = reader.GetValue(3).ToString();
+                    r.FechaRetiro = Convert.ToDateTime(reader.GetValue(4));
+                    r.NumeroEnjambres = reader.GetInt32(5);
+                    r.Estructura = reader.GetValue(6).ToString();
+                    r.GradoAvance = reader.GetString(7).ToString();
+                    r.Estatus = Convert.ToChar(reader.GetValue(8));
+                    r.Cobrado = Convert.ToBoolean(reader.GetValue(9));
+                    r.MontoAdquirido = reader.GetDecimal(10);
+                    r.MontoExtra = reader.GetDecimal(11);
+                    r.Factura = reader.GetDecimal(12);
+                    dgvRt.Rows.Add(r.RetiroID, r.ClienteN, r.FechaRetiro, r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, r.Estatus, r.Cobrado, r.Factura, r.MontoAdquirido, r.MontoExtra);
                 }
-
+                reader.Close();
             }
             catch (SqlException ex) { MessageBox.Show(ex.Message); }
-            if(txtBuscarRt.Text == "")
+            finally
             {
-                cargar();
+                con.Close();
             }
         }
+
+        private string filtros()
+        {
+            if (cbxVerRt.Text == "Todos")
+            {
+                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE '" + dato.ToString() + "' " + orden();
+            }
+            else
+            {
+                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verRetiros() + " " + orden();
+            }
+
+        }
+
+        private string orden()
+        {
+            switch (cbxOrdenRt.Text)
+            {
+                case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
+                case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
+            }
+            return "";
+        }
+
+        private string ordenarPor()
+        {
+            switch (cbxOrdenarRt.Text)
+            {
+                case "Cliente": return "ID_CLIENTE";
+                case "Estatus": return "ESTATUS";
+                case "Estructura": return "ESTRUCTURA";
+                case "Grado de avance": return "GRADO_AVANCE";
+                case "ID": return "ID_RETIRO";
+                case "Monto adquirido": return "MONTO_ADQUIRIDO";
+                case "Número de enjambres retirados": return "NUMERO_ENJAMBRES";
+                case "Ubicación": return "UBICACION";
+            }
+            return "";
+        }
+
+        private string verRetiros()
+        {
+            switch (cbxVerRt.Text)
+            {
+                case "Cobrados": return "COBRADO = 1";
+                case "No cobrados": return "COBRADO = 0";
+                case "Con factura": return "FACTURA > 0";
+                default: return "";
+            }
+
+        }
+
+        private string buscarPor()
+        {
+            switch (cbxBuscarPorRt.Text)
+            {
+                case "Cliente": return "NOMBRE";
+                case "Estatus": return "ESTATUS";
+                case "Estructura": return "ESTRUCTURA";
+                case "Grado de avance": return "GRADO_AVANCE";
+                case "ID": return "ID_RETIRO";
+                case "Monto adquirido": return "MONTO_ADQUIRIDO";
+                case "Número de enjambres retirados": return "NUMERO_ENJAMBRES";
+                case "Ubicación": return "UBICACION";
+                default: return "";
+
+            }
+        }
+
 
         private void FormVerRetiro_Load(object sender, EventArgs e)
         {
@@ -156,15 +163,34 @@ namespace ApiBee
             idRetiro = (dgvRt.Rows[e.RowIndex].Cells[0].Value).ToString();
         }
 
-        private void txtBuscarRt_KeyDown(object sender, KeyEventArgs e)
+        private void txtBuscarRt_KeyPress(object sender, KeyPressEventArgs e)
         {
-            string dato = "%"+txtBuscarRt.Text+"%";
-            buscar(dato);
+            dato = "%" + txtBuscarRt.Text + "%";
+            cargar(dato);
+        }
+
+        private void cbxVerRt_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = "%" + txtBuscarRt.Text + "%";
+            cargar(dato);
+        }
+
+        private void cbxOrdenarRt_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = "%" + txtBuscarRt.Text + "%";
+            cargar(dato);
+        }
+
+        private void cbxOrdenRt_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = "%" + txtBuscarRt.Text + "%";
+            cargar(dato);
         }
     }
 }
 /*Pendiente
- -Programar campo ver retiros
--Programar campo ordenar por
--programar orden
+ * inhabilitar un retiro
+ * ver retiros inhabilitados
+ * borrar un retiro
+
   */
