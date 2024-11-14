@@ -1,4 +1,5 @@
-﻿using ApiBee.clasesT;
+﻿using ApiBee.Clases;
+using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,6 +16,7 @@ namespace ApiBee
     public partial class FormVerClientes : Form
     {
         string iIdcte = "";
+        clCliente c = new clCliente();
         public FormVerClientes()
         {
             InitializeComponent();
@@ -27,39 +29,57 @@ namespace ApiBee
 
         private void CargarDatos()
         {
-            using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
-            {
-                // Query para seleccionar las columnas necesarias de la tabla CLIENTE
-                string query = "SELECT ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM CLIENTE";
-                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
-                DataTable dataTable = new DataTable();
-
-                try
+            dgvCL.Rows.Clear();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = "SELECT ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM CLIENTE";
+            SqlDataReader reader;
+            
+            try
                 {
-                    connection.Open();
-                    adapter.Fill(dataTable);
-
-                    // Mapeo de columnas del DataTable a las columnas del DataGridView
-                    ColumnIdCliente.DataPropertyName = "ID_CLIENTE";
-                    ColumnNombreCliente.DataPropertyName = "NOMBRE";
-                    ColumnApellido.DataPropertyName = "APELLIDO";
-                    ColumnEmpresa.DataPropertyName = "EMPRESA";
-                    ColumnPuestoCliente.DataPropertyName = "PUESTO";
-                    ColumnRazonSocial.DataPropertyName = "RAZON_SOCIAL";
-                    ColumnRFC.DataPropertyName = "RFC";
-                    ColumnTelCliente.DataPropertyName = "NUMERO_TELEFONICO";
-                    ColumnCorreoCliente.DataPropertyName = "EMAIL";
-                    ColumnFechaIngreso.DataPropertyName = "FECHA_INGRESO";
+                    con.Open();
+                    //adapter.Fill(dataTable);
+                    reader = cmd.ExecuteReader();
+                    while (reader.Read())
+                {// Mapeo de columnas del DataTable a las columnas del DataGridView
+                    string idCliente = reader.GetString(0); // ID_CLIENTE
+                    string nombre = reader.GetString(1);              // NOMBRE
+                    string apellido = reader.GetString(2);            // APELLIDO
+                    string empresa = reader.GetString(3);             // EMPRESA
+                    string rfc = reader.GetString(4);                 // RFC
+                    string puesto = reader.GetString(5);              // PUESTO
+                    string razonSocial = reader.GetString(6);         // RAZON_SOCIAL
+                    string numeroTelefonico = reader.GetString(7);    // NUMERO_TELEFONICO
+                    string email = reader.GetString(8);               // EMAIL
+                    DateTime fechaIngreso = reader.GetDateTime(9);    // FECHA_INGRESO
 
                     // Asigna el DataTable como fuente de datos del DataGridView
-                    dgvCL.DataSource = dataTable;
+                    dgvCL.Rows.Add(
+                    idCliente,
+                    nombre,
+                    apellido,
+                    fechaIngreso,
+                    empresa,
+                    puesto,
+                    razonSocial,
+                    rfc,
+                    numeroTelefonico,
+                    email
+                    
+                    );
+                }
+                reader.Close();
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error al cargar los datos: " + ex.Message);
                 }
+            finally
+            {
+                con.Close();
             }
         }
+        
 
         private void Condenar(int idCliente, bool activo) //cambia el estado del cliente
         {
@@ -166,7 +186,7 @@ namespace ApiBee
         //recuerda la fila invisible del inicio, mexicanadaa
 
         //filtros de búsquedaa
-        //inhabilitar
+        //inhabilitarE
 
 
 
