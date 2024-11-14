@@ -30,7 +30,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT Nombre, Capacidad, Ubicacion, Decesos, Renta FROM " +
+            cmd.CommandText = "SELECT Nombre, Capacidad, Ubicacion, Decesos, Renta, Fecha_ingreso FROM " +
                 "Apiario WHERE Id_Apiario='" + id_apiario + "'";
 
             try
@@ -40,10 +40,10 @@ namespace ApiBee
                 if (dr.Read())
                 {
                     txtNombreAp.Text = Convert.ToString(dr.GetString(1)); // Nombre
-                    nudCapacidadAp.Value = dr.GetInt32(2); // Capacidad
+                    nudCapacidadAp.Value = Convert.ToDecimal(dr.GetDecimal(2)); // Capacidad
                     txtUbicacionAp.Text = Convert.ToString(dr.GetString(3)); // Ubicación
-                    nudDecesos.Value = dr.GetInt32(4); // Decesos
-                    //dtpCreacionAp.Value = (dr.GetDateTime(5)); // FechaCreación
+                    nudDecesos.Value = Convert.ToDecimal(dr.GetDecimal(4)); // Decesos
+                    dtpCreacionAp.Value = (dr.GetDateTime(5)); // FechaCreación
                     bool esRenta = dr.GetBoolean(5); // Renta
                     rbSiRenta.Checked = esRenta;
                     rbNoRenta.Checked = !esRenta;

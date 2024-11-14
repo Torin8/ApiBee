@@ -21,6 +21,10 @@ namespace ApiBee.Clases
         private bool Renta;
         private decimal MontoRenta;
 
+        public int NumColmenas { get; set; }
+        public int ColmenasMuertas { get; set; }
+        public int ColmenasVivas { get; set; }
+        public int EspaciosLibres { get; set; }
         public string IdApiario1 { get => IdApiario; set => IdApiario = value; }
         public string IdCliente1 { get => IdCliente; set => IdCliente = value; }
         public string Nombre1 { get => Nombre; set => Nombre = value; }
@@ -35,6 +39,11 @@ namespace ApiBee.Clases
 
 
         public clApiario() { } //constructor vacío
+
+        public void espacioLibre()
+        {
+
+        }
 
         //METODOS
         public string guardar()

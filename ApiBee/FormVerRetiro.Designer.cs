@@ -35,10 +35,11 @@
             ColumnCliente = new DataGridViewTextBoxColumn();
             ColumnFecha = new DataGridViewTextBoxColumn();
             ColumnEnjambresRetirados = new DataGridViewTextBoxColumn();
+            ColumnUbicacion = new DataGridViewTextBoxColumn();
             ColumnEstructura = new DataGridViewTextBoxColumn();
             ColumnGradoAvance = new DataGridViewTextBoxColumn();
             ColumnEstatus = new DataGridViewTextBoxColumn();
-            ColumnCobrado = new DataGridViewTextBoxColumn();
+            ColumnCobrado = new DataGridViewCheckBoxColumn();
             ColumnFactura = new DataGridViewTextBoxColumn();
             ColumnMontoAdquirido = new DataGridViewTextBoxColumn();
             ColumnMontoExtra = new DataGridViewTextBoxColumn();
@@ -59,6 +60,7 @@
             // 
             // dgvRt
             // 
+            dgvRt.AllowUserToAddRows = false;
             dgvRt.AllowUserToDeleteRows = false;
             dgvRt.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvRt.BorderStyle = BorderStyle.None;
@@ -71,17 +73,19 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvRt.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvRt.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRt.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRetiro, ColumnCliente, ColumnFecha, ColumnEnjambresRetirados, ColumnEstructura, ColumnGradoAvance, ColumnEstatus, ColumnCobrado, ColumnFactura, ColumnMontoAdquirido, ColumnMontoExtra });
+            dgvRt.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRetiro, ColumnCliente, ColumnFecha, ColumnEnjambresRetirados, ColumnUbicacion, ColumnEstructura, ColumnGradoAvance, ColumnEstatus, ColumnCobrado, ColumnFactura, ColumnMontoAdquirido, ColumnMontoExtra });
             dgvRt.EnableHeadersVisualStyles = false;
             dgvRt.GridColor = Color.FromArgb(220, 173, 141);
-            dgvRt.Location = new Point(14, 148);
+            dgvRt.Location = new Point(16, 197);
+            dgvRt.Margin = new Padding(3, 4, 3, 4);
             dgvRt.Name = "dgvRt";
             dgvRt.ReadOnly = true;
             dgvRt.RowHeadersVisible = false;
             dgvRt.RowHeadersWidth = 51;
             dgvRt.RowTemplate.Height = 25;
-            dgvRt.Size = new Size(1349, 501);
+            dgvRt.Size = new Size(1542, 668);
             dgvRt.TabIndex = 3;
+            dgvRt.CellClick += dgvRt_CellClick;
             // 
             // ColumnIdRetiro
             // 
@@ -90,7 +94,7 @@
             ColumnIdRetiro.MinimumWidth = 6;
             ColumnIdRetiro.Name = "ColumnIdRetiro";
             ColumnIdRetiro.ReadOnly = true;
-            ColumnIdRetiro.Width = 45;
+            ColumnIdRetiro.Width = 55;
             // 
             // ColumnCliente
             // 
@@ -115,6 +119,14 @@
             ColumnEnjambresRetirados.MinimumWidth = 6;
             ColumnEnjambresRetirados.Name = "ColumnEnjambresRetirados";
             ColumnEnjambresRetirados.ReadOnly = true;
+            // 
+            // ColumnUbicacion
+            // 
+            ColumnUbicacion.HeaderText = "Ubicación";
+            ColumnUbicacion.MinimumWidth = 6;
+            ColumnUbicacion.Name = "ColumnUbicacion";
+            ColumnUbicacion.ReadOnly = true;
+            ColumnUbicacion.Width = 125;
             // 
             // ColumnEstructura
             // 
@@ -147,6 +159,8 @@
             ColumnCobrado.MinimumWidth = 6;
             ColumnCobrado.Name = "ColumnCobrado";
             ColumnCobrado.ReadOnly = true;
+            ColumnCobrado.Resizable = DataGridViewTriState.True;
+            ColumnCobrado.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // ColumnFactura
             // 
@@ -181,10 +195,9 @@
             buttonInhabilitarRetiro.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarRetiro.Image = (Image)resources.GetObject("buttonInhabilitarRetiro.Image");
             buttonInhabilitarRetiro.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarRetiro.Location = new Point(1113, 674);
-            buttonInhabilitarRetiro.Margin = new Padding(3, 2, 3, 2);
+            buttonInhabilitarRetiro.Location = new Point(1272, 899);
             buttonInhabilitarRetiro.Name = "buttonInhabilitarRetiro";
-            buttonInhabilitarRetiro.Size = new Size(135, 34);
+            buttonInhabilitarRetiro.Size = new Size(154, 45);
             buttonInhabilitarRetiro.TabIndex = 33;
             buttonInhabilitarRetiro.Text = "Inhabilitar";
             buttonInhabilitarRetiro.TextAlign = ContentAlignment.MiddleRight;
@@ -199,10 +212,9 @@
             buttonEditarRetiro.ForeColor = SystemColors.ControlLightLight;
             buttonEditarRetiro.Image = (Image)resources.GetObject("buttonEditarRetiro.Image");
             buttonEditarRetiro.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarRetiro.Location = new Point(1264, 674);
-            buttonEditarRetiro.Margin = new Padding(3, 2, 3, 2);
+            buttonEditarRetiro.Location = new Point(1445, 899);
             buttonEditarRetiro.Name = "buttonEditarRetiro";
-            buttonEditarRetiro.Size = new Size(99, 34);
+            buttonEditarRetiro.Size = new Size(113, 45);
             buttonEditarRetiro.TabIndex = 32;
             buttonEditarRetiro.Text = "Editar";
             buttonEditarRetiro.TextAlign = ContentAlignment.MiddleRight;
@@ -211,61 +223,67 @@
             // 
             // cbxOrdenRt
             // 
+            cbxOrdenRt.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenRt.FormattingEnabled = true;
-            cbxOrdenRt.Location = new Point(1199, 94);
-            cbxOrdenRt.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenRt.Items.AddRange(new object[] { "Ascendente", "Descendente" });
+            cbxOrdenRt.Location = new Point(1370, 125);
             cbxOrdenRt.Name = "cbxOrdenRt";
-            cbxOrdenRt.Size = new Size(166, 23);
+            cbxOrdenRt.Size = new Size(189, 28);
             cbxOrdenRt.Sorted = true;
             cbxOrdenRt.TabIndex = 39;
+            cbxOrdenRt.SelectedIndexChanged += cbxOrdenRt_SelectedIndexChanged;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(1142, 96);
+            label4.Location = new Point(1305, 128);
             label4.Name = "label4";
-            label4.Size = new Size(51, 18);
+            label4.Size = new Size(62, 22);
             label4.TabIndex = 38;
             label4.Text = "Orden:";
             // 
             // cbxOrdenarRt
             // 
+            cbxOrdenarRt.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenarRt.FormattingEnabled = true;
-            cbxOrdenarRt.Location = new Point(940, 94);
-            cbxOrdenarRt.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarRt.Items.AddRange(new object[] { "Cliente", "Estatus", "Estructura", "Grado de avance", "ID", "Monto adquirido", "Número de enjambres retirados", "Ubicación" });
+            cbxOrdenarRt.Location = new Point(1074, 125);
             cbxOrdenarRt.Name = "cbxOrdenarRt";
-            cbxOrdenarRt.Size = new Size(166, 23);
+            cbxOrdenarRt.Size = new Size(189, 28);
             cbxOrdenarRt.Sorted = true;
             cbxOrdenarRt.TabIndex = 37;
+            cbxOrdenarRt.SelectedIndexChanged += cbxOrdenarRt_SelectedIndexChanged;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(844, 96);
+            label2.Location = new Point(965, 128);
             label2.Name = "label2";
-            label2.Size = new Size(89, 18);
+            label2.Size = new Size(108, 22);
             label2.TabIndex = 36;
             label2.Text = "Ordenar por:";
             // 
             // cbxVerRt
             // 
+            cbxVerRt.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxVerRt.FormattingEnabled = true;
-            cbxVerRt.Location = new Point(662, 93);
-            cbxVerRt.Margin = new Padding(3, 2, 3, 2);
+            cbxVerRt.Items.AddRange(new object[] { "Cobrados", "Con factura", "Inhabilitados", "No cobrados", "Todos" });
+            cbxVerRt.Location = new Point(757, 124);
             cbxVerRt.Name = "cbxVerRt";
-            cbxVerRt.Size = new Size(166, 23);
+            cbxVerRt.Size = new Size(189, 28);
             cbxVerRt.Sorted = true;
             cbxVerRt.TabIndex = 35;
+            cbxVerRt.SelectedIndexChanged += cbxVerRt_SelectedIndexChanged;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(580, 95);
+            label3.Location = new Point(663, 127);
             label3.Name = "label3";
-            label3.Size = new Size(79, 18);
+            label3.Size = new Size(95, 22);
             label3.TabIndex = 34;
             label3.Text = "Ver retiros:";
             // 
@@ -273,46 +291,47 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(31, 94);
+            label1.Location = new Point(35, 125);
             label1.Name = "label1";
-            label1.Size = new Size(57, 18);
+            label1.Size = new Size(70, 22);
             label1.TabIndex = 40;
             label1.Text = "Buscar:";
             // 
             // txtBuscarRt
             // 
-            txtBuscarRt.Location = new Point(97, 92);
-            txtBuscarRt.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarRt.Location = new Point(111, 123);
             txtBuscarRt.Name = "txtBuscarRt";
-            txtBuscarRt.Size = new Size(182, 23);
+            txtBuscarRt.Size = new Size(207, 27);
             txtBuscarRt.TabIndex = 41;
+            txtBuscarRt.KeyPress += txtBuscarRt_KeyPress;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(292, 95);
+            label5.Location = new Point(334, 127);
             label5.Name = "label5";
-            label5.Size = new Size(82, 18);
+            label5.Size = new Size(101, 22);
             label5.TabIndex = 42;
             label5.Text = "Buscar por:";
             // 
             // cbxBuscarPorRt
             // 
+            cbxBuscarPorRt.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxBuscarPorRt.FormattingEnabled = true;
-            cbxBuscarPorRt.Location = new Point(382, 93);
-            cbxBuscarPorRt.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorRt.Items.AddRange(new object[] { "Cliente", "Estatus", "Estructura", "Grado de avance", "ID", "Monto adquirido", "Número de enjambres retirados", "Ubicación" });
+            cbxBuscarPorRt.Location = new Point(437, 124);
             cbxBuscarPorRt.Name = "cbxBuscarPorRt";
-            cbxBuscarPorRt.Size = new Size(166, 23);
+            cbxBuscarPorRt.Size = new Size(189, 28);
             cbxBuscarPorRt.Sorted = true;
             cbxBuscarPorRt.TabIndex = 43;
             // 
             // FormVerRetiro
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1386, 740);
+            ClientSize = new Size(1584, 987);
             Controls.Add(cbxBuscarPorRt);
             Controls.Add(label5);
             Controls.Add(txtBuscarRt);
@@ -327,7 +346,6 @@
             Controls.Add(buttonEditarRetiro);
             Controls.Add(dgvRt);
             FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(3, 2, 3, 2);
             Name = "FormVerRetiro";
             Text = "FormVerRetiro";
             Load += FormVerRetiro_Load;
@@ -358,9 +376,10 @@
         private DataGridViewTextBoxColumn ColumnEstructura;
         private DataGridViewTextBoxColumn ColumnGradoAvance;
         private DataGridViewTextBoxColumn ColumnEstatus;
-        private DataGridViewTextBoxColumn ColumnCobrado;
         private DataGridViewTextBoxColumn ColumnFactura;
         private DataGridViewTextBoxColumn ColumnMontoAdquirido;
         private DataGridViewTextBoxColumn ColumnMontoExtra;
+        private DataGridViewTextBoxColumn ColumnUbicacion;
+        private DataGridViewCheckBoxColumn ColumnCobrado;
     }
 }

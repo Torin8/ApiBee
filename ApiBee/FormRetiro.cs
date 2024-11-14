@@ -21,7 +21,8 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
-            dtpFechaRt.MaxDate = DateTime.Now;
+            dtpFechaRt.MaxDate = DateTime.Today;
+            dtpFechaRt.Value = DateTime.Today;
         }
         private void cargarCliente()
         {
@@ -69,7 +70,7 @@ namespace ApiBee
 
         }
 
-        private bool validar()
+        public bool validar()
         {
 
             //Validando que los campos se llenen
