@@ -28,38 +28,50 @@ namespace ApiBee
 
 
         //- - - - - - - - - MÉTODOS
+ 
         private void CargarPro()
         {
 
-            using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
+            dgvPr.Rows.Clear();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = "SELECT ID_PRODUCTO, NOMBRE, FORMATOP, UNIDADP, CANTIDAD,  PRECIO_UNITARIO FROM PRODUCTO";
+            SqlDataReader reader;
+
+            try
             {
-                // Query para seleccionar las columnas necesarias de la tabla CLIENTE
-                string query = "SELECT ID_PRODUCTO, NOMBRE, FORMATOP, UNIDADP, CANTIDAD,  PRECIO_UNITARIO FROM PRODUCTO";
-                SqlDataAdapter adapter = new SqlDataAdapter(query, connection);
-                DataTable dataTable = new DataTable();
-
-                try
+                con.Open();
+                //adapter.Fill(dataTable);
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
                 {
-                    connection.Open();
-                    adapter.Fill(dataTable);
-
-                    // Mapeo de columnas del DataTable a las columnas del DataGridView
-                    idpr.DataPropertyName = "ID_PRODUCTO";
-                    nombrep.DataPropertyName = "NOMBRE";
-                    ColumnFormato.DataPropertyName = "FORMATOP";
-                    ColumnCa.DataPropertyName = "CANTIDAD";
-                    ColumnUnidad.DataPropertyName = "UNIDADP";
-                    preciounitariop.DataPropertyName = "PRECIO_UNITARIO";
-
+                 // Mapeo de columnas del DataReader a las columnas del DataGridView
+                    string idProducto = reader.GetString(0);        // ID_PRODUCTO
+                    string nombre = reader.GetString(1);            // NOMBRE
+                    string formatoP = reader.GetString(2);          // FORMATOP
+                    string unidadP = reader.GetString(3);           // UNIDADP
+                    string cantidad = reader.GetString(4);          // CANTIDAD
+                    string precioUnitario = reader.GetString(5);    // PRECIO_UNITARIO
                     // Asigna el DataTable como fuente de datos del DataGridView
-                    dgvPr.DataSource = dataTable;
+                    dgvPr.Rows.Add(
+                idProducto,
+                nombre,
+                formatoP,
+                unidadP,
+                cantidad,
+                precioUnitario
+            );
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error al cargar los datos: " + ex.Message);
-                }
+                reader.Close();
             }
-
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los datos: " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
         }
 
         private void RefrescarTabla()
@@ -101,7 +113,7 @@ namespace ApiBee
         //- - - - - - - - - PENDIENTES
         //inhabilitar
         //stock
-        //filtrow de busqieda
+        //filtrow de busqiedaA
         
 
     }

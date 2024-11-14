@@ -79,7 +79,62 @@ namespace ApiBee
             {
                 MessageBox.Show("Error al cargar los datos: " + ex.Message);
             }
-        }
+        }  //metodo MIO
+
+        private void CargarDatos0()
+        {
+            dgvCo.Rows.Clear();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
+                    "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
+                    "A.NOMBRE AS NOMBRE_APIARIO FROM COLMENA C JOIN APIARIO " +
+                    "A ON C.ID_APIARIO = A.ID_APIARIO WHERE A.ID_APIARIO = '" + Idapia + "'";
+            SqlDataReader reader;
+
+            try
+            {
+                con.Open();
+                //adapter.Fill(dataTable);
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    // Mapeo de columnas del DataReader a las columnas del DataGridView
+                    // Mapeo de columnas del DataReader a las columnas del DataGridView
+                    string idColmena = reader.GetString(0);       // ID_COLMENA
+                    string idApiario = reader.GetString(1);       // ID_APIARIO
+                    DateTime fechaCreacion = reader.GetDateTime(2);  // FECHA_CREACION
+                    bool reina = reader.GetBoolean(3);            // REINA
+                    int bastidores = reader.GetInt32(4);         // BASTIDORES
+                    bool alza = reader.GetBoolean(5);             // ALZA
+                    char estado = reader.GetChar(6);              // ESTADO
+                    char origen = reader.GetChar(7);              // ORIGEN
+                    string nombreApiario = reader.GetString(8);   // NOMBRE_APIARIO
+
+                    // Añadir los valores al DataGridView
+                    dgvCo.Rows.Add(
+                        idColmena,
+                        idApiario,
+                        nombreApiario,
+                        fechaCreacion.ToString("dd/MM/yyyy"),
+                        reina ? "Sí" : "No",  // Mostrar Sí/No para Reina
+                        bastidores,
+                        alza ? "Sí" : "No",   // Mostrar Sí/No para Alza
+                        estado.ToString(),    // Mostrar el valor de Estado
+                        origen.ToString()     // Mostrar el valor de Origen
+                    );
+                }
+                reader.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los datos: " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+        } //metodo hector
 
         //restabasti() el método que hará que al dividir se reste un bastidor de la colmena
         //original
@@ -144,7 +199,7 @@ namespace ApiBee
         //se ve raro cuando recarga la tabla
         //se ve feo abajo
         //opción de abrir todas las colmenas?????
-        //REFRESCAR LA TABLAAA
+        //REFRESCAR LA TABLAAAA
         //poner en un txt el apiario perteneciente en vez de ponerlo en la tabla??s
         //que seleccione la primera fila de buenas a primeras
 
