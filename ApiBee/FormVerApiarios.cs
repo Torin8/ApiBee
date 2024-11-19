@@ -16,8 +16,8 @@ namespace ApiBee
     {
 
 
-        string Idapi = "";
-        string Idapia = "";
+        int Idapi;
+        int Idapia;
         public FormVerApiarios()
         {
             InitializeComponent();
@@ -78,7 +78,7 @@ namespace ApiBee
 
             try
             {
-                Idapia = (dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value).ToString();
+                Idapia = Convert.ToInt32(dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value);
                 FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
                 formColmenas.Show();
             }
@@ -113,7 +113,7 @@ namespace ApiBee
         {
             try
             {
-                Idapi = dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value.ToString();
+                Idapi = Convert.ToInt32(dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value);
             }
             catch { }
         }

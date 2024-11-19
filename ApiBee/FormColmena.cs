@@ -15,8 +15,8 @@ namespace ApiBee
 {
     public partial class FormColmena : Form
     {
-        string sIdcolmena;
-        string colbasti = ""; //toma el id de la colmena dividida
+        int sIdcolmena;
+        int colbasti = 0; //toma el id de la colmena dividida
         int traspaso = 0; //toma el número de bastidores de la colmena a crear o dividir.
         int bastis = 0; //toma los bastidores de la colmena original (caso division)
         int bastidoresrestados = 0; //bastidores que quedarán en la colmena original tras la divisón
@@ -32,7 +32,7 @@ namespace ApiBee
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
         }
 
-        public FormColmena(string coldivi) //Para cuado sea division
+        public FormColmena(int coldivi) //Para cuado sea division
         {
             InitializeComponent();
             colbasti = coldivi;
@@ -61,7 +61,7 @@ namespace ApiBee
         private void cargarApiario()
         {
             clColmena re = new clColmena();
-            cbxApiarioCo.DataSource = re.cargarApiario("");
+            cbxApiarioCo.DataSource = re.cargarApiario(0); //posible error aqui
             cbxApiarioCo.DisplayMember = "nombre";
             cbxApiarioCo.ValueMember = "id_apiario";
         }
@@ -71,7 +71,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_COLMENA),'0')+ 1) AS varchar) as consecutivo FROM COLMENA";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_COLMENA), 0)+ 1 as consecutivo FROM COLMENA";
 
             try
             {
@@ -79,7 +79,7 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    sIdcolmena = Convert.ToString(dr.GetString(0));
+                    sIdcolmena = dr.GetInt32(0);
                 }
                 dr.Close();
             }
@@ -175,7 +175,7 @@ namespace ApiBee
             return guardado;
         }
 
-        public bool restabasti(string idColBas)
+        public bool restabasti(int idColBas)
         {
             division = true;
             bool editado = false;
@@ -236,7 +236,7 @@ namespace ApiBee
 
         } //resta bastidores a la colmena orignal
 
-        private void tomarBasti (string idColBas) //toma los bastidores de la colmena orignal
+        private void tomarBasti (int idColBas) //toma los bastidores de la colmena orignal
         {
             SqlConnection con = new SqlConnection(conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);

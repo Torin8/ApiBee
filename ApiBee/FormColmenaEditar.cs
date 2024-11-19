@@ -16,15 +16,15 @@ namespace ApiBee
 {
     public partial class FormColmenaEditar : Form
     {
-        string idcol = ""; //ID de la colmena seleccionada
+        int idcol; //ID de la colmena seleccionada
         string estado; //Ve si la colmena ta muerta
-        string IDA;
-        string idApiario = "";
+        int IDA;
+        int idApiario;
         bool editado = false;
         public event Action RegistroEditado;
 
 
-        public FormColmenaEditar(string sIdcol)
+        public FormColmenaEditar(int sIdcol)
         {
             InitializeComponent();
             idcol = sIdcol;
@@ -150,7 +150,7 @@ namespace ApiBee
             cbxApiarioCo.ValueMember = "ID_APIARIO";
         }
 
-        public bool Editar1(string idColmena)
+        public bool Editar1(int idColmena)
         {
             bool editado = false;
             string cadenaConexion = conexion.miconexion;
@@ -217,7 +217,7 @@ namespace ApiBee
             return editado;
         }
 
-        private void cargarFolio1(string idColmena)
+        private void cargarFolio1(int idColmena)
         {
             SqlConnection con = new SqlConnection(conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);

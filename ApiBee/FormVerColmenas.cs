@@ -16,22 +16,22 @@ namespace ApiBee
 {
     public partial class FormVerColmenas : Form
     {
-        string iIdcol = ""; //toma el id de la colmena
-        string iIdcoldead = ""; //id de colmena que ya está muerta
+        int iIdcol; //toma el id de la colmena
+        int iIdcoldead; //id de colmena que ya está muerta
         bool activo = true;
-        string Idapia; //id del apiario
+        int Idapia; //id del apiario
         string numbasti;
         string estado;
 
 
 
-        public FormVerColmenas(string ApSelec)
+        public FormVerColmenas(int ApSelec)
         {
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
             dgvCo.ClearSelection();
             CargarDatos();
-            iIdcol = (dgvCo.Rows[0].Cells["ColumnIdColmena"].Value).ToString();
+            iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
             numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
             estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
 
@@ -104,7 +104,7 @@ namespace ApiBee
             CargarDatos();
         } //este método debería llevarlo a apiario, ordenarle que cierra el vercolmenas y lo vuelva a abrir
 
-        private void Condenar(string idC) //cambia el estado del cliente
+        private void Condenar(int idC) //cambia el estado del cliente
         {
             activo = false;
             idC = iIdcol;
@@ -128,7 +128,7 @@ namespace ApiBee
             }
         }
 
-        private void Matar(string idC)
+        private void Matar(int idC)
         {
             iIdcol = idC;
             if (activo == false)
@@ -136,7 +136,7 @@ namespace ApiBee
                 // Después de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvCo.Rows)
                 {
-                    if (row.Cells["ColumnIdColmena"].Value != null && row.Cells["ColumnIdColmena"].Value.ToString() == idC)
+                    if (row.Cells["ColumnIdColmena"].Value != null && Convert.ToInt32(row.Cells["ColumnIdColmena"].Value) == idC)
                     {
                         // Oculta la fila inhabilitada
                         row.Visible = false;
@@ -178,8 +178,8 @@ namespace ApiBee
             dgvCo.ClearSelection();
             if (e.RowIndex >= 0 && dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value != null)
             {
-                iIdcol = dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value.ToString();
-                iIdcoldead = dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value.ToString();
+                iIdcol = Convert.ToInt32(dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value);
+                iIdcoldead = Convert.ToInt32(dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value);
                 numbasti = dgvCo.Rows[e.RowIndex].Cells["ColumnBastidores"].Value.ToString();
                 estado = dgvCo.Rows[e.RowIndex].Cells["ColumnEstado"].Value.ToString();
             }
@@ -188,7 +188,7 @@ namespace ApiBee
         private void buttonDivision_Click(object sender, EventArgs e)
         {
 
-            string coldivi = iIdcol.ToString(); //TOMA EL ID de la colmena dividida
+            int coldivi = iIdcol; //TOMA EL ID de la colmena dividida
             string Division = "División";
             if (Convert.ToInt32(numbasti) < 2)
             {

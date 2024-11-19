@@ -15,7 +15,7 @@ namespace ApiBee
 {
     public partial class FormVerClientes : Form
     {
-        string iIdcte = "";
+        int iIdcte;
         bool activo = true;
         clCliente c = new clCliente();
         public static Action ActualizarTabla; //para el caso crear
@@ -83,7 +83,7 @@ namespace ApiBee
             }
         }
 
-        private void Condenar(string idCliente) //cambia el estado del cliente
+        private void Condenar(int idCliente) //cambia el estado del cliente
         {
             activo = false;
             idCliente = iIdcte;
@@ -107,7 +107,7 @@ namespace ApiBee
             }
         }
 
-        private void Matar(string idCliente)
+        private void Matar(int idCliente)
         {
             iIdcte = idCliente;
             if (activo == false)
@@ -115,7 +115,7 @@ namespace ApiBee
                 // Después de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvCL.Rows)
                 {
-                    if (row.Cells["ColumnIdCliente"].Value != null && row.Cells["ColumnIdCliente"].Value.ToString() == idCliente)
+                    if (row.Cells["ColumnIdCliente"].Value != null && Convert.ToInt32(row.Cells["ColumnIdCliente"].Value) == idCliente)
                     {
                         // Oculta la fila inhabilitada
                         row.Visible = false;
@@ -154,7 +154,7 @@ namespace ApiBee
         {
             if (e.RowIndex >= 0 && dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value != null)
             {
-                iIdcte = dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value.ToString();
+                iIdcte = Convert.ToInt32(dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value);
             }
         }
 
