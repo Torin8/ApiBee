@@ -220,7 +220,7 @@
             cbxEstadoRt.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEstadoRt.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxEstadoRt.FormattingEnabled = true;
-            cbxEstadoRt.Items.AddRange(new object[] { "e" });
+            cbxEstadoRt.Items.AddRange(new object[] { "Retirado", "No retirado" });
             cbxEstadoRt.Location = new Point(242, 411);
             cbxEstadoRt.Name = "cbxEstadoRt";
             cbxEstadoRt.Size = new Size(307, 28);

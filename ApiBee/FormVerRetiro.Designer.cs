@@ -202,6 +202,7 @@
             buttonInhabilitarRetiro.Text = "Inhabilitar";
             buttonInhabilitarRetiro.TextAlign = ContentAlignment.MiddleRight;
             buttonInhabilitarRetiro.UseVisualStyleBackColor = false;
+            buttonInhabilitarRetiro.Click += buttonInhabilitarRetiro_Click;
             // 
             // buttonEditarRetiro
             // 

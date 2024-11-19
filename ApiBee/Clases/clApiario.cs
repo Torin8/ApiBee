@@ -10,7 +10,7 @@ namespace ApiBee.Clases
     internal class clApiario
     {
         //CAMPOS
-        private string IdApiario;
+        private int IdApiario;
         private string IdCliente;
         private string Nombre;
         private int Capacidad;
@@ -21,11 +21,12 @@ namespace ApiBee.Clases
         private bool Renta;
         private decimal MontoRenta;
 
+        public DateTime fechaIngreso {  get; set; }
         public int NumColmenas { get; set; }
         public int ColmenasMuertas { get; set; }
         public int ColmenasVivas { get; set; }
         public int EspaciosLibres { get; set; }
-        public string IdApiario1 { get => IdApiario; set => IdApiario = value; }
+        public int IdApiario1 { get => IdApiario; set => IdApiario = value; }
         public string IdCliente1 { get => IdCliente; set => IdCliente = value; }
         public string Nombre1 { get => Nombre; set => Nombre = value; }
         public int Capacidad1 { get => Capacidad; set => Capacidad = value; }
@@ -40,10 +41,26 @@ namespace ApiBee.Clases
 
         public clApiario() { } //constructor vacío
 
-        public void espacioLibre()
+        public string select()
         {
-
+            return "SELECT" +
+                "a.ID_APIARIO," +
+                "a.ID_CLIENTE," +
+                "c.NOMBRE AS NOMBRE_CLIENTE," +
+                "a.NOMBRE AS NOMBRE_APIARIO," +
+                "a.CAPACIDAD," +
+                "(SELECT COUNT(*) " +
+                "FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1) AS NumeroColmenas," +
+                "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1 AND Colmena.ESTADO = 'v') AS ColmenasVivas, " +
+                "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1 AND Colmena.ESTADO = 'm') AS ColmenasMuertas," +
+                "a.ID_REVISION," +
+                "(SELECT MAX(r.FECHA_REVISION) FROM Revision r WHERE r.ID_APIARIO = a.ID_APIARIO) AS UltimaRevision," +
+                "a.ID_ALIMENTACION," +
+                "(SELECT MAX(al.FECHA_ALIMENTACION) FROM Alimentacion al WHERE al.ID_APIARIO = a.ID_APIARIO) AS UltimaAlimentacion," +
+                "a.RENTA FROM Apiario a " +
+                "INNER JOIN Cliente c ON a.ID_CLIENTE = c.ID_CLIENTE WHERE a.ID_APIARIO = '"+IdApiario+"'";
         }
+
 
         //METODOS
         public string guardar()
