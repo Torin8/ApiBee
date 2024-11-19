@@ -1,5 +1,6 @@
 ﻿using ApiBee.Clases;
 using ApiBee.clasesT;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -56,7 +57,7 @@ namespace ApiBee
                     r.MontoAdquirido = reader.GetDecimal(10);
                     r.MontoExtra = reader.GetDecimal(11);
                     r.Factura = reader.GetDecimal(12);
-                    dgvRt.Rows.Add(r.RetiroID, r.ClienteN, r.FechaRetiro, r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, r.Estatus, r.Cobrado, r.Factura, r.MontoAdquirido, r.MontoExtra);
+                    dgvRt.Rows.Add(r.RetiroID, r.ClienteN, r.FechaRetiro.ToString("dd/MM/yyyy"), r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, estadoTabla(), r.Cobrado, r.Factura, r.MontoAdquirido, r.MontoExtra);
                 }
                 reader.Close();
             }
@@ -67,11 +68,21 @@ namespace ApiBee
             }
         }
 
+        private string estadoTabla()
+        {
+            switch (r.Estatus.ToString())
+            {
+                case "r": return "Retirado";
+                case "n": return "No retirado";
+                default: return "";
+            }
+        }
+
         private string filtros()
         {
             if (cbxVerRt.Text == "Todos")
             {
-                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE '" + dato.ToString() + "' " + orden();
+                return "SELECT * FROM vtaRetiroCliente WHERE ACTIVO = 1 AND " + buscarPor() + " LIKE '" + dato.ToString() + "' " + orden();
             }
             else
             {
@@ -113,6 +124,7 @@ namespace ApiBee
                 case "Cobrados": return "COBRADO = 1";
                 case "No cobrados": return "COBRADO = 0";
                 case "Con factura": return "FACTURA > 0";
+                case "Inhabilitados": return "ACTIVO = 0";
                 default: return "";
             }
 
@@ -135,6 +147,30 @@ namespace ApiBee
             }
         }
 
+        private void inhabilitar()
+        {
+            string query = "UPDATE RETIRO SET ACTIVO = 0 where ID_RETIRO = " + idRetiro;
+            SqlConnection conn = new SqlConnection(clConexion.conexion.miconexion);
+            try
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.ExecuteNonQuery();
+
+            }
+            catch (Exception ex)
+            { MessageBox.Show(ex.Message); }
+            finally
+            {
+                if (conn.State == System.Data.ConnectionState.Open)
+                {
+                    conn.Close();
+                    MessageBox.Show("Retiro inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                }
+            }
+        }
+
 
         private void FormVerRetiro_Load(object sender, EventArgs e)
         {
@@ -149,12 +185,19 @@ namespace ApiBee
                 MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
+            else if (cbxVerRt.Text == "Inhabilitados")
+            {
+                MessageBox.Show("Este retiro está inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             else
             {
                 FormRetiroEditar formRetiroEditar = new FormRetiroEditar(idRetiro);
                 formRetiroEditar.Show();
-
             }
+            
+                
+
+            
 
         }
 
@@ -185,6 +228,22 @@ namespace ApiBee
         {
             dato = "%" + txtBuscarRt.Text + "%";
             cargar(dato);
+        }
+
+        private void buttonInhabilitarRetiro_Click(object sender, EventArgs e)
+        {
+            if (idRetiro == null)
+            {
+                MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                DialogResult ina = MessageBox.Show("¿Estás seguro de inhabilitar este retiro?", "Retiro", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (ina == DialogResult.Yes)
+                {
+                    inhabilitar();
+                }
+            }
         }
     }
 }

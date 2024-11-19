@@ -37,7 +37,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_RETIRO),'0')+ 1) AS varchar) as consecutivo FROM RETIRO";
+            cmd.CommandText = "SELECT CAST((ISNULL(CAST(MAX(ID_RETIRO) AS INT), 0)) AS varchar) AS consecutivo FROM RETIRO";
             try
             {
                 con.Open();
@@ -45,6 +45,7 @@ namespace ApiBee
                 if (dr.Read())
                 {
                     sIretiro = Convert.ToString(dr.GetString(0));
+                    sIretiro = Convert.ToString(Convert.ToInt32(sIretiro) + 1);
                 }
                 dr.Close();
             }
@@ -88,6 +89,16 @@ namespace ApiBee
             return true;
         }
 
+        private string estadoGuardar()
+        {
+            switch(cbxEstadoRt.Text)
+            {
+                case "Retirado": return "r";
+                case "No retirado": return "n";
+            }
+            return "";
+        }
+
         private void guardar()
         {
             bool guardado;
@@ -105,14 +116,14 @@ namespace ApiBee
                     "@Estructura, @GradoAvance, @Estatus, @Cobrado, @MontoAdquirido, @DineroExtra, @Factura)";
 
                     SqlCommand cmd = new SqlCommand(grabar, conn);
-                    cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
+                    cmd.Parameters.AddWithValue("@IdRetiro", "11"); // Genera un ID
                     cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
                     cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                     cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
                     cmd.Parameters.AddWithValue("@NumeroEnjambres", (int)nudNumEnjambresRt.Value);
                     cmd.Parameters.AddWithValue("@Estructura", txtEstructuraRt.Text);
                     cmd.Parameters.AddWithValue("@GradoAvance", txtAvanceRt.Text);
-                    cmd.Parameters.AddWithValue("@Estatus", cbxEstadoRt.Text);
+                    cmd.Parameters.AddWithValue("@Estatus", estadoGuardar());
                     cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRt.Checked ? 1 : 0);
                     cmd.Parameters.AddWithValue("@MontoAdquirido", (decimal)nudMontoRt.Value);
                     cmd.Parameters.AddWithValue("@DineroExtra", (decimal)nudMontoExtraRt.Value);
@@ -125,7 +136,7 @@ namespace ApiBee
                         guardado = true;
                         consecutivo();
                     }
-                    
+
                 }
                 catch (Exception ex)
                 {
@@ -138,17 +149,16 @@ namespace ApiBee
                         conn.Close();
                         MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         limpiar();
-
                     }
+                    
                 }
-
-
             }
+           
         }
         private bool evitarGuardar()
         {
-            if((cbxClienteRt.Text == "" | cbxClienteRt.SelectedIndex == -1) & txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
-                txtEstructuraRt.Text=="" & txtAvanceRt.Text=="" & cbxEstadoRt.Text=="" & nudMontoRt.Value == 0 & nudMontoExtraRt.Value==0 &
+            if ((cbxClienteRt.Text == "" | cbxClienteRt.SelectedIndex == -1) & txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
+                txtEstructuraRt.Text == "" & txtAvanceRt.Text == "" & cbxEstadoRt.Text == "" & nudMontoRt.Value == 0 & nudMontoExtraRt.Value == 0 &
                 chkCobradoRt.Checked == false & chkFacturaRt.Checked == false)
             {
                 return true;
@@ -185,7 +195,7 @@ namespace ApiBee
 
         private void FormRetiro_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if(evitarGuardar() == false)
+            if (evitarGuardar() == false)
             {
                 DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
                 if (CerrarForm == DialogResult.Yes)
