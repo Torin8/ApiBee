@@ -17,7 +17,8 @@ namespace ApiBee
 {
     public partial class FormCliente : Form
     {
-        string sIdcliente;
+        int sIdcliente;
+        public event Action Registrado;
         public FormCliente()
         {
             InitializeComponent();
@@ -35,7 +36,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_CLIENTE),'0')+ 1) AS varchar) as consecutivo FROM CLIENTE";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_CLIENTE), 0)+ 1 as consecutivo FROM CLIENTE";
 
             try
             {
@@ -43,9 +44,9 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    sIdcliente = Convert.ToString(dr.GetString(0));
+                    sIdcliente = dr.GetInt32(0);
+                    dr.Close();
                 }
-                dr.Close();
             }
             catch (Exception ex)
             {
@@ -120,6 +121,7 @@ namespace ApiBee
                         MessageBox.Show("Cliente grabado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombreCL.Focus();
+                        FormVerClientes.ActualizarTabla?.Invoke();
                     }
                 }
 

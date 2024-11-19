@@ -51,6 +51,7 @@
             ColumnCa = new DataGridViewTextBoxColumn();
             preciounitariop = new DataGridViewTextBoxColumn();
             cantidadstockp = new DataGridViewTextBoxColumn();
+            ColumnAct = new DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvPr).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -69,7 +70,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvPr.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvPr.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPr.Columns.AddRange(new DataGridViewColumn[] { idpr, nombrep, ColumnFormato, ColumnUnidad, ColumnCa, preciounitariop, cantidadstockp });
+            dgvPr.Columns.AddRange(new DataGridViewColumn[] { idpr, nombrep, ColumnFormato, ColumnUnidad, ColumnCa, preciounitariop, cantidadstockp, ColumnAct });
             dgvPr.EnableHeadersVisualStyles = false;
             dgvPr.GridColor = Color.FromArgb(220, 173, 141);
             dgvPr.Location = new Point(27, 175);
@@ -100,6 +101,7 @@
             buttonInhabilitarProducto.Text = "Inhabilitar";
             buttonInhabilitarProducto.TextAlign = ContentAlignment.MiddleRight;
             buttonInhabilitarProducto.UseVisualStyleBackColor = false;
+            buttonInhabilitarProducto.Click += buttonInhabilitarProducto_Click;
             // 
             // buttonStockProducto
             // 
@@ -122,11 +124,13 @@
             // cbxOrdenPr
             // 
             cbxOrdenPr.FormattingEnabled = true;
+            cbxOrdenPr.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenPr.Location = new Point(784, 134);
             cbxOrdenPr.Name = "cbxOrdenPr";
             cbxOrdenPr.Size = new Size(189, 24);
             cbxOrdenPr.Sorted = true;
             cbxOrdenPr.TabIndex = 39;
+            cbxOrdenPr.SelectedIndexChanged += cbxOrdenPr_SelectedIndexChanged;
             // 
             // label4
             // 
@@ -141,11 +145,13 @@
             // cbxOrdenarPorPr
             // 
             cbxOrdenarPorPr.FormattingEnabled = true;
+            cbxOrdenarPorPr.Items.AddRange(new object[] { "Contenido", "Formato", "ID", "Nombre", "Precio Unitario", "Unidad" });
             cbxOrdenarPorPr.Location = new Point(589, 134);
             cbxOrdenarPorPr.Name = "cbxOrdenarPorPr";
             cbxOrdenarPorPr.Size = new Size(189, 24);
             cbxOrdenarPorPr.Sorted = true;
             cbxOrdenarPorPr.TabIndex = 37;
+            cbxOrdenarPorPr.SelectedIndexChanged += cbxOrdenarPorPr_SelectedIndexChanged;
             // 
             // label2
             // 
@@ -160,11 +166,13 @@
             // cbxVerPr
             // 
             cbxVerPr.FormattingEnabled = true;
+            cbxVerPr.Items.AddRange(new object[] { "Habilitados", "Inhabilitados" });
             cbxVerPr.Location = new Point(394, 134);
             cbxVerPr.Name = "cbxVerPr";
             cbxVerPr.Size = new Size(189, 24);
             cbxVerPr.Sorted = true;
             cbxVerPr.TabIndex = 35;
+            cbxVerPr.SelectedIndexChanged += cbxVerPr_SelectedIndexChanged;
             // 
             // label3
             // 
@@ -192,10 +200,12 @@
             txtBuscarPr.Name = "txtBuscarPr";
             txtBuscarPr.Size = new Size(166, 27);
             txtBuscarPr.TabIndex = 41;
+            txtBuscarPr.KeyPress += txtBuscarPr_KeyPress;
             // 
             // cbxBuscarPorPr
             // 
             cbxBuscarPorPr.FormattingEnabled = true;
+            cbxBuscarPorPr.Items.AddRange(new object[] { "Contenido", "Formato", "ID", "Nombre", "Precio Unitario", "Unidad" });
             cbxBuscarPorPr.Location = new Point(199, 134);
             cbxBuscarPorPr.Name = "cbxBuscarPorPr";
             cbxBuscarPorPr.Size = new Size(189, 24);
@@ -277,6 +287,15 @@
             cantidadstockp.Name = "cantidadstockp";
             cantidadstockp.ReadOnly = true;
             // 
+            // ColumnAct
+            // 
+            ColumnAct.HeaderText = "Habilitado";
+            ColumnAct.Name = "ColumnAct";
+            ColumnAct.ReadOnly = true;
+            ColumnAct.Resizable = DataGridViewTriState.True;
+            ColumnAct.SortMode = DataGridViewColumnSortMode.Automatic;
+            ColumnAct.Visible = false;
+            // 
             // FormVerProducto
             // 
             AutoScaleDimensions = new SizeF(7F, 16F);
@@ -329,5 +348,6 @@
         private DataGridViewTextBoxColumn ColumnCa;
         private DataGridViewTextBoxColumn preciounitariop;
         private DataGridViewTextBoxColumn cantidadstockp;
+        private DataGridViewCheckBoxColumn ColumnAct;
     }
 }

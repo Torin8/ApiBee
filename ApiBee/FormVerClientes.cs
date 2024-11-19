@@ -15,12 +15,15 @@ namespace ApiBee
 {
     public partial class FormVerClientes : Form
     {
-        string iIdcte = "";
+        int iIdcte;
+        bool activo = true;
         clCliente c = new clCliente();
+        public static Action ActualizarTabla; //para el caso crear
         public FormVerClientes()
         {
             InitializeComponent();
             CargarDatos();
+            ActualizarTabla = RefrescarTabla;
             dgvCL.ClearSelection();
         }
 
@@ -79,10 +82,11 @@ namespace ApiBee
                 con.Close();
             }
         }
-        
 
-        private void Condenar(int idCliente, bool activo) //cambia el estado del cliente
+        private void Condenar(int idCliente) //cambia el estado del cliente
         {
+            activo = false;
+            idCliente = iIdcte;
             // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -93,8 +97,8 @@ namespace ApiBee
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     // Parámetros de la consulta
-                    command.Parameters.AddWithValue("@Activo", activo ? 1 : 0);
-                    command.Parameters.AddWithValue("@IdCliente", idCliente);
+                    command.Parameters.AddWithValue("@Activo", activo);
+                    command.Parameters.AddWithValue("@IdCliente", idCliente); // Usar el parámetro idCliente
 
                     // Abre la conexión, ejecuta la consulta y cierra
                     connection.Open();
@@ -103,20 +107,15 @@ namespace ApiBee
             }
         }
 
-        private void Matar() //inhabilita el cliente cuando ya está condenado
+        private void Matar(int idCliente)
         {
-            if (dgvCL.SelectedRows.Count > 0)
+            iIdcte = idCliente;
+            if (activo == false)
             {
-                // Captura el ID del cliente de la fila seleccionada
-                int idCliente = Convert.ToInt32(dgvCL.SelectedRows[0].Cells["ColumnIdCliente"].Value);
-
-                // Llama al método para actualizar en la base de datos
-                Condenar(idCliente, false);
-
                 // Después de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvCL.Rows)
                 {
-                    if (Convert.ToInt32(row.Cells["ColumnIdCliente"].Value) == idCliente)
+                    if (row.Cells["ColumnIdCliente"].Value != null && Convert.ToInt32(row.Cells["ColumnIdCliente"].Value) == idCliente)
                     {
                         // Oculta la fila inhabilitada
                         row.Visible = false;
@@ -124,15 +123,11 @@ namespace ApiBee
                     }
                 }
             }
-            else
-            {
-                MessageBox.Show("Seleccione un cliente para inhabilitar.");
-            }
         }
+
 
         private void RefrescarTabla()
         {
-            
             CargarDatos();
         }
 
@@ -157,13 +152,9 @@ namespace ApiBee
 
         private void dgvCL_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            try
+            if (e.RowIndex >= 0 && dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value != null)
             {
-                iIdcte = (dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value).ToString();
-            }
-            catch
-            {
-
+                iIdcte = Convert.ToInt32(dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value);
             }
         }
 
@@ -174,7 +165,22 @@ namespace ApiBee
 
         private void buttonInhabilitarCliente_Click(object sender, EventArgs e)
         {
-            Matar();
+            DialogResult Inhabilitar = MessageBox.Show(
+           "¿Desea inhabilitar el registro?",
+           "Advertencia",
+           MessageBoxButtons.YesNo,
+           MessageBoxIcon.Exclamation
+       );
+
+            if (Inhabilitar == DialogResult.Yes)
+            {
+                Condenar(iIdcte);
+                Matar(iIdcte);
+            }
+            else
+            {
+
+            }
         }
 
 
@@ -187,6 +193,7 @@ namespace ApiBee
 
         //filtros de búsquedaa
         //inhabilitarE
+        
 
 
 

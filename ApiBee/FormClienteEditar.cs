@@ -14,12 +14,12 @@ namespace ApiBee
 {
     public partial class FormClienteEditar : Form
     {
-        string idcliente = "";
+        int idcliente;
         bool editado = false;
         public event Action RegistroEditado;
 
 
-        public FormClienteEditar(string sIdcliente)
+        public FormClienteEditar(int sIdcliente)
         {
             InitializeComponent();
             idcliente = sIdcliente;
@@ -44,7 +44,7 @@ namespace ApiBee
 
         //- - - - - - - - - - - - - - METODOS
 
-        private void cargarcliente(string id_cliente) //CARGA EL FOLIO
+        private void cargarcliente(int id_cliente) //CARGA EL FOLIO
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -115,12 +115,10 @@ namespace ApiBee
             return true;
         }
 
-        public bool Editar(string id_cliente)
+        public bool Editar(int id_cliente)
         {
             bool editado = false;
             string cadenaConexion = Clases.clConexion.conexion.miconexion;
-
-
 
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
@@ -207,17 +205,12 @@ namespace ApiBee
 
                 this.Refresh(); //REFRESCA EL REGISTRO
 
-               
-
-
             }
         }
 
         //CERRAR
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
-
-
 
             if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {
