@@ -31,6 +31,15 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerColmenas));
             dgvCo = new DataGridView();
+            ColumnIdColmena = new DataGridViewTextBoxColumn();
+            ColumnIdApiario = new DataGridViewTextBoxColumn();
+            ColumnLugarApiario = new DataGridViewTextBoxColumn();
+            ColumnFechaAgregado = new DataGridViewTextBoxColumn();
+            ColumnOrigen = new DataGridViewTextBoxColumn();
+            ColumnBastidores = new DataGridViewTextBoxColumn();
+            ColumnEstado = new DataGridViewTextBoxColumn();
+            ColumnReina = new DataGridViewCheckBoxColumn();
+            ColumnAlza = new DataGridViewCheckBoxColumn();
             cbxVerCo = new ComboBox();
             label3 = new Label();
             cbxOrdenarCo = new ComboBox();
@@ -45,22 +54,14 @@
             label5 = new Label();
             buttonDivision = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            ColumnIdColmena = new DataGridViewTextBoxColumn();
-            ColumnIdApiario = new DataGridViewTextBoxColumn();
-            ColumnLugarApiario = new DataGridViewTextBoxColumn();
-            ColumnFechaAgregado = new DataGridViewTextBoxColumn();
-            ColumnOrigen = new DataGridViewTextBoxColumn();
-            ColumnBastidores = new DataGridViewTextBoxColumn();
-            ColumnReina = new DataGridViewTextBoxColumn();
-            ColumnAlza = new DataGridViewTextBoxColumn();
-            ColumnDivision = new DataGridViewTextBoxColumn();
-            ColumnEstado = new DataGridViewTextBoxColumn();
+            lbColmenasDe = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvCo).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // dgvCo
             // 
+            dgvCo.AllowUserToAddRows = false;
             dgvCo.AllowUserToDeleteRows = false;
             dgvCo.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvCo.BorderStyle = BorderStyle.None;
@@ -74,10 +75,10 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCo.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnIdApiario, ColumnLugarApiario, ColumnFechaAgregado, ColumnOrigen, ColumnBastidores, ColumnReina, ColumnAlza, ColumnDivision, ColumnEstado });
+            dgvCo.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnIdApiario, ColumnLugarApiario, ColumnFechaAgregado, ColumnOrigen, ColumnBastidores, ColumnEstado, ColumnReina, ColumnAlza });
             dgvCo.EnableHeadersVisualStyles = false;
             dgvCo.GridColor = Color.FromArgb(220, 173, 141);
-            dgvCo.Location = new Point(26, 134);
+            dgvCo.Location = new Point(27, 153);
             dgvCo.Name = "dgvCo";
             dgvCo.ReadOnly = true;
             dgvCo.RowHeadersVisible = false;
@@ -87,10 +88,87 @@
             dgvCo.TabIndex = 4;
             dgvCo.CellClick += dgvCo_CellClick;
             // 
+            // ColumnIdColmena
+            // 
+            ColumnIdColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnIdColmena.HeaderText = "Identificador";
+            ColumnIdColmena.MinimumWidth = 6;
+            ColumnIdColmena.Name = "ColumnIdColmena";
+            ColumnIdColmena.ReadOnly = true;
+            ColumnIdColmena.Width = 105;
+            // 
+            // ColumnIdApiario
+            // 
+            ColumnIdApiario.HeaderText = "IDApiario";
+            ColumnIdApiario.Name = "ColumnIdApiario";
+            ColumnIdApiario.ReadOnly = true;
+            ColumnIdApiario.Visible = false;
+            // 
+            // ColumnLugarApiario
+            // 
+            ColumnLugarApiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnLugarApiario.HeaderText = "Apiario perteneciente";
+            ColumnLugarApiario.MinimumWidth = 6;
+            ColumnLugarApiario.Name = "ColumnLugarApiario";
+            ColumnLugarApiario.ReadOnly = true;
+            ColumnLugarApiario.Visible = false;
+            // 
+            // ColumnFechaAgregado
+            // 
+            ColumnFechaAgregado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFechaAgregado.HeaderText = "Fecha de agregado";
+            ColumnFechaAgregado.MinimumWidth = 6;
+            ColumnFechaAgregado.Name = "ColumnFechaAgregado";
+            ColumnFechaAgregado.ReadOnly = true;
+            // 
+            // ColumnOrigen
+            // 
+            ColumnOrigen.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnOrigen.HeaderText = "Origen";
+            ColumnOrigen.MinimumWidth = 6;
+            ColumnOrigen.Name = "ColumnOrigen";
+            ColumnOrigen.ReadOnly = true;
+            // 
+            // ColumnBastidores
+            // 
+            ColumnBastidores.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnBastidores.HeaderText = "Bastidores";
+            ColumnBastidores.MinimumWidth = 6;
+            ColumnBastidores.Name = "ColumnBastidores";
+            ColumnBastidores.ReadOnly = true;
+            // 
+            // ColumnEstado
+            // 
+            ColumnEstado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnEstado.HeaderText = "Estado";
+            ColumnEstado.MinimumWidth = 6;
+            ColumnEstado.Name = "ColumnEstado";
+            ColumnEstado.ReadOnly = true;
+            // 
+            // ColumnReina
+            // 
+            ColumnReina.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnReina.HeaderText = "Reina";
+            ColumnReina.MinimumWidth = 6;
+            ColumnReina.Name = "ColumnReina";
+            ColumnReina.ReadOnly = true;
+            ColumnReina.Resizable = DataGridViewTriState.True;
+            ColumnReina.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
+            // ColumnAlza
+            // 
+            ColumnAlza.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnAlza.HeaderText = "Alza";
+            ColumnAlza.MinimumWidth = 6;
+            ColumnAlza.Name = "ColumnAlza";
+            ColumnAlza.ReadOnly = true;
+            ColumnAlza.Resizable = DataGridViewTriState.True;
+            ColumnAlza.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
             // cbxVerCo
             // 
             cbxVerCo.FormattingEnabled = true;
-            cbxVerCo.Location = new Point(359, 91);
+            cbxVerCo.Location = new Point(360, 110);
             cbxVerCo.Margin = new Padding(3, 2, 3, 2);
             cbxVerCo.Name = "cbxVerCo";
             cbxVerCo.Size = new Size(166, 23);
@@ -101,7 +179,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(359, 71);
+            label3.Location = new Point(360, 90);
             label3.Name = "label3";
             label3.Size = new Size(99, 18);
             label3.TabIndex = 24;
@@ -110,7 +188,7 @@
             // cbxOrdenarCo
             // 
             cbxOrdenarCo.FormattingEnabled = true;
-            cbxOrdenarCo.Location = new Point(534, 92);
+            cbxOrdenarCo.Location = new Point(535, 111);
             cbxOrdenarCo.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenarCo.Name = "cbxOrdenarCo";
             cbxOrdenarCo.Size = new Size(166, 23);
@@ -121,7 +199,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(534, 71);
+            label2.Location = new Point(535, 90);
             label2.Name = "label2";
             label2.Size = new Size(89, 18);
             label2.TabIndex = 26;
@@ -130,7 +208,7 @@
             // cbxOrdenCo
             // 
             cbxOrdenCo.FormattingEnabled = true;
-            cbxOrdenCo.Location = new Point(706, 92);
+            cbxOrdenCo.Location = new Point(707, 111);
             cbxOrdenCo.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenCo.Name = "cbxOrdenCo";
             cbxOrdenCo.Size = new Size(166, 23);
@@ -141,7 +219,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(706, 71);
+            label4.Location = new Point(707, 90);
             label4.Name = "label4";
             label4.Size = new Size(51, 18);
             label4.TabIndex = 28;
@@ -183,12 +261,13 @@
             buttonInhabilitarColmena.Text = "Inhabilitar";
             buttonInhabilitarColmena.TextAlign = ContentAlignment.MiddleRight;
             buttonInhabilitarColmena.UseVisualStyleBackColor = false;
+            buttonInhabilitarColmena.Click += buttonInhabilitarColmena_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(28, 68);
+            label1.Location = new Point(29, 87);
             label1.Name = "label1";
             label1.Size = new Size(57, 18);
             label1.TabIndex = 32;
@@ -196,7 +275,7 @@
             // 
             // txtBuscarCo
             // 
-            txtBuscarCo.Location = new Point(28, 88);
+            txtBuscarCo.Location = new Point(29, 107);
             txtBuscarCo.Margin = new Padding(3, 2, 3, 2);
             txtBuscarCo.Name = "txtBuscarCo";
             txtBuscarCo.Size = new Size(153, 23);
@@ -205,7 +284,7 @@
             // cbxBuscarPorCo
             // 
             cbxBuscarPorCo.FormattingEnabled = true;
-            cbxBuscarPorCo.Location = new Point(187, 89);
+            cbxBuscarPorCo.Location = new Point(188, 108);
             cbxBuscarPorCo.Margin = new Padding(3, 2, 3, 2);
             cbxBuscarPorCo.Name = "cbxBuscarPorCo";
             cbxBuscarPorCo.Size = new Size(166, 23);
@@ -216,7 +295,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(187, 69);
+            label5.Location = new Point(188, 88);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 34;
@@ -251,86 +330,19 @@
             flowLayoutPanel1.Size = new Size(1230, 43);
             flowLayoutPanel1.TabIndex = 189;
             // 
-            // ColumnIdColmena
+            // lbColmenasDe
             // 
-            ColumnIdColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnIdColmena.HeaderText = "Identificador";
-            ColumnIdColmena.MinimumWidth = 6;
-            ColumnIdColmena.Name = "ColumnIdColmena";
-            ColumnIdColmena.ReadOnly = true;
-            ColumnIdColmena.Width = 105;
-            // 
-            // ColumnIdApiario
-            // 
-            ColumnIdApiario.HeaderText = "IDApiario";
-            ColumnIdApiario.Name = "ColumnIdApiario";
-            ColumnIdApiario.ReadOnly = true;
-            ColumnIdApiario.Visible = false;
-            // 
-            // ColumnLugarApiario
-            // 
-            ColumnLugarApiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnLugarApiario.HeaderText = "Apiario perteneciente";
-            ColumnLugarApiario.MinimumWidth = 6;
-            ColumnLugarApiario.Name = "ColumnLugarApiario";
-            ColumnLugarApiario.ReadOnly = true;
-            // 
-            // ColumnFechaAgregado
-            // 
-            ColumnFechaAgregado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnFechaAgregado.HeaderText = "Fecha de agregado";
-            ColumnFechaAgregado.MinimumWidth = 6;
-            ColumnFechaAgregado.Name = "ColumnFechaAgregado";
-            ColumnFechaAgregado.ReadOnly = true;
-            // 
-            // ColumnOrigen
-            // 
-            ColumnOrigen.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnOrigen.HeaderText = "Origen";
-            ColumnOrigen.MinimumWidth = 6;
-            ColumnOrigen.Name = "ColumnOrigen";
-            ColumnOrigen.ReadOnly = true;
-            // 
-            // ColumnBastidores
-            // 
-            ColumnBastidores.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnBastidores.HeaderText = "Bastidores";
-            ColumnBastidores.MinimumWidth = 6;
-            ColumnBastidores.Name = "ColumnBastidores";
-            ColumnBastidores.ReadOnly = true;
-            // 
-            // ColumnReina
-            // 
-            ColumnReina.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnReina.HeaderText = "Reina";
-            ColumnReina.MinimumWidth = 6;
-            ColumnReina.Name = "ColumnReina";
-            ColumnReina.ReadOnly = true;
-            ColumnReina.Visible = false;
-            // 
-            // ColumnAlza
-            // 
-            ColumnAlza.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnAlza.HeaderText = "Alza";
-            ColumnAlza.MinimumWidth = 6;
-            ColumnAlza.Name = "ColumnAlza";
-            ColumnAlza.ReadOnly = true;
-            ColumnAlza.Visible = false;
-            // 
-            // ColumnDivision
-            // 
-            ColumnDivision.HeaderText = "División";
-            ColumnDivision.Name = "ColumnDivision";
-            ColumnDivision.ReadOnly = true;
-            ColumnDivision.Visible = false;
-            // 
-            // ColumnEstado
-            // 
-            ColumnEstado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEstado.HeaderText = "Estado";
-            ColumnEstado.MinimumWidth = 6;
-            ColumnEstado.Name = "ColumnEstado";
-            ColumnEstado.ReadOnly = true;
+            lbColmenasDe.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lbColmenasDe.BackColor = Color.FromArgb(135, 66, 58);
+            lbColmenasDe.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
+            lbColmenasDe.ForeColor = Color.FromArgb(248, 241, 241);
+            lbColmenasDe.Location = new Point(0, 0);
+            lbColmenasDe.Name = "lbColmenasDe";
+            lbColmenasDe.Size = new Size(1230, 62);
+            lbColmenasDe.TabIndex = 190;
+            lbColmenasDe.Text = "COLMENAS DEL APIARIO";
+            lbColmenasDe.TextAlign = ContentAlignment.MiddleCenter;
+            lbColmenasDe.Click += labelRegistrarP_Click;
             // 
             // FormVerColmenas
             // 
@@ -338,6 +350,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1230, 616);
+            Controls.Add(lbColmenasDe);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(cbxBuscarPorCo);
             Controls.Add(label5);
@@ -379,15 +392,15 @@
         private Label label5;
         private Button buttonDivision;
         private FlowLayoutPanel flowLayoutPanel1;
+        private Label lbColmenasDe;
         private DataGridViewTextBoxColumn ColumnIdColmena;
         private DataGridViewTextBoxColumn ColumnIdApiario;
         private DataGridViewTextBoxColumn ColumnLugarApiario;
         private DataGridViewTextBoxColumn ColumnFechaAgregado;
         private DataGridViewTextBoxColumn ColumnOrigen;
         private DataGridViewTextBoxColumn ColumnBastidores;
-        private DataGridViewTextBoxColumn ColumnReina;
-        private DataGridViewTextBoxColumn ColumnAlza;
-        private DataGridViewTextBoxColumn ColumnDivision;
         private DataGridViewTextBoxColumn ColumnEstado;
+        private DataGridViewCheckBoxColumn ColumnReina;
+        private DataGridViewCheckBoxColumn ColumnAlza;
     }
 }

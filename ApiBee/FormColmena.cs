@@ -16,6 +16,13 @@ namespace ApiBee
     public partial class FormColmena : Form
     {
         string sIdcolmena;
+        string colbasti = ""; //toma el id de la colmena dividida
+        int traspaso = 0; //toma el número de bastidores de la colmena a crear o dividir.
+        int bastis = 0; //toma los bastidores de la colmena original (caso division)
+        int bastidoresrestados = 0; //bastidores que quedarán en la colmena original tras la divisón
+        bool division = false; //checa si hay una división presente
+        public event Action RegistroHecho; //checa si el registro se creó
+
         public FormColmena()
         {
             InitializeComponent();
@@ -25,24 +32,32 @@ namespace ApiBee
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
         }
 
-        public FormColmena(string División) //Para cuado sea division
+        public FormColmena(string coldivi) //Para cuado sea division
         {
             InitializeComponent();
-
-            // Asignar el valor fijo al combo box
-            cbxOrigenCo.SelectedItem = División;
-            cbxOrigenCo.Enabled = false;
-            dtpCreacionCo.MaxDate = DateTime.Today;
-            dtpCreacionCo.Value = DateTime.Today;
-            nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
-            // Si hay datos
-            MessageBox.Show("Se restará un bastidor a la colmena original.");
-            
+            colbasti = coldivi;
+            division = true;
+            configuraciondivision();
         }
 
 
         //- - - - - - - - - - MÉTODOS
 
+        
+        private void configuraciondivision ()
+        {
+            cbxOrigenCo.SelectedItem = "División"; // Asignar el valor fijo al combo box
+            cbxOrigenCo.Enabled = false;
+            cbxEstadoCo.SelectedItem = "Viva";
+            cbxEstadoCo .Enabled = false;
+            dtpCreacionCo.MaxDate = DateTime.Today;
+            dtpCreacionCo.Value = DateTime.Today;
+            nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
+            tomarBasti(colbasti); //toma cantidad de bastidores de la colmena original
+            nudBastidoresCo.Maximum = bastis - 1;
+            MessageBox.Show("Se restarán bastidores a la colmena original.");
+        }
+        
         private void cargarApiario()
         {
             clColmena re = new clColmena();
@@ -113,14 +128,16 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString()); //ESTADO
                         cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0);
                         cmd.Parameters.AddWithValue("@Division", 0);
-                        //ALZA tipo bit
+                        
+                        traspaso = (int)nudBastidoresCo.Value;
+
                         //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lógica)
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
 
                         // Verificar si el registro fue insertado
-                        if (filasAfectadas > 0)
+                        if (filasAfectadas > 0 )
                         {
                             guardado = true;
                             consecutivo();
@@ -141,6 +158,15 @@ namespace ApiBee
                         MessageBox.Show("Datos de colmena guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         cbxApiarioCo.Focus();
+                        if (division)
+                        {
+                            bastidoresrestados = bastis - traspaso; //bastidores que quedarán en la colmena orignal
+                        }
+                        else
+                        {
+                            bastidoresrestados = 0;
+                        }
+                        
                         guardado = true;
                     }
                 }
@@ -149,8 +175,98 @@ namespace ApiBee
             return guardado;
         }
 
-        //aquí debería ir el método de restarle un bastidor a la colmena
-        //que se dividió, y ponerlo en guardar click y en closing
+        public bool restabasti(string idColBas)
+        {
+            division = true;
+            bool editado = false;
+            string cadenaConexion = conexion.miconexion;
+            bastidoresrestados = bastis - traspaso;
+            
+            if (traspaso >= bastis)
+            {
+                MessageBox.Show("La colmena original debe tener al menos un bastidor.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                editado = false;
+            }
+            else
+            {
+                using (SqlConnection con = new SqlConnection(cadenaConexion))
+                {
+                    try
+                    {
+                        // Abrir la conexión
+                        con.Open();
+
+                        string query = @"UPDATE COLMENA SET 
+                BASTIDORES = @Bastidores WHERE ID_COLMENA = '" + idColBas + "'";
+
+                        using (SqlCommand cmd = new SqlCommand(query, con))
+                        {
+                            // Parámetros para la consulta SQL
+                            cmd.Parameters.AddWithValue("@IdColmena", idColBas); // ID_COLMENA
+                            cmd.Parameters.AddWithValue("@Bastidores", bastidoresrestados); // BASTIDORES
+
+                            // Ejecutar la consulta SQL
+                            int filasAfectadas = cmd.ExecuteNonQuery();
+
+                            // Verificar si el registro fue actualizado
+                            if (filasAfectadas > 0)
+                            {
+                                editado = true;
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // Manejar excepciones en caso de error
+                        Console.WriteLine("Error al restar bastidor: " + ex.Message);
+                    }
+                    finally
+                    {
+                        // Cerrar la conexión
+                        if (con.State == System.Data.ConnectionState.Open)
+                        {
+                            con.Close();
+                            MessageBox.Show("División realizada con éxito", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            editado = true;
+                        }
+                    }
+                }
+            }
+            return editado;
+
+        } //resta bastidores a la colmena orignal
+
+        private void tomarBasti (string idColBas) //toma los bastidores de la colmena orignal
+        {
+            SqlConnection con = new SqlConnection(conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "Select Bastidores from Colmena where ID_COLMENA = '" + idColBas + "'";
+            cmd.Parameters.AddWithValue("@idColmena", idColBas);
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    bastis = Convert.ToInt32(dr["BASTIDORES"]);
+
+                    dr.Close();
+                }
+                else
+                {
+                    dr.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
 
         private void LimpiarCampos()
         {
@@ -187,7 +303,7 @@ namespace ApiBee
         {
             if (cbxApiarioCo.SelectedItem == null || cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
             {
-                MessageBox.Show("Datos grabados exitosamente", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Llene los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             //verificar bastidores
@@ -291,11 +407,32 @@ namespace ApiBee
         //Botón Guardar
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
-            if (validar()) // Si la validación es correcta
+            
+            if(division)
             {
-                Guardar();
-                this.Close();
+                if (validar())
+                {
+                    Guardar();
+                    
+                    restabasti(colbasti);
+                    
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("División de colmena imposible.");
+                }
             }
+            else
+            {
+                if (validar())
+                {
+                    Guardar();
+                    
+                    this.Close();
+                }
+            }
+
         }
 
         //CERRAR
@@ -320,13 +457,33 @@ namespace ApiBee
                     //Según respuesta del usuario
                     if (CerrarForm == DialogResult.Yes)
                     {
-                        if (validar()) // Si la validación pasa
+                        if (division)
                         {
-                            Guardar();
+                            if (validar())
+                            {
+                                restabasti(colbasti);
+                                Guardar();
+                                
+                                this.Close();
+                            }
+                            else
+                            {
+                                MessageBox.Show("División de colmena imposible.");
+                                e.Cancel = true;
+                            }
                         }
                         else
                         {
-                            e.Cancel = true; // Cancelamos el cierre si la validación falla
+                            if (validar())
+                            {
+                                Guardar();
+                                
+                                this.Close();
+                            }
+                            else
+                            {
+                                e.Cancel = true;
+                            }
                         }
                     }
                     else if (CerrarForm == DialogResult.No)

@@ -16,9 +16,10 @@ namespace ApiBee
 {
     public partial class FormProducto : Form
     {
-        string sIdproducto;
+        int sIdproducto;
         bool guardado = false;
         public event Action Registrado;
+
 
         public FormProducto()
         {
@@ -35,7 +36,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_PRODUCTO),'0')+ 1) AS varchar) as consecutivo FROM PRODUCTO";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_PRODUCTO), 0)+ 1 as consecutivo FROM PRODUCTO";
 
             try
             {
@@ -43,7 +44,7 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    sIdproducto = Convert.ToString(dr.GetString(0));
+                    sIdproducto = dr.GetInt32(0);
                 }
                 dr.Close();
             }
@@ -60,6 +61,8 @@ namespace ApiBee
 
 
         }
+
+        
 
         private void cargarPre() //carga la presentación
         {
@@ -111,9 +114,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string queryp = @"INSERT INTO PRODUCTO 
-                    (ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP) 
+                    (ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP, ACTIVO) 
                     VALUES 
-                    (@IdProducto, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP)";
+                    (@IdProducto, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP, @ACT)";
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
@@ -125,7 +128,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@UNIDADP", txtUnidad.Text);
                         cmd.Parameters.AddWithValue("@Cantidad", (int)nudCantidadPr.Value);
                         cmd.Parameters.AddWithValue("@PrecioUni", (int)nudPrecioPr.Value);
-
+                        cmd.Parameters.AddWithValue("@ACT", 1);
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
 

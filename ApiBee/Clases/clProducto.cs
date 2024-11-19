@@ -12,24 +12,26 @@ namespace ApiBee.Clases
     internal class clProducto
     {
 
+        private int idProduto;
         private string Nombre;
-        private string Cantidad;
-        private string PrecioUnitario;
+        private decimal Cantidad;
+        private decimal PrecioUnitario;
         private string UnidadP;
         private string FormatoP;
 
         public string Nombre1 { get => Nombre; set => Nombre = value; }
-        public string Cantidad1 { get => Cantidad; set => Cantidad = value; }
-        public string PrecioUnitario1 { get => PrecioUnitario; set => PrecioUnitario = value; }
+        public decimal Cantidad1 { get => Cantidad; set => Cantidad = value; }
+        public decimal PrecioUnitario1 { get => PrecioUnitario; set => PrecioUnitario = value; }
         public string UnidadP1 { get => UnidadP; set => UnidadP = value; }
         public string FormatoP1 { get => FormatoP; set => FormatoP = value; }
+        public int IdProduto { get => idProduto; set => idProduto = value; }
 
         public clProducto()
         {
             
         }
 
-        public clProducto(string nombre, string cantidad, string precioUnitario, string unidadP, string formatoP)
+        public clProducto(string nombre, decimal cantidad, decimal precioUnitario, string unidadP, string formatoP)
         {
             Nombre = nombre;
             Cantidad = cantidad;

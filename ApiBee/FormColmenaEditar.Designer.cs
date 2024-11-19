@@ -346,6 +346,7 @@
             Name = "FormColmenaEditar";
             Text = "ApiBee - Editar colmena";
             FormClosing += FormColmenaEditar_FormClosing;
+            FormClosed += FormColmenaEditar_FormClosed;
             Load += FormColmenaEditar_Load;
             panel1.ResumeLayout(false);
             groupBox3.ResumeLayout(false);

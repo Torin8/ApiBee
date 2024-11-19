@@ -30,7 +30,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT ISNULL(MAX(ID_PRESENTACION), 0)+ 1 as consecutivo FROM PRESENTACION\r\n";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_PRESENTACION), 0)+ 1 as consecutivo FROM PRESENTACION";
 
             try
             {

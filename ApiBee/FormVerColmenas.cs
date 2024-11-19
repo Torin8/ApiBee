@@ -17,71 +17,30 @@ namespace ApiBee
     public partial class FormVerColmenas : Form
     {
         string iIdcol = ""; //toma el id de la colmena
-        string Idapia;
+        string iIdcoldead = ""; //id de colmena que ya está muerta
+        bool activo = true;
+        string Idapia; //id del apiario
+        string numbasti;
+        string estado;
+
+
+
         public FormVerColmenas(string ApSelec)
         {
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
             dgvCo.ClearSelection();
-
-            
             CargarDatos();
+            iIdcol = (dgvCo.Rows[0].Cells["ColumnIdColmena"].Value).ToString();
+            numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
+            estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
 
-            
         }
 
 
         //- - - - - - - - - MÉTODOS
 
         private void CargarDatos()
-        {
-            try
-            {
-                DataTable dataTable = new DataTable();
-
-                string query = "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
-                    "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
-                    "A.NOMBRE AS NOMBRE_APIARIO FROM COLMENA C JOIN APIARIO " +
-                    "A ON C.ID_APIARIO = A.ID_APIARIO WHERE A.ID_APIARIO = '" + Idapia + "'";
-
-                using (SqlConnection connection = new SqlConnection(Clases.clConexion.conexion.miconexion))
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-
-                    SqlDataAdapter adapter = new SqlDataAdapter(command);
-                    adapter.Fill(dataTable);
-                }
-
-                // Crear columnas adicionales para mostrar "Sí" o "No"
-                dataTable.Columns.Add("ReinaText", typeof(string));
-                dataTable.Columns.Add("AlzaText", typeof(string));
-
-                // Mapeo de columnas del DataTable a las columnas del DataGridView
-                ColumnIdColmena.DataPropertyName = "ID_COLMENA";
-                ColumnIdApiario.DataPropertyName = "ID_APIARIO"; //ID APIARIO
-                ColumnFechaAgregado.DataPropertyName = "FECHA_CREACION";
-                ColumnReina.DataPropertyName = "ReinaText"; // Usar columna de texto
-                ColumnBastidores.DataPropertyName = "BASTIDORES";
-                ColumnAlza.DataPropertyName = "AlzaText";   // Usar columna de texto
-                ColumnEstado.DataPropertyName = "ESTADO";
-                ColumnOrigen.DataPropertyName = "ORIGEN";
-                ColumnLugarApiario.DataPropertyName = "NOMBRE_APIARIO"; //VER el nombre del apiario
-
-
-
-
-
-
-                // Asignar el DataTable al DataGridView
-                dgvCo.DataSource = dataTable;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al cargar los datos: " + ex.Message);
-            }
-        }  //metodo MIO
-
-        private void CargarDatos0()
         {
             dgvCo.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
@@ -100,16 +59,16 @@ namespace ApiBee
                 while (reader.Read())
                 {
                     // Mapeo de columnas del DataReader a las columnas del DataGridView
-                    // Mapeo de columnas del DataReader a las columnas del DataGridView
-                    string idColmena = reader.GetString(0);       // ID_COLMENA
-                    string idApiario = reader.GetString(1);       // ID_APIARIO
-                    DateTime fechaCreacion = reader.GetDateTime(2);  // FECHA_CREACION
-                    bool reina = reader.GetBoolean(3);            // REINA
-                    int bastidores = reader.GetInt32(4);         // BASTIDORES
-                    bool alza = reader.GetBoolean(5);             // ALZA
-                    char estado = reader.GetChar(6);              // ESTADO
-                    char origen = reader.GetChar(7);              // ORIGEN
-                    string nombreApiario = reader.GetString(8);   // NOMBRE_APIARIO
+                    string idColmena = reader.GetString(0);            // ID_COLMENA
+                    string idApiario = reader.GetString(1);            // ID_APIARIO
+                    DateTime fechaCreacion = reader.GetDateTime(2);    // FECHA_CREACION
+                    bool reina = reader.GetBoolean(3);                 // REINA
+                    int bastidores = reader.GetInt32(4);               // BASTIDORES
+                    bool alza = reader.GetBoolean(5);                  // ALZA
+                    string estado = reader.GetString(6);               // ESTADO
+                    string origen = reader.GetString(7);               // ORIGEN
+                    string nombreApiario = reader.GetString(8);        // NOMBRE_APIARIO
+
 
                     // Añadir los valores al DataGridView
                     dgvCo.Rows.Add(
@@ -117,12 +76,13 @@ namespace ApiBee
                         idApiario,
                         nombreApiario,
                         fechaCreacion.ToString("dd/MM/yyyy"),
-                        reina ? "Sí" : "No",  // Mostrar Sí/No para Reina
+                        origen,
                         bastidores,
-                        alza ? "Sí" : "No",   // Mostrar Sí/No para Alza
-                        estado.ToString(),    // Mostrar el valor de Estado
-                        origen.ToString()     // Mostrar el valor de Origen
+                        estado,
+                        reina,
+                        alza
                     );
+                    lbColmenasDe.Text = "Colmenas del Apiario " + nombreApiario;
                 }
                 reader.Close();
             }
@@ -132,76 +92,160 @@ namespace ApiBee
             }
             finally
             {
+
                 con.Close();
             }
-        } //metodo hector
+        }
 
-        //restabasti() el método que hará que al dividir se reste un bastidor de la colmena
-        //original
+        public void refrescar()
+        {
+            this.Close();
+            
+            CargarDatos();
+        } //este método debería llevarlo a apiario, ordenarle que cierra el vercolmenas y lo vuelva a abrir
 
+        private void Condenar(string idC) //cambia el estado del cliente
+        {
+            activo = false;
+            idC = iIdcol;
+            // Cadena de conexión a la base de datos
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Comando SQL para actualizar el campo ACTIVO
+                string query = "UPDATE COLMENA SET ACTIVO = @Activo WHERE ID_COLMENA = @IdC";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // Parámetros de la consulta
+                    command.Parameters.AddWithValue("@Activo", activo);
+                    command.Parameters.AddWithValue("@IdC", idC); // Usar el parámetro idCliente
+
+                    // Abre la conexión, ejecuta la consulta y cierra
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        private void Matar(string idC)
+        {
+            iIdcol = idC;
+            if (activo == false)
+            {
+                // Después de inhabilitarlo, actualiza la vista del DataGridView
+                foreach (DataGridViewRow row in dgvCo.Rows)
+                {
+                    if (row.Cells["ColumnIdColmena"].Value != null && row.Cells["ColumnIdColmena"].Value.ToString() == idC)
+                    {
+                        // Oculta la fila inhabilitada
+                        row.Visible = false;
+                        break;
+                    }
+                }
+            }
+        }
 
         //- - - - - - - - - EVENTOS
 
-        //Carga
         private void FormVerColmenas_Load(object sender, EventArgs e)
         {
             InitializeComponent();
-            dgvCo.ClearSelection();
-            
-            
-            
-
             CargarDatos();
-
-            
+            dgvCo.ClearSelection();
         }
 
-        //Botón editar
         private void buttonEditarColmena_Click(object sender, EventArgs e)
         {
-            FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
-            formColmenaEditar.Show();
-
+            dgvCo.ClearSelection();
+            if (estado == "Eliminada")
+            {
+                FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcoldead);
+                formColmenaEditar.RegistroEditado += refrescar;
+                formColmenaEditar.Show();
+            }
+            else
+            {
+                FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
+                //formColmenaEditar.RegistroEditado += CargarDatos; //para el caso editar
+                formColmenaEditar.RegistroEditado += refrescar;
+                formColmenaEditar.Show();
+            }
         }
 
-        //celda de tabla
         private void dgvCo_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             dgvCo.ClearSelection();
-            try
+            if (e.RowIndex >= 0 && dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value != null)
             {
-                iIdcol = (dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value).ToString(); 
-            }
-            catch
-            {
-
+                iIdcol = dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value.ToString();
+                iIdcoldead = dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value.ToString();
+                numbasti = dgvCo.Rows[e.RowIndex].Cells["ColumnBastidores"].Value.ToString();
+                estado = dgvCo.Rows[e.RowIndex].Cells["ColumnEstado"].Value.ToString();
             }
         }
 
-        //Botón dividir
         private void buttonDivision_Click(object sender, EventArgs e)
         {
 
             string coldivi = iIdcol.ToString(); //TOMA EL ID de la colmena dividida
             string Division = "División";
-            FormColmena formColmena = new FormColmena(Division);
-            formColmena.Show();
+            if (Convert.ToInt32(numbasti) < 2)
+            {
+                MessageBox.Show("Cantidad de bastidores insuficientes para dividir.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+            else if (estado == "Eliminada")
+            {
+                MessageBox.Show("Imposible dividir una colmena muerta o eliminada.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                FormColmena formColmena = new FormColmena(coldivi);
+                formColmena.Show();
+            }
+
+
+        } //Botón dividir
+
+        private void labelRegistrarP_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonInhabilitarColmena_Click(object sender, EventArgs e)
+        {
+            DialogResult Inhabilitar = MessageBox.Show(
+           "¿Desea inhabilitar el registro?",
+           "Advertencia",
+           MessageBoxButtons.YesNo,
+           MessageBoxIcon.Exclamation
+       );
+
+            if (Inhabilitar == DialogResult.Yes)
+            {
+                Condenar(iIdcol);
+                Matar(iIdcol);
+            }
+            else
+            {
+
+            }
         }
 
 
 
         //- - - - - - - - - PENDIENTES
 
-        //al dividir tengo que hacer que la colmena de la que se dividió se le reste un bastidor
+
         //filtros de búsqueda
-        //Inhabilitar
-        //si una colmena está eliminada, al editarla debe deshabilitarse el estado y además prohibiri que se divida (???)
-        //se ve raro cuando recarga la tabla
+        //debería de cambiarse el estado a eliminada cuando se inhabilita?
+        //debería sugerir inhabilitar cuando se cambia el estado a eliminada?
+        //NO INHABILITA
         //se ve feo abajo
         //opción de abrir todas las colmenas?????
-        //REFRESCAR LA TABLAAAA
-        //poner en un txt el apiario perteneciente en vez de ponerlo en la tabla??s
-        //que seleccione la primera fila de buenas a primeras
+        //No refresca la fakin tabla de los co, quizá deba hacerlo en apiario y no en vcolema
+
 
     }
 }

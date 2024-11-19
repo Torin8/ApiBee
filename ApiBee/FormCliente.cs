@@ -18,6 +18,7 @@ namespace ApiBee
     public partial class FormCliente : Form
     {
         string sIdcliente;
+        public event Action Registrado;
         public FormCliente()
         {
             InitializeComponent();
@@ -120,6 +121,7 @@ namespace ApiBee
                         MessageBox.Show("Cliente grabado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombreCL.Focus();
+                        FormVerClientes.ActualizarTabla?.Invoke();
                     }
                 }
 

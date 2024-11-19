@@ -1,4 +1,5 @@
 ﻿using ApiBee.Clases;
+using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,27 +16,37 @@ namespace ApiBee
 {
     public partial class FormVerProducto : Form
     {
-        string iIdp = "";
+        int iIdp = 0;
+        bool activo = true;
         public static Action ActualizarDgvPr;
-
+        string dato = "%%"; //para fitlro
+        clProducto r = new clProducto();
         public FormVerProducto()
         {
             InitializeComponent();
             CargarPro();
             ActualizarDgvPr = RefrescarTabla;
             dgvPr.ClearSelection();
+
+
+            //para filtro
+            cbxBuscarPorPr.Text = "ID";
+            cbxVerPr.Text = "Habilitados";
+            cbxOrdenarPorPr.Text = "ID";
+            cbxOrdenPr.Text = "Ascendente";
+            cargar(dato);
         }
 
 
         //- - - - - - - - - MÉTODOS
- 
+
         private void CargarPro()
         {
 
             dgvPr.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = "SELECT ID_PRODUCTO, NOMBRE, FORMATOP, UNIDADP, CANTIDAD,  PRECIO_UNITARIO FROM PRODUCTO";
+            cmd.CommandText = "SELECT ID_PRODUCTO, NOMBRE, FORMATOP, UNIDADP, CANTIDAD,  PRECIO_UNITARIO, ACTIVO FROM PRODUCTO WHERE ACTIVO = 1";
             SqlDataReader reader;
 
             try
@@ -45,13 +56,14 @@ namespace ApiBee
                 reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                 // Mapeo de columnas del DataReader a las columnas del DataGridView
-                    string idProducto = reader.GetString(0);        // ID_PRODUCTO
-                    string nombre = reader.GetString(1);            // NOMBRE
-                    string formatoP = reader.GetString(2);          // FORMATOP
-                    string unidadP = reader.GetString(3);           // UNIDADP
-                    string cantidad = reader.GetString(4);          // CANTIDAD
-                    string precioUnitario = reader.GetString(5);    // PRECIO_UNITARIO
+                    // Mapeo de columnas del DataReader a las columnas del DataGridView
+                    int idProducto = Convert.ToInt32(reader.GetValue(0));                     // ID_PRODUCTO (varchar)
+                    string nombre = reader.GetString(1);                       // NOMBRE (varchar)
+                    string formatoP = reader.GetString(2);                     // FORMATOP (varchar)
+                    string unidadP = reader.GetString(3);                      // UNIDADP (varchar)
+                    decimal cantidad = Convert.ToDecimal(reader.GetValue(4));  // CANTIDAD (numeric)
+                    decimal precioUnitario = Convert.ToDecimal(reader.GetValue(5));  // PRECIO_UNITARIO (numeric)
+
                     // Asigna el DataTable como fuente de datos del DataGridView
                     dgvPr.Rows.Add(
                 idProducto,
@@ -60,6 +72,7 @@ namespace ApiBee
                 unidadP,
                 cantidad,
                 precioUnitario
+
             );
                 }
                 reader.Close();
@@ -73,11 +86,149 @@ namespace ApiBee
                 con.Close();
             }
         }
-
         private void RefrescarTabla()
         {
             CargarPro();
         }
+
+        private void Condenar(int idP) //cambia el estado del cliente
+        {
+            activo = false;
+            idP = iIdp;
+            // Cadena de conexión a la base de datos
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Comando SQL para actualizar el campo ACTIVO
+                string query = "UPDATE PRODUCTO SET ACTIVO = @Activo WHERE ID_PRODUCTO = @IdPR";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // Parámetros de la consulta
+                    command.Parameters.AddWithValue("@Activo", activo);
+                    command.Parameters.AddWithValue("@IdPR", idP);
+
+                    // Abre la conexión, ejecuta la consulta y cierra
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        private void Matar(int idP)
+        {
+            iIdp = idP;
+            if (activo == false)
+            {
+                // Después de inhabilitarlo, actualiza la vista del DataGridView
+                foreach (DataGridViewRow row in dgvPr.Rows)
+                {
+                    if (row.Cells["idpr"].Value != null && Convert.ToInt32(row.Cells["idpr"].Value) == idP)
+                    {
+
+                        // Oculta la fila inhabilitada
+                        row.Visible = false;
+                        break;
+                    }
+                }
+            }
+        }
+
+
+
+
+        //filtros
+
+        private void cargar(string dato)
+        {
+
+            dgvPr.Rows.Clear();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = filtros();
+            SqlDataReader reader;
+            try
+            {
+                con.Open();
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    r.IdProduto = Convert.ToInt32(reader.GetValue(0));                   // ID_PRODUCTO (varchar)
+                    r.Nombre1 = reader.GetString(1);                       // NOMBRE (varchar)
+                    r.Cantidad1 = Convert.ToDecimal(reader.GetValue(2));  // CANTIDAD (numeric) que es CONTENIDO
+                    r.PrecioUnitario1 = Convert.ToDecimal(reader.GetValue(3));  // PRECIO_UNITARIO (numeric)
+                    r.UnidadP1 = reader.GetString(4);                      // UNIDADP (varchar)
+                    r.FormatoP1 = reader.GetString(5);                     // FORMATOP (varchar)
+
+                    dgvPr.Rows.Add(r.IdProduto, r.Nombre1, r.FormatoP1, r.Cantidad1, r.UnidadP1, r.PrecioUnitario1);
+                }
+                reader.Close();
+            }
+            catch (SqlException ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                con.Close();
+            }
+
+        }
+
+        private string filtros()
+        {
+            return "SELECT * FROM PRODUCTO where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verProductos() + " " + orden();
+
+        } //falta trabajo
+
+        private string verProductos()
+        {
+            switch (cbxVerPr.Text)
+            {
+                case "Inhabilitados": return "ACTIVO = 0";
+                case "Habilitados": return "ACTIVO > 0";
+                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
+            }
+
+        }
+
+        private string orden()
+        {
+            switch (cbxOrdenPr.Text)
+            {
+                case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
+                case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
+                default: return ""; // Si no hay un orden especificado
+            }
+        }
+
+        private string ordenarPor()
+        {
+            switch (cbxOrdenarPorPr.Text)
+            {
+                case "Nombre": return "NOMBRE";
+                case "Contenido": return "CANTIDAD";
+                case "Precio Unitario": return "PRECIO_UNITARIO";
+                case "Unidad": return "UNIDADP";
+                case "Formato": return "FORMATOP";
+                case "ID": return "ID_PRODUCTO";
+            }
+            return "";
+        }
+
+        private string buscarPor()
+        {
+            switch (cbxBuscarPorPr.Text)
+            {
+                case "Nombre": return "NOMBRE";
+                case "Cantidad": return "CANTIDAD";
+                case "Precio Unitario": return "PRECIO_UNITARIO";
+                case "Unidad": return "UNIDADP";
+                case "Formato": return "FORMATOP";
+                case "ID": return "ID_PRODUCTO";
+                default: return "";
+            }
+        }
+
+
+
 
 
         //- - - - - - - - - EVENTOS
@@ -100,21 +251,68 @@ namespace ApiBee
 
         private void dgvPr_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            try
+
+            if (e.RowIndex >= 0 && dgvPr.Rows[e.RowIndex].Cells["idpr"].Value != null)
             {
-                iIdp = (dgvPr.Rows[e.RowIndex].Cells["idpr"].Value).ToString();
+                iIdp = Convert.ToInt32(dgvPr.Rows[e.RowIndex].Cells["idpr"].Value);
             }
-            catch
+        }
+
+        private void buttonInhabilitarProducto_Click(object sender, EventArgs e)
+        {
+            DialogResult Inhabilitar = MessageBox.Show(
+           "¿Desea inhabilitar el registro?",
+           "Advertencia",
+           MessageBoxButtons.YesNo,
+           MessageBoxIcon.Exclamation
+       );
+
+            if (Inhabilitar == DialogResult.Yes)
+            {
+                Condenar(iIdp);
+                Matar(iIdp);
+            }
+            else
             {
 
             }
         }
 
+
+        //filtro
+
+        private void txtBuscarPr_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            dato = "%" + txtBuscarPr.Text + "%";
+            cargar(dato);
+        }
+
+        private void cbxVerPr_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = "%" + txtBuscarPr.Text + "%";
+            cargar(dato);
+        }
+
+        private void cbxOrdenarPorPr_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = "%" + txtBuscarPr.Text + "%";
+            cargar(dato);
+        }
+
+        private void cbxOrdenPr_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = "%" + txtBuscarPr.Text + "%";
+            cargar(dato);
+        }
+
+
+
+
         //- - - - - - - - - PENDIENTES
-        //inhabilitar
+
         //stock
-        //filtrow de busqiedaA
-        
+        //filtrow de busqiedaA todo va mal
+
 
     }
 }

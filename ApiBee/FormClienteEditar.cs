@@ -120,8 +120,6 @@ namespace ApiBee
             bool editado = false;
             string cadenaConexion = Clases.clConexion.conexion.miconexion;
 
-
-
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
                 try
@@ -207,17 +205,12 @@ namespace ApiBee
 
                 this.Refresh(); //REFRESCA EL REGISTRO
 
-               
-
-
             }
         }
 
         //CERRAR
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
-
-
 
             if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
             {
