@@ -114,15 +114,16 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string queryp = @"INSERT INTO PRODUCTO 
-                    (ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP, ACTIVO) 
+                    (ID_PRODUCTO, ID_STOCK, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP, ACTIVO) 
                     VALUES 
-                    (@IdProducto, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP, @ACT)";
+                    (@IdProducto, @IdStock, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP, @ACT)";
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
                         cmd.Parameters.AddWithValue("@IdProducto", System.Data.SqlDbType.Int).Value = sIdproducto;
+                        //aquí va stock?
                         cmd.Parameters.AddWithValue("@FORMATOP", cbxFormatoPr.SelectedValue);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
                         cmd.Parameters.AddWithValue("@UNIDADP", txtUnidad.Text);
