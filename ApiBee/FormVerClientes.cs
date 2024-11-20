@@ -19,12 +19,21 @@ namespace ApiBee
         bool activo = true;
         clCliente c = new clCliente();
         public static Action ActualizarTabla; //para el caso crear
+        string dato = "%%"; //para fitlro
+        clCliente r = new clCliente();
         public FormVerClientes()
         {
             InitializeComponent();
             CargarDatos();
             ActualizarTabla = RefrescarTabla;
             dgvCL.ClearSelection();
+
+            //para filtro
+            cbxBuscarPorCL.Text = "ID";
+            cbxVerCL.Text = "Habilitados";
+            cbxOrdenarCL.Text = "ID";
+            cbxOrdenPr.Text = "Ascendente";
+            cargar(dato);
         }
 
 
@@ -37,13 +46,13 @@ namespace ApiBee
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = "SELECT ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO FROM CLIENTE";
             SqlDataReader reader;
-            
+
             try
-                {
-                    con.Open();
-                    //adapter.Fill(dataTable);
-                    reader = cmd.ExecuteReader();
-                    while (reader.Read())
+            {
+                con.Open();
+                //adapter.Fill(dataTable);
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
                 {// Mapeo de columnas del DataTable a las columnas del DataGridView
                     string idCliente = reader.GetString(0); // ID_CLIENTE
                     string nombre = reader.GetString(1);              // NOMBRE
@@ -68,15 +77,15 @@ namespace ApiBee
                     rfc,
                     numeroTelefonico,
                     email
-                    
+
                     );
                 }
                 reader.Close();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error al cargar los datos: " + ex.Message);
-                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los datos: " + ex.Message);
+            }
             finally
             {
                 con.Close();
@@ -125,18 +134,121 @@ namespace ApiBee
             }
         }
 
-
         private void RefrescarTabla()
         {
             CargarDatos();
         }
 
+        //filtros
+
+        private void cargar(string dato)
+        {
+
+            dgvCL.Rows.Clear();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = filtros();
+            SqlDataReader reader;
+            try
+            {
+                con.Open();
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    r.Nombre1 = reader.GetString(0);                   
+                    r.Apellido1 = reader.GetString(1);                    
+                    r.Empresa1 = reader.GetString(2);  
+                    r.RFC1 = reader.GetString(3);  
+                    r.Puesto1 = reader.GetString(4);                   
+                    r.RazonSocial1 = reader.GetString(5);               
+                    r.NumeroTelefonico1 = reader.GetString(6);
+                    r.Email1 = reader.GetString(7);
+                    r.FechaIngreso1 = reader.GetDateTime(8);
+                    r.Estado1 = reader.GetString(9);
+                    
+
+                    dgvCL.Rows.Add(r.Nombre1, r.Apellido1, r.Empresa1, r.RFC1, r.Puesto1, r.RazonSocial1, r.NumeroTelefonico1, r.Email1, r.FechaIngreso1, r.Estado1);
+                }
+                reader.Close();
+            }
+            catch (SqlException ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                con.Close();
+            }
+
+        }
+
+        private string filtros()
+        {
+            return "SELECT * FROM CLIENTE where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verClientes() + " " + orden();
+
+        }
+
+        private string verClientes()
+        {
+            switch (cbxVerCL.Text)
+            {
+                case "Inhabilitados": return "ACTIVO = 0";
+                case "Habilitados": return "ACTIVO > 0";
+                case "Con Empresa":
+                case "Sin Empresa":
+                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
+            }
+
+        }
+
+        private string orden()
+        {
+            switch (cbxOrdenPr.Text)
+            {
+                case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
+                case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
+                default: return ""; // Si no hay un orden especificado
+            }
+        }
+
+        private string ordenarPor()
+        {
+            switch (cbxOrdenarCL.Text)
+            {
+                case "Nombre": return "NOMBRE";
+                case "Contenido": return "APELLIDO";
+                case "Precio Unitario": return "EMPRESA";
+                case "Unidad": return "RFC";
+                case "Formato": return "PUESTO";
+                case "Razón Social": return "RAZON_SOCIAL";
+                case "Número Telefónico": return "NUMERO_TELEFONICO";
+                case "Correo Electrónico": return "EMAIL";
+                case "Fecha de Ingreso": return "FECHA_INGRESO";
+                case "Estado": return "ESTADO";
+            }
+            return "";
+        }
+
+        private string buscarPor()
+        {
+            switch (cbxBuscarPorCL.Text)
+            {
+                case "Nombre": return "NOMBRE";
+                case "Contenido": return "APELLIDO";
+                case "Precio Unitario": return "EMPRESA";
+                case "Unidad": return "RFC";
+                case "Formato": return "PUESTO";
+                case "Razón Social": return "RAZON_SOCIAL";
+                case "Número Telefónico": return "NUMERO_TELEFONICO";
+                case "Correo Electrónico": return "EMAIL";
+                case "Fecha de Ingreso": return "FECHA_INGRESO";
+                case "Estado": return "ESTADO";
+                default: return "";
+            }
+        }
 
         //- - - - - - - - - EVENTOS
 
         private void buttonEditarCliente_Click(object sender, EventArgs e)
         {
-            
+
             FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
 
             formClienteEditar.RegistroEditado += RefrescarTabla;
@@ -193,7 +305,7 @@ namespace ApiBee
 
         //filtros de búsquedaa
         //inhabilitarE
-        
+
 
 
 

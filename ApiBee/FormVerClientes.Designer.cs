@@ -54,6 +54,8 @@
             buttonInhabilitarCliente = new Button();
             buttonEditarCliente = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            cbxOrdenPr = new ComboBox();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvCL).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -167,6 +169,7 @@
             // cbxBuscarPorCL
             // 
             cbxBuscarPorCL.FormattingEnabled = true;
+            cbxBuscarPorCL.Items.AddRange(new object[] { "Apellido", "Correo Electrónico", "Empresa", "Fecha de Ingreso", "Nombre", "Puesto", "Razón Social", "RFC", "Teléfono" });
             cbxBuscarPorCL.Location = new Point(201, 107);
             cbxBuscarPorCL.Margin = new Padding(3, 2, 3, 2);
             cbxBuscarPorCL.Name = "cbxBuscarPorCL";
@@ -225,6 +228,7 @@
             // cbxOrdenarCL
             // 
             cbxOrdenarCL.FormattingEnabled = true;
+            cbxOrdenarCL.Items.AddRange(new object[] { "Apellido", "Correo Electrónico", "Empresa", "Fecha de Ingreso", "Nombre", "Puesto", "Razón Social", "RFC", "Teléfono" });
             cbxOrdenarCL.Location = new Point(541, 107);
             cbxOrdenarCL.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenarCL.Name = "cbxOrdenarCL";
@@ -245,6 +249,7 @@
             // cbxVerCL
             // 
             cbxVerCL.FormattingEnabled = true;
+            cbxVerCL.Items.AddRange(new object[] { "Con empresa", "Habilitados", "Inhabilitados", "Sin empresa" });
             cbxVerCL.Location = new Point(369, 107);
             cbxVerCL.Margin = new Padding(3, 2, 3, 2);
             cbxVerCL.Name = "cbxVerCL";
@@ -308,12 +313,34 @@
             flowLayoutPanel1.Size = new Size(1041, 54);
             flowLayoutPanel1.TabIndex = 105;
             // 
+            // cbxOrdenPr
+            // 
+            cbxOrdenPr.FormattingEnabled = true;
+            cbxOrdenPr.Items.AddRange(new object[] { "Ascendente", "Descendente" });
+            cbxOrdenPr.Location = new Point(722, 108);
+            cbxOrdenPr.Name = "cbxOrdenPr";
+            cbxOrdenPr.Size = new Size(189, 23);
+            cbxOrdenPr.Sorted = true;
+            cbxOrdenPr.TabIndex = 107;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.Location = new Point(722, 87);
+            label1.Name = "label1";
+            label1.Size = new Size(51, 18);
+            label1.TabIndex = 106;
+            label1.Text = "Orden:";
+            // 
             // FormVerClientes
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1041, 788);
+            Controls.Add(cbxOrdenPr);
+            Controls.Add(label1);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(cbxBuscarPorCL);
             Controls.Add(label5);
@@ -362,5 +389,7 @@
         private DataGridViewTextBoxColumn ColumnRFC;
         private DataGridViewTextBoxColumn ColumnTelCliente;
         private DataGridViewTextBoxColumn ColumnCorreoCliente;
+        private ComboBox cbxOrdenPr;
+        private Label label1;
     }
 }
