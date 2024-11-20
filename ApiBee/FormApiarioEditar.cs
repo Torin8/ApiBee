@@ -16,16 +16,16 @@ namespace ApiBee
 {
     public partial class FormApiarioEditar : Form
     {
-        string Idapi = "";
+        int Idapi;
         bool editado = false;
-        public FormApiarioEditar(string sIdapi)
+        public FormApiarioEditar(int sIdapi)
         {
             InitializeComponent();
             Idapi = sIdapi;
             cargarfolio(Idapi);
         }
 
-        public void cargarfolio(string id_apiario)
+        public void cargarfolio(int id_apiario)
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
