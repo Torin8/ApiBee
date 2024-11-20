@@ -18,6 +18,7 @@ namespace ApiBee
     public partial class FormCliente : Form
     {
         int sIdcliente;
+        bool guardado = false;
         public event Action Registrado;
         public FormCliente()
         {
@@ -76,9 +77,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar el cliente en la base de datos
                     string query = @"INSERT INTO CLIENTE 
-                        (ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO) 
+                        (ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO, ACTIVO) 
                         VALUES 
-                        (@IdCliente, @Nombre, @Apellido, @Empresa, @RFC, @Puesto, @RazonSocial, @NumeroTelefonico, @Email, @FechaIngreso)";
+                        (@IdCliente, @Nombre, @Apellido, @Empresa, @RFC, @Puesto, @RazonSocial, @NumeroTelefonico, @Email, @FechaIngreso, @ACT)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -94,6 +95,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@NumeroTelefonico", txtTel.Text);
                         cmd.Parameters.AddWithValue("@Email", (object)txtCorrElec.Text);
                         cmd.Parameters.AddWithValue("@FechaIngreso", (object)dtpIngresoCL.Value);
+                        cmd.Parameters.AddWithValue("@ACT", 1);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -101,7 +103,7 @@ namespace ApiBee
                         // Verificar si el registro fue insertado
                         if (filasAfectadas > 0)
                         {
-
+                            guardado = true;
                             consecutivo();
                         }
 

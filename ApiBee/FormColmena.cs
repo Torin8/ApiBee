@@ -111,9 +111,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla COLMENA
                     string query = @"INSERT INTO COLMENA 
-                (ID_COLMENA, ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION) 
+                (ID_COLMENA, ID_APIARIO, FECHA_CREACION, ORIGEN, REINA, BASTIDORES, ESTADO, ALZA, DIVISION, ACTIVO) 
                 VALUES 
-                (@IdColmena, @IdApiario, @FechaCreacion, @Origen, @Reina, @Bastidores, @Estado, @Alza, @Division)";
+                (@IdColmena, @IdApiario, @FechaCreacion, @Origen, @Reina, @Bastidores, @Estado, @Alza, @Division, @ACT)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -128,7 +128,8 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Estado", cbxEstadoCo.SelectedItem.ToString()); //ESTADO
                         cmd.Parameters.AddWithValue("@Alza", rbSiAlza.Checked ? 1 : 0);
                         cmd.Parameters.AddWithValue("@Division", 0);
-                        
+                        cmd.Parameters.AddWithValue("@ACT", 1);
+
                         traspaso = (int)nudBastidoresCo.Value;
 
                         //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lógica)

@@ -20,6 +20,9 @@ namespace ApiBee.Clases
         private string RazonSocial;
         private string NumeroTelefonico;
         private string Email;
+        private DateTime FechaIngreso;
+        private string Estado;
+        private bool activo;
 
         public string Nombre1 { get => Nombre; set => Nombre = value; }
         public string Apellido1 { get => Apellido; set => Apellido = value; }
@@ -29,6 +32,9 @@ namespace ApiBee.Clases
         public string RazonSocial1 { get => RazonSocial; set => RazonSocial = value; }
         public string NumeroTelefonico1 { get => NumeroTelefonico; set => NumeroTelefonico = value; }
         public string Email1 { get => Email; set => Email = value; }
+        public DateTime FechaIngreso1 { get => FechaIngreso; set => FechaIngreso = value; }
+        public string Estado1 { get => Estado; set => Estado = value; }
+        public bool Activo { get => activo; set => activo = value; }
 
         public clCliente() { } //constructor vacío
 
