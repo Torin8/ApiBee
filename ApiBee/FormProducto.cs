@@ -104,7 +104,7 @@ namespace ApiBee
         {
             guardado = false;
             string cadenaConexion = conexion.miconexion;
-
+            consecutivo();
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
                 try
@@ -122,7 +122,7 @@ namespace ApiBee
                     {
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
-                        cmd.Parameters.AddWithValue("@IdProducto", sIdproducto);
+                        cmd.Parameters.AddWithValue("@IdProducto", System.Data.SqlDbType.Int).Value = sIdproducto;
                         cmd.Parameters.AddWithValue("@FORMATOP", cbxFormatoPr.SelectedValue);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
                         cmd.Parameters.AddWithValue("@UNIDADP", txtUnidad.Text);
@@ -136,7 +136,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
-                            consecutivo();
+                            
                         }
                     }
 

@@ -22,7 +22,7 @@ namespace ApiBee
         int Idapia; //id del apiario
         string numbasti;
         string estado;
-
+        string dato = "%%"; //para fitlro
 
 
         public FormVerColmenas(int ApSelec)
@@ -35,6 +35,13 @@ namespace ApiBee
             numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
             estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
 
+
+            //para filtro
+            cbxBuscarPorCo.Text = "ID";
+            cbxVerCo.Text = "Habilitados";
+            cbxOrdenarCo.Text = "ID";
+            cbxOrdenCo.Text = "Ascendente";
+            cargar(dato);
         }
 
 
@@ -145,6 +152,9 @@ namespace ApiBee
                 }
             }
         }
+
+     
+
 
         //- - - - - - - - - EVENTOS
 

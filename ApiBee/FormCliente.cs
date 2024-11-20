@@ -67,7 +67,7 @@ namespace ApiBee
         {
             bool guardado = false;
             string cadenaConexion = conexion.miconexion;
-
+            consecutivo();
             using (SqlConnection con = new SqlConnection(cadenaConexion))
             {
                 try
@@ -85,7 +85,7 @@ namespace ApiBee
                     {
                         // Parámetros para la consulta SQL
                         // cmd.Parameters.AddWithValue("@IdCliente", Guid.NewGuid().ToString());
-                        cmd.Parameters.AddWithValue("@IdCliente", sIdcliente);
+                        cmd.Parameters.AddWithValue("@IdCliente", System.Data.SqlDbType.Int).Value = sIdcliente;
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
                         cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
                         cmd.Parameters.AddWithValue("@Empresa", (object)txtEmpresa.Text); // Permitir valores NULL
