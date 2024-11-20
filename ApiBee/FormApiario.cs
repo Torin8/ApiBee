@@ -16,7 +16,7 @@ namespace ApiBee
 {
     public partial class FormApiario : Form
     {
-        string sIdapiario;
+        int sIdapiario;
         public FormApiario()
         {
             InitializeComponent();
@@ -57,7 +57,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT  CAST((ISNULL(MAX(ID_APIARIO),'0')+ 1) AS varchar) as consecutivo FROM APIARIO";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_APIARIO), 0) + 1 as Consecutivo from apiario";
 
             try
             {
@@ -65,7 +65,7 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    sIdapiario = Convert.ToString(dr.GetString(0));
+                    sIdapiario = Convert.ToInt32(dr.GetValue(0));
                 }
                 dr.Close();
             }
