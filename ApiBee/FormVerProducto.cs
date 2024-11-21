@@ -20,6 +20,7 @@ namespace ApiBee
         bool activo = true;
         public static Action ActualizarDgvPr;
         string dato; //para fitlro
+
         clProducto r = new clProducto();
         public FormVerProducto()
         {
@@ -27,7 +28,7 @@ namespace ApiBee
             CargarPro();
             ActualizarDgvPr = RefrescarTabla;
             dgvPr.ClearSelection();
-
+            iIdp = iIdp;
 
             //para filtro
             cbxBuscarPorPr.Text = "Nombre";
@@ -88,7 +89,7 @@ namespace ApiBee
         }
         private void RefrescarTabla()
         {
-            CargarPro();
+            cargar(dato);
         }
 
         private void Condenar(int idP) //cambia el estado del cliente
@@ -134,7 +135,29 @@ namespace ApiBee
             }
         }
 
+        private void Revivir(int idP)
+        {
+            activo = true;
+            idP = iIdp;
+            // Cadena de conexión a la base de datos
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Comando SQL para actualizar el campo ACTIVO
+                string query = "UPDATE PRODUCTO SET ACTIVO = @Activo WHERE ID_PRODUCTO = @IdP";
 
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // Parámetros de la consulta
+                    command.Parameters.AddWithValue("@Activo", activo);
+                    command.Parameters.AddWithValue("@IdP", idP); // Usar el parámetro idCliente
+
+                    // Abre la conexión, ejecuta la consulta y cierra
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
 
 
         //filtros
@@ -174,9 +197,9 @@ namespace ApiBee
 
         private string filtros()
         {
-            return "SELECT * FROM PRODUCTO WHERE " + buscarPor() + " LIKE '%"+dato+"%'" + " and " + verProductos() + " " + orden(); ;
+            return "SELECT * FROM PRODUCTO WHERE " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verProductos() + " " + orden(); ;
 
-        } //falta trabajo
+        } 
 
         private string verProductos()
         {
@@ -249,7 +272,6 @@ namespace ApiBee
 
         private void dgvPr_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-
             if (e.RowIndex >= 0 && dgvPr.Rows[e.RowIndex].Cells["idpr"].Value != null)
             {
                 iIdp = Convert.ToInt32(dgvPr.Rows[e.RowIndex].Cells["idpr"].Value);
@@ -258,24 +280,59 @@ namespace ApiBee
 
         private void buttonInhabilitarProducto_Click(object sender, EventArgs e)
         {
-            DialogResult Inhabilitar = MessageBox.Show(
+            if(activo == true)
+            {
+                DialogResult Inhabilitar = MessageBox.Show(
            "¿Desea inhabilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation
-       );
+             );
 
-            if (Inhabilitar == DialogResult.Yes)
-            {
-                Condenar(iIdp);
-                Matar(iIdp);
+                if (Inhabilitar == DialogResult.Yes)
+                {
+                    Condenar(iIdp);
+                    Matar(iIdp);
+                }
+                else
+                {
+
+                }
             }
             else
             {
-
+                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            
+            
+            
         }
 
+        private void dgvPr_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            iIdp = Convert.ToInt32(dgvPr.Rows[e.RowIndex].Cells["idpr"].Value);
+
+            if (cbxVerPr.Text == "Inhabilitados")
+            {
+                DialogResult Habilitar = MessageBox.Show(
+           "¿Desea habilitar el registro?",
+           "Advertencia",
+           MessageBoxButtons.YesNo,
+           MessageBoxIcon.Exclamation
+            );
+
+                if (Habilitar == DialogResult.Yes)
+                {
+                    Revivir(iIdp);
+                    RefrescarTabla();
+                }
+                else
+                {
+
+                }
+            }
+            else { }
+        }
 
         //filtro
 
@@ -304,12 +361,14 @@ namespace ApiBee
         }
 
 
+        
+
+
 
 
         //- - - - - - - - - PENDIENTES
 
         //stock
-        //filtrow de busqiedaA todo va mal
 
 
     }

@@ -62,11 +62,11 @@ namespace ApiBee
 
         }
 
-        
+
 
         private void cargarPre() //carga la presentación
         {
-            
+
             clProducto re = new clProducto();
             cbxFormatoPr.DataSource = re.cargarPre();
             cbxFormatoPr.DisplayMember = "Formato";
@@ -137,7 +137,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
-                            
+
                         }
                     }
 
@@ -172,7 +172,7 @@ namespace ApiBee
                 nudPrecioPr.Value == nudPrecioPr.Minimum &&
                 nudCantidadPr.Value == nudCantidadPr.Minimum)
             {
-                
+
                 return true;
                 guardado = false;
             }
@@ -182,7 +182,7 @@ namespace ApiBee
             }
         }  //verifica que el form esté vacío
 
-      
+
 
         //- - - - - - - - - - EVENTOS
 
@@ -192,7 +192,7 @@ namespace ApiBee
             if (validar()) // Si la validación es correcta
             {
                 Guardar();
-                
+
             }
 
         }
@@ -255,7 +255,7 @@ namespace ApiBee
         private void cbxFormatoPr_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Verificar si hay un elemento seleccionado
-            if (cbxFormatoPr.SelectedIndex == - 1)
+            if (cbxFormatoPr.SelectedIndex == -1)
             {
                 // Obtener la fila seleccionada
                 DataRowView filaSeleccionada = cbxFormatoPr.SelectedItem as DataRowView;
@@ -289,13 +289,13 @@ namespace ApiBee
 
         private void FormProducto_FormClosed(object sender, FormClosedEventArgs e)
         {
-            
+
         }
 
 
 
 
 
-        
+
     }
 }
