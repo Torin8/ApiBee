@@ -19,7 +19,7 @@ namespace ApiBee
         int iIdp = 0;
         bool activo = true;
         public static Action ActualizarDgvPr;
-        string dato = "%%"; //para fitlro
+        string dato; //para fitlro
         clProducto r = new clProducto();
         public FormVerProducto()
         {
@@ -30,9 +30,9 @@ namespace ApiBee
 
 
             //para filtro
-            cbxBuscarPorPr.Text = "ID";
+            cbxBuscarPorPr.Text = "Nombre";
             cbxVerPr.Text = "Habilitados";
-            cbxOrdenarPorPr.Text = "ID";
+            cbxOrdenarPorPr.Text = "Nombre";
             cbxOrdenPr.Text = "Ascendente";
             cargar(dato);
         }
@@ -174,7 +174,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return "SELECT * FROM PRODUCTO where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verProductos() + " " + orden();
+            return "SELECT * FROM PRODUCTO WHERE " + buscarPor() + " LIKE '%"+dato+"%'" + " and " + verProductos() + " " + orden(); ;
 
         } //falta trabajo
 
@@ -208,7 +208,6 @@ namespace ApiBee
                 case "Precio Unitario": return "PRECIO_UNITARIO";
                 case "Unidad": return "UNIDADP";
                 case "Formato": return "FORMATOP";
-                case "ID": return "ID_PRODUCTO";
             }
             return "";
         }
@@ -222,7 +221,6 @@ namespace ApiBee
                 case "Precio Unitario": return "PRECIO_UNITARIO";
                 case "Unidad": return "UNIDADP";
                 case "Formato": return "FORMATOP";
-                case "ID": return "ID_PRODUCTO";
                 default: return "";
             }
         }
@@ -283,25 +281,25 @@ namespace ApiBee
 
         private void txtBuscarPr_KeyPress(object sender, KeyPressEventArgs e)
         {
-            dato = "%" + txtBuscarPr.Text + "%";
+            dato = txtBuscarPr.Text;
             cargar(dato);
         }
 
         private void cbxVerPr_SelectedIndexChanged(object sender, EventArgs e)
         {
-            dato = "%" + txtBuscarPr.Text + "%";
+            dato = txtBuscarPr.Text;
             cargar(dato);
         }
 
         private void cbxOrdenarPorPr_SelectedIndexChanged(object sender, EventArgs e)
         {
-            dato = "%" + txtBuscarPr.Text + "%";
+            dato = txtBuscarPr.Text;
             cargar(dato);
         }
 
         private void cbxOrdenPr_SelectedIndexChanged(object sender, EventArgs e)
         {
-            dato = "%" + txtBuscarPr.Text + "%";
+            dato = txtBuscarPr.Text;
             cargar(dato);
         }
 

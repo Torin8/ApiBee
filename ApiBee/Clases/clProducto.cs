@@ -25,20 +25,14 @@ namespace ApiBee.Clases
         public string UnidadP1 { get => UnidadP; set => UnidadP = value; }
         public string FormatoP1 { get => FormatoP; set => FormatoP = value; }
         public int IdProduto { get => idProduto; set => idProduto = value; }
+        public int stock { get; set; }
 
         public clProducto()
         {
             
         }
 
-        public clProducto(string nombre, decimal cantidad, decimal precioUnitario, string unidadP, string formatoP)
-        {
-            Nombre = nombre;
-            Cantidad = cantidad;
-            PrecioUnitario = precioUnitario;
-            UnidadP = unidadP;
-            FormatoP = formatoP;
-        }
+
 
         public DataTable cargarProducto() //para verproducto
         {
