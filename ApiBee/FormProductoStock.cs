@@ -9,11 +9,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ApiBee
 {
     public partial class FormProductoStock : Form
     {
+        clProducto p = new clProducto();
         bool guardado;
         int sIdStock;
         int sProductoId;
@@ -80,7 +82,7 @@ namespace ApiBee
             string query = "INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVIMIENTO, STOCK) " +
                 "VALUES (@IdStock, @IdProducto, @Fecha, @Stock)";
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
-            
+
             try
             {
                 con.Open();
@@ -100,7 +102,7 @@ namespace ApiBee
 
                     }
                 }
-                
+
 
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
@@ -116,10 +118,44 @@ namespace ApiBee
                 }
             }
         }
-        private void buscar()
+        private void cargarStock()
         {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = "SELECT * FROM STOCK WHERE ID_PRODUCTO = " + sProductoId + " AND " +
+                "FECHA_MOVIMIENTO BETWEEN '" + dtpBuscarDeStock.Value.ToString("yyyy-MM-dd") + "' AND " +
+                "'" + dtpBuscarHastaStock.Value.ToString("yyyy-MM-dd") + "' ORDER BY FECHA_MOVIMIENTO " + orden();
+            SqlDataReader reader;
 
+            try
+            {
+                con.Open();
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    p.stock = Convert.ToInt32(reader["STOCK"]);
+                    p.fechaStock = Convert.ToDateTime(reader["FECHA_MOVIMIENTO"]);
+                    dgvStock.Rows.Add(p.stock, p.fechaStock);
+                }
+                reader.Close();
+            }
+            catch (SqlException ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                con.Close();
+            }
         }
+
+        private string orden()
+        {
+            switch (cbxOrdenStock.Text)
+            {
+                case "Ascendente": return "ASC";
+                case "Descendente": return "DESC";
+                default: return "";
+            }
+        }
+
         private void limpiar()
         {
             nudStock.Value = 0;
@@ -132,7 +168,7 @@ namespace ApiBee
 
         private void btnAgregarStock_Click(object sender, EventArgs e)
         {
-            if(validar())
+            if (validar())
             {
                 guardar();
                 limpiar();

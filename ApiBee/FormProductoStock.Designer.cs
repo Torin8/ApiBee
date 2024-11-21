@@ -98,6 +98,7 @@
             // 
             // dgvStock
             // 
+            dgvStock.AllowUserToAddRows = false;
             dgvStock.AllowUserToDeleteRows = false;
             dgvStock.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
             dgvStock.BackgroundColor = Color.FromArgb(247, 225, 202);

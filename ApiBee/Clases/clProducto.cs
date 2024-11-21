@@ -26,6 +26,7 @@ namespace ApiBee.Clases
         public string FormatoP1 { get => FormatoP; set => FormatoP = value; }
         public int IdProduto { get => idProduto; set => idProduto = value; }
         public int stock { get; set; }
+        public DateTime fechaStock { get; set; }
 
         public clProducto()
         {
