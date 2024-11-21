@@ -36,6 +36,7 @@ namespace ApiBee.Clases
         public int Decesos1 { get => Decesos; set => Decesos = value; }
         public bool Renta1 { get => Renta; set => Renta = value; }
         public decimal MontoRenta1 { get => MontoRenta; set => MontoRenta = value; }
+        public DateTime FechaMovimiento { get; set; } 
 
 
 
@@ -60,7 +61,6 @@ namespace ApiBee.Clases
                 "a.RENTA FROM Apiario a " +
                 "INNER JOIN Cliente c ON a.ID_CLIENTE = c.ID_CLIENTE WHERE a.ID_APIARIO = '"+IdApiario+"'";
         }
-
 
         //METODOS
         public string guardar()

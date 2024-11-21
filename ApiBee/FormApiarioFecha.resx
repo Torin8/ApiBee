@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="ColumnIdRevision.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="ColumnRevision.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
@@ -124,7 +127,7 @@
   <data name="btnActualizarAlimentacion.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1
-        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACw4AAAsOAUC+4UEAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
+        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACwwAAAsMAT9AIsgAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
         WUlEQVRIS8XXy2oUQRjF8QQScOFW3elTKF4Wok/gA4hbb+AL+A4KKioquHAhCIoo7tyoeFm4dCEIXkAh
         QQRBBMXLeH5tlSRtJ5Np6MkHf+iv6nx1pqr6UjPTjtFohI3hevgRPoVDoShWDpqiVaPWGMYqiiWhsYPN
         4U04Fu6Ei6FL1wWtGrXGMNZ/unqxP5wNii6Ea+Fz2BHOhVfhfNC/GjS0atQaw1jG1M9jX2iM58Ld0A5L
@@ -141,7 +144,7 @@
   <data name="btnActualizarRevision.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1
-        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACw0AAAsNAe0HwCwAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
+        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACwwAAAsMAT9AIsgAAAAHdElNRQfoBQ0QGC3XqwO+AAAC
         WUlEQVRIS8XXy2oUQRjF8QQScOFW3elTKF4Wok/gA4hbb+AL+A4KKioquHAhCIoo7tyoeFm4dCEIXkAh
         QQRBBMXLeH5tlSRtJ5Np6MkHf+iv6nx1pqr6UjPTjtFohI3hevgRPoVDoShWDpqiVaPWGMYqiiWhsYPN
         4U04Fu6Ei6FL1wWtGrXGMNZ/unqxP5wNii6Ea+Fz2BHOhVfhfNC/GjS0atQaw1jG1M9jX2iM58Ld0A5L
@@ -155,7 +158,10 @@
         fwBPO5/+tGvQxgAAAABJRU5ErkJggg==
 </value>
   </data>
-  <metadata name="dataGridViewTextBoxColumn1.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="ColumnIdAlimentacion.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="ColumnAlimentacion.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

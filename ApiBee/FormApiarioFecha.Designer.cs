@@ -28,14 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormApiarioFecha));
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panelTitulo = new Panel();
             labelRegistrarP = new Label();
-            dgvFechasAp = new DataGridView();
+            dgvFechasR = new DataGridView();
             label1 = new Label();
-            dtpBuscarFecha = new DateTimePicker();
+            dtpBuscarDesde = new DateTimePicker();
             label3 = new Label();
             cbcOrdenFechas = new ComboBox();
             btnActualizarAlimentacion = new Button();
@@ -44,14 +44,16 @@
             dtpFechaRevision = new DateTimePicker();
             label5 = new Label();
             btnActualizarRevision = new Button();
-            dataGridView1 = new DataGridView();
-            ColumnRevision = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
-            dateTimePicker1 = new DateTimePicker();
+            dgvFechasA = new DataGridView();
+            dtpBuscarHasta = new DateTimePicker();
             label2 = new Label();
+            ColumnIdRevision = new DataGridViewTextBoxColumn();
+            ColumnRevision = new DataGridViewTextBoxColumn();
+            ColumnIdAlimentacion = new DataGridViewTextBoxColumn();
+            ColumnAlimentacion = new DataGridViewTextBoxColumn();
             panelTitulo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvFechasAp).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvFechasR).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvFechasA).BeginInit();
             SuspendLayout();
             // 
             // panelTitulo
@@ -76,32 +78,32 @@
             labelRegistrarP.Text = "HISTORIAL DE FECHAS";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // dgvFechasAp
+            // dgvFechasR
             // 
-            dgvFechasAp.AllowUserToAddRows = false;
-            dgvFechasAp.AllowUserToDeleteRows = false;
-            dgvFechasAp.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
-            dgvFechasAp.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dgvFechasAp.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle3.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle3.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dgvFechasAp.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            dgvFechasAp.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvFechasAp.Columns.AddRange(new DataGridViewColumn[] { ColumnRevision });
-            dgvFechasAp.EnableHeadersVisualStyles = false;
-            dgvFechasAp.Location = new Point(75, 307);
-            dgvFechasAp.Name = "dgvFechasAp";
-            dgvFechasAp.ReadOnly = true;
-            dgvFechasAp.RowHeadersVisible = false;
-            dgvFechasAp.RowHeadersWidth = 51;
-            dgvFechasAp.RowTemplate.Height = 29;
-            dgvFechasAp.Size = new Size(475, 415);
-            dgvFechasAp.TabIndex = 179;
+            dgvFechasR.AllowUserToAddRows = false;
+            dgvFechasR.AllowUserToDeleteRows = false;
+            dgvFechasR.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
+            dgvFechasR.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvFechasR.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvFechasR.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvFechasR.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvFechasR.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRevision, ColumnRevision });
+            dgvFechasR.EnableHeadersVisualStyles = false;
+            dgvFechasR.Location = new Point(75, 307);
+            dgvFechasR.Name = "dgvFechasR";
+            dgvFechasR.ReadOnly = true;
+            dgvFechasR.RowHeadersVisible = false;
+            dgvFechasR.RowHeadersWidth = 51;
+            dgvFechasR.RowTemplate.Height = 29;
+            dgvFechasR.Size = new Size(475, 415);
+            dgvFechasR.TabIndex = 179;
             // 
             // label1
             // 
@@ -113,13 +115,13 @@
             label1.TabIndex = 180;
             label1.Text = "Buscar desde: ";
             // 
-            // dtpBuscarFecha
+            // dtpBuscarDesde
             // 
-            dtpBuscarFecha.Location = new Point(173, 228);
-            dtpBuscarFecha.Margin = new Padding(3, 4, 3, 4);
-            dtpBuscarFecha.Name = "dtpBuscarFecha";
-            dtpBuscarFecha.Size = new Size(297, 27);
-            dtpBuscarFecha.TabIndex = 181;
+            dtpBuscarDesde.Location = new Point(173, 228);
+            dtpBuscarDesde.Margin = new Padding(3, 4, 3, 4);
+            dtpBuscarDesde.Name = "dtpBuscarDesde";
+            dtpBuscarDesde.Size = new Size(297, 27);
+            dtpBuscarDesde.TabIndex = 181;
             // 
             // label3
             // 
@@ -159,7 +161,7 @@
             btnActualizarAlimentacion.Text = "Actualizar";
             btnActualizarAlimentacion.TextAlign = ContentAlignment.MiddleRight;
             btnActualizarAlimentacion.UseVisualStyleBackColor = false;
-            btnActualizarAlimentacion.Click += buttonEditarApiario_Click;
+            btnActualizarAlimentacion.Click += btnActualizarAlimentacion_Click;
             // 
             // dtpFechaAlimentacion
             // 
@@ -173,7 +175,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(581, 109);
+            label4.Location = new Point(574, 109);
             label4.Name = "label4";
             label4.Size = new Size(242, 22);
             label4.TabIndex = 189;
@@ -206,7 +208,7 @@
             btnActualizarRevision.ForeColor = SystemColors.ControlLightLight;
             btnActualizarRevision.Image = (Image)resources.GetObject("btnActualizarRevision.Image");
             btnActualizarRevision.ImageAlign = ContentAlignment.MiddleLeft;
-            btnActualizarRevision.Location = new Point(384, 151);
+            btnActualizarRevision.Location = new Point(385, 151);
             btnActualizarRevision.Margin = new Padding(3, 4, 3, 4);
             btnActualizarRevision.Name = "btnActualizarRevision";
             btnActualizarRevision.Size = new Size(166, 45);
@@ -214,57 +216,42 @@
             btnActualizarRevision.Text = "Actualizar";
             btnActualizarRevision.TextAlign = ContentAlignment.MiddleRight;
             btnActualizarRevision.UseVisualStyleBackColor = false;
+            btnActualizarRevision.Click += btnActualizarRevision_Click;
             // 
-            // dataGridView1
+            // dgvFechasA
             // 
-            dataGridView1.AllowUserToAddRows = false;
-            dataGridView1.AllowUserToDeleteRows = false;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
-            dataGridView1.BackgroundColor = Color.FromArgb(247, 225, 202);
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle4.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle4.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1 });
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(581, 307);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.ReadOnly = true;
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 29;
-            dataGridView1.Size = new Size(475, 415);
-            dataGridView1.TabIndex = 192;
+            dgvFechasA.AllowUserToAddRows = false;
+            dgvFechasA.AllowUserToDeleteRows = false;
+            dgvFechasA.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
+            dgvFechasA.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvFechasA.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvFechasA.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvFechasA.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvFechasA.Columns.AddRange(new DataGridViewColumn[] { ColumnIdAlimentacion, ColumnAlimentacion });
+            dgvFechasA.EnableHeadersVisualStyles = false;
+            dgvFechasA.Location = new Point(581, 307);
+            dgvFechasA.Name = "dgvFechasA";
+            dgvFechasA.ReadOnly = true;
+            dgvFechasA.RowHeadersVisible = false;
+            dgvFechasA.RowHeadersWidth = 51;
+            dgvFechasA.RowTemplate.Height = 29;
+            dgvFechasA.Size = new Size(475, 415);
+            dgvFechasA.TabIndex = 192;
             // 
-            // ColumnRevision
+            // dtpBuscarHasta
             // 
-            ColumnRevision.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnRevision.HeaderText = "Fecha de revisión";
-            ColumnRevision.MinimumWidth = 6;
-            ColumnRevision.Name = "ColumnRevision";
-            ColumnRevision.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            dataGridViewTextBoxColumn1.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            dataGridViewTextBoxColumn1.HeaderText = "Fecha de revisión";
-            dataGridViewTextBoxColumn1.MinimumWidth = 6;
-            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            dataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
-            // dateTimePicker1
-            // 
-            dateTimePicker1.Location = new Point(543, 227);
-            dateTimePicker1.Margin = new Padding(3, 4, 3, 4);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(297, 27);
-            dateTimePicker1.TabIndex = 194;
+            dtpBuscarHasta.Location = new Point(543, 227);
+            dtpBuscarHasta.Margin = new Padding(3, 4, 3, 4);
+            dtpBuscarHasta.Name = "dtpBuscarHasta";
+            dtpBuscarHasta.Size = new Size(297, 27);
+            dtpBuscarHasta.TabIndex = 194;
             // 
             // label2
             // 
@@ -276,15 +263,50 @@
             label2.TabIndex = 193;
             label2.Text = "Hasta:";
             // 
+            // ColumnIdRevision
+            // 
+            ColumnIdRevision.HeaderText = "ID";
+            ColumnIdRevision.MinimumWidth = 6;
+            ColumnIdRevision.Name = "ColumnIdRevision";
+            ColumnIdRevision.ReadOnly = true;
+            ColumnIdRevision.Visible = false;
+            ColumnIdRevision.Width = 6;
+            // 
+            // ColumnRevision
+            // 
+            ColumnRevision.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnRevision.HeaderText = "Fecha de revisión";
+            ColumnRevision.MinimumWidth = 6;
+            ColumnRevision.Name = "ColumnRevision";
+            ColumnRevision.ReadOnly = true;
+            // 
+            // ColumnIdAlimentacion
+            // 
+            ColumnIdAlimentacion.HeaderText = "ID";
+            ColumnIdAlimentacion.MinimumWidth = 6;
+            ColumnIdAlimentacion.Name = "ColumnIdAlimentacion";
+            ColumnIdAlimentacion.ReadOnly = true;
+            ColumnIdAlimentacion.Visible = false;
+            ColumnIdAlimentacion.Width = 6;
+            // 
+            // ColumnAlimentacion
+            // 
+            ColumnAlimentacion.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            ColumnAlimentacion.HeaderText = "Fecha de alimentación";
+            ColumnAlimentacion.MinimumWidth = 6;
+            ColumnAlimentacion.Name = "ColumnAlimentacion";
+            ColumnAlimentacion.ReadOnly = true;
+            ColumnAlimentacion.Width = 474;
+            // 
             // FormApiarioFecha
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1135, 749);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dtpBuscarHasta);
             Controls.Add(label2);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvFechasA);
             Controls.Add(btnActualizarRevision);
             Controls.Add(dtpFechaAlimentacion);
             Controls.Add(label4);
@@ -293,9 +315,9 @@
             Controls.Add(btnActualizarAlimentacion);
             Controls.Add(cbcOrdenFechas);
             Controls.Add(label3);
-            Controls.Add(dtpBuscarFecha);
+            Controls.Add(dtpBuscarDesde);
             Controls.Add(label1);
-            Controls.Add(dgvFechasAp);
+            Controls.Add(dgvFechasR);
             Controls.Add(panelTitulo);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -304,8 +326,8 @@
             Name = "FormApiarioFecha";
             Text = "ApiBee - Historial de fechas";
             panelTitulo.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvFechasAp).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvFechasR).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvFechasA).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -314,9 +336,9 @@
 
         private Panel panelTitulo;
         private Label labelRegistrarP;
-        private DataGridView dgvFechasAp;
+        private DataGridView dgvFechasR;
         private Label label1;
-        private DateTimePicker dtpBuscarFecha;
+        private DateTimePicker dtpBuscarDesde;
         private Label label3;
         private ComboBox cbcOrdenFechas;
         private Button btnActualizarAlimentacion;
@@ -325,10 +347,12 @@
         private DateTimePicker dtpFechaRevision;
         private Label label5;
         private Button btnActualizarRevision;
-        private DataGridViewTextBoxColumn ColumnRevision;
-        private DataGridView dataGridView1;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private DateTimePicker dateTimePicker1;
+        private DataGridView dgvFechasA;
+        private DateTimePicker dtpBuscarHasta;
         private Label label2;
+        private DataGridViewTextBoxColumn ColumnIdRevision;
+        private DataGridViewTextBoxColumn ColumnRevision;
+        private DataGridViewTextBoxColumn ColumnIdAlimentacion;
+        private DataGridViewTextBoxColumn ColumnAlimentacion;
     }
 }
