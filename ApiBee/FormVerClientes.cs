@@ -54,7 +54,7 @@ namespace ApiBee
                 reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {// Mapeo de columnas del DataTable a las columnas del DataGridView
-                    string idCliente = reader.GetString(0); // ID_CLIENTE
+                    int idCliente = Convert.ToInt32(reader.GetValue(0)); // ID_CLIENTE
                     string nombre = reader.GetString(1);              // NOMBRE
                     string apellido = reader.GetString(2);            // APELLIDO
                     string empresa = reader.GetString(3);             // EMPRESA
