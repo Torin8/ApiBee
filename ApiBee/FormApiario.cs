@@ -98,9 +98,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla APIARIO
                     string query = @"INSERT INTO APIARIO 
-                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_INGRESO, DECESOS, RENTA, ID_CLIENTE, CULTIVO, MONTO_RENTA, FECHA_ENTRADA, FECHA_SALIDA, COBRADO) 
+                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_INGRESO, RENTA, ID_CLIENTE, CULTIVO, MONTO_RENTA, FECHA_ENTRADA, FECHA_SALIDA, COBRADO, ACTIVO) 
                 VALUES 
-                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaIngreso, @Decesos, @Renta, @IdCliente, @Cultivo, @MontoRenta, @FechaEntrada, @FechaSalida, @Cobrado)";
+                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaIngreso, @Renta, @IdCliente, @Cultivo, @MontoRenta, @FechaEntrada, @FechaSalida, @Cobrado, @Activo)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -113,12 +113,13 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@FechaIngreso", dtpCreacionAp.Value);
                         cmd.Parameters.AddWithValue("@Decesos", (int)nudDecesos.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
-                        cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRe.SelectedValue?.ToString() ?? "-");
+                        cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRe.SelectedValue);
                         cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
                         cmd.Parameters.AddWithValue("@MontoRenta", nudMontoRe.Value);
                         cmd.Parameters.AddWithValue("@FechaEntrada", dtpEntradaRe.Value);
                         cmd.Parameters.AddWithValue("@FechaSalida", dtpSalidaRe.Value);
                         cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRe.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@Activo", 1);
 
 
                         //Ejecutar la consulta SQL
