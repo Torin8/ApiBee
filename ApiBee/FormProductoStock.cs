@@ -1,7 +1,9 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -12,10 +14,14 @@ namespace ApiBee
 {
     public partial class FormProductoStock : Form
     {
-        public FormProductoStock()
+        bool guardado;
+        int sIdStock;
+        int sProductoId;
+        public FormProductoStock(int IdProducto)
         {
             InitializeComponent();
             fechaHoy();
+            sProductoId = IdProducto;
         }
 
         private bool validar()
@@ -38,9 +44,77 @@ namespace ApiBee
             dtpBuscarHastaStock.Value = DateTime.Today;
 
         }
+
+        private void consecutivo()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_STOCK), 0)+ 1 as consecutivo FROM STOCK";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdStock = dr.GetInt32(0);
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+        }
+
         private void guardar()
         {
-            MessageBox.Show("Stock registrado exitosamente", "Stock", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            consecutivo();
+            string query = "INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVIMIENTO, STOCK) " +
+                "VALUES (@IdStock, @IdProducto, @Fecha, @Stock)";
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            
+            try
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@IdStock", sIdStock);
+                    cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
+                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value);
+                    cmd.Parameters.AddWithValue("@Stock", Convert.ToInt32(nudStock.Value));
+
+                    int filasAfectadas = cmd.ExecuteNonQuery();
+
+                    // Verificar si el registro fue insertado
+                    if (filasAfectadas > 0)
+                    {
+                        guardado = true;
+
+                    }
+                }
+                
+
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                    MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    fechaHoy();
+                    nudStock.Value = 0;
+
+                }
+            }
         }
         private void buscar()
         {

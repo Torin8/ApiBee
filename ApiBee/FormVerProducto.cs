@@ -240,7 +240,7 @@ namespace ApiBee
 
         private void buttonStockProducto_Click(object sender, EventArgs e)
         {
-            FormProductoStock formProductoStock = new FormProductoStock();
+            FormProductoStock formProductoStock = new FormProductoStock(iIdp);
             formProductoStock.Show();
         }
 
