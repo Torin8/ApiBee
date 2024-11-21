@@ -58,6 +58,7 @@
             // 
             // dgvPr
             // 
+            dgvPr.AllowUserToAddRows = false;
             dgvPr.AllowUserToDeleteRows = false;
             dgvPr.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvPr.BorderStyle = BorderStyle.None;
@@ -127,7 +128,7 @@
             cbxOrdenPr.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenPr.Location = new Point(784, 134);
             cbxOrdenPr.Name = "cbxOrdenPr";
-            cbxOrdenPr.Size = new Size(189, 24);
+            cbxOrdenPr.Size = new Size(189, 28);
             cbxOrdenPr.Sorted = true;
             cbxOrdenPr.TabIndex = 39;
             cbxOrdenPr.SelectedIndexChanged += cbxOrdenPr_SelectedIndexChanged;
@@ -138,7 +139,7 @@
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             label4.Location = new Point(784, 110);
             label4.Name = "label4";
-            label4.Size = new Size(51, 18);
+            label4.Size = new Size(62, 22);
             label4.TabIndex = 38;
             label4.Text = "Orden:";
             // 
@@ -148,7 +149,7 @@
             cbxOrdenarPorPr.Items.AddRange(new object[] { "Contenido", "Formato", "ID", "Nombre", "Precio Unitario", "Unidad" });
             cbxOrdenarPorPr.Location = new Point(589, 134);
             cbxOrdenarPorPr.Name = "cbxOrdenarPorPr";
-            cbxOrdenarPorPr.Size = new Size(189, 24);
+            cbxOrdenarPorPr.Size = new Size(189, 28);
             cbxOrdenarPorPr.Sorted = true;
             cbxOrdenarPorPr.TabIndex = 37;
             cbxOrdenarPorPr.SelectedIndexChanged += cbxOrdenarPorPr_SelectedIndexChanged;
@@ -159,7 +160,7 @@
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             label2.Location = new Point(589, 110);
             label2.Name = "label2";
-            label2.Size = new Size(89, 18);
+            label2.Size = new Size(108, 22);
             label2.TabIndex = 36;
             label2.Text = "Ordenar por:";
             // 
@@ -169,7 +170,7 @@
             cbxVerPr.Items.AddRange(new object[] { "Habilitados", "Inhabilitados" });
             cbxVerPr.Location = new Point(394, 134);
             cbxVerPr.Name = "cbxVerPr";
-            cbxVerPr.Size = new Size(189, 24);
+            cbxVerPr.Size = new Size(189, 28);
             cbxVerPr.Sorted = true;
             cbxVerPr.TabIndex = 35;
             cbxVerPr.SelectedIndexChanged += cbxVerPr_SelectedIndexChanged;
@@ -180,7 +181,7 @@
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             label3.Location = new Point(394, 110);
             label3.Name = "label3";
-            label3.Size = new Size(101, 18);
+            label3.Size = new Size(125, 22);
             label3.TabIndex = 34;
             label3.Text = "Ver productos:";
             // 
@@ -190,7 +191,7 @@
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             label1.Location = new Point(27, 110);
             label1.Name = "label1";
-            label1.Size = new Size(57, 18);
+            label1.Size = new Size(70, 22);
             label1.TabIndex = 40;
             label1.Text = "Buscar:";
             // 
@@ -198,17 +199,17 @@
             // 
             txtBuscarPr.Location = new Point(27, 131);
             txtBuscarPr.Name = "txtBuscarPr";
-            txtBuscarPr.Size = new Size(166, 27);
+            txtBuscarPr.Size = new Size(166, 32);
             txtBuscarPr.TabIndex = 41;
             txtBuscarPr.KeyPress += txtBuscarPr_KeyPress;
             // 
             // cbxBuscarPorPr
             // 
             cbxBuscarPorPr.FormattingEnabled = true;
-            cbxBuscarPorPr.Items.AddRange(new object[] { "Contenido", "Formato", "ID", "Nombre", "Precio Unitario", "Unidad" });
+            cbxBuscarPorPr.Items.AddRange(new object[] { "Contenido", "Formato", "Nombre", "Precio Unitario", "Unidad" });
             cbxBuscarPorPr.Location = new Point(199, 134);
             cbxBuscarPorPr.Name = "cbxBuscarPorPr";
-            cbxBuscarPorPr.Size = new Size(189, 24);
+            cbxBuscarPorPr.Size = new Size(189, 28);
             cbxBuscarPorPr.Sorted = true;
             cbxBuscarPorPr.TabIndex = 43;
             // 
@@ -218,7 +219,7 @@
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             label5.Location = new Point(199, 110);
             label5.Name = "label5";
-            label5.Size = new Size(82, 18);
+            label5.Size = new Size(101, 22);
             label5.TabIndex = 42;
             label5.Text = "Buscar por:";
             // 
@@ -239,7 +240,8 @@
             idpr.MinimumWidth = 6;
             idpr.Name = "idpr";
             idpr.ReadOnly = true;
-            idpr.Width = 45;
+            idpr.Visible = false;
+            idpr.Width = 32;
             // 
             // nombrep
             // 
@@ -268,8 +270,10 @@
             // ColumnCa
             // 
             ColumnCa.HeaderText = "Unidades";
+            ColumnCa.MinimumWidth = 6;
             ColumnCa.Name = "ColumnCa";
             ColumnCa.ReadOnly = true;
+            ColumnCa.Width = 125;
             // 
             // preciounitariop
             // 
@@ -286,19 +290,22 @@
             cantidadstockp.MinimumWidth = 6;
             cantidadstockp.Name = "cantidadstockp";
             cantidadstockp.ReadOnly = true;
+            cantidadstockp.Visible = false;
             // 
             // ColumnAct
             // 
             ColumnAct.HeaderText = "Habilitado";
+            ColumnAct.MinimumWidth = 6;
             ColumnAct.Name = "ColumnAct";
             ColumnAct.ReadOnly = true;
             ColumnAct.Resizable = DataGridViewTriState.True;
             ColumnAct.SortMode = DataGridViewColumnSortMode.Automatic;
             ColumnAct.Visible = false;
+            ColumnAct.Width = 125;
             // 
             // FormVerProducto
             // 
-            AutoScaleDimensions = new SizeF(7F, 16F);
+            AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1370, 749);
