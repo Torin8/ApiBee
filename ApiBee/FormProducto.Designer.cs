@@ -228,7 +228,7 @@
             btnAgregarPresentacion.FlatStyle = FlatStyle.Flat;
             btnAgregarPresentacion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
             btnAgregarPresentacion.ForeColor = SystemColors.ControlLightLight;
-            btnAgregarPresentacion.Image = (Image)resources.GetObject("btnAgregarPresentacion.Image");
+            btnAgregarPresentacion.Image = Properties.Resources.agregarLogo;
             btnAgregarPresentacion.ImageAlign = ContentAlignment.MiddleLeft;
             btnAgregarPresentacion.Location = new Point(162, 267);
             btnAgregarPresentacion.Name = "btnAgregarPresentacion";

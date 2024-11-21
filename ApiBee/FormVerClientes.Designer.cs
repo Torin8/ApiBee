@@ -88,6 +88,7 @@
             dgvCL.TabIndex = 3;
             dgvCL.CellClick += dgvCL_CellClick;
             dgvCL.CellContentClick += dgvCL_CellContentClick;
+            dgvCL.CellDoubleClick += dgvCL_CellDoubleClick;
             // 
             // ColumnIdCliente
             // 
@@ -168,6 +169,7 @@
             // 
             // cbxBuscarPorCL
             // 
+            cbxBuscarPorCL.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxBuscarPorCL.FormattingEnabled = true;
             cbxBuscarPorCL.Items.AddRange(new object[] { "Apellido", "Correo Electrónico", "Empresa", "Fecha de Ingreso", "Nombre", "Puesto", "Razón Social", "RFC", "Teléfono" });
             cbxBuscarPorCL.Location = new Point(201, 107);
@@ -194,6 +196,7 @@
             txtBuscarCL.Name = "txtBuscarCL";
             txtBuscarCL.Size = new Size(159, 23);
             txtBuscarCL.TabIndex = 100;
+            txtBuscarCL.KeyPress += txtBuscarCL_KeyPress;
             // 
             // label4
             // 
@@ -227,6 +230,7 @@
             // 
             // cbxOrdenarCL
             // 
+            cbxOrdenarCL.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenarCL.FormattingEnabled = true;
             cbxOrdenarCL.Items.AddRange(new object[] { "Apellido", "Correo Electrónico", "Empresa", "Fecha de Ingreso", "Nombre", "Puesto", "Razón Social", "RFC", "Teléfono" });
             cbxOrdenarCL.Location = new Point(541, 107);
@@ -235,6 +239,7 @@
             cbxOrdenarCL.Size = new Size(166, 23);
             cbxOrdenarCL.Sorted = true;
             cbxOrdenarCL.TabIndex = 96;
+            cbxOrdenarCL.SelectedIndexChanged += cbxOrdenarCL_SelectedIndexChanged;
             // 
             // label3
             // 
@@ -248,6 +253,7 @@
             // 
             // cbxVerCL
             // 
+            cbxVerCL.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxVerCL.FormattingEnabled = true;
             cbxVerCL.Items.AddRange(new object[] { "Con empresa", "Habilitados", "Inhabilitados", "Sin empresa" });
             cbxVerCL.Location = new Point(369, 107);
@@ -256,6 +262,7 @@
             cbxVerCL.Size = new Size(155, 23);
             cbxVerCL.Sorted = true;
             cbxVerCL.TabIndex = 94;
+            cbxVerCL.SelectedIndexChanged += cbxVerCL_SelectedIndexChanged;
             // 
             // label6
             // 
@@ -315,6 +322,7 @@
             // 
             // cbxOrdenPr
             // 
+            cbxOrdenPr.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenPr.FormattingEnabled = true;
             cbxOrdenPr.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenPr.Location = new Point(722, 108);
@@ -322,6 +330,7 @@
             cbxOrdenPr.Size = new Size(189, 23);
             cbxOrdenPr.Sorted = true;
             cbxOrdenPr.TabIndex = 107;
+            cbxOrdenPr.SelectedIndexChanged += cbxOrdenPr_SelectedIndexChanged;
             // 
             // label1
             // 

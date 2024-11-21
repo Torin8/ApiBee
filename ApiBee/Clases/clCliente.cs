@@ -12,6 +12,7 @@ namespace ApiBee.Clases
     internal class clCliente
     {
         //Campos
+        private int IdCliente;
         private string Nombre;
         private string Apellido;
         private string Empresa;
@@ -21,7 +22,7 @@ namespace ApiBee.Clases
         private string NumeroTelefonico;
         private string Email;
         private DateTime FechaIngreso;
-        private string Estado;
+        
         private bool activo;
 
         public string Nombre1 { get => Nombre; set => Nombre = value; }
@@ -33,8 +34,9 @@ namespace ApiBee.Clases
         public string NumeroTelefonico1 { get => NumeroTelefonico; set => NumeroTelefonico = value; }
         public string Email1 { get => Email; set => Email = value; }
         public DateTime FechaIngreso1 { get => FechaIngreso; set => FechaIngreso = value; }
-        public string Estado1 { get => Estado; set => Estado = value; }
+        
         public bool Activo { get => activo; set => activo = value; }
+        public int IdCliente1 { get => IdCliente; set => IdCliente = value; }
 
         public clCliente() { } //constructor vacío
 

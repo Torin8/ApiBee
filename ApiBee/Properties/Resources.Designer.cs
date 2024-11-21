@@ -63,6 +63,16 @@ namespace ApiBee.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap agregarLogo {
+            get {
+                object obj = ResourceManager.GetObject("agregarLogo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap apiarioLogo {
             get {
                 object obj = ResourceManager.GetObject("apiarioLogo", resourceCulture);
@@ -86,6 +96,16 @@ namespace ApiBee.Properties {
         internal static System.Drawing.Bitmap Fondo {
             get {
                 object obj = ResourceManager.GetObject("Fondo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap habilitarLogo {
+            get {
+                object obj = ResourceManager.GetObject("habilitarLogo", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
