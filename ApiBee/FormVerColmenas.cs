@@ -23,6 +23,7 @@ namespace ApiBee
         string numbasti;
         string estado;
         string dato = "%%"; //para fitlro
+        clColmena r = new clColmena();
 
 
         public FormVerColmenas(int ApSelec)
@@ -38,7 +39,7 @@ namespace ApiBee
 
             //para filtro
             cbxBuscarPorCo.Text = "ID";
-            cbxVerCo.Text = "Habilitados";
+            cbxVerCo.Text = "Habilitadas";
             cbxOrdenarCo.Text = "ID";
             cbxOrdenCo.Text = "Ascendente";
             cargar(dato);
@@ -107,7 +108,7 @@ namespace ApiBee
         public void refrescar()
         {
             this.Close();
-            
+
             CargarDatos();
         } //este método debería llevarlo a apiario, ordenarle que cierra el vercolmenas y lo vuelva a abrir
 
@@ -153,8 +154,104 @@ namespace ApiBee
             }
         }
 
-     
+        //filtros
 
+        private void cargar(string dato)
+        {
+
+            dgvCo.Rows.Clear();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = filtros();
+            SqlDataReader reader;
+            try
+            {
+                con.Open();
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+
+                    r.IdColmena1 = Convert.ToInt32(reader.GetValue(0));           // ID_COLMENA
+                    r.FechaCreacion1 = reader.GetDateTime(2);    // FECHA_CREACION
+                    r.Reina1 = reader.GetBoolean(3);                 // REINA
+                    r.Bastidores1 = reader.GetInt32(4);               // BASTIDORES
+                    r.Alza1 = reader.GetBoolean(5);                  // ALZA
+                    r.Estado1 = reader.GetString(6);               // ESTADO
+                    r.Origen1 = reader.GetString(7);               // ORIGEN
+                    //r.NombreApiario = reader.GetString(8);        // NOMBRE_APIARIO
+
+                    dgvCo.Rows.Add(r.IdColmena1, r.FechaCreacion1, r.Reina1, r.Bastidores1, r.Alza1, r.Estado1, r.Origen1);
+                }
+                reader.Close();
+            }
+            catch (SqlException ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                con.Close();
+            }
+
+        }
+
+        private string filtros()
+        {
+            return "SELECT * FROM COLMENA where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verProductos() + " " + orden();
+
+        }
+
+        private string verProductos()
+        {
+            switch (cbxVerCo.Text)
+            {
+                case "Inhabilitadas": return "ACTIVO = 0";
+                case "Habilitadas": return "ACTIVO > 0";
+                case "Con Reina": return "REINA > 0";
+                case "Sin Reina": return "REINA = 0";
+                case "Con Alza": return "ALZA > 0";
+                case "Sin Alza": return "ALZA = 0";
+                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
+            }
+
+        }
+
+        private string orden()
+        {
+            switch (cbxOrdenCo.Text)
+            {
+                case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
+                case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
+                default: return ""; // Si no hay un orden especificado
+            }
+        }
+
+        private string ordenarPor()
+        {
+            switch (cbxOrdenarCo.Text)
+            {
+                case "Alza": return "ALZA";
+                case "Bastidores": return "BASTIDORES";
+                case "Estado": return "UNIDADP";
+                case "Fecha de Creación": return "FECHA_CREACION";
+                case "ID": return "ID_COLMENA";
+                case "Origen": return "ORIGEN";
+                case "Reina": return "REINA";
+            }
+            return "";
+        }
+
+        private string buscarPor()
+        {
+            switch (cbxBuscarPorCo.Text)
+            {
+                case "Alza": return "ALZA";
+                case "Bastidores": return "BASTIDORES";
+                case "Estado": return "UNIDADP";
+                case "Fecha de Creación": return "FECHA_CREACION";
+                case "ID": return "ID_COLMENA";
+                case "Origen": return "ORIGEN";
+                case "Reina": return "REINA";
+                default: return "";
+            }
+        }
 
         //- - - - - - - - - EVENTOS
 
