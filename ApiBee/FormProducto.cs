@@ -114,9 +114,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
                     string queryp = @"INSERT INTO PRODUCTO 
-                    (ID_PRODUCTO, ID_STOCK, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP, ACTIVO) 
+                    (ID_PRODUCTO, NOMBRE, CANTIDAD, PRECIO_UNITARIO, FORMATOP, UNIDADP, ACTIVO) 
                     VALUES 
-                    (@IdProducto, @IdStock, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP, @ACT)";
+                    (@IdProducto, @Nombre, @Cantidad, @PrecioUni, @FORMATOP, @UNIDADP, @ACT)";
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
