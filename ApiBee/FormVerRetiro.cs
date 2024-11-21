@@ -18,7 +18,7 @@ namespace ApiBee
     public partial class FormVerRetiro : Form
     {
         clRetiro r = new clRetiro();
-        string idRetiro;
+        int idRetiro;
         string dato = "%%";
         public FormVerRetiro()
         {
@@ -203,7 +203,7 @@ namespace ApiBee
 
         private void dgvRt_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            idRetiro = (dgvRt.Rows[e.RowIndex].Cells[0].Value).ToString();
+            idRetiro = Convert.ToInt32((dgvRt.Rows[e.RowIndex].Cells[0].Value));
         }
 
         private void txtBuscarRt_KeyPress(object sender, KeyPressEventArgs e)

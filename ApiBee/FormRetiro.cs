@@ -15,7 +15,7 @@ namespace ApiBee
 {
     public partial class FormRetiro : Form
     {
-        string sIretiro;
+        int sIretiro;
         decimal fac;
         public FormRetiro()
         {
@@ -37,15 +37,14 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT CAST((ISNULL(CAST(MAX(ID_RETIRO) AS INT), 0)) AS varchar) AS consecutivo FROM RETIRO";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_RETIRO), 0) + 1 as Consecutivo from retiro";
             try
             {
                 con.Open();
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    sIretiro = Convert.ToString(dr.GetString(0));
-                    sIretiro = Convert.ToString(Convert.ToInt32(sIretiro) + 1);
+                    sIretiro = Convert.ToInt32(dr.GetValue(0));
                 }
                 dr.Close();
             }
@@ -111,12 +110,12 @@ namespace ApiBee
                     conn.Open();
 
                     string grabar = "INSERT INTO RETIRO(ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, "
-                    + "ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA)"
+                    + "ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA, ACTIVO)"
                     + "VALUES(@IdRetiro, @IdCliente, @Ubicacion, @FechaRetiro, @NumeroEnjambres, " +
-                    "@Estructura, @GradoAvance, @Estatus, @Cobrado, @MontoAdquirido, @DineroExtra, @Factura)";
+                    "@Estructura, @GradoAvance, @Estatus, @Cobrado, @MontoAdquirido, @DineroExtra, @Factura, @Activo)";
 
                     SqlCommand cmd = new SqlCommand(grabar, conn);
-                    cmd.Parameters.AddWithValue("@IdRetiro", "11"); // Genera un ID
+                    cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
                     cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
                     cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                     cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
@@ -128,6 +127,7 @@ namespace ApiBee
                     cmd.Parameters.AddWithValue("@MontoAdquirido", (decimal)nudMontoRt.Value);
                     cmd.Parameters.AddWithValue("@DineroExtra", (decimal)nudMontoExtraRt.Value);
                     cmd.Parameters.AddWithValue("@Factura", fac);
+                    cmd.Parameters.AddWithValue("@Activo", 1);
 
                     int filasAfectadas = cmd.ExecuteNonQuery();
 

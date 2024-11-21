@@ -19,9 +19,9 @@ namespace ApiBee
         clRetiro r = new clRetiro();
         FormRetiro retiro = new FormRetiro();
         string e;
-        string sidRetiro;
+        int sidRetiro;
         decimal fac;
-        public FormRetiroEditar(string idRetiro)
+        public FormRetiroEditar(int idRetiro)
         {
 
             InitializeComponent();
@@ -37,7 +37,7 @@ namespace ApiBee
             cbxClienteRt.DisplayMember = "nombre";
             cbxClienteRt.ValueMember = "id_cliente";
         }
-        private void cargarDatos(string idRetiro)
+        private void cargarDatos(int idRetiro)
         {
             string query = "SELECT * FROM vtaRetiroCliente WHERE ID_RETIRO = '" + idRetiro + "'";
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
@@ -126,7 +126,7 @@ namespace ApiBee
             return false;
         }
 
-        public bool Editar(string id_retiro)
+        public bool Editar(int id_retiro)
         {
             bool editado = false;
             string cadenaConexion = Clases.clConexion.conexion.miconexion;

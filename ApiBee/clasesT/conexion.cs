@@ -17,7 +17,7 @@ namespace ApiBee.clasesT
             static public string Password = "";
             static public string seguridad = "Integrated Security=True";
             static public string UserID = "Administrador";
-            static public string miconexion = "Data Source=COMPU1\\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
+            static public string miconexion = "Data Source=PC2\\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True;Encrypt=True;TrustServerCertificate=True";
         }
     }
 }
