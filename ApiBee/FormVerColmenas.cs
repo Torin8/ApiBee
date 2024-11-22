@@ -22,7 +22,7 @@ namespace ApiBee
         int Idapia; //id del apiario
         string numbasti;
         string estado;
-        string dato = "%%"; //para fitlro
+        string dato = ""; //para fitlro
         clColmena r = new clColmena();
 
 
@@ -107,12 +107,10 @@ namespace ApiBee
 
         public void refrescar()
         {
-            this.Close();
-
-            CargarDatos();
+            cargar(dato);
         } //este método debería llevarlo a apiario, ordenarle que cierra el vercolmenas y lo vuelva a abrir
 
-        private void Condenar(int idC) //cambia el estado del cliente
+        private void Condenar(int idC)
         {
             activo = false;
             idC = iIdcol;
@@ -150,6 +148,30 @@ namespace ApiBee
                         row.Visible = false;
                         break;
                     }
+                }
+            }
+        }
+
+        private void Revivir(int idC)
+        {
+            activo = true;
+            idC = iIdcol;
+            // Cadena de conexión a la base de datos
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Comando SQL para actualizar el campo ACTIVO
+                string query = "UPDATE COLMENA SET ACTIVO = @Activo WHERE ID_COLMENA = @IdColmena";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // Parámetros de la consulta
+                    command.Parameters.AddWithValue("@Activo", activo);
+                    command.Parameters.AddWithValue("@IdColmena", idC);
+
+                    // Abre la conexión, ejecuta la consulta y cierra
+                    connection.Open();
+                    command.ExecuteNonQuery();
                 }
             }
         }
@@ -195,7 +217,10 @@ namespace ApiBee
         private string filtros()
         {
             return "SELECT * FROM COLMENA where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verProductos() + " " + orden();
-
+            //return ""SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
+            //"C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
+            // "A.NOMBRE AS NOMBRE_APIARIO FROM COLMENA C JOIN APIARIO " +
+            //"A ON C.ID_APIARIO = A.ID_APIARIO where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verProductos() + " " + orden();
         }
 
         private string verProductos()
@@ -203,12 +228,12 @@ namespace ApiBee
             switch (cbxVerCo.Text)
             {
                 case "Inhabilitadas": return "ACTIVO = 0";
-                case "Habilitadas": return "ACTIVO > 0";
-                case "Con Reina": return "REINA > 0";
-                case "Sin Reina": return "REINA = 0";
-                case "Con Alza": return "ALZA > 0";
-                case "Sin Alza": return "ALZA = 0";
-                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
+                case "Habilitadas": return "ACTIVO = 1";
+                case "Con Reina": return "REINA = 1 AND ACTIVO = 1";
+                case "Sin Reina": return "REINA = 0 AND ACTIVO = 1";
+                case "Con Alza": return "ALZA = 1 aND ACTIVO = 1";
+                case "Sin Alza": return "ALZA = 0 AND ACTIVO = 1";
+                default: return "ACTIVO = 1"; // Valor por defecto (habilitados)
             }
 
         }
@@ -339,6 +364,60 @@ namespace ApiBee
 
             }
         }
+
+        private void dgvCo_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            iIdcol = Convert.ToInt32(dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value);
+
+            if (cbxVerCo.Text == "Inhabilitadas")
+            {
+                DialogResult Habilitar = MessageBox.Show(
+           "¿Desea habilitar el registro?",
+           "Advertencia",
+           MessageBoxButtons.YesNo,
+           MessageBoxIcon.Exclamation
+            );
+
+                if (Habilitar == DialogResult.Yes)
+                {
+                    Revivir(iIdcol);
+                    refrescar();
+                }
+                else
+                {
+
+                }
+            }
+            else { }
+        }
+
+
+        //filtros
+        private void txtBuscarCo_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            dato = txtBuscarCo.Text;
+            cargar(dato);
+        }
+
+        private void cbxVerCo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarCo.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenarCo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarCo.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenCo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarCo.Text;
+            cargar(dato);
+        }
+
+
 
 
 
