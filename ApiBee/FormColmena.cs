@@ -55,7 +55,7 @@ namespace ApiBee
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
             tomarBasti(colbasti); //toma cantidad de bastidores de la colmena original
             nudBastidoresCo.Maximum = bastis - 1;
-            MessageBox.Show("Se restarán bastidores a la colmena original.");
+            MessageBox.Show("Se restarán bastidores a la colmena original.","División",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
         
         private void cargarApiario()
@@ -416,7 +416,18 @@ namespace ApiBee
                     Guardar();
                     
                     restabasti(colbasti);
-                    
+
+                    //llamar evento que se encuentra en otro form
+                    foreach (Form form in Application.OpenForms)
+                    {
+                        if (form is FormVerColmenas)
+                        {
+                            ((FormVerColmenas)form).refrescar();
+                            break;
+                        }
+                    }
+                    //Evento
+
                     this.Close();
                 }
                 else
@@ -429,7 +440,18 @@ namespace ApiBee
                 if (validar())
                 {
                     Guardar();
-                    
+
+                    //lamar evento que s encuentra en otro form
+                    foreach (Form form in Application.OpenForms)
+                    {
+                        if (form is FormVerColmenas)
+                        {
+                            ((FormVerColmenas)form).refrescar();
+                            break;
+                        }
+                    }
+                    //evento
+
                     this.Close();
                 }
             }
@@ -464,7 +486,18 @@ namespace ApiBee
                             {
                                 restabasti(colbasti);
                                 Guardar();
-                                
+
+                                //llamar evento que se encuentra en otro form
+                                foreach (Form form in Application.OpenForms)
+                                {
+                                    if (form is FormVerColmenas)
+                                    {
+                                        ((FormVerColmenas)form).refrescar();
+                                        break;
+                                    }
+                                }
+                                //Evento
+
                                 this.Close();
                             }
                             else
@@ -478,7 +511,18 @@ namespace ApiBee
                             if (validar())
                             {
                                 Guardar();
-                                
+
+                                //llamar evento que se encuentra en otro form
+                                foreach (Form form in Application.OpenForms)
+                                {
+                                    if (form is FormVerColmenas)
+                                    {
+                                        ((FormVerColmenas)form).refrescar();
+                                        break;
+                                    }
+                                }
+                                //Evento
+
                                 this.Close();
                             }
                             else
