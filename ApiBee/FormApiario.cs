@@ -113,7 +113,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@FechaIngreso", dtpCreacionAp.Value);
                         cmd.Parameters.AddWithValue("@Decesos", (int)nudDecesos.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
-                        cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRe.SelectedValue);
+                        cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRe.SelectedValue ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
                         cmd.Parameters.AddWithValue("@MontoRenta", nudMontoRe.Value);
                         cmd.Parameters.AddWithValue("@FechaEntrada", dtpEntradaRe.Value);
