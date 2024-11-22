@@ -31,7 +31,6 @@ namespace ApiBee
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
             dgvCo.ClearSelection();
-            
             //iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
             //numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
             //estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
@@ -42,21 +41,18 @@ namespace ApiBee
             cbxVerCo.Text = "Habilitadas";
             cbxOrdenarCo.Text = "ID";
             cbxOrdenCo.Text = "Ascendente";
-            cargar(dato);
+            //cargar(dato);
         }
 
 
         //- - - - - - - - - MÉTODOS
 
-        private void CargarDatos()
+        private void CargarDatos(string dato)
         {
             dgvCo.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
-                    "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
-                    "A.NOMBRE AS NOMBRE_APIARIO FROM COLMENA C JOIN APIARIO " +
-                    "A ON C.ID_APIARIO = A.ID_APIARIO WHERE A.ID_APIARIO = '" + Idapia + "'";
+            cmd.CommandText = filtros();
             SqlDataReader reader;
 
             try
@@ -107,7 +103,7 @@ namespace ApiBee
 
         public void refrescar()
         {
-            cargar(dato);
+            //cargar(dato);
         } //este método debería llevarlo a apiario, ordenarle que cierra el vercolmenas y lo vuelva a abrir
 
         private void Condenar(int idC)
@@ -178,63 +174,26 @@ namespace ApiBee
 
         //filtros
 
-        private void cargar(string dato)
-        {
-
-            dgvCo.Rows.Clear();
-            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
-            SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = filtros();
-            SqlDataReader reader;
-            try
-            {
-                con.Open();
-                reader = cmd.ExecuteReader();
-                while (reader.Read())
-                {
-
-                    r.IdColmena1 = Convert.ToInt32(reader.GetValue(0));           // ID_COLMENA
-                    //id apiario
-                    r.FechaCreacion1 = reader.GetDateTime(2);    // FECHA_CREACION
-                    r.Reina1 = reader.GetBoolean(3);                 // REINA
-                    r.Bastidores1 = reader.GetInt32(4);               // BASTIDORES
-                    r.Alza1 = reader.GetBoolean(5);                  // ALZA
-                    r.Estado1 = reader.GetString(6);               // ESTADO
-                    r.Origen1 = reader.GetString(7);               // ORIGEN
-                    //r.NombreApiario = reader.GetString(8);        // NOMBRE_APIARIO
-
-                    dgvCo.Rows.Add(r.IdColmena1, r.FechaCreacion1, r.Reina1, r.Bastidores1, r.Alza1, r.Estado1, r.Origen1);
-                }
-                reader.Close();
-            }
-            catch (SqlException ex) { MessageBox.Show(ex.Message); }
-            finally
-            {
-                con.Close();
-            }
-
-        }
-
         private string filtros()
         {
-            return "SELECT * FROM COLMENA where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verProductos() + " " + orden();
-            //return ""SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
-            //"C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
-            // "A.NOMBRE AS NOMBRE_APIARIO FROM COLMENA C JOIN APIARIO " +
-            //"A ON C.ID_APIARIO = A.ID_APIARIO where " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verProductos() + " " + orden();
+
+            return "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
+            "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
+            "A.NOMBRE AS NOMBRE_APIARIO, C.ACTIVO FROM COLMENA C JOIN APIARIO " +
+            "A ON C.ID_APIARIO = A.ID_APIARIO where A.ID_APIARIO = " + Idapia + " and " + buscarPor() + " LIKE '%" + dato.ToString() + "%'" + " and " + verProductos() + " " + orden();
         }
 
         private string verProductos()
         {
             switch (cbxVerCo.Text)
             {
-                case "Inhabilitadas": return "ACTIVO = 0";
-                case "Habilitadas": return "ACTIVO = 1";
-                case "Con Reina": return "REINA = 1 AND ACTIVO = 1";
-                case "Sin Reina": return "REINA = 0 AND ACTIVO = 1";
-                case "Con Alza": return "ALZA = 1 aND ACTIVO = 1";
-                case "Sin Alza": return "ALZA = 0 AND ACTIVO = 1";
-                default: return "ACTIVO = 1"; // Valor por defecto (habilitados)
+                case "Inhabilitadas": return "C.ACTIVO = 0";
+                case "Habilitadas": return "C.ACTIVO = 1";
+                case "Con Reina": return "C.REINA = 1 AND C.ACTIVO = 1";
+                case "Sin Reina": return "C.REINA = 0 AND C.ACTIVO = 1";
+                case "Con Alza": return "C.ALZA = 1 aND C.ACTIVO = 1";
+                case "Sin Alza": return "C.ALZA = 0 AND C.ACTIVO = 1";
+                default: return "C.ACTIVO = 1"; // Valor por defecto (habilitados)
             }
 
         }
@@ -253,13 +212,13 @@ namespace ApiBee
         {
             switch (cbxOrdenarCo.Text)
             {
-                case "Alza": return "ALZA";
-                case "Bastidores": return "BASTIDORES";
-                case "Estado": return "UNIDADP";
-                case "Fecha de Creación": return "FECHA_CREACION";
+                case "Alza": return "C.ALZA";
+                case "Bastidores": return "C.BASTIDORES";
+                case "Estado": return "C.ESTADO";
+                case "Fecha de Creación": return "C.FECHA_CREACION";
                 case "ID": return "ID_COLMENA";
-                case "Origen": return "ORIGEN";
-                case "Reina": return "REINA";
+                case "Origen": return "C.ORIGEN";
+                case "Reina": return "C.REINA";
             }
             return "";
         }
@@ -268,13 +227,10 @@ namespace ApiBee
         {
             switch (cbxBuscarPorCo.Text)
             {
-                case "Alza": return "ALZA";
-                case "Bastidores": return "BASTIDORES";
-                case "Estado": return "UNIDADP";
-                case "Fecha de Creación": return "FECHA_CREACION";
-                case "ID": return "ID_COLMENA";
-                case "Origen": return "ORIGEN";
-                case "Reina": return "REINA";
+                case "Bastidores": return "C.BASTIDORES";
+                case "Estado": return "C.ESTADO";
+                case "ID": return "C.ID_COLMENA";
+                case "Origen": return "C.ORIGEN";
                 default: return "";
             }
         }
@@ -283,9 +239,7 @@ namespace ApiBee
 
         private void FormVerColmenas_Load(object sender, EventArgs e)
         {
-            InitializeComponent();
-            CargarDatos();
-            dgvCo.ClearSelection();
+            //CargarDatos(dato);
         }
 
         private void buttonEditarColmena_Click(object sender, EventArgs e)
@@ -404,25 +358,29 @@ namespace ApiBee
         private void txtBuscarCo_KeyPress(object sender, KeyPressEventArgs e)
         {
             dato = txtBuscarCo.Text;
-            cargar(dato);
+            //cargar(dato);
+            CargarDatos(dato);
         }
 
         private void cbxVerCo_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarCo.Text;
-            cargar(dato);
+            //cargar(dato);
+            CargarDatos(dato);
         }
 
         private void cbxOrdenarCo_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarCo.Text;
-            cargar(dato);
+            //cargar(dato);
+            CargarDatos(dato);
         }
 
         private void cbxOrdenCo_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarCo.Text;
-            cargar(dato);
+            //cargar(dato);
+            CargarDatos(dato);
         }
 
 

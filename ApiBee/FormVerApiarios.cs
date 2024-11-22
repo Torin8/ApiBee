@@ -69,7 +69,7 @@ namespace ApiBee
                 }
                 reader.Close();
             }
-            catch (SqlException ex) {  }
+            catch (SqlException ex) { }
             finally
             {
                 con.Close();
@@ -174,7 +174,7 @@ namespace ApiBee
 
         private void buttonHistorialFechas_Click(object sender, EventArgs e)
         {
-            FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapia);
+            FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapi);
             formApiarioFecha.Show();
         }
 
