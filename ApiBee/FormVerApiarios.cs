@@ -16,7 +16,7 @@ namespace ApiBee
     public partial class FormVerApiarios : Form
     {
         clApiario a = new clApiario();
-        string dato = "";
+        string dato;
         int Idapi;
         int Idapia;
         public FormVerApiarios()
@@ -26,7 +26,6 @@ namespace ApiBee
             cbxBuscarPorAp.Text = "ID";
             cbxOrdenarAp.Text = "ID";
             cbxOrdenAp.Text = "Ascendente";
-            cargar(dato);
         }
 
 
@@ -49,29 +48,28 @@ namespace ApiBee
                 {
 
                     a.IdApiario1 = Convert.ToInt32(reader.GetValue(0));
-                    a.IdCliente1 = Convert.ToInt32(reader.GetValue(1));
-                    a.Nombre1 = Convert.ToString(reader.GetValue(3));
-                    a.fechaIngreso = Convert.ToDateTime(reader.GetValue(4));
-                    a.Ubicacion1 = Convert.ToString(reader.GetValue(5));
-                    a.Capacidad1 = Convert.ToInt32(reader.GetValue(6));
-                    a.NumColmenas = Convert.ToInt32(reader.GetValue(7));
-                    a.ColmenasVivas = Convert.ToInt32(reader.GetValue(8));
-                    a.ColmenasMuertas = Convert.ToInt32(reader.GetValue(9));
+                    a.Nombre1 = Convert.ToString(reader.GetValue(2));
+                    a.fechaIngreso = Convert.ToDateTime(reader.GetValue(3));
+                    a.Ubicacion1 = Convert.ToString(reader.GetValue(4));
+                    a.Capacidad1 = Convert.ToInt32(reader.GetValue(5));
+                    a.NumColmenas = Convert.ToInt32(reader.GetValue(6));
+                    a.ColmenasVivas = Convert.ToInt32(reader.GetValue(7));
+                    a.ColmenasMuertas = Convert.ToInt32(reader.GetValue(8));
                     a.EspaciosLibres = a.Capacidad1 - a.NumColmenas;
 
-                    if (reader.GetValue(10) == DBNull.Value) { a.FechaRevi = DateTime.MinValue; }
-                    else { a.FechaRevi = Convert.ToDateTime(reader.GetValue(10)); }
+                    if (reader.GetValue(9) == DBNull.Value) { a.FechaRevi = DateTime.MinValue; }
+                    else { a.FechaRevi = Convert.ToDateTime(reader.GetValue(9)); }
 
-                    if (reader.GetValue(11) == DBNull.Value) { a.FechaAli = DateTime.MinValue; }
-                    else { a.FechaAli = Convert.ToDateTime(reader.GetValue(11)); }
+                    if (reader.GetValue(10) == DBNull.Value) { a.FechaAli = DateTime.MinValue; }
+                    else { a.FechaAli = Convert.ToDateTime(reader.GetValue(10)); }
 
-                    a.Renta1 = Convert.ToBoolean(reader.GetValue(12));
+                    a.Renta1 = Convert.ToBoolean(reader.GetValue(11));
                     dgvAp.Rows.Add(a.IdApiario1, a.Nombre1, a.fechaIngreso, a.Ubicacion1, a.Capacidad1, a.NumColmenas, a.ColmenasVivas, a.ColmenasMuertas,
                         a.EspaciosLibres, fechaVacio(a.FechaAli), fechaVacio(a.FechaRevi), a.Renta1);
                 }
                 reader.Close();
             }
-            catch (SqlException ex) { MessageBox.Show(ex.Message); }
+            catch (SqlException ex) {  }
             finally
             {
                 con.Close();
@@ -80,7 +78,7 @@ namespace ApiBee
 
         private string fechaVacio(DateTime fecha)
         {
-            if(fecha == DateTime.MinValue)
+            if (fecha == DateTime.MinValue)
             {
                 return "";
             }
@@ -89,7 +87,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return a.select();
+            return a.select() + buscarPor() + " like '%" + dato + "%' and " + verApiarios() + " " + orden();
         }
 
         private string orden()
@@ -107,12 +105,12 @@ namespace ApiBee
             switch (cbxOrdenarAp.Text)
             {
                 case "ID": return "a.ID_APIARIO";
-                case "Nombre": return "NOMBRE_APIARIO";
+                case "Nombre": return "a.NOMBRE";
                 case "Fecha de creación": return "a.FECHA_INGRESO";
                 case "Capacidad de colmenas": return "a.CAPACIDAD";
                 case "Número de colmenas": return "NumeroColmenas";
                 case "Ubicación": return "a.UBICACION";
-                case "Rentado": return "a.RENTADO";
+                case "Rentado": return "a.RENTA";
             }
             return "";
         }
@@ -121,9 +119,9 @@ namespace ApiBee
         {
             switch (cbxVerAp.Text)
             {
-                case "Rentados": return "a.ACTIVO = 1 AND a.RENTADO = 1";
-                case "No rentados": return "a.ACTIVO = 1 AND a.RENTADO = 0";
-                case "Habilitados": return "a.ACTIVO 1";
+                case "Rentados": return "a.ACTIVO = 1 AND a.RENTA = 1";
+                case "No rentados": return "a.ACTIVO = 1 AND a.RENTA = 0";
+                case "Habilitados": return "a.ACTIVO = 1";
                 case "Inhabilitados": return "a.ACTIVO = 0";
                 default: return "";
             }
@@ -134,12 +132,8 @@ namespace ApiBee
         {
             switch (cbxBuscarPorAp.Text)
             {
-                case "Nombre": return "NOMBRE_APIARIO";
+                case "Nombre": return "a.NOMBRE";
                 case "Capacidad de colmenas": return "a.CAPACIDAD";
-                case "Fecha de alimentación": return "UltimaAlimentacion";
-                case "Fecha de creación": return "a.FECHA_INGRESO";
-                case "Fecha de revisión": return "UltimaRevision";
-                case "Número de colmenas": return "NumeroColmenas";
                 case "Ubicación": return "a.UBICACION";
                 case "ID": return "a.ID_APIARIO";
                 default: return "";
@@ -165,7 +159,7 @@ namespace ApiBee
             try
             {
                 Idapia = Convert.ToInt32((dgvAp.Rows[e.RowIndex].Cells[0].Value));
-                
+
             }
             catch
             {
@@ -200,6 +194,24 @@ namespace ApiBee
         }
 
         private void txtBuscarAp_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            dato = txtBuscarAp.Text;
+            cargar(dato);
+        }
+
+        private void cbxVerAp_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarAp.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenarAp_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarAp.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenAp_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarAp.Text;
             cargar(dato);
