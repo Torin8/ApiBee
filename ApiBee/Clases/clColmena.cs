@@ -57,17 +57,6 @@ namespace ApiBee.Clases
 
 
 
-        public DataTable TomaApi(int IDA) //carga los apiarios en las opciones (crear)
-        {
-            SqlDataAdapter da = new SqlDataAdapter("select id_APIARIO from COLMENA WHERE ID_APIARIO = '" + IDA + "'", clConexion.conexion.miconexion);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
-        }
-
-
-
-
         public clColmena() { } //constructor vacío
 
         //METODOS
