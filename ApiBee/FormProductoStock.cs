@@ -24,6 +24,10 @@ namespace ApiBee
             InitializeComponent();
             fechaHoy();
             sProductoId = IdProducto;
+            dtpBuscarDeStock.Value = Convert.ToDateTime("17/10/2024");
+            dtpBuscarHastaStock.Value = DateTime.Today;
+            cargarStock();
+            consecutivo();
         }
 
         private bool validar()
@@ -38,12 +42,10 @@ namespace ApiBee
 
         private void fechaHoy()
         {
-            dtpFechaStock.MaxDate = DateTime.Today;
             dtpBuscarDeStock.MaxDate = DateTime.Today;
             dtpBuscarHastaStock.MaxDate = DateTime.Today;
+            dtpFechaStock.MaxDate = DateTime.Today;
             dtpFechaStock.Value = DateTime.Today;
-            dtpBuscarDeStock.Value = DateTime.Today;
-            dtpBuscarHastaStock.Value = DateTime.Today;
 
         }
 
@@ -78,8 +80,8 @@ namespace ApiBee
 
         private void guardar()
         {
-            consecutivo();
-            string query = "INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVIMIENTO, STOCK) " +
+
+            string query = "INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVMIENTO, STOCK) " +
                 "VALUES (@IdStock, @IdProducto, @Fecha, @Stock)";
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
 
@@ -120,11 +122,12 @@ namespace ApiBee
         }
         private void cargarStock()
         {
+            dgvStock.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = "SELECT * FROM STOCK WHERE ID_PRODUCTO = " + sProductoId + " AND " +
-                "FECHA_MOVIMIENTO BETWEEN '" + dtpBuscarDeStock.Value.ToString("yyyy-MM-dd") + "' AND " +
-                "'" + dtpBuscarHastaStock.Value.ToString("yyyy-MM-dd") + "' ORDER BY FECHA_MOVIMIENTO " + orden();
+                "FECHA_MOVMIENTO BETWEEN '" + dtpBuscarDeStock.Value.ToString("yyyy-MM-dd") + "' AND " +
+                "'" + dtpBuscarHastaStock.Value.ToString("yyyy-MM-dd") + "' ORDER BY FECHA_MOVMIENTO " + orden();
             SqlDataReader reader;
 
             try
@@ -133,9 +136,10 @@ namespace ApiBee
                 reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
+                    p.stockID = Convert.ToInt32(reader["ID_STOCK"]);
                     p.stock = Convert.ToInt32(reader["STOCK"]);
-                    p.fechaStock = Convert.ToDateTime(reader["FECHA_MOVIMIENTO"]);
-                    dgvStock.Rows.Add(p.stock, p.fechaStock);
+                    p.fechaStock = Convert.ToDateTime(reader["FECHA_MOVMIENTO"]);
+                    dgvStock.Rows.Add(p.stockID, p.stock, p.fechaStock.ToString("dd/MM/yyyy"));
                 }
                 reader.Close();
             }
@@ -173,6 +177,16 @@ namespace ApiBee
                 guardar();
                 limpiar();
             }
+        }
+
+        private void dtpBuscarDeStock_ValueChanged(object sender, EventArgs e)
+        {
+            cargarStock();
+        }
+
+        private void dtpBuscarHastaStock_ValueChanged(object sender, EventArgs e)
+        {
+            cargarStock();
         }
     }
 }

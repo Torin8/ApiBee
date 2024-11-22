@@ -39,6 +39,10 @@ namespace ApiBee.Clases
         public DateTime FechaMovimiento { get; set; } 
         public DateTime FechaAli {  get; set; }
         public DateTime FechaRevi {  get; set; }
+        public string NombreCliente { get; set; }
+        public bool Cobrado { get; set; }
+        public decimal Factura { get; set; }
+        public string Cultivo { get; set; }
 
 
 
@@ -61,6 +65,12 @@ namespace ApiBee.Clases
                 "a.RENTA," +
                 "a.ACTIVO FROM Apiario a " +
                 "WHERE a.ID_APIARIO > 0 and ";
+        }
+
+        public string selectRentas()
+        {
+            return "select a.ID_APIARIO, a.ID_CLIENTE, c.NOMBRE as NombreCliente," +
+                "a.COBRADO, a.MONTO_RENTA, a.FECHA_ENTRADA, a.FECHA_SALIDA, a.ACTIVO, a.CULTIVO from APIARIO a JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE ";
         }
 
         //METODOS

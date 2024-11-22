@@ -97,7 +97,7 @@ namespace ApiBee
                 case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
                 case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
             }
-            return "";
+            return "ORDER BY "+ordenarPor()+" ASC";
         }
 
         private string ordenarPor()
@@ -112,7 +112,7 @@ namespace ApiBee
                 case "Ubicación": return "a.UBICACION";
                 case "Rentado": return "a.RENTA";
             }
-            return "";
+            return "a.ID_APIARIO";
         }
 
         private string verApiarios()
@@ -123,7 +123,7 @@ namespace ApiBee
                 case "No rentados": return "a.ACTIVO = 1 AND a.RENTA = 0";
                 case "Habilitados": return "a.ACTIVO = 1";
                 case "Inhabilitados": return "a.ACTIVO = 0";
-                default: return "";
+                default: return "a.ACTIVO = 1";
             }
 
         }
@@ -136,7 +136,7 @@ namespace ApiBee
                 case "Capacidad de colmenas": return "a.CAPACIDAD";
                 case "Ubicación": return "a.UBICACION";
                 case "ID": return "a.ID_APIARIO";
-                default: return "";
+                default: return "a.ID_APIARIO";
 
             }
         }

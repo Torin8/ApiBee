@@ -51,6 +51,8 @@
             ColumnAlimentacion = new DataGridViewTextBoxColumn();
             dtpBuscarHasta = new DateTimePicker();
             label2 = new Label();
+            btnBorrarAlimentacion = new Button();
+            btnBorrarRevision = new Button();
             panelTitulo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvFechasR).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvFechasA).BeginInit();
@@ -104,6 +106,7 @@
             dgvFechasR.RowTemplate.Height = 29;
             dgvFechasR.Size = new Size(475, 415);
             dgvFechasR.TabIndex = 179;
+            dgvFechasR.CellClick += dgvFechasR_CellClick;
             // 
             // ColumnIdRevision
             // 
@@ -161,6 +164,7 @@
             cbcOrdenFechas.Name = "cbcOrdenFechas";
             cbcOrdenFechas.Size = new Size(166, 28);
             cbcOrdenFechas.TabIndex = 185;
+            cbcOrdenFechas.SelectedIndexChanged += cbcOrdenFechas_SelectedIndexChanged;
             // 
             // btnActualizarAlimentacion
             // 
@@ -262,6 +266,7 @@
             dgvFechasA.RowTemplate.Height = 29;
             dgvFechasA.Size = new Size(475, 415);
             dgvFechasA.TabIndex = 192;
+            dgvFechasA.CellContentClick += dgvFechasA_CellContentClick;
             // 
             // ColumnIdAlimentacion
             // 
@@ -300,12 +305,50 @@
             label2.TabIndex = 193;
             label2.Text = "Hasta:";
             // 
+            // btnBorrarAlimentacion
+            // 
+            btnBorrarAlimentacion.BackColor = Color.FromArgb(175, 73, 73);
+            btnBorrarAlimentacion.FlatAppearance.BorderSize = 0;
+            btnBorrarAlimentacion.FlatStyle = FlatStyle.Flat;
+            btnBorrarAlimentacion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBorrarAlimentacion.ForeColor = SystemColors.ControlLightLight;
+            btnBorrarAlimentacion.Image = (Image)resources.GetObject("btnBorrarAlimentacion.Image");
+            btnBorrarAlimentacion.ImageAlign = ContentAlignment.MiddleLeft;
+            btnBorrarAlimentacion.Location = new Point(814, 151);
+            btnBorrarAlimentacion.Name = "btnBorrarAlimentacion";
+            btnBorrarAlimentacion.Size = new Size(119, 45);
+            btnBorrarAlimentacion.TabIndex = 195;
+            btnBorrarAlimentacion.Text = "Borrar";
+            btnBorrarAlimentacion.TextAlign = ContentAlignment.MiddleRight;
+            btnBorrarAlimentacion.UseVisualStyleBackColor = false;
+            btnBorrarAlimentacion.Click += btnBorrarAlimentacion_Click;
+            // 
+            // btnBorrarRevision
+            // 
+            btnBorrarRevision.BackColor = Color.FromArgb(175, 73, 73);
+            btnBorrarRevision.FlatAppearance.BorderSize = 0;
+            btnBorrarRevision.FlatStyle = FlatStyle.Flat;
+            btnBorrarRevision.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBorrarRevision.ForeColor = SystemColors.ControlLightLight;
+            btnBorrarRevision.Image = (Image)resources.GetObject("btnBorrarRevision.Image");
+            btnBorrarRevision.ImageAlign = ContentAlignment.MiddleLeft;
+            btnBorrarRevision.Location = new Point(254, 151);
+            btnBorrarRevision.Name = "btnBorrarRevision";
+            btnBorrarRevision.Size = new Size(119, 45);
+            btnBorrarRevision.TabIndex = 196;
+            btnBorrarRevision.Text = "Borrar";
+            btnBorrarRevision.TextAlign = ContentAlignment.MiddleRight;
+            btnBorrarRevision.UseVisualStyleBackColor = false;
+            btnBorrarRevision.Click += btnBorrarRevision_Click;
+            // 
             // FormApiarioFecha
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1135, 749);
+            Controls.Add(btnBorrarRevision);
+            Controls.Add(btnBorrarAlimentacion);
             Controls.Add(dtpBuscarHasta);
             Controls.Add(label2);
             Controls.Add(dgvFechasA);
@@ -356,5 +399,7 @@
         private DataGridViewTextBoxColumn ColumnRevision;
         private DataGridViewTextBoxColumn ColumnIdAlimentacion;
         private DataGridViewTextBoxColumn ColumnAlimentacion;
+        private Button btnBorrarAlimentacion;
+        private Button btnBorrarRevision;
     }
 }

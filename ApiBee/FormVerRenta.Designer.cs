@@ -39,12 +39,6 @@
             ColumnMonto = new DataGridViewTextBoxColumn();
             ColumnEntrada = new DataGridViewTextBoxColumn();
             ColumnSalida = new DataGridViewTextBoxColumn();
-            buttonEditarRenta = new Button();
-            buttonInhabilitarRenta = new Button();
-            panelBarra = new Panel();
-            buttonRendo = new Button();
-            buttonUndo = new Button();
-            label1 = new Label();
             cbxBuscarPorRe = new ComboBox();
             label5 = new Label();
             txtBuscarRe = new TextBox();
@@ -55,12 +49,16 @@
             label3 = new Label();
             cbxVerRe = new ComboBox();
             label6 = new Label();
+            lbColmenasDe = new Label();
+            panel1 = new Panel();
+            labelRegistrarP = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvRe).BeginInit();
-            panelBarra.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // dgvRe
             // 
+            dgvRe.AllowUserToAddRows = false;
             dgvRe.AllowUserToDeleteRows = false;
             dgvRe.AllowUserToResizeColumns = false;
             dgvRe.BackgroundColor = Color.FromArgb(247, 225, 202);
@@ -77,13 +75,14 @@
             dgvRe.Columns.AddRange(new DataGridViewColumn[] { idapiario, ColumnClienteA, ColumnCultivo, ColumnCobrado, ColumnFactura, ColumnMonto, ColumnEntrada, ColumnSalida });
             dgvRe.EnableHeadersVisualStyles = false;
             dgvRe.GridColor = Color.FromArgb(220, 173, 141);
-            dgvRe.Location = new Point(28, 137);
+            dgvRe.Location = new Point(32, 183);
+            dgvRe.Margin = new Padding(3, 4, 3, 4);
             dgvRe.Name = "dgvRe";
             dgvRe.ReadOnly = true;
             dgvRe.RowHeadersVisible = false;
             dgvRe.RowHeadersWidth = 51;
             dgvRe.RowTemplate.Height = 25;
-            dgvRe.Size = new Size(1336, 519);
+            dgvRe.Size = new Size(1527, 550);
             dgvRe.TabIndex = 15;
             // 
             // idapiario
@@ -93,7 +92,7 @@
             idapiario.MinimumWidth = 6;
             idapiario.Name = "idapiario";
             idapiario.ReadOnly = true;
-            idapiario.Width = 45;
+            idapiario.Width = 55;
             // 
             // ColumnClienteA
             // 
@@ -118,7 +117,6 @@
             ColumnCobrado.MinimumWidth = 6;
             ColumnCobrado.Name = "ColumnCobrado";
             ColumnCobrado.ReadOnly = true;
-            ColumnCobrado.Width = 81;
             // 
             // ColumnFactura
             // 
@@ -152,192 +150,154 @@
             ColumnSalida.Name = "ColumnSalida";
             ColumnSalida.ReadOnly = true;
             // 
-            // buttonEditarRenta
-            // 
-            buttonEditarRenta.BackColor = Color.FromArgb(175, 73, 73);
-            buttonEditarRenta.FlatAppearance.BorderSize = 0;
-            buttonEditarRenta.FlatStyle = FlatStyle.Flat;
-            buttonEditarRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonEditarRenta.ForeColor = SystemColors.ControlLightLight;
-            buttonEditarRenta.Image = (Image)resources.GetObject("buttonEditarRenta.Image");
-            buttonEditarRenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarRenta.Location = new Point(1218, 693);
-            buttonEditarRenta.Name = "buttonEditarRenta";
-            buttonEditarRenta.Size = new Size(103, 34);
-            buttonEditarRenta.TabIndex = 177;
-            buttonEditarRenta.Text = "Editar";
-            buttonEditarRenta.TextAlign = ContentAlignment.MiddleRight;
-            buttonEditarRenta.UseVisualStyleBackColor = false;
-            buttonEditarRenta.Click += buttonEditarApiario_Click;
-            // 
-            // buttonInhabilitarRenta
-            // 
-            buttonInhabilitarRenta.BackColor = Color.FromArgb(175, 73, 73);
-            buttonInhabilitarRenta.FlatAppearance.BorderSize = 0;
-            buttonInhabilitarRenta.FlatStyle = FlatStyle.Flat;
-            buttonInhabilitarRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonInhabilitarRenta.ForeColor = SystemColors.ControlLightLight;
-            buttonInhabilitarRenta.Image = (Image)resources.GetObject("buttonInhabilitarRenta.Image");
-            buttonInhabilitarRenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarRenta.Location = new Point(1081, 693);
-            buttonInhabilitarRenta.Name = "buttonInhabilitarRenta";
-            buttonInhabilitarRenta.Size = new Size(131, 34);
-            buttonInhabilitarRenta.TabIndex = 178;
-            buttonInhabilitarRenta.Text = "Inhabilitar";
-            buttonInhabilitarRenta.TextAlign = ContentAlignment.MiddleRight;
-            buttonInhabilitarRenta.UseVisualStyleBackColor = false;
-            // 
-            // panelBarra
-            // 
-            panelBarra.BackColor = Color.FromArgb(135, 66, 58);
-            panelBarra.Controls.Add(buttonRendo);
-            panelBarra.Controls.Add(buttonUndo);
-            panelBarra.Controls.Add(label1);
-            panelBarra.Dock = DockStyle.Top;
-            panelBarra.Location = new Point(0, 0);
-            panelBarra.Name = "panelBarra";
-            panelBarra.Size = new Size(1375, 57);
-            panelBarra.TabIndex = 179;
-            // 
-            // buttonRendo
-            // 
-            buttonRendo.FlatAppearance.BorderSize = 0;
-            buttonRendo.FlatStyle = FlatStyle.Flat;
-            buttonRendo.Image = (Image)resources.GetObject("buttonRendo.Image");
-            buttonRendo.Location = new Point(76, 13);
-            buttonRendo.Margin = new Padding(3, 2, 3, 2);
-            buttonRendo.Name = "buttonRendo";
-            buttonRendo.Size = new Size(57, 38);
-            buttonRendo.TabIndex = 4;
-            buttonRendo.UseVisualStyleBackColor = true;
-            // 
-            // buttonUndo
-            // 
-            buttonUndo.FlatAppearance.BorderSize = 0;
-            buttonUndo.FlatStyle = FlatStyle.Flat;
-            buttonUndo.Image = (Image)resources.GetObject("buttonUndo.Image");
-            buttonUndo.Location = new Point(14, 13);
-            buttonUndo.Margin = new Padding(3, 2, 3, 2);
-            buttonUndo.Name = "buttonUndo";
-            buttonUndo.Size = new Size(57, 38);
-            buttonUndo.TabIndex = 3;
-            buttonUndo.UseVisualStyleBackColor = true;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Tempus Sans ITC", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point);
-            label1.ForeColor = Color.FromArgb(248, 241, 241);
-            label1.Location = new Point(166, 13);
-            label1.Name = "label1";
-            label1.Size = new Size(90, 35);
-            label1.TabIndex = 2;
-            label1.Text = "Título";
-            // 
             // cbxBuscarPorRe
             // 
             cbxBuscarPorRe.FormattingEnabled = true;
-            cbxBuscarPorRe.Location = new Point(377, 84);
-            cbxBuscarPorRe.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorRe.Items.AddRange(new object[] { "Cliente", "Cultivo", "Factura", "ID", "Monto adquirido" });
+            cbxBuscarPorRe.Location = new Point(431, 112);
             cbxBuscarPorRe.Name = "cbxBuscarPorRe";
-            cbxBuscarPorRe.Size = new Size(155, 23);
+            cbxBuscarPorRe.Size = new Size(177, 28);
             cbxBuscarPorRe.Sorted = true;
             cbxBuscarPorRe.TabIndex = 189;
+            cbxBuscarPorRe.Text = "ID";
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(292, 86);
+            label5.Location = new Point(334, 115);
             label5.Name = "label5";
-            label5.Size = new Size(82, 18);
+            label5.Size = new Size(101, 22);
             label5.TabIndex = 188;
             label5.Text = "Buscar por:";
             // 
             // txtBuscarRe
             // 
-            txtBuscarRe.Location = new Point(96, 84);
-            txtBuscarRe.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarRe.Location = new Point(110, 112);
             txtBuscarRe.Name = "txtBuscarRe";
-            txtBuscarRe.Size = new Size(159, 23);
+            txtBuscarRe.Size = new Size(181, 27);
             txtBuscarRe.TabIndex = 187;
+            txtBuscarRe.KeyPress += txtBuscarRe_KeyPress;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(36, 86);
+            label4.Location = new Point(41, 115);
             label4.Name = "label4";
-            label4.Size = new Size(57, 18);
+            label4.Size = new Size(70, 22);
             label4.TabIndex = 186;
             label4.Text = "Buscar:";
             // 
             // cbxOrdenRe
             // 
             cbxOrdenRe.FormattingEnabled = true;
-            cbxOrdenRe.Location = new Point(1199, 85);
-            cbxOrdenRe.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenRe.Items.AddRange(new object[] { "Ascendente", "Descendente" });
+            cbxOrdenRe.Location = new Point(1370, 113);
             cbxOrdenRe.Name = "cbxOrdenRe";
-            cbxOrdenRe.Size = new Size(166, 23);
+            cbxOrdenRe.Size = new Size(189, 28);
             cbxOrdenRe.Sorted = true;
             cbxOrdenRe.TabIndex = 185;
+            cbxOrdenRe.Text = "Ascendente";
+            cbxOrdenRe.SelectedIndexChanged += cbxOrdenRe_SelectedIndexChanged;
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(1145, 87);
+            label2.Location = new Point(1309, 116);
             label2.Name = "label2";
-            label2.Size = new Size(51, 18);
+            label2.Size = new Size(62, 22);
             label2.TabIndex = 184;
             label2.Text = "Orden:";
             // 
             // cbxOrdenarPorRe
             // 
             cbxOrdenarPorRe.FormattingEnabled = true;
-            cbxOrdenarPorRe.Location = new Point(930, 85);
-            cbxOrdenarPorRe.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarPorRe.Items.AddRange(new object[] { "Cliente", "Cobrado", "Fecha de entrada", "Fecha de salida", "ID" });
+            cbxOrdenarPorRe.Location = new Point(1063, 113);
             cbxOrdenarPorRe.Name = "cbxOrdenarPorRe";
-            cbxOrdenarPorRe.Size = new Size(166, 23);
+            cbxOrdenarPorRe.Size = new Size(189, 28);
             cbxOrdenarPorRe.Sorted = true;
             cbxOrdenarPorRe.TabIndex = 183;
+            cbxOrdenarPorRe.Text = "ID";
+            cbxOrdenarPorRe.SelectedIndexChanged += cbxOrdenarPorRe_SelectedIndexChanged;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(837, 87);
+            label3.Location = new Point(957, 116);
             label3.Name = "label3";
-            label3.Size = new Size(89, 18);
+            label3.Size = new Size(108, 22);
             label3.TabIndex = 182;
             label3.Text = "Ordenar por:";
             // 
             // cbxVerRe
             // 
             cbxVerRe.FormattingEnabled = true;
-            cbxVerRe.Location = new Point(656, 84);
-            cbxVerRe.Margin = new Padding(3, 2, 3, 2);
+            cbxVerRe.Items.AddRange(new object[] { "Cobrados", "Habilitadas", "Inhabilitadas", "No cobrados" });
+            cbxVerRe.Location = new Point(750, 112);
             cbxVerRe.Name = "cbxVerRe";
-            cbxVerRe.Size = new Size(155, 23);
+            cbxVerRe.Size = new Size(177, 28);
             cbxVerRe.Sorted = true;
             cbxVerRe.TabIndex = 181;
+            cbxVerRe.Text = "Habilitadas";
+            cbxVerRe.SelectedIndexChanged += cbxVerRe_SelectedIndexChanged;
             // 
             // label6
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(574, 86);
+            label6.Location = new Point(656, 115);
             label6.Name = "label6";
-            label6.Size = new Size(78, 18);
+            label6.Size = new Size(94, 22);
             label6.TabIndex = 180;
             label6.Text = "Ver rentas:";
             // 
+            // lbColmenasDe
+            // 
+            lbColmenasDe.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lbColmenasDe.BackColor = Color.FromArgb(135, 66, 58);
+            lbColmenasDe.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
+            lbColmenasDe.ForeColor = Color.FromArgb(248, 241, 241);
+            lbColmenasDe.Location = new Point(0, -1);
+            lbColmenasDe.Name = "lbColmenasDe";
+            lbColmenasDe.Size = new Size(1572, 0);
+            lbColmenasDe.TabIndex = 191;
+            lbColmenasDe.Text = "RENTAS";
+            lbColmenasDe.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.Controls.Add(labelRegistrarP);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(1571, 83);
+            panel1.TabIndex = 192;
+            // 
+            // labelRegistrarP
+            // 
+            labelRegistrarP.Dock = DockStyle.Fill;
+            labelRegistrarP.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
+            labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
+            labelRegistrarP.Location = new Point(0, 0);
+            labelRegistrarP.Name = "labelRegistrarP";
+            labelRegistrarP.Size = new Size(1571, 83);
+            labelRegistrarP.TabIndex = 137;
+            labelRegistrarP.Text = "RENTAS";
+            labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // FormVerRenta
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1375, 591);
+            ClientSize = new Size(1571, 746);
+            Controls.Add(panel1);
+            Controls.Add(lbColmenasDe);
             Controls.Add(cbxBuscarPorRe);
             Controls.Add(label5);
             Controls.Add(txtBuscarRe);
@@ -348,18 +308,15 @@
             Controls.Add(label3);
             Controls.Add(cbxVerRe);
             Controls.Add(label6);
-            Controls.Add(panelBarra);
-            Controls.Add(buttonInhabilitarRenta);
-            Controls.Add(buttonEditarRenta);
             Controls.Add(dgvRe);
-            FormBorderStyle = FormBorderStyle.None;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             Name = "FormVerRenta";
             Text = "ApiBee - Ver renta";
             ((System.ComponentModel.ISupportInitialize)dgvRe).EndInit();
-            panelBarra.ResumeLayout(false);
-            panelBarra.PerformLayout();
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -374,12 +331,6 @@
         private DataGridViewTextBoxColumn ColumnMonto;
         private DataGridViewTextBoxColumn ColumnEntrada;
         private DataGridViewTextBoxColumn ColumnSalida;
-        private Button buttonEditarRenta;
-        private Button buttonInhabilitarRenta;
-        private Panel panelBarra;
-        private Button buttonRendo;
-        private Button buttonUndo;
-        private Label label1;
         private ComboBox cbxBuscarPorRe;
         private Label label5;
         private TextBox txtBuscarRe;
@@ -390,5 +341,8 @@
         private Label label3;
         private ComboBox cbxVerRe;
         private Label label6;
+        private Label lbColmenasDe;
+        private Panel panel1;
+        private Label labelRegistrarP;
     }
 }

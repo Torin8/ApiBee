@@ -35,6 +35,7 @@
             label1 = new Label();
             nudStock = new NumericUpDown();
             dgvStock = new DataGridView();
+            ColumnID = new DataGridViewTextBoxColumn();
             ColumnStock = new DataGridViewTextBoxColumn();
             ColumnFecha = new DataGridViewTextBoxColumn();
             label2 = new Label();
@@ -112,7 +113,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvStock.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvStock.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvStock.Columns.AddRange(new DataGridViewColumn[] { ColumnStock, ColumnFecha });
+            dgvStock.Columns.AddRange(new DataGridViewColumn[] { ColumnID, ColumnStock, ColumnFecha });
             dgvStock.EnableHeadersVisualStyles = false;
             dgvStock.Location = new Point(25, 203);
             dgvStock.Name = "dgvStock";
@@ -122,6 +123,15 @@
             dgvStock.RowTemplate.Height = 29;
             dgvStock.Size = new Size(1072, 355);
             dgvStock.TabIndex = 178;
+            // 
+            // ColumnID
+            // 
+            ColumnID.HeaderText = "ID";
+            ColumnID.MinimumWidth = 6;
+            ColumnID.Name = "ColumnID";
+            ColumnID.ReadOnly = true;
+            ColumnID.Visible = false;
+            ColumnID.Width = 6;
             // 
             // ColumnStock
             // 
@@ -178,6 +188,7 @@
             dtpBuscarDeStock.Size = new Size(300, 27);
             dtpBuscarDeStock.TabIndex = 185;
             dtpBuscarDeStock.Value = new DateTime(2024, 10, 17, 0, 0, 0, 0);
+            dtpBuscarDeStock.ValueChanged += dtpBuscarDeStock_ValueChanged;
             // 
             // label4
             // 
@@ -264,6 +275,7 @@
             dtpBuscarHastaStock.Size = new Size(300, 27);
             dtpBuscarHastaStock.TabIndex = 193;
             dtpBuscarHastaStock.Value = new DateTime(2024, 10, 17, 0, 0, 0, 0);
+            dtpBuscarHastaStock.ValueChanged += dtpBuscarHastaStock_ValueChanged;
             // 
             // label6
             // 
@@ -317,8 +329,6 @@
         private Label label1;
         private NumericUpDown nudStock;
         private DataGridView dgvStock;
-        private DataGridViewTextBoxColumn ColumnStock;
-        private DataGridViewTextBoxColumn ColumnFecha;
         private Label label2;
         private ComboBox cbxOrdenStock;
         private Label label3;
@@ -331,5 +341,8 @@
         private Label label5;
         private DateTimePicker dtpBuscarHastaStock;
         private Label label6;
+        private DataGridViewTextBoxColumn ColumnID;
+        private DataGridViewTextBoxColumn ColumnStock;
+        private DataGridViewTextBoxColumn ColumnFecha;
     }
 }
