@@ -32,9 +32,9 @@ namespace ApiBee
             Idapia = ApSelec;//apiario seleciconado
             dgvCo.ClearSelection();
             CargarDatos();
-            iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
-            numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
-            estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
+            //iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
+            //numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
+            //estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
 
 
             //para filtro
@@ -194,6 +194,7 @@ namespace ApiBee
                 {
 
                     r.IdColmena1 = Convert.ToInt32(reader.GetValue(0));           // ID_COLMENA
+                    //id apiario
                     r.FechaCreacion1 = reader.GetDateTime(2);    // FECHA_CREACION
                     r.Reina1 = reader.GetBoolean(3);                 // REINA
                     r.Bastidores1 = reader.GetInt32(4);               // BASTIDORES

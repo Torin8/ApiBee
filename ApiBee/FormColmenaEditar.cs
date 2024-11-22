@@ -142,7 +142,7 @@ namespace ApiBee
             return true;
         }
 
-        private void CargarApiario1()
+        private void CargarApiario1() 
         {
             clColmena re = new clColmena();
             cbxApiarioCo.DataSource = re.cargarApiario1(); // Eliminar parámetro vacío
