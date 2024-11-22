@@ -67,14 +67,14 @@
             // 
             labelAlimentacion.AutoSize = true;
             labelAlimentacion.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point);
-            labelAlimentacion.Location = new Point(83, 134);
+            labelAlimentacion.Location = new Point(82, 147);
             labelAlimentacion.Name = "labelAlimentacion";
             labelAlimentacion.Size = new Size(0, 19);
             labelAlimentacion.TabIndex = 122;
             // 
             // txtRFC
             // 
-            txtRFC.Location = new Point(150, 91);
+            txtRFC.Location = new Point(149, 131);
             txtRFC.MaxLength = 13;
             txtRFC.Name = "txtRFC";
             txtRFC.Size = new Size(352, 27);
@@ -119,15 +119,16 @@
             // 
             // txtEmpresa
             // 
-            txtEmpresa.Location = new Point(150, 22);
+            txtEmpresa.Location = new Point(149, 35);
             txtEmpresa.MaxLength = 100;
             txtEmpresa.Name = "txtEmpresa";
             txtEmpresa.Size = new Size(353, 27);
             txtEmpresa.TabIndex = 128;
+            txtEmpresa.TextChanged += txtEmpresa_TextChanged;
             // 
             // txtPuesto
             // 
-            txtPuesto.Location = new Point(150, 53);
+            txtPuesto.Location = new Point(149, 66);
             txtPuesto.MaxLength = 50;
             txtPuesto.Name = "txtPuesto";
             txtPuesto.Size = new Size(353, 27);
@@ -144,7 +145,7 @@
             // 
             // txtRSocial
             // 
-            txtRSocial.Location = new Point(149, 126);
+            txtRSocial.Location = new Point(149, 97);
             txtRSocial.MaxLength = 50;
             txtRSocial.Name = "txtRSocial";
             txtRSocial.Size = new Size(353, 27);
@@ -182,7 +183,7 @@
             // 
             labelRazónS.AutoSize = true;
             labelRazónS.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelRazónS.Location = new Point(47, 130);
+            labelRazónS.Location = new Point(47, 98);
             labelRazónS.Name = "labelRazónS";
             labelRazónS.Size = new Size(93, 18);
             labelRazónS.TabIndex = 131;
@@ -220,7 +221,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(83, 58);
+            label2.Location = new Point(82, 71);
             label2.Name = "label2";
             label2.Size = new Size(57, 18);
             label2.TabIndex = 139;
@@ -230,7 +231,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(100, 95);
+            label4.Location = new Point(99, 131);
             label4.Name = "label4";
             label4.Size = new Size(40, 18);
             label4.TabIndex = 140;
@@ -240,7 +241,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label7.Location = new Point(67, 26);
+            label7.Location = new Point(70, 44);
             label7.Name = "label7";
             label7.Size = new Size(73, 18);
             label7.TabIndex = 141;

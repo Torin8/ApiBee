@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerColmenas));
             dgvCo = new DataGridView();
             ColumnIdColmena = new DataGridViewTextBoxColumn();
@@ -66,14 +66,14 @@
             dgvCo.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvCo.BorderStyle = BorderStyle.None;
             dgvCo.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle3.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle3.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCo.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnIdApiario, ColumnLugarApiario, ColumnFechaAgregado, ColumnOrigen, ColumnBastidores, ColumnEstado, ColumnReina, ColumnAlza });
             dgvCo.EnableHeadersVisualStyles = false;
@@ -87,6 +87,7 @@
             dgvCo.Size = new Size(1175, 527);
             dgvCo.TabIndex = 4;
             dgvCo.CellClick += dgvCo_CellClick;
+            dgvCo.CellDoubleClick += dgvCo_CellDoubleClick;
             // 
             // ColumnIdColmena
             // 
@@ -175,6 +176,7 @@
             cbxVerCo.Size = new Size(166, 23);
             cbxVerCo.Sorted = true;
             cbxVerCo.TabIndex = 25;
+            cbxVerCo.SelectedIndexChanged += cbxVerCo_SelectedIndexChanged;
             // 
             // label3
             // 
@@ -196,6 +198,7 @@
             cbxOrdenarCo.Size = new Size(166, 23);
             cbxOrdenarCo.Sorted = true;
             cbxOrdenarCo.TabIndex = 27;
+            cbxOrdenarCo.SelectedIndexChanged += cbxOrdenarCo_SelectedIndexChanged;
             // 
             // label2
             // 
@@ -217,6 +220,7 @@
             cbxOrdenCo.Size = new Size(166, 23);
             cbxOrdenCo.Sorted = true;
             cbxOrdenCo.TabIndex = 29;
+            cbxOrdenCo.SelectedIndexChanged += cbxOrdenCo_SelectedIndexChanged;
             // 
             // label4
             // 
@@ -283,6 +287,7 @@
             txtBuscarCo.Name = "txtBuscarCo";
             txtBuscarCo.Size = new Size(153, 23);
             txtBuscarCo.TabIndex = 33;
+            txtBuscarCo.KeyPress += txtBuscarCo_KeyPress;
             // 
             // cbxBuscarPorCo
             // 

@@ -1,4 +1,4 @@
-﻿    using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,6 +24,7 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            Empresa();
             dtpIngresoCL.MaxDate = DateTime.Today;
             dtpIngresoCL.Value = DateTime.Today;
         }
@@ -197,6 +198,14 @@ namespace ApiBee
 
         }
 
+        private void Empresa()
+        {
+            if (string.IsNullOrWhiteSpace(txtEmpresa.Text))
+            {
+                txtPuesto.Enabled = false;
+                txtRSocial.Enabled = false;
+            }
+        }
 
         //- - - - - - - - - EVENTOS
 
@@ -283,7 +292,18 @@ namespace ApiBee
             }
         }
 
+        private void txtEmpresa_TextChanged(object sender, EventArgs e)
+        {
+            if (txtEmpresa.Text == "")
+            {
+                Empresa();
+            }
+            else
+            {
+                txtRSocial.Enabled = true;
+                txtPuesto.Enabled = true;
+            }
 
-
+        }
     }
 }
