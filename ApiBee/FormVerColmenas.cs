@@ -31,7 +31,7 @@ namespace ApiBee
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
             dgvCo.ClearSelection();
-            CargarDatos();
+            
             //iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
             //numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
             //estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
