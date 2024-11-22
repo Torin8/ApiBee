@@ -61,7 +61,7 @@ namespace ApiBee
         private void cargarApiario()
         {
             clColmena re = new clColmena();
-            cbxApiarioCo.DataSource = re.cargarApiario(0); //posible error aqui
+            cbxApiarioCo.DataSource = re.cargarApiario1(); //posible error aqui
             cbxApiarioCo.DisplayMember = "nombre";
             cbxApiarioCo.ValueMember = "id_apiario";
         }
