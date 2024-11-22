@@ -38,7 +38,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
-            cmd.Parameters.AddWithValue("@IdApiario", 1);
+
             SqlDataReader reader;
 
             try
@@ -48,21 +48,26 @@ namespace ApiBee
                 while (reader.Read())
                 {
 
-                    a.IdApiario1 = Convert.ToInt32(reader["a.ID_APIARIO"]);
-
-                    a.Nombre1 = Convert.ToString(reader["NOMBRE_APIARIO"]);
-                    a.fechaIngreso = Convert.ToDateTime(reader["a.FECHA_INGRESO"]);
-                    a.Ubicacion1 = Convert.ToString(reader["a.UBICACION"]);
-                    a.Capacidad1 = Convert.ToInt32(reader["a.CAPACIDAD"]);
-                    a.NumColmenas = Convert.ToInt32(reader["NumeroColmenas"]);
-                    a.ColmenasVivas = Convert.ToInt32(reader["ColmenasVivas"]);
-                    a.ColmenasMuertas = Convert.ToInt32(reader["ColmenasMuertas"]);
+                    a.IdApiario1 = Convert.ToInt32(reader.GetValue(0));
+                    a.IdCliente1 = Convert.ToInt32(reader.GetValue(1));
+                    a.Nombre1 = Convert.ToString(reader.GetValue(3));
+                    a.fechaIngreso = Convert.ToDateTime(reader.GetValue(4));
+                    a.Ubicacion1 = Convert.ToString(reader.GetValue(5));
+                    a.Capacidad1 = Convert.ToInt32(reader.GetValue(6));
+                    a.NumColmenas = Convert.ToInt32(reader.GetValue(7));
+                    a.ColmenasVivas = Convert.ToInt32(reader.GetValue(8));
+                    a.ColmenasMuertas = Convert.ToInt32(reader.GetValue(9));
                     a.EspaciosLibres = a.Capacidad1 - a.NumColmenas;
-                    a.FechaRevi = Convert.ToDateTime(reader["UltimaRevision"]);
-                    a.FechaAli = Convert.ToDateTime(reader["UltimaAlimentacion"]);
-                    a.Renta1 = Convert.ToBoolean(reader["a.RENTA"]);
+
+                    if (reader.GetValue(10) == DBNull.Value) { a.FechaRevi = DateTime.MinValue; }
+                    else { a.FechaRevi = Convert.ToDateTime(reader.GetValue(10)); }
+
+                    if (reader.GetValue(11) == DBNull.Value) { a.FechaAli = DateTime.MinValue; }
+                    else { a.FechaAli = Convert.ToDateTime(reader.GetValue(11)); }
+
+                    a.Renta1 = Convert.ToBoolean(reader.GetValue(12));
                     dgvAp.Rows.Add(a.IdApiario1, a.Nombre1, a.fechaIngreso, a.Ubicacion1, a.Capacidad1, a.NumColmenas, a.ColmenasVivas, a.ColmenasMuertas,
-                        a.EspaciosLibres, a.FechaAli, a.FechaRevi, a.Renta1);
+                        a.EspaciosLibres, fechaVacio(a.FechaAli), fechaVacio(a.FechaRevi), a.Renta1);
                 }
                 reader.Close();
             }
@@ -73,9 +78,18 @@ namespace ApiBee
             }
         }
 
+        private string fechaVacio(DateTime fecha)
+        {
+            if(fecha == DateTime.MinValue)
+            {
+                return "";
+            }
+            return fecha.ToString("dd/MM/yyyy");
+        }
+
         private string filtros()
         {
-            return a.select() +" AND "+ buscarPor() + " LIKE '%" + dato + "%' AND " + verApiarios()+" " + orden();
+            return a.select();
         }
 
         private string orden()
@@ -150,15 +164,15 @@ namespace ApiBee
 
             try
             {
-                Idapia = Convert.ToInt32(dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value);
-                FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
-                formColmenas.Show();
+                Idapia = Convert.ToInt32((dgvAp.Rows[e.RowIndex].Cells[0].Value));
+                
             }
             catch
             {
 
             }
-
+            FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
+            formColmenas.Show();
 
         }
 
@@ -174,11 +188,6 @@ namespace ApiBee
         {
             FormVerRenta formVerRenta = new FormVerRenta();
             formVerRenta.Show();
-        }
-
-        private void dgvAp_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
         }
 
         private void dgvAp_CellClick(object sender, DataGridViewCellEventArgs e)
