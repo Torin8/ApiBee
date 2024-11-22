@@ -57,7 +57,6 @@
             cbxBuscarPorAp = new ComboBox();
             label5 = new Label();
             buttonVerRenta = new Button();
-            button1 = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
             flowLayoutPanel1.SuspendLayout();
@@ -369,30 +368,12 @@
             buttonVerRenta.UseVisualStyleBackColor = false;
             buttonVerRenta.Click += buttonVerRenta_Click;
             // 
-            // button1
-            // 
-            button1.BackColor = Color.FromArgb(175, 73, 73);
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            button1.ForeColor = SystemColors.ControlLightLight;
-            button1.Image = (Image)resources.GetObject("button1.Image");
-            button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(608, 3);
-            button1.Name = "button1";
-            button1.Size = new Size(123, 45);
-            button1.TabIndex = 94;
-            button1.Text = "Rentar";
-            button1.TextAlign = ContentAlignment.MiddleRight;
-            button1.UseVisualStyleBackColor = false;
-            // 
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.Controls.Add(buttonEditarApiario);
             flowLayoutPanel1.Controls.Add(buttonInhabilitarApiario);
             flowLayoutPanel1.Controls.Add(buttonHistorialFechas);
             flowLayoutPanel1.Controls.Add(buttonVerRenta);
-            flowLayoutPanel1.Controls.Add(button1);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
             flowLayoutPanel1.Location = new Point(0, 706);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
@@ -443,7 +424,6 @@
         private ComboBox cbxBuscarPorAp;
         private Label label5;
         private Button buttonVerRenta;
-        private Button button1;
         private FlowLayoutPanel flowLayoutPanel1;
         private DataGridViewTextBoxColumn idapiario;
         private DataGridViewTextBoxColumn nombreapi;
