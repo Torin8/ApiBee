@@ -11,13 +11,15 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ApiBee
 {
     public partial class FormApiarioFecha : Form
     {
         int ApiarioId;
-        int FechaId;
+        int RevisionID;
+        int AlimentacionID;
         string Tabla;
         bool guardado;
 
@@ -25,13 +27,14 @@ namespace ApiBee
         public FormApiarioFecha(int IdApiario)
         {
             InitializeComponent();
+            dtpBuscarDesde.Value = Convert.ToDateTime("01/11/2024");
             ApiarioId = IdApiario;
             fechaHoy();
             cbcOrdenFechas.Text = "Ascendente";
             Tabla = "REVISION";
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             Tabla = "ALIMENTACION";
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
         }
 
         private void fechaHoy()
@@ -71,7 +74,7 @@ namespace ApiBee
 
         private void cargarRegistro(string tabla, int id, DateTime fecha)
         {
-            switch(tabla)
+            switch (tabla)
             {
                 case "REVISION": dgvFechasR.Rows.Clear(); break;
                 case "ALIMENTACION": dgvFechasA.Rows.Clear(); break;
@@ -150,37 +153,123 @@ namespace ApiBee
                 }
             }
         }
+        private void borrarFecha(string tabla, int id)
+        {
+            DialogResult message = MessageBox.Show("¿Estás seguro de borrar este registro?", "Advertencia", MessageBoxButtons.YesNoCancel,MessageBoxIcon.Warning);
+            if(message == DialogResult.Yes)
+            {
+                string query = "DELETE FROM " + tabla + " WHERE ID_" + tabla + " = "+id;
+                SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+                SqlCommand cmd = new SqlCommand(query, con);
+                try
+                {
+                    con.Open();
+                    
+
+                    int filasAfectadas = cmd.ExecuteNonQuery();
+
+                    if (filasAfectadas > 0)
+                    {
+                        guardado = true;
+                    }
+                }
+                catch (Exception ex) { MessageBox.Show(ex.Message); }
+                finally
+                {
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        fechaHoy();
+                    }
+                }
+            }
+            else
+            {
+                return;
+            }
+           
+        }
 
         private void btnActualizarRevision_Click(object sender, EventArgs e)
         {
             Tabla = "REVISION";
-            FechaId = consecutivo(Tabla, FechaId);
-            actualizarFecha(FechaId, Tabla, dtpFechaRevision.Value);
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            RevisionID = consecutivo(Tabla, RevisionID);
+            actualizarFecha(RevisionID, Tabla, dtpFechaRevision.Value);
+            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
         }
 
         private void btnActualizarAlimentacion_Click(object sender, EventArgs e)
         {
             Tabla = "ALIMENTACION";
-            FechaId = consecutivo(Tabla, FechaId);
-            actualizarFecha(FechaId, Tabla, dtpFechaAlimentacion.Value);
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            RevisionID = consecutivo(Tabla, RevisionID);
+            actualizarFecha(RevisionID, Tabla, dtpFechaAlimentacion.Value);
+            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
         }
 
         private void dtpBuscarDesde_ValueChanged(object sender, EventArgs e)
         {
             Tabla = "REVISION";
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             Tabla = "ALIMENTACION";
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
         }
 
         private void dtpBuscarHasta_ValueChanged(object sender, EventArgs e)
         {
             Tabla = "REVISION";
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             Tabla = "ALIMENTACION";
-            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
+        }
+
+        private void cbcOrdenFechas_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            Tabla = "REVISION";
+            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
+            Tabla = "ALIMENTACION";
+            cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
+        }
+
+        private void dgvFechasR_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            RevisionID = Convert.ToInt32((dgvFechasR.Rows[e.RowIndex].Cells[0].Value));
+        }
+
+        private void dgvFechasA_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            AlimentacionID = Convert.ToInt32((dgvFechasA.Rows[e.RowIndex].Cells[0].Value));
+        }
+
+        private void btnBorrarRevision_Click(object sender, EventArgs e)
+        {
+            if (RevisionID == 0)
+            {
+                MessageBox.Show("Selecciona una fecha de revisión", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                Tabla = "REVISION";
+                borrarFecha(Tabla, RevisionID);
+                dgvFechasA.ClearSelection();
+                cargarRegistro(Tabla,RevisionID, a.FechaMovimiento);
+            }
+            
+        }
+
+        private void btnBorrarAlimentacion_Click(object sender, EventArgs e)
+        {
+            if (AlimentacionID == 0)
+            {
+                MessageBox.Show("Selecciona una fecha de revisión", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                Tabla = "ALIMENTACION";
+                borrarFecha(Tabla, AlimentacionID);
+                dgvFechasA.ClearSelection();
+                cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
+            }
+            
         }
     }
 }
