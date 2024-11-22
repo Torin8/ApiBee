@@ -347,21 +347,28 @@ namespace ApiBee
 
         private void buttonInhabilitarColmena_Click(object sender, EventArgs e)
         {
-            DialogResult Inhabilitar = MessageBox.Show(
+            if (activo == true)
+            {
+                DialogResult Inhabilitar = MessageBox.Show(
            "¿Desea inhabilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation
-       );
+            );
 
-            if (Inhabilitar == DialogResult.Yes)
-            {
-                Condenar(iIdcol);
-                Matar(iIdcol);
+                if (Inhabilitar == DialogResult.Yes)
+                {
+                    Condenar(iIdcol);
+                    Matar(iIdcol);
+                }
+                else
+                {
+
+                }
             }
             else
             {
-
+                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
