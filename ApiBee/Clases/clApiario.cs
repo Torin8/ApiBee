@@ -60,7 +60,7 @@ namespace ApiBee.Clases
                 "(SELECT MAX(r.FECHA_REVISION) FROM Revision r WHERE r.ID_APIARIO = a.ID_APIARIO) AS UltimaRevision," +
                 "(SELECT MAX(al.FECHA_ALIMENTACION) FROM Alimentacion al WHERE al.ID_APIARIO = a.ID_APIARIO) AS UltimaAlimentacion," +
                 "a.RENTA FROM Apiario a " +
-                "INNER JOIN Cliente c ON a.ID_CLIENTE = c.ID_CLIENTE WHERE a.ID_APIARIO = @IdApiario";
+                "INNER JOIN Cliente c ON a.ID_CLIENTE = c.ID_CLIENTE WHERE a.ID_APIARIO like '%%' and a.ACTIVO = 1 order by a.ID_APIARIO asc";
         }
 
         //METODOS

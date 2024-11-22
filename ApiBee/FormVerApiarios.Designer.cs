@@ -31,18 +31,6 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerApiarios));
             dgvAp = new DataGridView();
-            idapiario = new DataGridViewTextBoxColumn();
-            nombreapi = new DataGridViewTextBoxColumn();
-            fechadecreacionap = new DataGridViewTextBoxColumn();
-            ubicacionap = new DataGridViewTextBoxColumn();
-            capacidadcolmenasap = new DataGridViewTextBoxColumn();
-            ColumnNumeroColmena = new DataGridViewTextBoxColumn();
-            ColumnColmenasVivas = new DataGridViewTextBoxColumn();
-            ColumnColmenasMuertas = new DataGridViewTextBoxColumn();
-            ColumnEspacioColmena = new DataGridViewTextBoxColumn();
-            ColumnFechaAlimentación = new DataGridViewTextBoxColumn();
-            ColumnFechaRevision = new DataGridViewTextBoxColumn();
-            ColumnRentado = new DataGridViewTextBoxColumn();
             label2 = new Label();
             cbxVerAp = new ComboBox();
             label3 = new Label();
@@ -59,6 +47,18 @@
             buttonVerRenta = new Button();
             button1 = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            idapiario = new DataGridViewTextBoxColumn();
+            nombreapi = new DataGridViewTextBoxColumn();
+            fechadecreacionap = new DataGridViewTextBoxColumn();
+            ubicacionap = new DataGridViewTextBoxColumn();
+            capacidadcolmenasap = new DataGridViewTextBoxColumn();
+            ColumnNumeroColmena = new DataGridViewTextBoxColumn();
+            ColumnColmenasVivas = new DataGridViewTextBoxColumn();
+            ColumnColmenasMuertas = new DataGridViewTextBoxColumn();
+            ColumnEspacioColmena = new DataGridViewTextBoxColumn();
+            ColumnFechaAlimentación = new DataGridViewTextBoxColumn();
+            ColumnFechaRevision = new DataGridViewTextBoxColumn();
+            ColumnRentado = new DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -93,103 +93,6 @@
             dgvAp.TabIndex = 14;
             dgvAp.CellClick += dgvAp_CellClick;
             dgvAp.CellDoubleClick += dataGridViewApiario_CellDoubleClick;
-            // 
-            // idapiario
-            // 
-            idapiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            idapiario.HeaderText = "ID";
-            idapiario.MinimumWidth = 6;
-            idapiario.Name = "idapiario";
-            idapiario.ReadOnly = true;
-            idapiario.Width = 55;
-            // 
-            // nombreapi
-            // 
-            nombreapi.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            nombreapi.HeaderText = "Nombre";
-            nombreapi.MinimumWidth = 6;
-            nombreapi.Name = "nombreapi";
-            nombreapi.ReadOnly = true;
-            // 
-            // fechadecreacionap
-            // 
-            fechadecreacionap.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            fechadecreacionap.HeaderText = "Fecha de creación";
-            fechadecreacionap.MinimumWidth = 6;
-            fechadecreacionap.Name = "fechadecreacionap";
-            fechadecreacionap.ReadOnly = true;
-            // 
-            // ubicacionap
-            // 
-            ubicacionap.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ubicacionap.HeaderText = "Ubicación";
-            ubicacionap.MinimumWidth = 6;
-            ubicacionap.Name = "ubicacionap";
-            ubicacionap.ReadOnly = true;
-            // 
-            // capacidadcolmenasap
-            // 
-            capacidadcolmenasap.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            capacidadcolmenasap.HeaderText = "Capacidad de colmenas";
-            capacidadcolmenasap.MinimumWidth = 6;
-            capacidadcolmenasap.Name = "capacidadcolmenasap";
-            capacidadcolmenasap.ReadOnly = true;
-            // 
-            // ColumnNumeroColmena
-            // 
-            ColumnNumeroColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnNumeroColmena.HeaderText = "Número de colmenas";
-            ColumnNumeroColmena.MinimumWidth = 6;
-            ColumnNumeroColmena.Name = "ColumnNumeroColmena";
-            ColumnNumeroColmena.ReadOnly = true;
-            // 
-            // ColumnColmenasVivas
-            // 
-            ColumnColmenasVivas.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnColmenasVivas.HeaderText = "Colmenas vivas";
-            ColumnColmenasVivas.MinimumWidth = 6;
-            ColumnColmenasVivas.Name = "ColumnColmenasVivas";
-            ColumnColmenasVivas.ReadOnly = true;
-            // 
-            // ColumnColmenasMuertas
-            // 
-            ColumnColmenasMuertas.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnColmenasMuertas.HeaderText = "Colmenas muertas";
-            ColumnColmenasMuertas.MinimumWidth = 6;
-            ColumnColmenasMuertas.Name = "ColumnColmenasMuertas";
-            ColumnColmenasMuertas.ReadOnly = true;
-            // 
-            // ColumnEspacioColmena
-            // 
-            ColumnEspacioColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEspacioColmena.HeaderText = "Espacios libres";
-            ColumnEspacioColmena.MinimumWidth = 6;
-            ColumnEspacioColmena.Name = "ColumnEspacioColmena";
-            ColumnEspacioColmena.ReadOnly = true;
-            // 
-            // ColumnFechaAlimentación
-            // 
-            ColumnFechaAlimentación.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnFechaAlimentación.HeaderText = "Última fecha de alimentación";
-            ColumnFechaAlimentación.MinimumWidth = 6;
-            ColumnFechaAlimentación.Name = "ColumnFechaAlimentación";
-            ColumnFechaAlimentación.ReadOnly = true;
-            // 
-            // ColumnFechaRevision
-            // 
-            ColumnFechaRevision.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnFechaRevision.HeaderText = "Última fecha de revisión";
-            ColumnFechaRevision.MinimumWidth = 6;
-            ColumnFechaRevision.Name = "ColumnFechaRevision";
-            ColumnFechaRevision.ReadOnly = true;
-            // 
-            // ColumnRentado
-            // 
-            ColumnRentado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnRentado.HeaderText = "Rentado";
-            ColumnRentado.MinimumWidth = 6;
-            ColumnRentado.Name = "ColumnRentado";
-            ColumnRentado.ReadOnly = true;
             // 
             // label2
             // 
@@ -394,6 +297,105 @@
             flowLayoutPanel1.Size = new Size(1386, 41);
             flowLayoutPanel1.TabIndex = 95;
             // 
+            // idapiario
+            // 
+            idapiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            idapiario.HeaderText = "ID";
+            idapiario.MinimumWidth = 6;
+            idapiario.Name = "idapiario";
+            idapiario.ReadOnly = true;
+            idapiario.Width = 55;
+            // 
+            // nombreapi
+            // 
+            nombreapi.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            nombreapi.HeaderText = "Nombre";
+            nombreapi.MinimumWidth = 6;
+            nombreapi.Name = "nombreapi";
+            nombreapi.ReadOnly = true;
+            // 
+            // fechadecreacionap
+            // 
+            fechadecreacionap.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            fechadecreacionap.HeaderText = "Fecha de creación";
+            fechadecreacionap.MinimumWidth = 6;
+            fechadecreacionap.Name = "fechadecreacionap";
+            fechadecreacionap.ReadOnly = true;
+            // 
+            // ubicacionap
+            // 
+            ubicacionap.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ubicacionap.HeaderText = "Ubicación";
+            ubicacionap.MinimumWidth = 6;
+            ubicacionap.Name = "ubicacionap";
+            ubicacionap.ReadOnly = true;
+            // 
+            // capacidadcolmenasap
+            // 
+            capacidadcolmenasap.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            capacidadcolmenasap.HeaderText = "Capacidad de colmenas";
+            capacidadcolmenasap.MinimumWidth = 6;
+            capacidadcolmenasap.Name = "capacidadcolmenasap";
+            capacidadcolmenasap.ReadOnly = true;
+            // 
+            // ColumnNumeroColmena
+            // 
+            ColumnNumeroColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnNumeroColmena.HeaderText = "Número de colmenas";
+            ColumnNumeroColmena.MinimumWidth = 6;
+            ColumnNumeroColmena.Name = "ColumnNumeroColmena";
+            ColumnNumeroColmena.ReadOnly = true;
+            // 
+            // ColumnColmenasVivas
+            // 
+            ColumnColmenasVivas.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnColmenasVivas.HeaderText = "Colmenas vivas";
+            ColumnColmenasVivas.MinimumWidth = 6;
+            ColumnColmenasVivas.Name = "ColumnColmenasVivas";
+            ColumnColmenasVivas.ReadOnly = true;
+            // 
+            // ColumnColmenasMuertas
+            // 
+            ColumnColmenasMuertas.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnColmenasMuertas.HeaderText = "Colmenas muertas";
+            ColumnColmenasMuertas.MinimumWidth = 6;
+            ColumnColmenasMuertas.Name = "ColumnColmenasMuertas";
+            ColumnColmenasMuertas.ReadOnly = true;
+            // 
+            // ColumnEspacioColmena
+            // 
+            ColumnEspacioColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnEspacioColmena.HeaderText = "Espacios libres";
+            ColumnEspacioColmena.MinimumWidth = 6;
+            ColumnEspacioColmena.Name = "ColumnEspacioColmena";
+            ColumnEspacioColmena.ReadOnly = true;
+            // 
+            // ColumnFechaAlimentación
+            // 
+            ColumnFechaAlimentación.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFechaAlimentación.HeaderText = "Última fecha de alimentación";
+            ColumnFechaAlimentación.MinimumWidth = 6;
+            ColumnFechaAlimentación.Name = "ColumnFechaAlimentación";
+            ColumnFechaAlimentación.ReadOnly = true;
+            // 
+            // ColumnFechaRevision
+            // 
+            ColumnFechaRevision.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFechaRevision.HeaderText = "Última fecha de revisión";
+            ColumnFechaRevision.MinimumWidth = 6;
+            ColumnFechaRevision.Name = "ColumnFechaRevision";
+            ColumnFechaRevision.ReadOnly = true;
+            // 
+            // ColumnRentado
+            // 
+            ColumnRentado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnRentado.HeaderText = "Rentado";
+            ColumnRentado.MinimumWidth = 6;
+            ColumnRentado.Name = "ColumnRentado";
+            ColumnRentado.ReadOnly = true;
+            ColumnRentado.Resizable = DataGridViewTriState.True;
+            ColumnRentado.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
             // FormVerApiarios
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -438,6 +440,8 @@
         private ComboBox cbxBuscarPorAp;
         private Label label5;
         private Button buttonVerRenta;
+        private Button button1;
+        private FlowLayoutPanel flowLayoutPanel1;
         private DataGridViewTextBoxColumn idapiario;
         private DataGridViewTextBoxColumn nombreapi;
         private DataGridViewTextBoxColumn fechadecreacionap;
@@ -449,9 +453,7 @@
         private DataGridViewTextBoxColumn ColumnEspacioColmena;
         private DataGridViewTextBoxColumn ColumnFechaAlimentación;
         private DataGridViewTextBoxColumn ColumnFechaRevision;
-        private DataGridViewTextBoxColumn ColumnRentado;
-        private Button button1;
-        private FlowLayoutPanel flowLayoutPanel1;
+        private DataGridViewCheckBoxColumn ColumnRentado;
     }
 
     /*private DataGridView dgvAp;
