@@ -31,6 +31,18 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerApiarios));
             dgvAp = new DataGridView();
+            idapiario = new DataGridViewTextBoxColumn();
+            nombreapi = new DataGridViewTextBoxColumn();
+            fechadecreacionap = new DataGridViewTextBoxColumn();
+            ubicacionap = new DataGridViewTextBoxColumn();
+            capacidadcolmenasap = new DataGridViewTextBoxColumn();
+            ColumnNumeroColmena = new DataGridViewTextBoxColumn();
+            ColumnColmenasVivas = new DataGridViewTextBoxColumn();
+            ColumnColmenasMuertas = new DataGridViewTextBoxColumn();
+            ColumnEspacioColmena = new DataGridViewTextBoxColumn();
+            ColumnFechaAlimentación = new DataGridViewTextBoxColumn();
+            ColumnFechaRevision = new DataGridViewTextBoxColumn();
+            ColumnRentado = new DataGridViewCheckBoxColumn();
             label2 = new Label();
             cbxVerAp = new ComboBox();
             label3 = new Label();
@@ -47,18 +59,6 @@
             buttonVerRenta = new Button();
             button1 = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            idapiario = new DataGridViewTextBoxColumn();
-            nombreapi = new DataGridViewTextBoxColumn();
-            fechadecreacionap = new DataGridViewTextBoxColumn();
-            ubicacionap = new DataGridViewTextBoxColumn();
-            capacidadcolmenasap = new DataGridViewTextBoxColumn();
-            ColumnNumeroColmena = new DataGridViewTextBoxColumn();
-            ColumnColmenasVivas = new DataGridViewTextBoxColumn();
-            ColumnColmenasMuertas = new DataGridViewTextBoxColumn();
-            ColumnEspacioColmena = new DataGridViewTextBoxColumn();
-            ColumnFechaAlimentación = new DataGridViewTextBoxColumn();
-            ColumnFechaRevision = new DataGridViewTextBoxColumn();
-            ColumnRentado = new DataGridViewCheckBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -93,209 +93,6 @@
             dgvAp.TabIndex = 14;
             dgvAp.CellClick += dgvAp_CellClick;
             dgvAp.CellDoubleClick += dataGridViewApiario_CellDoubleClick;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(407, 64);
-            label2.Name = "label2";
-            label2.Size = new Size(106, 22);
-            label2.TabIndex = 16;
-            label2.Text = "Ver apiarios:";
-            // 
-            // cbxVerAp
-            // 
-            cbxVerAp.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxVerAp.FormattingEnabled = true;
-            cbxVerAp.Items.AddRange(new object[] { "Habilitados", "Inhabilitados", "Rentados" });
-            cbxVerAp.Location = new Point(407, 84);
-            cbxVerAp.Name = "cbxVerAp";
-            cbxVerAp.Size = new Size(177, 28);
-            cbxVerAp.Sorted = true;
-            cbxVerAp.TabIndex = 17;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(611, 64);
-            label3.Name = "label3";
-            label3.Size = new Size(108, 22);
-            label3.TabIndex = 18;
-            label3.Text = "Ordenar por:";
-            // 
-            // cbxOrdenarAp
-            // 
-            cbxOrdenarAp.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxOrdenarAp.FormattingEnabled = true;
-            cbxOrdenarAp.Items.AddRange(new object[] { "Capacidad de colmenas", "Fecha de creación", "ID", "Nombre", "Número de colmenas", "Rentado", "Ubicación" });
-            cbxOrdenarAp.Location = new Point(611, 84);
-            cbxOrdenarAp.Name = "cbxOrdenarAp";
-            cbxOrdenarAp.Size = new Size(189, 28);
-            cbxOrdenarAp.Sorted = true;
-            cbxOrdenarAp.TabIndex = 19;
-            // 
-            // cbxOrdenAp
-            // 
-            cbxOrdenAp.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxOrdenAp.FormattingEnabled = true;
-            cbxOrdenAp.Items.AddRange(new object[] { "Ascendente", "Descendente" });
-            cbxOrdenAp.Location = new Point(823, 84);
-            cbxOrdenAp.Name = "cbxOrdenAp";
-            cbxOrdenAp.Size = new Size(189, 28);
-            cbxOrdenAp.Sorted = true;
-            cbxOrdenAp.TabIndex = 21;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(823, 64);
-            label1.Name = "label1";
-            label1.Size = new Size(62, 22);
-            label1.TabIndex = 20;
-            label1.Text = "Orden:";
-            // 
-            // buttonEditarApiario
-            // 
-            buttonEditarApiario.BackColor = Color.FromArgb(175, 73, 73);
-            buttonEditarApiario.FlatAppearance.BorderSize = 0;
-            buttonEditarApiario.FlatStyle = FlatStyle.Flat;
-            buttonEditarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonEditarApiario.ForeColor = SystemColors.ControlLightLight;
-            buttonEditarApiario.Image = (Image)resources.GetObject("buttonEditarApiario.Image");
-            buttonEditarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarApiario.Location = new Point(3, 3);
-            buttonEditarApiario.Name = "buttonEditarApiario";
-            buttonEditarApiario.Size = new Size(118, 45);
-            buttonEditarApiario.TabIndex = 86;
-            buttonEditarApiario.Text = "Editar";
-            buttonEditarApiario.TextAlign = ContentAlignment.MiddleRight;
-            buttonEditarApiario.UseVisualStyleBackColor = false;
-            buttonEditarApiario.Click += buttonEditarApiario_Click;
-            // 
-            // buttonInhabilitarApiario
-            // 
-            buttonInhabilitarApiario.BackColor = Color.FromArgb(175, 73, 73);
-            buttonInhabilitarApiario.FlatAppearance.BorderSize = 0;
-            buttonInhabilitarApiario.FlatStyle = FlatStyle.Flat;
-            buttonInhabilitarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonInhabilitarApiario.ForeColor = SystemColors.ControlLightLight;
-            buttonInhabilitarApiario.Image = (Image)resources.GetObject("buttonInhabilitarApiario.Image");
-            buttonInhabilitarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarApiario.Location = new Point(127, 3);
-            buttonInhabilitarApiario.Name = "buttonInhabilitarApiario";
-            buttonInhabilitarApiario.Size = new Size(150, 45);
-            buttonInhabilitarApiario.TabIndex = 87;
-            buttonInhabilitarApiario.Text = "Inhabilitar";
-            buttonInhabilitarApiario.TextAlign = ContentAlignment.MiddleRight;
-            buttonInhabilitarApiario.UseVisualStyleBackColor = false;
-            // 
-            // buttonHistorialFechas
-            // 
-            buttonHistorialFechas.BackColor = Color.FromArgb(175, 73, 73);
-            buttonHistorialFechas.FlatAppearance.BorderSize = 0;
-            buttonHistorialFechas.FlatStyle = FlatStyle.Flat;
-            buttonHistorialFechas.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonHistorialFechas.ForeColor = SystemColors.ControlLightLight;
-            buttonHistorialFechas.Image = (Image)resources.GetObject("buttonHistorialFechas.Image");
-            buttonHistorialFechas.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonHistorialFechas.Location = new Point(283, 3);
-            buttonHistorialFechas.Name = "buttonHistorialFechas";
-            buttonHistorialFechas.Size = new Size(154, 45);
-            buttonHistorialFechas.TabIndex = 88;
-            buttonHistorialFechas.Text = "Ver fechas";
-            buttonHistorialFechas.TextAlign = ContentAlignment.MiddleRight;
-            buttonHistorialFechas.UseVisualStyleBackColor = false;
-            buttonHistorialFechas.Click += buttonHistorialFechas_Click;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(19, 64);
-            label4.Name = "label4";
-            label4.Size = new Size(70, 22);
-            label4.TabIndex = 89;
-            label4.Text = "Buscar:";
-            // 
-            // txtBuscarAp
-            // 
-            txtBuscarAp.Location = new Point(19, 84);
-            txtBuscarAp.Name = "txtBuscarAp";
-            txtBuscarAp.Size = new Size(181, 27);
-            txtBuscarAp.TabIndex = 90;
-            txtBuscarAp.KeyPress += txtBuscarAp_KeyPress;
-            // 
-            // cbxBuscarPorAp
-            // 
-            cbxBuscarPorAp.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxBuscarPorAp.FormattingEnabled = true;
-            cbxBuscarPorAp.Items.AddRange(new object[] { "Capacidad de colmenas", "Fecha de alimentación", "Fecha de creación", "Fecha de revisión", "ID", "Nombre", "Número de colmenas", "Ubicación" });
-            cbxBuscarPorAp.Location = new Point(217, 84);
-            cbxBuscarPorAp.Name = "cbxBuscarPorAp";
-            cbxBuscarPorAp.Size = new Size(177, 28);
-            cbxBuscarPorAp.Sorted = true;
-            cbxBuscarPorAp.TabIndex = 92;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(217, 64);
-            label5.Name = "label5";
-            label5.Size = new Size(101, 22);
-            label5.TabIndex = 91;
-            label5.Text = "Buscar por:";
-            // 
-            // buttonVerRenta
-            // 
-            buttonVerRenta.BackColor = Color.FromArgb(175, 73, 73);
-            buttonVerRenta.FlatAppearance.BorderSize = 0;
-            buttonVerRenta.FlatStyle = FlatStyle.Flat;
-            buttonVerRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonVerRenta.ForeColor = SystemColors.ControlLightLight;
-            buttonVerRenta.Image = (Image)resources.GetObject("buttonVerRenta.Image");
-            buttonVerRenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonVerRenta.Location = new Point(443, 3);
-            buttonVerRenta.Name = "buttonVerRenta";
-            buttonVerRenta.Size = new Size(159, 45);
-            buttonVerRenta.TabIndex = 93;
-            buttonVerRenta.Text = "Ver rentas";
-            buttonVerRenta.TextAlign = ContentAlignment.MiddleRight;
-            buttonVerRenta.UseVisualStyleBackColor = false;
-            buttonVerRenta.Click += buttonVerRenta_Click;
-            // 
-            // button1
-            // 
-            button1.BackColor = Color.FromArgb(175, 73, 73);
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            button1.ForeColor = SystemColors.ControlLightLight;
-            button1.Image = (Image)resources.GetObject("button1.Image");
-            button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(608, 3);
-            button1.Name = "button1";
-            button1.Size = new Size(123, 45);
-            button1.TabIndex = 94;
-            button1.Text = "Rentar";
-            button1.TextAlign = ContentAlignment.MiddleRight;
-            button1.UseVisualStyleBackColor = false;
-            // 
-            // flowLayoutPanel1
-            // 
-            flowLayoutPanel1.Controls.Add(buttonEditarApiario);
-            flowLayoutPanel1.Controls.Add(buttonInhabilitarApiario);
-            flowLayoutPanel1.Controls.Add(buttonHistorialFechas);
-            flowLayoutPanel1.Controls.Add(buttonVerRenta);
-            flowLayoutPanel1.Controls.Add(button1);
-            flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.Location = new Point(0, 706);
-            flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1386, 41);
-            flowLayoutPanel1.TabIndex = 95;
             // 
             // idapiario
             // 
@@ -395,6 +192,212 @@
             ColumnRentado.ReadOnly = true;
             ColumnRentado.Resizable = DataGridViewTriState.True;
             ColumnRentado.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.Location = new Point(407, 64);
+            label2.Name = "label2";
+            label2.Size = new Size(106, 22);
+            label2.TabIndex = 16;
+            label2.Text = "Ver apiarios:";
+            // 
+            // cbxVerAp
+            // 
+            cbxVerAp.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxVerAp.FormattingEnabled = true;
+            cbxVerAp.Items.AddRange(new object[] { "Habilitados", "Inhabilitados", "No rentados", "Rentados" });
+            cbxVerAp.Location = new Point(407, 84);
+            cbxVerAp.Name = "cbxVerAp";
+            cbxVerAp.Size = new Size(177, 28);
+            cbxVerAp.Sorted = true;
+            cbxVerAp.TabIndex = 17;
+            cbxVerAp.SelectedIndexChanged += cbxVerAp_SelectedIndexChanged;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label3.Location = new Point(611, 64);
+            label3.Name = "label3";
+            label3.Size = new Size(108, 22);
+            label3.TabIndex = 18;
+            label3.Text = "Ordenar por:";
+            // 
+            // cbxOrdenarAp
+            // 
+            cbxOrdenarAp.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxOrdenarAp.FormattingEnabled = true;
+            cbxOrdenarAp.Items.AddRange(new object[] { "Capacidad de colmenas", "Fecha de creación", "ID", "Nombre", "Número de colmenas", "Rentado", "Ubicación" });
+            cbxOrdenarAp.Location = new Point(611, 84);
+            cbxOrdenarAp.Name = "cbxOrdenarAp";
+            cbxOrdenarAp.Size = new Size(189, 28);
+            cbxOrdenarAp.Sorted = true;
+            cbxOrdenarAp.TabIndex = 19;
+            cbxOrdenarAp.SelectedIndexChanged += cbxOrdenarAp_SelectedIndexChanged;
+            // 
+            // cbxOrdenAp
+            // 
+            cbxOrdenAp.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxOrdenAp.FormattingEnabled = true;
+            cbxOrdenAp.Items.AddRange(new object[] { "Ascendente", "Descendente" });
+            cbxOrdenAp.Location = new Point(823, 84);
+            cbxOrdenAp.Name = "cbxOrdenAp";
+            cbxOrdenAp.Size = new Size(189, 28);
+            cbxOrdenAp.Sorted = true;
+            cbxOrdenAp.TabIndex = 21;
+            cbxOrdenAp.SelectedIndexChanged += cbxOrdenAp_SelectedIndexChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.Location = new Point(823, 64);
+            label1.Name = "label1";
+            label1.Size = new Size(62, 22);
+            label1.TabIndex = 20;
+            label1.Text = "Orden:";
+            // 
+            // buttonEditarApiario
+            // 
+            buttonEditarApiario.BackColor = Color.FromArgb(175, 73, 73);
+            buttonEditarApiario.FlatAppearance.BorderSize = 0;
+            buttonEditarApiario.FlatStyle = FlatStyle.Flat;
+            buttonEditarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonEditarApiario.ForeColor = SystemColors.ControlLightLight;
+            buttonEditarApiario.Image = (Image)resources.GetObject("buttonEditarApiario.Image");
+            buttonEditarApiario.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonEditarApiario.Location = new Point(3, 3);
+            buttonEditarApiario.Name = "buttonEditarApiario";
+            buttonEditarApiario.Size = new Size(118, 45);
+            buttonEditarApiario.TabIndex = 86;
+            buttonEditarApiario.Text = "Editar";
+            buttonEditarApiario.TextAlign = ContentAlignment.MiddleRight;
+            buttonEditarApiario.UseVisualStyleBackColor = false;
+            buttonEditarApiario.Click += buttonEditarApiario_Click;
+            // 
+            // buttonInhabilitarApiario
+            // 
+            buttonInhabilitarApiario.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarApiario.FlatAppearance.BorderSize = 0;
+            buttonInhabilitarApiario.FlatStyle = FlatStyle.Flat;
+            buttonInhabilitarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonInhabilitarApiario.ForeColor = SystemColors.ControlLightLight;
+            buttonInhabilitarApiario.Image = (Image)resources.GetObject("buttonInhabilitarApiario.Image");
+            buttonInhabilitarApiario.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonInhabilitarApiario.Location = new Point(127, 3);
+            buttonInhabilitarApiario.Name = "buttonInhabilitarApiario";
+            buttonInhabilitarApiario.Size = new Size(150, 45);
+            buttonInhabilitarApiario.TabIndex = 87;
+            buttonInhabilitarApiario.Text = "Inhabilitar";
+            buttonInhabilitarApiario.TextAlign = ContentAlignment.MiddleRight;
+            buttonInhabilitarApiario.UseVisualStyleBackColor = false;
+            // 
+            // buttonHistorialFechas
+            // 
+            buttonHistorialFechas.BackColor = Color.FromArgb(175, 73, 73);
+            buttonHistorialFechas.FlatAppearance.BorderSize = 0;
+            buttonHistorialFechas.FlatStyle = FlatStyle.Flat;
+            buttonHistorialFechas.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonHistorialFechas.ForeColor = SystemColors.ControlLightLight;
+            buttonHistorialFechas.Image = (Image)resources.GetObject("buttonHistorialFechas.Image");
+            buttonHistorialFechas.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonHistorialFechas.Location = new Point(283, 3);
+            buttonHistorialFechas.Name = "buttonHistorialFechas";
+            buttonHistorialFechas.Size = new Size(154, 45);
+            buttonHistorialFechas.TabIndex = 88;
+            buttonHistorialFechas.Text = "Ver fechas";
+            buttonHistorialFechas.TextAlign = ContentAlignment.MiddleRight;
+            buttonHistorialFechas.UseVisualStyleBackColor = false;
+            buttonHistorialFechas.Click += buttonHistorialFechas_Click;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Location = new Point(19, 64);
+            label4.Name = "label4";
+            label4.Size = new Size(70, 22);
+            label4.TabIndex = 89;
+            label4.Text = "Buscar:";
+            // 
+            // txtBuscarAp
+            // 
+            txtBuscarAp.Location = new Point(19, 84);
+            txtBuscarAp.Name = "txtBuscarAp";
+            txtBuscarAp.Size = new Size(181, 27);
+            txtBuscarAp.TabIndex = 90;
+            txtBuscarAp.KeyPress += txtBuscarAp_KeyPress;
+            // 
+            // cbxBuscarPorAp
+            // 
+            cbxBuscarPorAp.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxBuscarPorAp.FormattingEnabled = true;
+            cbxBuscarPorAp.Items.AddRange(new object[] { "Capacidad de colmenas", "ID", "Nombre", "Número de colmenas", "Ubicación" });
+            cbxBuscarPorAp.Location = new Point(217, 84);
+            cbxBuscarPorAp.Name = "cbxBuscarPorAp";
+            cbxBuscarPorAp.Size = new Size(177, 28);
+            cbxBuscarPorAp.Sorted = true;
+            cbxBuscarPorAp.TabIndex = 92;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Location = new Point(217, 64);
+            label5.Name = "label5";
+            label5.Size = new Size(101, 22);
+            label5.TabIndex = 91;
+            label5.Text = "Buscar por:";
+            // 
+            // buttonVerRenta
+            // 
+            buttonVerRenta.BackColor = Color.FromArgb(175, 73, 73);
+            buttonVerRenta.FlatAppearance.BorderSize = 0;
+            buttonVerRenta.FlatStyle = FlatStyle.Flat;
+            buttonVerRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonVerRenta.ForeColor = SystemColors.ControlLightLight;
+            buttonVerRenta.Image = (Image)resources.GetObject("buttonVerRenta.Image");
+            buttonVerRenta.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonVerRenta.Location = new Point(443, 3);
+            buttonVerRenta.Name = "buttonVerRenta";
+            buttonVerRenta.Size = new Size(159, 45);
+            buttonVerRenta.TabIndex = 93;
+            buttonVerRenta.Text = "Ver rentas";
+            buttonVerRenta.TextAlign = ContentAlignment.MiddleRight;
+            buttonVerRenta.UseVisualStyleBackColor = false;
+            buttonVerRenta.Click += buttonVerRenta_Click;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(175, 73, 73);
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            button1.ForeColor = SystemColors.ControlLightLight;
+            button1.Image = (Image)resources.GetObject("button1.Image");
+            button1.ImageAlign = ContentAlignment.MiddleLeft;
+            button1.Location = new Point(608, 3);
+            button1.Name = "button1";
+            button1.Size = new Size(123, 45);
+            button1.TabIndex = 94;
+            button1.Text = "Rentar";
+            button1.TextAlign = ContentAlignment.MiddleRight;
+            button1.UseVisualStyleBackColor = false;
+            // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Controls.Add(buttonEditarApiario);
+            flowLayoutPanel1.Controls.Add(buttonInhabilitarApiario);
+            flowLayoutPanel1.Controls.Add(buttonHistorialFechas);
+            flowLayoutPanel1.Controls.Add(buttonVerRenta);
+            flowLayoutPanel1.Controls.Add(button1);
+            flowLayoutPanel1.Dock = DockStyle.Bottom;
+            flowLayoutPanel1.Location = new Point(0, 706);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(1386, 41);
+            flowLayoutPanel1.TabIndex = 95;
             // 
             // FormVerApiarios
             // 
