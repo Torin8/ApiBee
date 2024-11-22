@@ -42,12 +42,12 @@ namespace ApiBee
             dtpFechaRevision.Value = DateTime.Today;
         }
 
-        private void consecutivo(string tabla, int id)
+        private int consecutivo(string tabla, int id)
         {
             SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT ISNULL(MAX(ID_" + tabla + "), 0) + 1 as Consecutivo from "+tabla;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_" + tabla + "), 0) + 1 as Consecutivo from " + tabla;
             try
             {
                 con.Open();
@@ -66,16 +66,21 @@ namespace ApiBee
             {
                 con.Close();
             }
+            return id;
         }
 
         private void cargarRegistro(string tabla, int id, DateTime fecha)
         {
-
+            switch(tabla)
+            {
+                case "REVISION": dgvFechasR.Rows.Clear(); break;
+                case "ALIMENTACION": dgvFechasA.Rows.Clear(); break;
+            }
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = "SELECT * FROM " + tabla + " WHERE FECHA_" + tabla + " BETWEEN '" + dtpBuscarDesde.Value.ToString("yyyy-MM-dd") + "' " +
                 "AND '" + dtpBuscarHasta.Value.ToString("yyyy-MM-dd") + "' " +
-                "AND ID_APIARIO = " + ApiarioId+" ORDER BY FECHA_"+tabla+" "+orden();
+                "AND ID_APIARIO = " + ApiarioId + " ORDER BY FECHA_" + tabla + " " + orden();
             SqlDataReader reader;
 
             try
@@ -107,7 +112,7 @@ namespace ApiBee
 
         private string orden()
         {
-            switch(cbcOrdenFechas.Text)
+            switch (cbcOrdenFechas.Text)
             {
                 case "Ascendente": return "ASC";
                 case "Descendente": return "DESC";
@@ -149,15 +154,33 @@ namespace ApiBee
         private void btnActualizarRevision_Click(object sender, EventArgs e)
         {
             Tabla = "REVISION";
-            consecutivo(Tabla, FechaId);
+            FechaId = consecutivo(Tabla, FechaId);
             actualizarFecha(FechaId, Tabla, dtpFechaRevision.Value);
+            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
         }
 
         private void btnActualizarAlimentacion_Click(object sender, EventArgs e)
         {
             Tabla = "ALIMENTACION";
-            consecutivo(Tabla, FechaId);
+            FechaId = consecutivo(Tabla, FechaId);
             actualizarFecha(FechaId, Tabla, dtpFechaAlimentacion.Value);
+            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+        }
+
+        private void dtpBuscarDesde_ValueChanged(object sender, EventArgs e)
+        {
+            Tabla = "REVISION";
+            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            Tabla = "ALIMENTACION";
+            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+        }
+
+        private void dtpBuscarHasta_ValueChanged(object sender, EventArgs e)
+        {
+            Tabla = "REVISION";
+            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
+            Tabla = "ALIMENTACION";
+            cargarRegistro(Tabla, FechaId, a.FechaMovimiento);
         }
     }
 }
