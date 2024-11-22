@@ -67,8 +67,8 @@ namespace ApiBee
                 while (reader.Read())
                 {
                     // Mapeo de columnas del DataReader a las columnas del DataGridView
-                    string idColmena = reader.GetString(0);            // ID_COLMENA
-                    string idApiario = reader.GetString(1);            // ID_APIARIO
+                    int idColmena = reader.GetInt32(0);            // ID_COLMENA
+                    int idApiario = reader.GetInt32(1);            // ID_APIARIO
                     DateTime fechaCreacion = reader.GetDateTime(2);    // FECHA_CREACION
                     bool reina = reader.GetBoolean(3);                 // REINA
                     int bastidores = reader.GetInt32(4);               // BASTIDORES
