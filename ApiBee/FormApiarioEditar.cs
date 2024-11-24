@@ -21,8 +21,27 @@ namespace ApiBee
         public FormApiarioEditar(int sIdapi)
         {
             InitializeComponent();
+            apiarioInicial();
             Idapi = sIdapi;
             cargarfolio(Idapi);
+        }
+
+        private void apiarioInicial()
+        {
+            dtpCreacionAp.MaxDate = DateTime.Today;
+            dtpCreacionAp.Value = DateTime.Today;
+            this.Size = new Size(575, 578);
+            btnGuardar.Location = new Point(400, 459);
+            groupBoxRenta.Visible = false;
+            groupBoxFechasRenta.Visible = false;
+        }
+
+        private void mostrarRenta()
+        {
+            this.Size = new Size(1159, 686);
+            btnGuardar.Location = new Point(962, 576);
+            groupBoxFechasRenta.Visible = true;
+            groupBoxRenta.Visible = true;
         }
 
         public void cargarfolio(int id_apiario)
@@ -30,8 +49,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT Nombre, Capacidad, Ubicacion, Decesos, Renta, Fecha_ingreso FROM " +
-                "Apiario WHERE Id_Apiario='" + id_apiario + "'";
+            cmd.CommandText = "SELECT * FROM APIARIO WHERE ID_APIARIO = " + id_apiario;
 
             try
             {
@@ -39,14 +57,14 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    txtNombreAp.Text = Convert.ToString(dr.GetString(1)); // Nombre
-                    nudCapacidadAp.Value = Convert.ToDecimal(dr.GetDecimal(2)); // Capacidad
-                    txtUbicacionAp.Text = Convert.ToString(dr.GetString(3)); // Ubicación
-                    nudDecesos.Value = Convert.ToDecimal(dr.GetDecimal(4)); // Decesos
-                    dtpCreacionAp.Value = (dr.GetDateTime(5)); // FechaCreación
-                    bool esRenta = dr.GetBoolean(5); // Renta
+                    dtpCreacionAp.Value = Convert.ToDateTime(dr.GetValue(11));
+                    txtNombreAp.Text = Convert.ToString(dr.GetString(2)); // Nombre
+                    nudCapacidadAp.Value = Convert.ToInt32(dr.GetValue(3)); // Capacidad
+                    txtUbicacionAp.Text = Convert.ToString(dr.GetValue(4)); // Ubicación
+                    bool esRenta = dr.GetBoolean(7); // Renta
                     rbSiRenta.Checked = esRenta;
                     rbNoRenta.Checked = !esRenta;
+
                 }
                 dr.Close();
             }
@@ -84,6 +102,7 @@ namespace ApiBee
         {
             if (rbSiRenta.Checked)
             {
+                mostrarRenta();
                 rbNoRenta.Checked = false;
             }
         }
@@ -91,11 +110,12 @@ namespace ApiBee
         {
             if (rbNoRenta.Checked)
             {
+                apiarioInicial();
                 rbSiRenta.Checked = false;
             }
         }
 
-        
+
 
         private bool datosGuardados = false;
 
@@ -132,7 +152,6 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
                         cmd.Parameters.AddWithValue("@FechaEntrada", dtpCreacionAp.Value);
-                        cmd.Parameters.AddWithValue("@Decesos", (int)nudDecesos.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0);
 
                         // Ejecutar la consulta SQL
@@ -159,7 +178,7 @@ namespace ApiBee
                         MessageBox.Show("Datos de apiario editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreAp.Focus();
                         editado = true;
-                       //argarfolio();
+                        //argarfolio();
                     }
                 }
             }

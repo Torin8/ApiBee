@@ -40,8 +40,6 @@
             txtNombreAp = new TextBox();
             labelNombre = new Label();
             groupBoxGeneralApiarios = new GroupBox();
-            nudDecesos = new NumericUpDown();
-            labelDecesos = new Label();
             nudCapacidadAp = new NumericUpDown();
             panelTitulo = new Panel();
             labelRegistrarP = new Label();
@@ -61,7 +59,6 @@
             labelCultivo = new Label();
             labelMonto = new Label();
             groupBoxGeneralApiarios.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)nudDecesos).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).BeginInit();
             panelTitulo.SuspendLayout();
             groupBoxFechasRenta.SuspendLayout();
@@ -82,7 +79,7 @@
             // 
             labelCapacidadA.AutoSize = true;
             labelCapacidadA.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCapacidadA.Location = new Point(74, 181);
+            labelCapacidadA.Location = new Point(76, 181);
             labelCapacidadA.Name = "labelCapacidadA";
             labelCapacidadA.Size = new Size(97, 22);
             labelCapacidadA.TabIndex = 68;
@@ -112,7 +109,7 @@
             // 
             rbNoRenta.AutoSize = true;
             rbNoRenta.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            rbNoRenta.Location = new Point(317, 277);
+            rbNoRenta.Location = new Point(311, 232);
             rbNoRenta.Name = "rbNoRenta";
             rbNoRenta.Size = new Size(49, 24);
             rbNoRenta.TabIndex = 98;
@@ -125,7 +122,7 @@
             // 
             rbSiRenta.AutoSize = true;
             rbSiRenta.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            rbSiRenta.Location = new Point(181, 277);
+            rbSiRenta.Location = new Point(181, 232);
             rbSiRenta.Name = "rbSiRenta";
             rbSiRenta.Size = new Size(43, 24);
             rbSiRenta.TabIndex = 97;
@@ -139,7 +136,7 @@
             // 
             labelRentado.AutoSize = true;
             labelRentado.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelRentado.Location = new Point(91, 277);
+            labelRentado.Location = new Point(93, 232);
             labelRentado.Name = "labelRentado";
             labelRentado.Size = new Size(80, 22);
             labelRentado.TabIndex = 96;
@@ -177,8 +174,6 @@
             // 
             groupBoxGeneralApiarios.Controls.Add(dtpCreacionAp);
             groupBoxGeneralApiarios.Controls.Add(labelCreacion);
-            groupBoxGeneralApiarios.Controls.Add(nudDecesos);
-            groupBoxGeneralApiarios.Controls.Add(labelDecesos);
             groupBoxGeneralApiarios.Controls.Add(nudCapacidadAp);
             groupBoxGeneralApiarios.Controls.Add(labelNombre);
             groupBoxGeneralApiarios.Controls.Add(labelUbicacion);
@@ -195,25 +190,6 @@
             groupBoxGeneralApiarios.TabIndex = 115;
             groupBoxGeneralApiarios.TabStop = false;
             groupBoxGeneralApiarios.Text = "Información del apiario";
-            // 
-            // nudDecesos
-            // 
-            nudDecesos.Enabled = false;
-            nudDecesos.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            nudDecesos.Location = new Point(181, 228);
-            nudDecesos.Name = "nudDecesos";
-            nudDecesos.Size = new Size(310, 32);
-            nudDecesos.TabIndex = 178;
-            // 
-            // labelDecesos
-            // 
-            labelDecesos.AutoSize = true;
-            labelDecesos.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelDecesos.Location = new Point(90, 229);
-            labelDecesos.Name = "labelDecesos";
-            labelDecesos.Size = new Size(83, 22);
-            labelDecesos.TabIndex = 177;
-            labelDecesos.Text = "Decesos:";
             // 
             // nudCapacidadAp
             // 
@@ -435,7 +411,6 @@
             Load += FormApiario_Load;
             groupBoxGeneralApiarios.ResumeLayout(false);
             groupBoxGeneralApiarios.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)nudDecesos).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).EndInit();
             panelTitulo.ResumeLayout(false);
             groupBoxFechasRenta.ResumeLayout(false);
@@ -462,8 +437,6 @@
         private Panel panelTitulo;
         private Label labelRegistrarP;
         private NumericUpDown nudCapacidadAp;
-        private NumericUpDown nudDecesos;
-        private Label labelDecesos;
         private Button btnGuardarAp;
         private GroupBox groupBoxFechasRenta;
         private DateTimePicker dtpSalidaRe;

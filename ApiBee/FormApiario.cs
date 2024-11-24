@@ -111,7 +111,6 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
                         cmd.Parameters.AddWithValue("@FechaIngreso", dtpCreacionAp.Value);
-                        cmd.Parameters.AddWithValue("@Decesos", (int)nudDecesos.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
                         cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRe.SelectedValue ?? DBNull.Value);
                         cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
@@ -157,7 +156,7 @@ namespace ApiBee
         //Validar
         private bool validarApiario()
         {
-            if(rbSiRenta.Checked == true)
+            if (rbSiRenta.Checked == true)
             {
                 if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | cbxClienteRe.Text == "")
                 {
@@ -214,7 +213,7 @@ namespace ApiBee
                     return false;
                 }
             }
-            
+
             return true;
         }
 
@@ -225,8 +224,7 @@ namespace ApiBee
             if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
                     !rbSiRenta.Checked && !rbNoRenta.Checked && // Ningún RadioButton seleccionado
                     string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
-                    nudCapacidadAp.Value == nudCapacidadAp.Minimum &&
-                    nudDecesos.Value == nudDecesos.Minimum)
+                    nudCapacidadAp.Value == nudCapacidadAp.Minimum)
             {
                 // Todos los campos están vacíos, cerrar
                 return true;
@@ -245,7 +243,6 @@ namespace ApiBee
             rbNoRenta.Checked = false;
             rbSiRenta.Checked = false;
             nudCapacidadAp.Value = nudCapacidadAp.Minimum;
-            nudDecesos.Value = nudDecesos.Minimum;
             dtpCreacionAp.Value = DateTime.Today;
             cbxClienteRe.SelectedIndex = -1;
             txtCultivoRe.Clear();
