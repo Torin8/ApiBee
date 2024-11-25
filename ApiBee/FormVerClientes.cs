@@ -280,7 +280,10 @@ namespace ApiBee
         private void dgvCL_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
 
-            iIdcte = Convert.ToInt32(dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value);
+            if (e.RowIndex >= 0 && dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value != null)
+            {
+                iIdcte = Convert.ToInt32(dgvCL.Rows[e.RowIndex].Cells["ColumnIdCliente"].Value);
+            }
 
             if (cbxVerCL.Text == "Inhabilitados")
             {
