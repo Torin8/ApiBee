@@ -42,6 +42,7 @@ namespace ApiBee.Clases
         public string NombreCliente { get; set; }
         public bool Cobrado { get; set; }
         public decimal Factura { get; set; }
+        public bool FacturaCheck { get; set; }
         public string Cultivo { get; set; }
 
 
@@ -59,7 +60,7 @@ namespace ApiBee.Clases
                 "a.CAPACIDAD," +
                 "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1) AS NumeroColmenas," +
                 "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1 AND Colmena.ESTADO = 'Viva') AS ColmenasVivas," +
-                "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1 AND Colmena.ESTADO = 'Muerta') AS ColmenasMuertas," +
+                "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1 AND Colmena.ESTADO = 'Eliminada') AS ColmenasMuertas," +
                 "(SELECT MAX(r.FECHA_REVISION) FROM Revision r WHERE r.ID_APIARIO = a.ID_APIARIO) AS UltimaRevision," +
                 "(SELECT MAX(al.FECHA_ALIMENTACION) FROM Alimentacion al WHERE al.ID_APIARIO = a.ID_APIARIO) AS UltimaAlimentacion," +
                 "a.RENTA," +
@@ -70,7 +71,28 @@ namespace ApiBee.Clases
         public string selectRentas()
         {
             return "select a.ID_APIARIO, a.ID_CLIENTE, c.NOMBRE as NombreCliente," +
-                "a.COBRADO, a.MONTO_RENTA, a.FECHA_ENTRADA, a.FECHA_SALIDA, a.ACTIVO, a.CULTIVO from APIARIO a JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE ";
+                "a.COBRADO, a.MONTO_RENTA, a.FECHA_ENTRADA, a.FECHA_SALIDA, a.ACTIVO, a.CULTIVO, a.FACTURA from APIARIO a JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE ";
+        }
+
+        public string selectEditarApiario(int id)
+        {
+            return "SELECT " +
+                "a.ID_APIARIO," +
+                "a.ID_CLIENTE," +
+                "c.NOMBRE AS NOMBRE_CLIENTE,"+
+                "a.NOMBRE AS NOMBRE_APIARIO," +
+                "a.FECHA_INGRESO," +
+                "a.UBICACION," +
+                "a.CAPACIDAD," +
+                "a.RENTA," +
+                "a.CULTIVO,"+
+                "a.MONTO_RENTA,"+
+                "a.COBRADO,"+
+                "a.FACTURA,"+
+                "a.FECHA_ENTRADA,"+
+                "a.FECHA_SALIDA,"+
+                "a.ACTIVO FROM APIARIO a LEFT JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE " +
+                "WHERE a.ID_APIARIO = " + id;
         }
 
         //METODOS

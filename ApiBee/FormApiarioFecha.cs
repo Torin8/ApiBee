@@ -155,16 +155,16 @@ namespace ApiBee
         }
         private void borrarFecha(string tabla, int id)
         {
-            DialogResult message = MessageBox.Show("¿Estás seguro de borrar este registro?", "Advertencia", MessageBoxButtons.YesNoCancel,MessageBoxIcon.Warning);
-            if(message == DialogResult.Yes)
+            DialogResult message = MessageBox.Show("¿Estás seguro de borrar este registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+            if (message == DialogResult.Yes)
             {
-                string query = "DELETE FROM " + tabla + " WHERE ID_" + tabla + " = "+id;
+                string query = "DELETE FROM " + tabla + " WHERE ID_" + tabla + " = " + id;
                 SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
                 SqlCommand cmd = new SqlCommand(query, con);
                 try
                 {
                     con.Open();
-                    
+
 
                     int filasAfectadas = cmd.ExecuteNonQuery();
 
@@ -187,7 +187,7 @@ namespace ApiBee
             {
                 return;
             }
-           
+
         }
 
         private void btnActualizarRevision_Click(object sender, EventArgs e)
@@ -232,12 +232,12 @@ namespace ApiBee
 
         private void dgvFechasR_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            RevisionID = Convert.ToInt32((dgvFechasR.Rows[e.RowIndex].Cells[0].Value));
-        }
-
-        private void dgvFechasA_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            AlimentacionID = Convert.ToInt32((dgvFechasA.Rows[e.RowIndex].Cells[0].Value));
+            try
+            {
+                RevisionID = Convert.ToInt32(dgvFechasR.Rows[e.RowIndex].Cells[0].Value);
+            }
+            catch { }
+            
         }
 
         private void btnBorrarRevision_Click(object sender, EventArgs e)
@@ -251,9 +251,9 @@ namespace ApiBee
                 Tabla = "REVISION";
                 borrarFecha(Tabla, RevisionID);
                 dgvFechasA.ClearSelection();
-                cargarRegistro(Tabla,RevisionID, a.FechaMovimiento);
+                cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             }
-            
+
         }
 
         private void btnBorrarAlimentacion_Click(object sender, EventArgs e)
@@ -269,6 +269,16 @@ namespace ApiBee
                 dgvFechasA.ClearSelection();
                 cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
             }
+
+        }
+
+        private void dgvFechasA_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                AlimentacionID = Convert.ToInt32((dgvFechasA.Rows[e.RowIndex].Cells[0].Value));
+            }
+            catch { }
             
         }
     }

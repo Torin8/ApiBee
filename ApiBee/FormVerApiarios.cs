@@ -97,7 +97,7 @@ namespace ApiBee
                 case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
                 case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
             }
-            return "ORDER BY "+ordenarPor()+" ASC";
+            return "ORDER BY " + ordenarPor() + " ASC";
         }
 
         private string ordenarPor()
@@ -141,32 +141,92 @@ namespace ApiBee
             }
         }
 
+        private void inhabilitar(int id)
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = "UPDATE APIARIO SET ACTIVO = 0 WHERE ID_APIARIO = "+id;
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                    MessageBox.Show("Apiario inhabilitado", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                }
+            }
+        }
+        private void habilitar(int id)
+        {
+
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = "UPDATE APIARIO SET ACTIVO = 1 WHERE ID_APIARIO = " + id;
+            try
+            {
+                con.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                    MessageBox.Show("Apiario habilitado", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                }
+            }
+        }
 
         private void buttonEditarApiario_Click(object sender, EventArgs e)
         {
-            FormApiarioEditar formApiarioEditar = new FormApiarioEditar(Idapi);
-            formApiarioEditar.Show();
-        }
+            if (Idapi != 0)
+            {
+                if (cbxVerAp.Text == "Inhabilitados")
+                {
+                    MessageBox.Show("Este apiario está inhabilitado", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                }
+                
+                FormApiarioEditar formApiarioEditar = new FormApiarioEditar(Idapi);
+                formApiarioEditar.Show();
+            }
+            
+            else
+            {
+                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
-        private void dataGridViewApiario_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            Idapia = Convert.ToInt32(dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value);
         }
 
         private void dataGridViewApiario_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-
             try
             {
                 Idapia = Convert.ToInt32((dgvAp.Rows[e.RowIndex].Cells[0].Value));
-
             }
-            catch
+            catch { }
+            if (cbxVerAp.Text != "Inhabilitados" & Idapia != 0 & Idapia != null)
             {
-
+                FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
+                formColmenas.Show();
             }
-            FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
-            formColmenas.Show();
+            else if (cbxVerAp.Text == "Inhabilitados")
+            {
+                DialogResult ina = MessageBox.Show("Este apiario está inhabilitado, ¿Quieres habilitarlo?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (ina == DialogResult.Yes)
+                {
+                    habilitar(Idapia);
+                }
+            }
+            
+            
 
         }
 
@@ -174,8 +234,21 @@ namespace ApiBee
 
         private void buttonHistorialFechas_Click(object sender, EventArgs e)
         {
-            FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapi);
-            formApiarioFecha.Show();
+            if (Idapi != 0)
+            {
+                if (cbxVerAp.Text == "Inhabilitados")
+                {
+                    MessageBox.Show("Este apiario está inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                }
+                FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapi);
+                formApiarioFecha.Show();
+            }
+            
+            else
+            {
+                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
         }
 
         private void buttonVerRenta_Click(object sender, EventArgs e)
@@ -215,6 +288,30 @@ namespace ApiBee
         {
             dato = txtBuscarAp.Text;
             cargar(dato);
+        }
+
+        private void buttonInhabilitarApiario_Click(object sender, EventArgs e)
+        {
+            if (Idapia != 0 & cbxVerAp.Text != "Inhabilitados")
+            {
+                DialogResult ina = MessageBox.Show("¿Estás seguro de inhabilitar este apiario?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (ina == DialogResult.Yes)
+                {
+                    inhabilitar(Idapi);
+                }
+            }
+            else if (cbxVerAp.Text == "Inhabilitados")
+            {
+                DialogResult ina = MessageBox.Show("Este apiario ya está inhabilitado, ¿Quieres habilitarlo?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (ina == DialogResult.Yes)
+                {
+                    habilitar(Idapi);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

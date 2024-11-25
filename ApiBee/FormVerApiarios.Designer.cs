@@ -292,6 +292,7 @@
             buttonInhabilitarApiario.Text = "Inhabilitar";
             buttonInhabilitarApiario.TextAlign = ContentAlignment.MiddleRight;
             buttonInhabilitarApiario.UseVisualStyleBackColor = false;
+            buttonInhabilitarApiario.Click += buttonInhabilitarApiario_Click;
             // 
             // buttonHistorialFechas
             // 
