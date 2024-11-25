@@ -31,14 +31,6 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerRenta));
             dgvRe = new DataGridView();
-            idapiario = new DataGridViewTextBoxColumn();
-            ColumnClienteA = new DataGridViewTextBoxColumn();
-            ColumnCultivo = new DataGridViewTextBoxColumn();
-            ColumnCobrado = new DataGridViewTextBoxColumn();
-            ColumnFactura = new DataGridViewTextBoxColumn();
-            ColumnMonto = new DataGridViewTextBoxColumn();
-            ColumnEntrada = new DataGridViewTextBoxColumn();
-            ColumnSalida = new DataGridViewTextBoxColumn();
             cbxBuscarPorRe = new ComboBox();
             label5 = new Label();
             txtBuscarRe = new TextBox();
@@ -52,6 +44,14 @@
             lbColmenasDe = new Label();
             panel1 = new Panel();
             labelRegistrarP = new Label();
+            idapiario = new DataGridViewTextBoxColumn();
+            ColumnClienteA = new DataGridViewTextBoxColumn();
+            ColumnCultivo = new DataGridViewTextBoxColumn();
+            ColumnCobrado = new DataGridViewCheckBoxColumn();
+            ColumnFactura = new DataGridViewTextBoxColumn();
+            ColumnMonto = new DataGridViewTextBoxColumn();
+            ColumnEntrada = new DataGridViewTextBoxColumn();
+            ColumnSalida = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvRe).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -85,73 +85,9 @@
             dgvRe.Size = new Size(1527, 550);
             dgvRe.TabIndex = 15;
             // 
-            // idapiario
-            // 
-            idapiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            idapiario.HeaderText = "ID";
-            idapiario.MinimumWidth = 6;
-            idapiario.Name = "idapiario";
-            idapiario.ReadOnly = true;
-            idapiario.Width = 55;
-            // 
-            // ColumnClienteA
-            // 
-            ColumnClienteA.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnClienteA.HeaderText = "Cliente";
-            ColumnClienteA.MinimumWidth = 6;
-            ColumnClienteA.Name = "ColumnClienteA";
-            ColumnClienteA.ReadOnly = true;
-            // 
-            // ColumnCultivo
-            // 
-            ColumnCultivo.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCultivo.HeaderText = "Cultivo";
-            ColumnCultivo.MinimumWidth = 6;
-            ColumnCultivo.Name = "ColumnCultivo";
-            ColumnCultivo.ReadOnly = true;
-            // 
-            // ColumnCobrado
-            // 
-            ColumnCobrado.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnCobrado.HeaderText = "Cobrado";
-            ColumnCobrado.MinimumWidth = 6;
-            ColumnCobrado.Name = "ColumnCobrado";
-            ColumnCobrado.ReadOnly = true;
-            // 
-            // ColumnFactura
-            // 
-            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnFactura.HeaderText = "Factura";
-            ColumnFactura.MinimumWidth = 6;
-            ColumnFactura.Name = "ColumnFactura";
-            ColumnFactura.ReadOnly = true;
-            // 
-            // ColumnMonto
-            // 
-            ColumnMonto.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnMonto.HeaderText = "Monto adquirido";
-            ColumnMonto.MinimumWidth = 6;
-            ColumnMonto.Name = "ColumnMonto";
-            ColumnMonto.ReadOnly = true;
-            // 
-            // ColumnEntrada
-            // 
-            ColumnEntrada.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEntrada.HeaderText = "Fecha de entrada";
-            ColumnEntrada.MinimumWidth = 6;
-            ColumnEntrada.Name = "ColumnEntrada";
-            ColumnEntrada.ReadOnly = true;
-            // 
-            // ColumnSalida
-            // 
-            ColumnSalida.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnSalida.HeaderText = "Fecha de salida";
-            ColumnSalida.MinimumWidth = 6;
-            ColumnSalida.Name = "ColumnSalida";
-            ColumnSalida.ReadOnly = true;
-            // 
             // cbxBuscarPorRe
             // 
+            cbxBuscarPorRe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxBuscarPorRe.FormattingEnabled = true;
             cbxBuscarPorRe.Items.AddRange(new object[] { "Cliente", "Cultivo", "Factura", "ID", "Monto adquirido" });
             cbxBuscarPorRe.Location = new Point(431, 112);
@@ -159,7 +95,6 @@
             cbxBuscarPorRe.Size = new Size(177, 28);
             cbxBuscarPorRe.Sorted = true;
             cbxBuscarPorRe.TabIndex = 189;
-            cbxBuscarPorRe.Text = "ID";
             // 
             // label5
             // 
@@ -191,6 +126,7 @@
             // 
             // cbxOrdenRe
             // 
+            cbxOrdenRe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenRe.FormattingEnabled = true;
             cbxOrdenRe.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenRe.Location = new Point(1370, 113);
@@ -198,7 +134,6 @@
             cbxOrdenRe.Size = new Size(189, 28);
             cbxOrdenRe.Sorted = true;
             cbxOrdenRe.TabIndex = 185;
-            cbxOrdenRe.Text = "Ascendente";
             cbxOrdenRe.SelectedIndexChanged += cbxOrdenRe_SelectedIndexChanged;
             // 
             // label2
@@ -213,6 +148,7 @@
             // 
             // cbxOrdenarPorRe
             // 
+            cbxOrdenarPorRe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenarPorRe.FormattingEnabled = true;
             cbxOrdenarPorRe.Items.AddRange(new object[] { "Cliente", "Cobrado", "Fecha de entrada", "Fecha de salida", "ID" });
             cbxOrdenarPorRe.Location = new Point(1063, 113);
@@ -220,7 +156,6 @@
             cbxOrdenarPorRe.Size = new Size(189, 28);
             cbxOrdenarPorRe.Sorted = true;
             cbxOrdenarPorRe.TabIndex = 183;
-            cbxOrdenarPorRe.Text = "ID";
             cbxOrdenarPorRe.SelectedIndexChanged += cbxOrdenarPorRe_SelectedIndexChanged;
             // 
             // label3
@@ -235,6 +170,7 @@
             // 
             // cbxVerRe
             // 
+            cbxVerRe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxVerRe.FormattingEnabled = true;
             cbxVerRe.Items.AddRange(new object[] { "Cobrados", "Habilitadas", "Inhabilitadas", "No cobrados" });
             cbxVerRe.Location = new Point(750, 112);
@@ -242,7 +178,6 @@
             cbxVerRe.Size = new Size(177, 28);
             cbxVerRe.Sorted = true;
             cbxVerRe.TabIndex = 181;
-            cbxVerRe.Text = "Habilitadas";
             cbxVerRe.SelectedIndexChanged += cbxVerRe_SelectedIndexChanged;
             // 
             // label6
@@ -290,6 +225,73 @@
             labelRegistrarP.Text = "RENTAS";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // idapiario
+            // 
+            idapiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            idapiario.HeaderText = "ID";
+            idapiario.MinimumWidth = 6;
+            idapiario.Name = "idapiario";
+            idapiario.ReadOnly = true;
+            idapiario.Width = 55;
+            // 
+            // ColumnClienteA
+            // 
+            ColumnClienteA.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnClienteA.HeaderText = "Cliente";
+            ColumnClienteA.MinimumWidth = 6;
+            ColumnClienteA.Name = "ColumnClienteA";
+            ColumnClienteA.ReadOnly = true;
+            // 
+            // ColumnCultivo
+            // 
+            ColumnCultivo.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnCultivo.HeaderText = "Cultivo";
+            ColumnCultivo.MinimumWidth = 6;
+            ColumnCultivo.Name = "ColumnCultivo";
+            ColumnCultivo.ReadOnly = true;
+            // 
+            // ColumnCobrado
+            // 
+            ColumnCobrado.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnCobrado.HeaderText = "Cobrado";
+            ColumnCobrado.MinimumWidth = 6;
+            ColumnCobrado.Name = "ColumnCobrado";
+            ColumnCobrado.ReadOnly = true;
+            ColumnCobrado.Resizable = DataGridViewTriState.True;
+            ColumnCobrado.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
+            // ColumnFactura
+            // 
+            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFactura.HeaderText = "Factura";
+            ColumnFactura.MinimumWidth = 6;
+            ColumnFactura.Name = "ColumnFactura";
+            ColumnFactura.ReadOnly = true;
+            // 
+            // ColumnMonto
+            // 
+            ColumnMonto.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnMonto.HeaderText = "Monto adquirido";
+            ColumnMonto.MinimumWidth = 6;
+            ColumnMonto.Name = "ColumnMonto";
+            ColumnMonto.ReadOnly = true;
+            // 
+            // ColumnEntrada
+            // 
+            ColumnEntrada.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnEntrada.HeaderText = "Fecha de entrada";
+            ColumnEntrada.MinimumWidth = 6;
+            ColumnEntrada.Name = "ColumnEntrada";
+            ColumnEntrada.ReadOnly = true;
+            // 
+            // ColumnSalida
+            // 
+            ColumnSalida.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnSalida.HeaderText = "Fecha de salida";
+            ColumnSalida.MinimumWidth = 6;
+            ColumnSalida.Name = "ColumnSalida";
+            ColumnSalida.ReadOnly = true;
+            // 
             // FormVerRenta
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -323,14 +325,6 @@
 
         #endregion
         private DataGridView dgvRe;
-        private DataGridViewTextBoxColumn idapiario;
-        private DataGridViewTextBoxColumn ColumnClienteA;
-        private DataGridViewTextBoxColumn ColumnCultivo;
-        private DataGridViewTextBoxColumn ColumnCobrado;
-        private DataGridViewTextBoxColumn ColumnFactura;
-        private DataGridViewTextBoxColumn ColumnMonto;
-        private DataGridViewTextBoxColumn ColumnEntrada;
-        private DataGridViewTextBoxColumn ColumnSalida;
         private ComboBox cbxBuscarPorRe;
         private Label label5;
         private TextBox txtBuscarRe;
@@ -344,5 +338,13 @@
         private Label lbColmenasDe;
         private Panel panel1;
         private Label labelRegistrarP;
+        private DataGridViewTextBoxColumn idapiario;
+        private DataGridViewTextBoxColumn ColumnClienteA;
+        private DataGridViewTextBoxColumn ColumnCultivo;
+        private DataGridViewCheckBoxColumn ColumnCobrado;
+        private DataGridViewTextBoxColumn ColumnFactura;
+        private DataGridViewTextBoxColumn ColumnMonto;
+        private DataGridViewTextBoxColumn ColumnEntrada;
+        private DataGridViewTextBoxColumn ColumnSalida;
     }
 }

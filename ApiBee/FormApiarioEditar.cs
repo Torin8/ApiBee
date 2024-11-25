@@ -16,6 +16,7 @@ namespace ApiBee
 {
     public partial class FormApiarioEditar : Form
     {
+        clApiario a = new clApiario();
         int Idapi;
         bool editado = false;
         public FormApiarioEditar(int sIdapi)
@@ -46,10 +47,11 @@ namespace ApiBee
 
         public void cargarfolio(int id_apiario)
         {
+
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT * FROM APIARIO WHERE ID_APIARIO = " + id_apiario;
+            cmd.CommandText = a.selectEditarApiario(id_apiario);
 
             try
             {
@@ -57,14 +59,24 @@ namespace ApiBee
                 dr = cmd.ExecuteReader();
                 if (dr.Read())
                 {
-                    dtpCreacionAp.Value = Convert.ToDateTime(dr.GetValue(11));
-                    txtNombreAp.Text = Convert.ToString(dr.GetString(2)); // Nombre
-                    nudCapacidadAp.Value = Convert.ToInt32(dr.GetValue(3)); // Capacidad
-                    txtUbicacionAp.Text = Convert.ToString(dr.GetValue(4)); // Ubicación
+                    dtpCreacionAp.Value = Convert.ToDateTime(dr.GetValue(4));
+                    txtNombreAp.Text = Convert.ToString(dr.GetString(3)); // Nombre
+                    nudCapacidadAp.Value = Convert.ToInt32(dr.GetValue(6)); // Capacidad
+                    txtUbicacionAp.Text = Convert.ToString(dr.GetValue(5)); // Ubicación
                     bool esRenta = dr.GetBoolean(7); // Renta
                     rbSiRenta.Checked = esRenta;
                     rbNoRenta.Checked = !esRenta;
-
+                    if (esRenta == true)
+                    {
+                        cbxClienteRe.Text = Convert.ToString(dr.GetValue(2));
+                        txtCultivoRe.Text = Convert.ToString(dr.GetValue(8));
+                        nudMontoRe.Value = Convert.ToDecimal(dr.GetValue(9));
+                        chkCobradoRe.Checked = Convert.ToBoolean(dr.GetValue(10));
+                        chkFacturaRe.Checked = Convert.ToBoolean(dr.GetValue(11));
+                        dtpEntradaRe.Value = Convert.ToDateTime(dr.GetValue(12));
+                        dtpSalidaRe.Value = Convert.ToDateTime(dr.GetValue(13));
+                    }
+                    datosIguales();
                 }
                 dr.Close();
             }
@@ -83,18 +95,92 @@ namespace ApiBee
         //validar campos
         private bool validar()
         {
-            if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
+            if (rbSiRenta.Checked == true)
             {
-                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
+                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | cbxClienteRe.Text == "")
+                {
+                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+
+                if (nudMontoRe.Value <= 0)
+                {
+                    MessageBox.Show("Ingresa un monto adquirido", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                // Validar que el campo "Capacidad" sea mayor a 0
+                if (nudCapacidadAp.Value <= 0)
+                {
+                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                // Validar que se haya seleccionado si el apiario es rentado o no
+                if (!rbSiRenta.Checked && !rbNoRenta.Checked)
+                {
+                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                if (dtpEntradaRe.Value == dtpSalidaRe.Value)
+                {
+                    MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+                if (dtpEntradaRe.Value > dtpSalidaRe.Value)
+                {
+                    MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
             }
-            // Validar que el campo "Capacidad" sea mayor a 0
-            if (nudCapacidadAp.Value <= 0)
+            else
             {
-                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
+                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
+                {
+                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                // Validar que el campo "Capacidad" sea mayor a 0
+                if (nudCapacidadAp.Value <= 0)
+                {
+                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
+                // Validar que se haya seleccionado si el apiario es rentado o no
+                if (!rbSiRenta.Checked && !rbNoRenta.Checked)
+                {
+                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
             }
+
             return true;
+        }
+
+        private void datosIguales()
+        {
+            a.Nombre1 = txtNombreAp.Text;
+            a.Capacidad1 = Convert.ToInt32(nudCapacidadAp.Value);
+            a.Cultivo = txtCultivoRe.Text;
+            a.MontoRenta1 = nudMontoRe.Value;
+            a.Cobrado = chkCobradoRe.Checked;
+            a.FacturaCheck = chkFacturaRe.Checked;
+            a.FechaEntrada1 = dtpEntradaRe.Value;
+            a.FechaSalida1 = dtpSalidaRe.Value;
+        }
+
+        private bool evitarGuardar()
+        {
+            if (a.Nombre1 == txtNombreAp.Text & a.Capacidad1 == Convert.ToInt32(nudCapacidadAp.Value) & a.Cultivo == txtCultivoRe.Text &
+                a.MontoRenta1 == nudMontoRe.Value & a.Cobrado == chkCobradoRe.Checked & a.FacturaCheck == chkFacturaRe.Checked &
+                a.FechaEntrada1 == dtpEntradaRe.Value & a.FechaSalida1 == dtpSalidaRe.Value)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+            
         }
 
         //Botones renta
@@ -119,7 +205,7 @@ namespace ApiBee
 
         private bool datosGuardados = false;
 
-        public bool Editar(string id_apiario)
+        public bool Editar(int id_apiario)
         {
             bool editado = false;
             string cadenaConexion = conexion.miconexion;
@@ -132,27 +218,23 @@ namespace ApiBee
                     con.Open();
 
                     // Consulta SQL para actualizar la tabla APIARIO
-                    string query = @"UPDATE APIARIO SET 
-                ID_CLIENTE = @IdCliente,
-                NOMBRE = @Nombre,
-                CAPACIDAD = @Capacidad,
-                UBICACION = @Ubicacion,
-                FECHA_ENTRADA = @FechaEntrada,
-                DECESOS = @Decesos,
-                RENTA = @Renta,
-                MONTO_RENTA = @MontoRenta
-                WHERE ID_APIARIO = @IdApiario";
-
+                    string query = "UPDATE APIARIO SET " +
+                        "NOMBRE = @Nombre, UBICACION = @Ubicacion, CAPACIDAD = @Capacidad, CULTIVO = @Cultivo," +
+                        "MONTO_RENTA = @Monto, COBRADO = @Cobrado, FACTURA = @Factura, FECHA_ENTRADA = @FechaE, FECHA_SALIDA = @FechaS " +
+                        "WHERE ID_APIARIO = @IdApiario";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         // Parámetros para la consulta SQL
                         cmd.Parameters.AddWithValue("@IdApiario", id_apiario); //tualiza eel ID existente 
-                        cmd.Parameters.AddWithValue("@IdCliente", DBNull.Value);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
                         cmd.Parameters.AddWithValue("@Capacidad", (int)nudCapacidadAp.Value);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
-                        cmd.Parameters.AddWithValue("@FechaEntrada", dtpCreacionAp.Value);
-                        cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@FechaE", dtpEntradaRe.Value);
+                        cmd.Parameters.AddWithValue("@FechaS", dtpSalidaRe.Value);
+                        cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
+                        cmd.Parameters.AddWithValue("@Monto", nudMontoRe.Value);
+                        cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRe.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@Factura", chkFacturaRe.Checked ? 1 : 0);
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -191,9 +273,8 @@ namespace ApiBee
         {
             if (validar())
             {
-                //Editar();
-                //cargarfolio();
-                editado = true;
+                Editar(Idapi);
+                datosIguales();
             }
         }
 
@@ -207,40 +288,30 @@ namespace ApiBee
         //CERRAR
         private void FormApiarioEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
+            if (evitarGuardar() == false)
             {
-                e.Cancel = false; // Permitir el cierre
-                return;
-            }
-            else
-            {
-                // Si no está editado, preguntar al usuario
-                DialogResult CerrarForm = MessageBox.Show(
-                    "¿Desea guardar el registro?",
-                    "Advertencia",
-                    MessageBoxButtons.YesNoCancel,
-                    MessageBoxIcon.Exclamation
-                );
-
-                // Según respuesta del usuario
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validar()) // Si la validación pasa
+                    if (validar()) // Llamamos a una función que hace todas las validaciones
                     {
-                        //editar(); // Aquí llamas al método que guarda los cambios
+                        Editar(Idapi);
+                        this.Close();
                     }
                     else
                     {
-                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                        // Cancelar el cierre si hay errores
+                        e.Cancel = true;
                     }
                 }
                 else if (CerrarForm == DialogResult.No)
                 {
-                    e.Cancel = false; // Permitir el cierre sin guardar
+                    // Si el usuario elige no guardar, simplemente dejamos que la ventana se cierre
                 }
                 else
                 {
-                    e.Cancel = true; // Elige Cancel y evitamos el cierre.
+                    // Cancelar el cierre si elige "Cancelar"
+                    e.Cancel = true;
                 }
             }
         }

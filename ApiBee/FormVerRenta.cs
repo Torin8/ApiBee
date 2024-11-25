@@ -22,6 +22,10 @@ namespace ApiBee
         public FormVerRenta()
         {
             InitializeComponent();
+            cbxBuscarPorRe.Text = "ID";
+            cbxVerRe.Text = "Habilitadas";
+            cbxOrdenarPorRe.Text = "ID";
+            cbxOrdenRe.Text = "Ascendente";
             cargarRenta(dato);
         }
 
@@ -45,9 +49,9 @@ namespace ApiBee
                     a.MontoRenta1 = Convert.ToDecimal(reader.GetValue(4));
                     a.FechaEntrada1 = Convert.ToDateTime(reader.GetValue(5));
                     a.FechaSalida1 = Convert.ToDateTime(reader.GetValue(6));
-                    a.Cultivo = Convert.ToString(reader.GetValue(7));
-                    a.Factura = a.MontoRenta1 / 100 * 16;
-                    dgvRe.Rows.Add(a.IdApiario1, a.NombreCliente, a.Cultivo, a.Cobrado, a.Factura, a.MontoRenta1, a.FechaEntrada1, a.FechaSalida1);
+                    a.Cultivo = Convert.ToString(reader.GetValue(8));
+                    a.FacturaCheck = Convert.ToBoolean(reader.GetValue(9));
+                    dgvRe.Rows.Add(a.IdApiario1, a.NombreCliente, a.Cultivo, a.Cobrado, validarFactura(), a.MontoRenta1, a.FechaEntrada1.ToString("dd/MM/yyyy"), a.FechaSalida1.ToString("dd/MM/yyyy"));
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
@@ -107,6 +111,16 @@ namespace ApiBee
                 case "Descendente": return "order by " + ordenarPor() + " desc";
             }
             return "";
+        }
+
+        private decimal validarFactura()
+        {
+            if (a.FacturaCheck == true)
+            {
+                a.Factura = a.MontoRenta1 / 100 * 16;
+                return a.Factura;
+            }
+            return 0;
         }
 
         private void txtBuscarRe_KeyPress(object sender, KeyPressEventArgs e)

@@ -303,6 +303,7 @@
             // cbxClienteRe
             // 
             cbxClienteRe.DisplayMember = "-";
+            cbxClienteRe.Enabled = false;
             cbxClienteRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxClienteRe.FormattingEnabled = true;
             cbxClienteRe.Location = new Point(168, 70);

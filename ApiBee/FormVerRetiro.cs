@@ -170,6 +170,29 @@ namespace ApiBee
                 }
             }
         }
+        private void habilitar()
+        {
+            string query = "UPDATE RETIRO SET ACTIVO = 1 where ID_RETIRO = " + idRetiro;
+            SqlConnection conn = new SqlConnection(clConexion.conexion.miconexion);
+            try
+            {
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.ExecuteNonQuery();
+
+            }
+            catch (Exception ex)
+            { MessageBox.Show(ex.Message); }
+            finally
+            {
+                if (conn.State == System.Data.ConnectionState.Open)
+                {
+                    conn.Close();
+                    MessageBox.Show("Retiro habilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                }
+            }
+        }
 
 
         private void FormVerRetiro_Load(object sender, EventArgs e)
@@ -180,7 +203,7 @@ namespace ApiBee
 
         private void buttonEditarRetiro_Click(object sender, EventArgs e)
         {
-            if (idRetiro == null)
+            if (idRetiro == 0)
             {
                 MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
@@ -203,7 +226,12 @@ namespace ApiBee
 
         private void dgvRt_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            idRetiro = Convert.ToInt32((dgvRt.Rows[e.RowIndex].Cells[0].Value));
+            try
+            {
+                idRetiro = Convert.ToInt32((dgvRt.Rows[e.RowIndex].Cells[0].Value));
+            }
+            catch { }
+            
         }
 
         private void txtBuscarRt_KeyPress(object sender, KeyPressEventArgs e)
@@ -232,9 +260,17 @@ namespace ApiBee
 
         private void buttonInhabilitarRetiro_Click(object sender, EventArgs e)
         {
-            if (idRetiro == null)
+            if (idRetiro == 0)
             {
                 MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else if(cbxVerRt.Text == "Inhabilitados")
+            {
+                DialogResult ina = MessageBox.Show("Este retiro ya está inhabilitado, ¿Quieres habilitarlo?", "Retiro", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (ina == DialogResult.Yes)
+                {
+                    habilitar();
+                }
             }
             else
             {
@@ -247,9 +283,4 @@ namespace ApiBee
         }
     }
 }
-/*Pendiente
- * inhabilitar un retiro
- * ver retiros inhabilitados
- * borrar un retiro
 
-  */
