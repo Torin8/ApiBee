@@ -31,18 +31,6 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerRetiro));
             dgvRt = new DataGridView();
-            ColumnIdRetiro = new DataGridViewTextBoxColumn();
-            ColumnCliente = new DataGridViewTextBoxColumn();
-            ColumnFecha = new DataGridViewTextBoxColumn();
-            ColumnEnjambresRetirados = new DataGridViewTextBoxColumn();
-            ColumnUbicacion = new DataGridViewTextBoxColumn();
-            ColumnEstructura = new DataGridViewTextBoxColumn();
-            ColumnGradoAvance = new DataGridViewTextBoxColumn();
-            ColumnEstatus = new DataGridViewTextBoxColumn();
-            ColumnCobrado = new DataGridViewCheckBoxColumn();
-            ColumnFactura = new DataGridViewTextBoxColumn();
-            ColumnMontoAdquirido = new DataGridViewTextBoxColumn();
-            ColumnMontoExtra = new DataGridViewTextBoxColumn();
             buttonInhabilitarRetiro = new Button();
             buttonEditarRetiro = new Button();
             cbxOrdenRt = new ComboBox();
@@ -55,6 +43,18 @@
             txtBuscarRt = new TextBox();
             label5 = new Label();
             cbxBuscarPorRt = new ComboBox();
+            ColumnIdRetiro = new DataGridViewTextBoxColumn();
+            ColumnCliente = new DataGridViewTextBoxColumn();
+            ColumnFecha = new DataGridViewTextBoxColumn();
+            ColumnEnjambresRetirados = new DataGridViewTextBoxColumn();
+            ColumnUbicacion = new DataGridViewTextBoxColumn();
+            ColumnEstructura = new DataGridViewTextBoxColumn();
+            ColumnGradoAvance = new DataGridViewTextBoxColumn();
+            ColumnEstatus = new DataGridViewTextBoxColumn();
+            ColumnCobrado = new DataGridViewCheckBoxColumn();
+            ColumnFactura = new DataGridViewTextBoxColumn();
+            ColumnMontoAdquirido = new DataGridViewTextBoxColumn();
+            ColumnMontoExtra = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvRt).BeginInit();
             SuspendLayout();
             // 
@@ -86,105 +86,6 @@
             dgvRt.Size = new Size(1542, 668);
             dgvRt.TabIndex = 3;
             dgvRt.CellClick += dgvRt_CellClick;
-            // 
-            // ColumnIdRetiro
-            // 
-            ColumnIdRetiro.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnIdRetiro.HeaderText = "ID";
-            ColumnIdRetiro.MinimumWidth = 6;
-            ColumnIdRetiro.Name = "ColumnIdRetiro";
-            ColumnIdRetiro.ReadOnly = true;
-            ColumnIdRetiro.Width = 55;
-            // 
-            // ColumnCliente
-            // 
-            ColumnCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCliente.HeaderText = "Cliente";
-            ColumnCliente.MinimumWidth = 6;
-            ColumnCliente.Name = "ColumnCliente";
-            ColumnCliente.ReadOnly = true;
-            // 
-            // ColumnFecha
-            // 
-            ColumnFecha.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnFecha.HeaderText = "Fecha";
-            ColumnFecha.MinimumWidth = 6;
-            ColumnFecha.Name = "ColumnFecha";
-            ColumnFecha.ReadOnly = true;
-            // 
-            // ColumnEnjambresRetirados
-            // 
-            ColumnEnjambresRetirados.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEnjambresRetirados.HeaderText = "No. Enjambres retirados";
-            ColumnEnjambresRetirados.MinimumWidth = 6;
-            ColumnEnjambresRetirados.Name = "ColumnEnjambresRetirados";
-            ColumnEnjambresRetirados.ReadOnly = true;
-            // 
-            // ColumnUbicacion
-            // 
-            ColumnUbicacion.HeaderText = "Ubicación";
-            ColumnUbicacion.MinimumWidth = 6;
-            ColumnUbicacion.Name = "ColumnUbicacion";
-            ColumnUbicacion.ReadOnly = true;
-            ColumnUbicacion.Width = 125;
-            // 
-            // ColumnEstructura
-            // 
-            ColumnEstructura.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEstructura.HeaderText = "Estructura";
-            ColumnEstructura.MinimumWidth = 6;
-            ColumnEstructura.Name = "ColumnEstructura";
-            ColumnEstructura.ReadOnly = true;
-            // 
-            // ColumnGradoAvance
-            // 
-            ColumnGradoAvance.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnGradoAvance.HeaderText = "Grado de avance";
-            ColumnGradoAvance.MinimumWidth = 6;
-            ColumnGradoAvance.Name = "ColumnGradoAvance";
-            ColumnGradoAvance.ReadOnly = true;
-            // 
-            // ColumnEstatus
-            // 
-            ColumnEstatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEstatus.HeaderText = "Estatus";
-            ColumnEstatus.MinimumWidth = 6;
-            ColumnEstatus.Name = "ColumnEstatus";
-            ColumnEstatus.ReadOnly = true;
-            // 
-            // ColumnCobrado
-            // 
-            ColumnCobrado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCobrado.HeaderText = "Cobrado";
-            ColumnCobrado.MinimumWidth = 6;
-            ColumnCobrado.Name = "ColumnCobrado";
-            ColumnCobrado.ReadOnly = true;
-            ColumnCobrado.Resizable = DataGridViewTriState.True;
-            ColumnCobrado.SortMode = DataGridViewColumnSortMode.Automatic;
-            // 
-            // ColumnFactura
-            // 
-            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnFactura.HeaderText = "Factura";
-            ColumnFactura.MinimumWidth = 6;
-            ColumnFactura.Name = "ColumnFactura";
-            ColumnFactura.ReadOnly = true;
-            // 
-            // ColumnMontoAdquirido
-            // 
-            ColumnMontoAdquirido.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnMontoAdquirido.HeaderText = "Monto adquirido";
-            ColumnMontoAdquirido.MinimumWidth = 6;
-            ColumnMontoAdquirido.Name = "ColumnMontoAdquirido";
-            ColumnMontoAdquirido.ReadOnly = true;
-            // 
-            // ColumnMontoExtra
-            // 
-            ColumnMontoExtra.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnMontoExtra.HeaderText = "Monto extra ";
-            ColumnMontoExtra.MinimumWidth = 6;
-            ColumnMontoExtra.Name = "ColumnMontoExtra";
-            ColumnMontoExtra.ReadOnly = true;
             // 
             // buttonInhabilitarRetiro
             // 
@@ -327,6 +228,115 @@
             cbxBuscarPorRt.Sorted = true;
             cbxBuscarPorRt.TabIndex = 43;
             // 
+            // ColumnIdRetiro
+            // 
+            ColumnIdRetiro.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnIdRetiro.HeaderText = "ID";
+            ColumnIdRetiro.MinimumWidth = 6;
+            ColumnIdRetiro.Name = "ColumnIdRetiro";
+            ColumnIdRetiro.ReadOnly = true;
+            ColumnIdRetiro.Width = 55;
+            // 
+            // ColumnCliente
+            // 
+            ColumnCliente.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnCliente.HeaderText = "Cliente";
+            ColumnCliente.MinimumWidth = 6;
+            ColumnCliente.Name = "ColumnCliente";
+            ColumnCliente.ReadOnly = true;
+            ColumnCliente.Width = 90;
+            // 
+            // ColumnFecha
+            // 
+            ColumnFecha.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnFecha.HeaderText = "Fecha";
+            ColumnFecha.MinimumWidth = 6;
+            ColumnFecha.Name = "ColumnFecha";
+            ColumnFecha.ReadOnly = true;
+            ColumnFecha.Width = 82;
+            // 
+            // ColumnEnjambresRetirados
+            // 
+            ColumnEnjambresRetirados.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnEnjambresRetirados.HeaderText = "No. Enjambres retirados";
+            ColumnEnjambresRetirados.MinimumWidth = 6;
+            ColumnEnjambresRetirados.Name = "ColumnEnjambresRetirados";
+            ColumnEnjambresRetirados.ReadOnly = true;
+            ColumnEnjambresRetirados.Width = 197;
+            // 
+            // ColumnUbicacion
+            // 
+            ColumnUbicacion.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnUbicacion.HeaderText = "Ubicación";
+            ColumnUbicacion.MinimumWidth = 6;
+            ColumnUbicacion.Name = "ColumnUbicacion";
+            ColumnUbicacion.ReadOnly = true;
+            ColumnUbicacion.Width = 110;
+            // 
+            // ColumnEstructura
+            // 
+            ColumnEstructura.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnEstructura.HeaderText = "Estructura";
+            ColumnEstructura.MinimumWidth = 6;
+            ColumnEstructura.Name = "ColumnEstructura";
+            ColumnEstructura.ReadOnly = true;
+            ColumnEstructura.Width = 115;
+            // 
+            // ColumnGradoAvance
+            // 
+            ColumnGradoAvance.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnGradoAvance.HeaderText = "Grado de avance";
+            ColumnGradoAvance.MinimumWidth = 6;
+            ColumnGradoAvance.Name = "ColumnGradoAvance";
+            ColumnGradoAvance.ReadOnly = true;
+            ColumnGradoAvance.Width = 146;
+            // 
+            // ColumnEstatus
+            // 
+            ColumnEstatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnEstatus.HeaderText = "Estatus";
+            ColumnEstatus.MinimumWidth = 6;
+            ColumnEstatus.Name = "ColumnEstatus";
+            ColumnEstatus.ReadOnly = true;
+            ColumnEstatus.Width = 94;
+            // 
+            // ColumnCobrado
+            // 
+            ColumnCobrado.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnCobrado.HeaderText = "Cobrado";
+            ColumnCobrado.MinimumWidth = 6;
+            ColumnCobrado.Name = "ColumnCobrado";
+            ColumnCobrado.ReadOnly = true;
+            ColumnCobrado.Resizable = DataGridViewTriState.True;
+            ColumnCobrado.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
+            // ColumnFactura
+            // 
+            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnFactura.HeaderText = "Factura";
+            ColumnFactura.MinimumWidth = 6;
+            ColumnFactura.Name = "ColumnFactura";
+            ColumnFactura.ReadOnly = true;
+            ColumnFactura.Width = 94;
+            // 
+            // ColumnMontoAdquirido
+            // 
+            ColumnMontoAdquirido.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnMontoAdquirido.HeaderText = "Monto adquirido";
+            ColumnMontoAdquirido.MinimumWidth = 6;
+            ColumnMontoAdquirido.Name = "ColumnMontoAdquirido";
+            ColumnMontoAdquirido.ReadOnly = true;
+            ColumnMontoAdquirido.Width = 144;
+            // 
+            // ColumnMontoExtra
+            // 
+            ColumnMontoExtra.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnMontoExtra.HeaderText = "Monto extra ";
+            ColumnMontoExtra.MinimumWidth = 6;
+            ColumnMontoExtra.Name = "ColumnMontoExtra";
+            ColumnMontoExtra.ReadOnly = true;
+            ColumnMontoExtra.Width = 120;
+            // 
             // FormVerRetiro
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -374,13 +384,13 @@
         private DataGridViewTextBoxColumn ColumnCliente;
         private DataGridViewTextBoxColumn ColumnFecha;
         private DataGridViewTextBoxColumn ColumnEnjambresRetirados;
+        private DataGridViewTextBoxColumn ColumnUbicacion;
         private DataGridViewTextBoxColumn ColumnEstructura;
         private DataGridViewTextBoxColumn ColumnGradoAvance;
         private DataGridViewTextBoxColumn ColumnEstatus;
+        private DataGridViewCheckBoxColumn ColumnCobrado;
         private DataGridViewTextBoxColumn ColumnFactura;
         private DataGridViewTextBoxColumn ColumnMontoAdquirido;
         private DataGridViewTextBoxColumn ColumnMontoExtra;
-        private DataGridViewTextBoxColumn ColumnUbicacion;
-        private DataGridViewCheckBoxColumn ColumnCobrado;
     }
 }

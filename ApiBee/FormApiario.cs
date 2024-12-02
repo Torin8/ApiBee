@@ -22,8 +22,6 @@ namespace ApiBee
             InitializeComponent();
             consecutivo();
             apiarioInicial();
-            cargarCliente();
-            cbxClienteRe.SelectedIndex = -1;
 
         }
         private void apiarioInicial()
@@ -44,13 +42,6 @@ namespace ApiBee
             groupBoxRenta.Visible = true;
         }
 
-        private void cargarCliente()
-        {
-            Clases.clCliente re = new Clases.clCliente();
-            cbxClienteRe.DataSource = re.cargarCliente();
-            cbxClienteRe.DisplayMember = "nombre";
-            cbxClienteRe.ValueMember = "id_cliente";
-        }
 
         private void consecutivo()
         {
@@ -112,7 +103,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
                         cmd.Parameters.AddWithValue("@FechaIngreso", dtpCreacionAp.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
-                        cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRe.SelectedValue ?? DBNull.Value);
+                        cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente);
                         cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
                         cmd.Parameters.AddWithValue("@MontoRenta", nudMontoRe.Value);
                         cmd.Parameters.AddWithValue("@FechaEntrada", dtpEntradaRe.Value);
@@ -159,7 +150,7 @@ namespace ApiBee
         {
             if (rbSiRenta.Checked == true)
             {
-                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | cbxClienteRe.Text == "")
+                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | txtNombreCliente.Text == "")
                 {
                     MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
@@ -245,7 +236,6 @@ namespace ApiBee
             rbSiRenta.Checked = false;
             nudCapacidadAp.Value = nudCapacidadAp.Minimum;
             dtpCreacionAp.Value = DateTime.Today;
-            cbxClienteRe.SelectedIndex = -1;
             txtCultivoRe.Clear();
             nudMontoRe.Value = 0;
             chkCobradoRe.Checked = false;

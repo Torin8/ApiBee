@@ -42,7 +42,6 @@
             labelLugarRetiro = new Label();
             labelClienteRetiro = new Label();
             labelFechaRetiro = new Label();
-            cbxClienteRt = new ComboBox();
             dtpFechaRt = new DateTimePicker();
             cbxEstadoRt = new ComboBox();
             txtAvanceRt = new TextBox();
@@ -54,6 +53,9 @@
             btnGuardarRt = new Button();
             groupBox1 = new GroupBox();
             groupBox2 = new GroupBox();
+            txtIdCliente = new TextBox();
+            txtNombreCliente = new TextBox();
+            btnBuscarCliente = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudNumEnjambresRt).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudMontoRt).BeginInit();
@@ -123,7 +125,7 @@
             txtEstructuraRt.Margin = new Padding(3, 4, 3, 4);
             txtEstructuraRt.MaxLength = 50;
             txtEstructuraRt.Name = "txtEstructuraRt";
-            txtEstructuraRt.Size = new Size(307, 32);
+            txtEstructuraRt.Size = new Size(382, 32);
             txtEstructuraRt.TabIndex = 118;
             // 
             // labelAvanceRetiro
@@ -163,7 +165,7 @@
             txtLugarRt.Margin = new Padding(3, 4, 3, 4);
             txtLugarRt.MaxLength = 50;
             txtLugarRt.Name = "txtLugarRt";
-            txtLugarRt.Size = new Size(307, 32);
+            txtLugarRt.Size = new Size(382, 32);
             txtLugarRt.TabIndex = 112;
             // 
             // labelLugarRetiro
@@ -196,22 +198,13 @@
             labelFechaRetiro.TabIndex = 107;
             labelFechaRetiro.Text = "Fecha de retiro:";
             // 
-            // cbxClienteRt
-            // 
-            cbxClienteRt.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            cbxClienteRt.FormattingEnabled = true;
-            cbxClienteRt.Location = new Point(242, 150);
-            cbxClienteRt.Name = "cbxClienteRt";
-            cbxClienteRt.Size = new Size(307, 28);
-            cbxClienteRt.TabIndex = 130;
-            // 
             // dtpFechaRt
             // 
             dtpFechaRt.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             dtpFechaRt.Location = new Point(242, 101);
             dtpFechaRt.MaxDate = new DateTime(2024, 10, 17, 0, 0, 0, 0);
             dtpFechaRt.Name = "dtpFechaRt";
-            dtpFechaRt.Size = new Size(307, 32);
+            dtpFechaRt.Size = new Size(382, 32);
             dtpFechaRt.TabIndex = 131;
             dtpFechaRt.Value = new DateTime(2024, 10, 17, 0, 0, 0, 0);
             // 
@@ -223,7 +216,7 @@
             cbxEstadoRt.Items.AddRange(new object[] { "Retirado", "No retirado" });
             cbxEstadoRt.Location = new Point(242, 411);
             cbxEstadoRt.Name = "cbxEstadoRt";
-            cbxEstadoRt.Size = new Size(307, 28);
+            cbxEstadoRt.Size = new Size(382, 28);
             cbxEstadoRt.TabIndex = 132;
             // 
             // txtAvanceRt
@@ -233,7 +226,7 @@
             txtAvanceRt.Margin = new Padding(3, 4, 3, 4);
             txtAvanceRt.MaxLength = 20;
             txtAvanceRt.Name = "txtAvanceRt";
-            txtAvanceRt.Size = new Size(307, 32);
+            txtAvanceRt.Size = new Size(382, 32);
             txtAvanceRt.TabIndex = 119;
             // 
             // panel1
@@ -243,7 +236,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(595, 83);
+            panel1.Size = new Size(662, 83);
             panel1.TabIndex = 176;
             // 
             // labelRegistrarP
@@ -252,7 +245,7 @@
             labelRegistrarP.AutoSize = true;
             labelRegistrarP.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
-            labelRegistrarP.Location = new Point(194, 27);
+            labelRegistrarP.Location = new Point(228, 27);
             labelRegistrarP.Name = "labelRegistrarP";
             labelRegistrarP.Size = new Size(234, 33);
             labelRegistrarP.TabIndex = 137;
@@ -265,7 +258,7 @@
             nudNumEnjambresRt.Location = new Point(242, 253);
             nudNumEnjambresRt.Maximum = new decimal(new int[] { 9999, 0, 0, 0 });
             nudNumEnjambresRt.Name = "nudNumEnjambresRt";
-            nudNumEnjambresRt.Size = new Size(307, 32);
+            nudNumEnjambresRt.Size = new Size(382, 32);
             nudNumEnjambresRt.TabIndex = 177;
             // 
             // nudMontoRt
@@ -300,7 +293,7 @@
             btnGuardarRt.ForeColor = SystemColors.ControlLightLight;
             btnGuardarRt.Image = (Image)resources.GetObject("btnGuardarRt.Image");
             btnGuardarRt.ImageAlign = ContentAlignment.MiddleLeft;
-            btnGuardarRt.Location = new Point(418, 578);
+            btnGuardarRt.Location = new Point(493, 573);
             btnGuardarRt.Margin = new Padding(3, 4, 3, 4);
             btnGuardarRt.Name = "btnGuardarRt";
             btnGuardarRt.Size = new Size(131, 34);
@@ -314,7 +307,7 @@
             // 
             groupBox1.Controls.Add(chkCobradoRt);
             groupBox1.Controls.Add(chkFacturaRt);
-            groupBox1.Location = new Point(17, 445);
+            groupBox1.Location = new Point(95, 445);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(214, 109);
             groupBox1.TabIndex = 182;
@@ -326,18 +319,60 @@
             groupBox2.Controls.Add(labelMontoRetiro);
             groupBox2.Controls.Add(labelExtraRetiro);
             groupBox2.Controls.Add(nudMontoExtraRt);
-            groupBox2.Location = new Point(242, 445);
+            groupBox2.Location = new Point(317, 445);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(307, 109);
             groupBox2.TabIndex = 183;
             groupBox2.TabStop = false;
+            // 
+            // txtIdCliente
+            // 
+            txtIdCliente.Enabled = false;
+            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtIdCliente.Location = new Point(242, 149);
+            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
+            txtIdCliente.MaxLength = 50;
+            txtIdCliente.Name = "txtIdCliente";
+            txtIdCliente.Size = new Size(85, 32);
+            txtIdCliente.TabIndex = 184;
+            // 
+            // txtNombreCliente
+            // 
+            txtNombreCliente.Enabled = false;
+            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtNombreCliente.Location = new Point(333, 149);
+            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
+            txtNombreCliente.MaxLength = 50;
+            txtNombreCliente.Name = "txtNombreCliente";
+            txtNombreCliente.Size = new Size(291, 32);
+            txtNombreCliente.TabIndex = 185;
+            // 
+            // btnBuscarCliente
+            // 
+            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarCliente.FlatAppearance.BorderSize = 0;
+            btnBuscarCliente.FlatStyle = FlatStyle.Flat;
+            btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBuscarCliente.ForeColor = SystemColors.ControlLightLight;
+            btnBuscarCliente.ImageAlign = ContentAlignment.MiddleLeft;
+            btnBuscarCliente.Location = new Point(317, 573);
+            btnBuscarCliente.Margin = new Padding(3, 4, 3, 4);
+            btnBuscarCliente.Name = "btnBuscarCliente";
+            btnBuscarCliente.Size = new Size(170, 34);
+            btnBuscarCliente.TabIndex = 186;
+            btnBuscarCliente.Text = "Buscar cliente";
+            btnBuscarCliente.UseVisualStyleBackColor = false;
+            btnBuscarCliente.Click += btnBuscarCliente_Click;
             // 
             // FormRetiro
             // 
             AutoScaleMode = AutoScaleMode.None;
             AutoSize = true;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(595, 634);
+            ClientSize = new Size(662, 634);
+            Controls.Add(btnBuscarCliente);
+            Controls.Add(txtNombreCliente);
+            Controls.Add(txtIdCliente);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Controls.Add(btnGuardarRt);
@@ -345,7 +380,6 @@
             Controls.Add(panel1);
             Controls.Add(cbxEstadoRt);
             Controls.Add(dtpFechaRt);
-            Controls.Add(cbxClienteRt);
             Controls.Add(labelEstadoRetiro);
             Controls.Add(txtAvanceRt);
             Controls.Add(txtEstructuraRt);
@@ -406,5 +440,8 @@
         private Button btnGuardarRt;
         private GroupBox groupBox1;
         private GroupBox groupBox2;
+        private TextBox txtIdCliente;
+        private TextBox txtNombreCliente;
+        private Button btnBuscarCliente;
     }
 }

@@ -54,10 +54,12 @@
             chkCobradoRe = new CheckBox();
             nudMontoRe = new NumericUpDown();
             labelCliente = new Label();
-            cbxClienteRe = new ComboBox();
             txtCultivoRe = new TextBox();
             labelCultivo = new Label();
             labelMonto = new Label();
+            txtNombreCliente = new TextBox();
+            txtIdCliente = new TextBox();
+            btnBuscarCliente = new Button();
             groupBoxGeneralApiarios.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).BeginInit();
             panelTitulo.SuspendLayout();
@@ -292,11 +294,12 @@
             // 
             // groupBoxRenta
             // 
+            groupBoxRenta.Controls.Add(txtNombreCliente);
+            groupBoxRenta.Controls.Add(txtIdCliente);
             groupBoxRenta.Controls.Add(chkFacturaRe);
             groupBoxRenta.Controls.Add(chkCobradoRe);
             groupBoxRenta.Controls.Add(nudMontoRe);
             groupBoxRenta.Controls.Add(labelCliente);
-            groupBoxRenta.Controls.Add(cbxClienteRe);
             groupBoxRenta.Controls.Add(txtCultivoRe);
             groupBoxRenta.Controls.Add(labelCultivo);
             groupBoxRenta.Controls.Add(labelMonto);
@@ -350,17 +353,6 @@
             labelCliente.TabIndex = 81;
             labelCliente.Text = "Cliente:";
             // 
-            // cbxClienteRe
-            // 
-            cbxClienteRe.DisplayMember = "-";
-            cbxClienteRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            cbxClienteRe.FormattingEnabled = true;
-            cbxClienteRe.Location = new Point(168, 70);
-            cbxClienteRe.Name = "cbxClienteRe";
-            cbxClienteRe.Size = new Size(346, 28);
-            cbxClienteRe.TabIndex = 112;
-            cbxClienteRe.ValueMember = "-";
-            // 
             // txtCultivoRe
             // 
             txtCultivoRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
@@ -391,12 +383,52 @@
             labelMonto.TabIndex = 90;
             labelMonto.Text = "Monto adquirido:";
             // 
+            // txtNombreCliente
+            // 
+            txtNombreCliente.Enabled = false;
+            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtNombreCliente.Location = new Point(235, 69);
+            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
+            txtNombreCliente.MaxLength = 50;
+            txtNombreCliente.Name = "txtNombreCliente";
+            txtNombreCliente.Size = new Size(279, 32);
+            txtNombreCliente.TabIndex = 187;
+            // 
+            // txtIdCliente
+            // 
+            txtIdCliente.Enabled = false;
+            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtIdCliente.Location = new Point(163, 69);
+            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
+            txtIdCliente.MaxLength = 50;
+            txtIdCliente.Name = "txtIdCliente";
+            txtIdCliente.Size = new Size(66, 32);
+            txtIdCliente.TabIndex = 186;
+            // 
+            // btnBuscarCliente
+            // 
+            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarCliente.FlatAppearance.BorderSize = 0;
+            btnBuscarCliente.FlatStyle = FlatStyle.Flat;
+            btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBuscarCliente.ForeColor = SystemColors.ControlLightLight;
+            btnBuscarCliente.ImageAlign = ContentAlignment.MiddleLeft;
+            btnBuscarCliente.Location = new Point(783, 576);
+            btnBuscarCliente.Margin = new Padding(3, 4, 3, 4);
+            btnBuscarCliente.Name = "btnBuscarCliente";
+            btnBuscarCliente.Size = new Size(170, 41);
+            btnBuscarCliente.TabIndex = 189;
+            btnBuscarCliente.Text = "Buscar cliente";
+            btnBuscarCliente.UseVisualStyleBackColor = false;
+            btnBuscarCliente.Visible = false;
+            // 
             // FormApiario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1141, 639);
+            Controls.Add(btnBuscarCliente);
             Controls.Add(groupBoxFechasRenta);
             Controls.Add(groupBoxRenta);
             Controls.Add(btnGuardarAp);
@@ -448,9 +480,11 @@
         private CheckBox chkCobradoRe;
         private NumericUpDown nudMontoRe;
         private Label labelCliente;
-        private ComboBox cbxClienteRe;
         private TextBox txtCultivoRe;
         private Label labelCultivo;
         private Label labelMonto;
+        private TextBox txtNombreCliente;
+        private TextBox txtIdCliente;
+        private Button btnBuscarCliente;
     }
 }

@@ -21,14 +21,7 @@ namespace ApiBee
             InitializeComponent();
             fechaHoy();
         }
-        private void cargarCliente()
-        {
-            Clases.clCliente re = new Clases.clCliente();
-            cbxClienteRe.DataSource = re.cargarCliente();
-            cbxClienteRe.DisplayMember = "nombre";
-            cbxClienteRe.ValueMember = "id_cliente";
 
-        }
         private void fechaHoy()
         {
             dtpEntradaRe.MinDate = DateTime.MinValue;
@@ -129,7 +122,6 @@ namespace ApiBee
 
         private void FormRenta_Load(object sender, EventArgs e)
         {
-            cargarCliente();
             cbxClienteRe.SelectedIndex = -1;
         }
     }

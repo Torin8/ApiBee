@@ -217,10 +217,10 @@ namespace ApiBee
                 FormRetiroEditar formRetiroEditar = new FormRetiroEditar(idRetiro);
                 formRetiroEditar.Show();
             }
-            
-                
 
-            
+
+
+
 
         }
 
@@ -231,7 +231,7 @@ namespace ApiBee
                 idRetiro = Convert.ToInt32((dgvRt.Rows[e.RowIndex].Cells[0].Value));
             }
             catch { }
-            
+
         }
 
         private void txtBuscarRt_KeyPress(object sender, KeyPressEventArgs e)
@@ -264,7 +264,7 @@ namespace ApiBee
             {
                 MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else if(cbxVerRt.Text == "Inhabilitados")
+            else if (cbxVerRt.Text == "Inhabilitados")
             {
                 DialogResult ina = MessageBox.Show("Este retiro ya está inhabilitado, ¿Quieres habilitarlo?", "Retiro", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ina == DialogResult.Yes)
