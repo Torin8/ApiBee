@@ -38,10 +38,15 @@ namespace ApiBee.Clases
 
         public DataTable cargarProducto() //para verproducto
         {
-            SqlDataAdapter da = new SqlDataAdapter("select id_producto,nombre,precio_unitario from producto", clasesT.conexion.clconexion.miconexion);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
+
+            DataTable dtp = new DataTable();
+            using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
+            {
+                string query = "select id_producto,nombre,precio_unitario from producto";
+                SqlDataAdapter da = new SqlDataAdapter(query, con);
+                da.Fill(dtp);
+            }
+            return dtp;
         }
 
         public DataTable cargarPre() //CARGA LA PRESENTACIÓN

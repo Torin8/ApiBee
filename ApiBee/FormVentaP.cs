@@ -15,31 +15,79 @@ namespace ApiBee
     {
         //variable que no permite que el MessageBox del evento closing se ejecute y se agrega la variable count
         private bool val = false;
-        private int count = 0;
+        private int count = 0; //para medir cuantas veces se ha hecho un registro
+        int IdRenglon;
+        int totalSt;
         public FormVentaP()
         {
             InitializeComponent();
             cargarProducto();
             cbxProductoVe.SelectedIndex = -1;
-            cbxClienteVe.SelectedIndex = -1;
+            dtpFechaV.MaxDate = DateTime.Today;
+            consecutivo();
         }
+
         private void cargarProducto()
         {
             Clases.clProducto producto = new Clases.clProducto();
             cbxProductoVe.DataSource = producto.cargarProducto();
             cbxProductoVe.DisplayMember = "nombre";
             cbxProductoVe.ValueMember = "id_producto";
+
         }
 
-
-        private void ventaTemporal()
+        private void consecutivo()
         {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_STOCK), 0)+ 1 as consecutivo FROM STOCK";
 
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    IdRenglon = dr.GetInt32(0);
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+        }
+
+        private void cargarRenglones()
+        {
+            consecutivo();
+            dgvVenta.Rows.Clear();            
+            try
+            {
+                
+                // llenar el DataGridView según los valores introducidos en los campos del form
+ 
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+
+            }
         }
 
         private bool validarAgregar()
         {
-            if (cbxClienteVe.Text == "" | cbxProductoVe.Text == "")
+            if (cbxProductoVe.Text == "")
             {
                 MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
             }
@@ -60,11 +108,8 @@ namespace ApiBee
             return true;
         }
 
-        private void FormVentaP_Load(object sender, EventArgs e)
-        {
 
-        }
-
+        //- - - - - - - - EVENTOS
 
         private void FormVentaP_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -89,7 +134,6 @@ namespace ApiBee
         {
             validarGuardar();
         }
-
 
         private void cbxProductoVe_SelectionChangeCommitted(object sender, EventArgs e)
         {
