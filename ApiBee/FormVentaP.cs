@@ -19,7 +19,6 @@ namespace ApiBee
         public FormVentaP()
         {
             InitializeComponent();
-            cargarCliente();
             cargarProducto();
             cbxProductoVe.SelectedIndex = -1;
             cbxClienteVe.SelectedIndex = -1;
@@ -31,13 +30,7 @@ namespace ApiBee
             cbxProductoVe.DisplayMember = "nombre";
             cbxProductoVe.ValueMember = "id_producto";
         }
-        private void cargarCliente()
-        {
-            Clases.clCliente re = new Clases.clCliente();
-            cbxClienteVe.DataSource = re.cargarCliente();
-            cbxClienteVe.DisplayMember = "nombre";
-            cbxClienteVe.ValueMember = "id_cliente";
-        }
+
 
         private void ventaTemporal()
         {

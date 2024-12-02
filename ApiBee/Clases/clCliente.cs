@@ -51,12 +51,10 @@ namespace ApiBee.Clases
             return ("sp_editar_cliente");
         }
 
-        public DataTable cargarCliente()
+
+        public string buscarCliente()
         {
-            SqlDataAdapter da = new SqlDataAdapter("select id_cliente,nombre from cliente", clasesT.conexion.clconexion.miconexion);
-            DataTable dt = new DataTable();
-            da.Fill(dt);
-            return dt;
+            return "select ID_CLIENTE, NOMBRE, APELLIDO FROM CLIENTE WHERE ";
         }
     }
 }

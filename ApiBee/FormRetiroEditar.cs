@@ -25,18 +25,11 @@ namespace ApiBee
         {
 
             InitializeComponent();
-            cargarClientes();
             sidRetiro = idRetiro;
             cargarDatos(sidRetiro);
         }
 
-        private void cargarClientes()
-        {
-            clCliente clientes = new clCliente();
-            cbxClienteRt.DataSource = clientes.cargarCliente();
-            cbxClienteRt.DisplayMember = "nombre";
-            cbxClienteRt.ValueMember = "id_cliente";
-        }
+        
         private void cargarDatos(int idRetiro)
         {
             string query = "SELECT * FROM vtaRetiroCliente WHERE ID_RETIRO = '" + idRetiro + "'";

@@ -64,7 +64,7 @@ namespace ApiBee
                     else { a.FechaAli = Convert.ToDateTime(reader.GetValue(10)); }
 
                     a.Renta1 = Convert.ToBoolean(reader.GetValue(11));
-                    dgvAp.Rows.Add(a.IdApiario1, a.Nombre1, a.fechaIngreso, a.Ubicacion1, a.Capacidad1, a.NumColmenas, a.ColmenasVivas, a.ColmenasMuertas,
+                    dgvAp.Rows.Add(a.IdApiario1, a.Nombre1, a.fechaIngreso.ToString("dd/MM/yyyy"), a.Ubicacion1, a.Capacidad1, a.NumColmenas, a.ColmenasVivas, a.ColmenasMuertas,
                         a.EspaciosLibres, fechaVacio(a.FechaAli), fechaVacio(a.FechaRevi), a.Renta1);
                 }
                 reader.Close();
@@ -145,7 +145,7 @@ namespace ApiBee
         {
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = "UPDATE APIARIO SET ACTIVO = 0 WHERE ID_APIARIO = "+id;
+            cmd.CommandText = "UPDATE APIARIO SET ACTIVO = 0 WHERE ID_APIARIO = " + id;
             try
             {
                 con.Open();
@@ -193,11 +193,11 @@ namespace ApiBee
                 {
                     MessageBox.Show("Este apiario está inhabilitado", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
-                
+
                 FormApiarioEditar formApiarioEditar = new FormApiarioEditar(Idapi);
                 formApiarioEditar.Show();
             }
-            
+
             else
             {
                 MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -225,8 +225,8 @@ namespace ApiBee
                     habilitar(Idapia);
                 }
             }
-            
-            
+
+
 
         }
 
@@ -243,7 +243,7 @@ namespace ApiBee
                 FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapi);
                 formApiarioFecha.Show();
             }
-            
+
             else
             {
                 MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);

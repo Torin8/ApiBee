@@ -19,12 +19,18 @@ namespace ApiBee
         clApiario a = new clApiario();
         int Idapi;
         bool editado = false;
+        public event Action ApiarioEditado;
         public FormApiarioEditar(int sIdapi)
         {
             InitializeComponent();
             apiarioInicial();
             Idapi = sIdapi;
             cargarfolio(Idapi);
+        }
+
+        public void refrescar()
+        {
+            
         }
 
         private void apiarioInicial()
@@ -281,7 +287,7 @@ namespace ApiBee
         //CARGAR FOLIO
         private void FormApiarioEditar_Load(object sender, EventArgs e)
         {
-            //cargarfolio();
+            ApiarioEditado?.Invoke();
 
         }
 

@@ -8,7 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using ApiBee.Clases;
 using ApiBee.clasesT;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 
 namespace ApiBee
@@ -24,12 +26,24 @@ namespace ApiBee
             dtpFechaRt.MaxDate = DateTime.Today;
             dtpFechaRt.Value = DateTime.Today;
         }
+
         private void cargarCliente()
         {
-            Clases.clCliente re = new Clases.clCliente();
-            cbxClienteRt.DataSource = re.cargarCliente();
-            cbxClienteRt.DisplayMember = "nombre";
-            cbxClienteRt.ValueMember = "id_cliente";
+            clCliente c = new clCliente();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand(c.buscarCliente() + " where id_cliente = @IdCliente", con);
+            SqlDataReader dr;
+            cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente);
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txtNombreCliente.Text = dr["NombreCompleto"].ToString();
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
         private void consecutivo()
@@ -74,7 +88,7 @@ namespace ApiBee
         {
 
             //Validando que los campos se llenen
-            if (cbxClienteRt.Text == "" | txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "")
+            if (txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "")
             {
                 MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -90,7 +104,7 @@ namespace ApiBee
 
         private string estadoGuardar()
         {
-            switch(cbxEstadoRt.Text)
+            switch (cbxEstadoRt.Text)
             {
                 case "Retirado": return "r";
                 case "No retirado": return "n";
@@ -116,7 +130,7 @@ namespace ApiBee
 
                     SqlCommand cmd = new SqlCommand(grabar, conn);
                     cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
-                    cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
+                    //cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
                     cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                     cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
                     cmd.Parameters.AddWithValue("@NumeroEnjambres", (int)nudNumEnjambresRt.Value);
@@ -150,14 +164,14 @@ namespace ApiBee
                         MessageBox.Show("Retiro registrada exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         limpiar();
                     }
-                    
+
                 }
             }
-           
+
         }
         private bool evitarGuardar()
         {
-            if ((cbxClienteRt.Text == "" | cbxClienteRt.SelectedIndex == -1) & txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
+            if (txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
                 txtEstructuraRt.Text == "" & txtAvanceRt.Text == "" & cbxEstadoRt.Text == "" & nudMontoRt.Value == 0 & nudMontoExtraRt.Value == 0 &
                 chkCobradoRt.Checked == false & chkFacturaRt.Checked == false)
             {
@@ -172,10 +186,6 @@ namespace ApiBee
             chkCobradoRt.Checked = false;
             txtEstructuraRt.Clear();
             txtLugarRt.Clear();
-            cbxClienteRt.Text = "";
-            cbxClienteRt.SelectedIndex = -1;
-            cbxClienteRt.SelectedIndex = -1;
-            cbxEstadoRt.SelectedIndex = -1;
             txtAvanceRt.Clear();
             nudNumEnjambresRt.Value = 0;
             nudMontoRt.Value = 0;
@@ -253,8 +263,32 @@ namespace ApiBee
 
         private void FormRetiro_Load(object sender, EventArgs e)
         {
-            cargarCliente();
-            cbxClienteRt.SelectedIndex = -1;
+
+        }
+
+        private void cbxClienteRt_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox1_KeyDown(object sender, KeyEventArgs e)
+        {
+
+        }
+
+
+        private void btnBuscarCliente_Click(object sender, EventArgs e)
+        {
+            Clases.clCliente obe = new Clases.clCliente();
+            clConexion conexion = new clConexion();
+            if (conexion.Execute(obe.buscarCliente(), 0) == true)
+            {
+                if (conexion.FieldValue != "")
+                {
+                    txtIdCliente.Text = conexion.FieldValue;
+                    cargarCliente();
+                }
+            }
         }
     }
 }
