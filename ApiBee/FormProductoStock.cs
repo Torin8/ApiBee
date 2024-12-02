@@ -19,6 +19,8 @@ namespace ApiBee
         bool guardado;
         int sIdStock;
         int sProductoId;
+        public int TOTALST;
+    
         public FormProductoStock(int IdProducto)
         {
             InitializeComponent();
@@ -26,9 +28,12 @@ namespace ApiBee
             sProductoId = IdProducto;
             dtpBuscarDeStock.Value = Convert.ToDateTime("17/10/2024");
             dtpBuscarHastaStock.Value = DateTime.Today;
+            cargarNombreProducto();
             cargarStock();
             consecutivo();
         }
+
+        //- - - - - - - - metodos
 
         private bool validar()
         {
@@ -113,15 +118,62 @@ namespace ApiBee
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
-                    MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Stock agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     fechaHoy();
                     nudStock.Value = 0;
 
                 }
             }
-        }
+        } //para cuando agrega
+
+        private void quitar()
+        {
+
+            string query = "INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVMIENTO, STOCK) " +
+                "VALUES (@IdStock, @IdProducto, @Fecha, @Stock)";
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+
+            try
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@IdStock", sIdStock);
+                    cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
+                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value);
+                    cmd.Parameters.AddWithValue("@Stock", -1 * Convert.ToInt32(nudStock.Value));
+
+                    int filasAfectadas = cmd.ExecuteNonQuery();
+
+                    // Verificar si el registro fue insertado
+                    if (filasAfectadas > 0)
+                    {
+                        guardado = true;
+
+                    }
+                }
+
+
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                    MessageBox.Show("Stock retirado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    fechaHoy();
+                    nudStock.Value = 0;
+
+                }
+            }
+        } //para cuando quita
+
+        
+
         private void cargarStock()
         {
+            consecutivo();
             dgvStock.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -133,6 +185,8 @@ namespace ApiBee
             try
             {
                 con.Open();
+
+                // Ejecutar la consulta principal para llenar el DataGridView
                 reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
@@ -142,11 +196,61 @@ namespace ApiBee
                     dgvStock.Rows.Add(p.stockID, p.stock, p.fechaStock.ToString("dd/MM/yyyy"));
                 }
                 reader.Close();
+
+                // Nueva funcionalidad: Calcular el stock total
+                cmd.CommandText = "SELECT SUM(STOCK) AS TOTAL_STOCK FROM STOCK WHERE ID_PRODUCTO = @ID_PRODUCTO";
+                cmd.Parameters.Clear(); // Limpia parámetros para evitar conflictos
+                cmd.Parameters.AddWithValue("@ID_PRODUCTO", sProductoId);
+
+                object totalStock = cmd.ExecuteScalar();
+                textBoxStockTotal.Text = totalStock != DBNull.Value ? totalStock.ToString() : "0";
+                TOTALST = Convert.ToInt32(totalStock);
             }
-            catch (SqlException ex) { MessageBox.Show(ex.Message); }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
             finally
             {
                 con.Close();
+                Pintar();
+            }
+        }
+
+        private void cargarNombreProducto()
+        {
+            string query = "SELECT NOMBRE FROM PRODUCTO WHERE ID_PRODUCTO = @IdProducto";
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+
+            try
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
+
+                    object resultado = cmd.ExecuteScalar(); // Obtener un solo valor
+
+                    if (resultado != null)
+                    {
+                        labelRegistrarP.Text = "Stock de " + resultado.ToString(); // Asignar el nombre al label
+                    }
+                    else
+                    {
+                        labelRegistrarP.Text = "Stock";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al cargar el nombre del producto: {ex.Message}");
+            }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                }
             }
         }
 
@@ -165,6 +269,29 @@ namespace ApiBee
             nudStock.Value = 0;
         }
 
+        private void Pintar()
+        {
+            foreach (DataGridViewRow fila in dgvStock.Rows)
+            {
+                // Asegúrate de que la columna se llama "ColumnStock"
+                if (fila.Cells["ColumnStock"].Value != null &&
+                    int.TryParse(fila.Cells["ColumnStock"].Value.ToString(), out int valorStock) &&
+                    valorStock < 0)
+                {
+                    fila.Cells["ColumnStock"].Style.ForeColor = Color.Red; // Fuente roja
+                }
+                else
+                {
+                    fila.Cells["ColumnStock"].Style.ForeColor = Color.Black; // Fuente negra (por defecto)
+                }
+            }
+        }
+
+        
+
+        //- - - - - - - - EVENTOS
+
+
         private void FormProductoStock_Load(object sender, EventArgs e)
         {
 
@@ -176,6 +303,8 @@ namespace ApiBee
             {
                 guardar();
                 limpiar();
+                cargarStock();
+                
             }
         }
 
@@ -188,5 +317,34 @@ namespace ApiBee
         {
             cargarStock();
         }
+
+        private void btnInhabilitarStock_Click(object sender, EventArgs e)
+        {
+            if (!validar())
+            {
+                
+            }
+            else if (TOTALST > nudStock.Value)
+            {
+                quitar();
+                limpiar();
+                cargarStock();
+                
+            }
+            else
+            {
+                MessageBox.Show("El total del stock excede el valor permitido.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                nudStock.Value = 0;
+            }
+            
+
+        }
+
+        private void FormProductoStock_FormClosing(object sender, FormClosingEventArgs e)
+        {
+
+        }
+
+      
     }
 }

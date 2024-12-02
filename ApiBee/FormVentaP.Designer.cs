@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVentaP));
             label1 = new Label();
             dgvVenta = new DataGridView();
@@ -46,7 +46,6 @@
             cbxProductoVe = new ComboBox();
             nudCantidadProductoVe = new NumericUpDown();
             label2 = new Label();
-            cbxClienteVe = new ComboBox();
             labelclientev = new Label();
             textBoxNombreP = new TextBox();
             labelPreciounitario = new Label();
@@ -60,6 +59,9 @@
             label5 = new Label();
             txtTotalVe = new TextBox();
             chkFacturaVe = new CheckBox();
+            txtNombreCliente = new TextBox();
+            txtIdCliente = new TextBox();
+            btnBuscarCliente = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvVenta).BeginInit();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCantidadProductoVe).BeginInit();
@@ -80,14 +82,14 @@
             dgvVenta.AllowUserToDeleteRows = false;
             dgvVenta.BackgroundColor = Color.FromArgb(243, 226, 203);
             dgvVenta.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvVenta.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle3.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle3.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dgvVenta.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvVenta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvVenta.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnUnidad, ColumnProductoVenta, ColumnCantidadVenta, ColumnUnitarioVenta });
             dgvVenta.EnableHeadersVisualStyles = false;
@@ -145,6 +147,8 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(txtNombreCliente);
+            groupBox2.Controls.Add(txtIdCliente);
             groupBox2.Controls.Add(dtpFechaV);
             groupBox2.Controls.Add(label4);
             groupBox2.Controls.Add(txtPrecioProductoVe);
@@ -153,7 +157,6 @@
             groupBox2.Controls.Add(cbxProductoVe);
             groupBox2.Controls.Add(nudCantidadProductoVe);
             groupBox2.Controls.Add(label2);
-            groupBox2.Controls.Add(cbxClienteVe);
             groupBox2.Controls.Add(labelclientev);
             groupBox2.Controls.Add(textBoxNombreP);
             groupBox2.Controls.Add(labelPreciounitario);
@@ -248,15 +251,6 @@
             label2.Size = new Size(71, 18);
             label2.TabIndex = 175;
             label2.Text = "Cantidad:";
-            // 
-            // cbxClienteVe
-            // 
-            cbxClienteVe.FormattingEnabled = true;
-            cbxClienteVe.Location = new Point(140, 74);
-            cbxClienteVe.Margin = new Padding(3, 2, 3, 2);
-            cbxClienteVe.Name = "cbxClienteVe";
-            cbxClienteVe.Size = new Size(273, 24);
-            cbxClienteVe.TabIndex = 166;
             // 
             // labelclientev
             // 
@@ -417,12 +411,51 @@
             chkFacturaVe.Text = "Factura";
             chkFacturaVe.UseVisualStyleBackColor = true;
             // 
+            // txtNombreCliente
+            // 
+            txtNombreCliente.Enabled = false;
+            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtNombreCliente.Location = new Point(206, 74);
+            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
+            txtNombreCliente.MaxLength = 50;
+            txtNombreCliente.Name = "txtNombreCliente";
+            txtNombreCliente.Size = new Size(207, 27);
+            txtNombreCliente.TabIndex = 188;
+            // 
+            // txtIdCliente
+            // 
+            txtIdCliente.Enabled = false;
+            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtIdCliente.Location = new Point(143, 74);
+            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
+            txtIdCliente.MaxLength = 50;
+            txtIdCliente.Name = "txtIdCliente";
+            txtIdCliente.Size = new Size(57, 27);
+            txtIdCliente.TabIndex = 187;
+            // 
+            // btnBuscarCliente
+            // 
+            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarCliente.FlatAppearance.BorderSize = 0;
+            btnBuscarCliente.FlatStyle = FlatStyle.Flat;
+            btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBuscarCliente.ForeColor = SystemColors.ControlLightLight;
+            btnBuscarCliente.ImageAlign = ContentAlignment.MiddleLeft;
+            btnBuscarCliente.Location = new Point(209, 422);
+            btnBuscarCliente.Margin = new Padding(3, 4, 3, 4);
+            btnBuscarCliente.Name = "btnBuscarCliente";
+            btnBuscarCliente.Size = new Size(170, 34);
+            btnBuscarCliente.TabIndex = 188;
+            btnBuscarCliente.Text = "Buscar cliente";
+            btnBuscarCliente.UseVisualStyleBackColor = false;
+            // 
             // FormVentaP
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 226, 203);
             ClientSize = new Size(1132, 474);
+            Controls.Add(btnBuscarCliente);
             Controls.Add(chkFacturaVe);
             Controls.Add(txtTotalVe);
             Controls.Add(label5);
@@ -440,7 +473,6 @@
             Name = "FormVentaP";
             Text = "ApiBee - Agregar venta";
             FormClosing += FormVentaP_FormClosing;
-            Load += FormVentaP_Load;
             ((System.ComponentModel.ISupportInitialize)dgvVenta).EndInit();
             groupBox2.ResumeLayout(false);
             groupBox2.PerformLayout();
@@ -462,7 +494,6 @@
         private ComboBox cbxProductoVe;
         private NumericUpDown nudCantidadProductoVe;
         private Label label2;
-        private ComboBox cbxClienteVe;
         private Label labelPreciounitario;
         private Label labelclientev;
         private TextBox textBoxNombreP;
@@ -487,5 +518,8 @@
         private CheckBox chkFacturaVe;
         private DateTimePicker dtpFechaV;
         private Label label4;
+        private TextBox txtNombreCliente;
+        private TextBox txtIdCliente;
+        private Button btnBuscarCliente;
     }
 }
