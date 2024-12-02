@@ -69,13 +69,13 @@
             dgvVe.Columns.AddRange(new DataGridViewColumn[] { ColumnId, ColumnFechaVenta, ColumnClienteVenta, ColumnSubtotalVenta, ColumnFacturaVenta, ColumnTotalVenta });
             dgvVe.EnableHeadersVisualStyles = false;
             dgvVe.GridColor = Color.FromArgb(220, 173, 141);
-            dgvVe.Location = new Point(14, 160);
+            dgvVe.Location = new Point(12, 142);
             dgvVe.Name = "dgvVe";
             dgvVe.ReadOnly = true;
             dgvVe.RowHeadersVisible = false;
             dgvVe.RowHeadersWidth = 51;
             dgvVe.RowTemplate.Height = 25;
-            dgvVe.Size = new Size(1337, 518);
+            dgvVe.Size = new Size(1280, 324);
             dgvVe.TabIndex = 4;
             // 
             // ColumnId
@@ -240,7 +240,7 @@
             buttonInhabilitarVenta.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarVenta.Image = (Image)resources.GetObject("buttonInhabilitarVenta.Image");
             buttonInhabilitarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarVenta.Location = new Point(1066, 712);
+            buttonInhabilitarVenta.Location = new Point(1055, 494);
             buttonInhabilitarVenta.Name = "buttonInhabilitarVenta";
             buttonInhabilitarVenta.Size = new Size(135, 34);
             buttonInhabilitarVenta.TabIndex = 104;
@@ -257,7 +257,7 @@
             buttonEditarVenta.ForeColor = SystemColors.ControlLightLight;
             buttonEditarVenta.Image = (Image)resources.GetObject("buttonEditarVenta.Image");
             buttonEditarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarVenta.Location = new Point(1207, 712);
+            buttonEditarVenta.Location = new Point(1196, 494);
             buttonEditarVenta.Name = "buttonEditarVenta";
             buttonEditarVenta.RightToLeft = RightToLeft.No;
             buttonEditarVenta.Size = new Size(144, 34);
@@ -272,7 +272,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1213, 591);
+            ClientSize = new Size(1386, 548);
             Controls.Add(buttonInhabilitarVenta);
             Controls.Add(buttonEditarVenta);
             Controls.Add(cbxBuscarPorVe);
