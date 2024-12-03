@@ -28,16 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVentaP));
             label1 = new Label();
             dgvVenta = new DataGridView();
-            ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
-            ColumnUnidad = new DataGridViewTextBoxColumn();
-            ColumnProductoVenta = new DataGridViewTextBoxColumn();
-            ColumnCantidadVenta = new DataGridViewTextBoxColumn();
-            ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
             groupBox2 = new GroupBox();
+            txtNombreCliente = new TextBox();
+            txtIdCliente = new TextBox();
             dtpFechaV = new DateTimePicker();
             label4 = new Label();
             txtPrecioProductoVe = new TextBox();
@@ -59,9 +56,12 @@
             label5 = new Label();
             txtTotalVe = new TextBox();
             chkFacturaVe = new CheckBox();
-            txtNombreCliente = new TextBox();
-            txtIdCliente = new TextBox();
             btnBuscarCliente = new Button();
+            ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
+            ColumnProductoVenta = new DataGridViewTextBoxColumn();
+            ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
+            ColumnCantidadVenta = new DataGridViewTextBoxColumn();
+            ColumnImporte = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvVenta).BeginInit();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCantidadProductoVe).BeginInit();
@@ -82,16 +82,16 @@
             dgvVenta.AllowUserToDeleteRows = false;
             dgvVenta.BackgroundColor = Color.FromArgb(243, 226, 203);
             dgvVenta.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle3.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle3.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dgvVenta.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvVenta.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvVenta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvVenta.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnUnidad, ColumnProductoVenta, ColumnCantidadVenta, ColumnUnitarioVenta });
+            dgvVenta.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnProductoVenta, ColumnUnitarioVenta, ColumnCantidadVenta, ColumnImporte });
             dgvVenta.EnableHeadersVisualStyles = false;
             dgvVenta.GridColor = Color.FromArgb(243, 226, 203);
             dgvVenta.Location = new Point(522, 74);
@@ -103,47 +103,6 @@
             dgvVenta.RowTemplate.Height = 29;
             dgvVenta.Size = new Size(525, 259);
             dgvVenta.TabIndex = 139;
-            // 
-            // ColumnIdVentaDetalle
-            // 
-            ColumnIdVentaDetalle.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnIdVentaDetalle.HeaderText = "ID";
-            ColumnIdVentaDetalle.MinimumWidth = 6;
-            ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
-            ColumnIdVentaDetalle.ReadOnly = true;
-            ColumnIdVentaDetalle.Width = 45;
-            // 
-            // ColumnUnidad
-            // 
-            ColumnUnidad.HeaderText = "Unidad";
-            ColumnUnidad.MinimumWidth = 6;
-            ColumnUnidad.Name = "ColumnUnidad";
-            ColumnUnidad.ReadOnly = true;
-            ColumnUnidad.Width = 125;
-            // 
-            // ColumnProductoVenta
-            // 
-            ColumnProductoVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnProductoVenta.HeaderText = "Producto";
-            ColumnProductoVenta.MinimumWidth = 6;
-            ColumnProductoVenta.Name = "ColumnProductoVenta";
-            ColumnProductoVenta.ReadOnly = true;
-            // 
-            // ColumnCantidadVenta
-            // 
-            ColumnCantidadVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCantidadVenta.HeaderText = "Cantidad";
-            ColumnCantidadVenta.MinimumWidth = 6;
-            ColumnCantidadVenta.Name = "ColumnCantidadVenta";
-            ColumnCantidadVenta.ReadOnly = true;
-            // 
-            // ColumnUnitarioVenta
-            // 
-            ColumnUnitarioVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnUnitarioVenta.HeaderText = "Precio unitario";
-            ColumnUnitarioVenta.MinimumWidth = 6;
-            ColumnUnitarioVenta.Name = "ColumnUnitarioVenta";
-            ColumnUnitarioVenta.ReadOnly = true;
             // 
             // groupBox2
             // 
@@ -169,6 +128,28 @@
             groupBox2.Size = new Size(443, 332);
             groupBox2.TabIndex = 173;
             groupBox2.TabStop = false;
+            // 
+            // txtNombreCliente
+            // 
+            txtNombreCliente.Enabled = false;
+            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtNombreCliente.Location = new Point(206, 74);
+            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
+            txtNombreCliente.MaxLength = 50;
+            txtNombreCliente.Name = "txtNombreCliente";
+            txtNombreCliente.Size = new Size(207, 27);
+            txtNombreCliente.TabIndex = 188;
+            // 
+            // txtIdCliente
+            // 
+            txtIdCliente.Enabled = false;
+            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtIdCliente.Location = new Point(143, 74);
+            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
+            txtIdCliente.MaxLength = 50;
+            txtIdCliente.Name = "txtIdCliente";
+            txtIdCliente.Size = new Size(57, 27);
+            txtIdCliente.TabIndex = 187;
             // 
             // dtpFechaV
             // 
@@ -411,28 +392,6 @@
             chkFacturaVe.Text = "Factura";
             chkFacturaVe.UseVisualStyleBackColor = true;
             // 
-            // txtNombreCliente
-            // 
-            txtNombreCliente.Enabled = false;
-            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtNombreCliente.Location = new Point(206, 74);
-            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
-            txtNombreCliente.MaxLength = 50;
-            txtNombreCliente.Name = "txtNombreCliente";
-            txtNombreCliente.Size = new Size(207, 27);
-            txtNombreCliente.TabIndex = 188;
-            // 
-            // txtIdCliente
-            // 
-            txtIdCliente.Enabled = false;
-            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtIdCliente.Location = new Point(143, 74);
-            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
-            txtIdCliente.MaxLength = 50;
-            txtIdCliente.Name = "txtIdCliente";
-            txtIdCliente.Size = new Size(57, 27);
-            txtIdCliente.TabIndex = 187;
-            // 
             // btnBuscarCliente
             // 
             btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
@@ -448,6 +407,47 @@
             btnBuscarCliente.TabIndex = 188;
             btnBuscarCliente.Text = "Buscar cliente";
             btnBuscarCliente.UseVisualStyleBackColor = false;
+            // 
+            // ColumnIdVentaDetalle
+            // 
+            ColumnIdVentaDetalle.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnIdVentaDetalle.HeaderText = "ID";
+            ColumnIdVentaDetalle.MinimumWidth = 6;
+            ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
+            ColumnIdVentaDetalle.ReadOnly = true;
+            ColumnIdVentaDetalle.Width = 45;
+            // 
+            // ColumnProductoVenta
+            // 
+            ColumnProductoVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnProductoVenta.HeaderText = "Producto";
+            ColumnProductoVenta.MinimumWidth = 6;
+            ColumnProductoVenta.Name = "ColumnProductoVenta";
+            ColumnProductoVenta.ReadOnly = true;
+            // 
+            // ColumnUnitarioVenta
+            // 
+            ColumnUnitarioVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnUnitarioVenta.HeaderText = "Precio unitario";
+            ColumnUnitarioVenta.MinimumWidth = 6;
+            ColumnUnitarioVenta.Name = "ColumnUnitarioVenta";
+            ColumnUnitarioVenta.ReadOnly = true;
+            // 
+            // ColumnCantidadVenta
+            // 
+            ColumnCantidadVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnCantidadVenta.HeaderText = "Cantidad";
+            ColumnCantidadVenta.MinimumWidth = 6;
+            ColumnCantidadVenta.Name = "ColumnCantidadVenta";
+            ColumnCantidadVenta.ReadOnly = true;
+            // 
+            // ColumnImporte
+            // 
+            ColumnImporte.HeaderText = "Importe";
+            ColumnImporte.MinimumWidth = 6;
+            ColumnImporte.Name = "ColumnImporte";
+            ColumnImporte.ReadOnly = true;
+            ColumnImporte.Width = 125;
             // 
             // FormVentaP
             // 
@@ -508,11 +508,6 @@
         private Button btnEditarVe;
         private Button btnGuardarVe;
         private Button btnAgregarVe;
-        private DataGridViewTextBoxColumn ColumnIdVentaDetalle;
-        private DataGridViewTextBoxColumn ColumnUnidad;
-        private DataGridViewTextBoxColumn ColumnProductoVenta;
-        private DataGridViewTextBoxColumn ColumnCantidadVenta;
-        private DataGridViewTextBoxColumn ColumnUnitarioVenta;
         private Label label5;
         private TextBox txtTotalVe;
         private CheckBox chkFacturaVe;
@@ -521,5 +516,10 @@
         private TextBox txtNombreCliente;
         private TextBox txtIdCliente;
         private Button btnBuscarCliente;
+        private DataGridViewTextBoxColumn ColumnIdVentaDetalle;
+        private DataGridViewTextBoxColumn ColumnProductoVenta;
+        private DataGridViewTextBoxColumn ColumnUnitarioVenta;
+        private DataGridViewTextBoxColumn ColumnCantidadVenta;
+        private DataGridViewTextBoxColumn ColumnImporte;
     }
 }
