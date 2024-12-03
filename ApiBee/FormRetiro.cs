@@ -29,11 +29,10 @@ namespace ApiBee
 
         private void cargarCliente()
         {
-            clCliente c = new clCliente();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
-            SqlCommand cmd = new SqlCommand(c.buscarCliente() + " where id_cliente = @IdCliente", con);
+            SqlCommand cmd = new SqlCommand("SELECT CONCAT(NOMBRE, ' ', APELLIDO) AS NombreCompleto FROM CLIENTE WHERE ID_CLIENTE = @IdCliente", con);
             SqlDataReader dr;
-            cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente);
+            cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
             try
             {
                 con.Open();
@@ -88,7 +87,7 @@ namespace ApiBee
         {
 
             //Validando que los campos se llenen
-            if (txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "")
+            if (txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "" | txtNombreCliente.Text == "")
             {
                 MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -130,7 +129,7 @@ namespace ApiBee
 
                     SqlCommand cmd = new SqlCommand(grabar, conn);
                     cmd.Parameters.AddWithValue("@IdRetiro", sIretiro); // Genera un ID
-                    //cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
+                    cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
                     cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                     cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
                     cmd.Parameters.AddWithValue("@NumeroEnjambres", (int)nudNumEnjambresRt.Value);
@@ -173,7 +172,7 @@ namespace ApiBee
         {
             if (txtLugarRt.Text == "" & nudNumEnjambresRt.Value == 0 &
                 txtEstructuraRt.Text == "" & txtAvanceRt.Text == "" & cbxEstadoRt.Text == "" & nudMontoRt.Value == 0 & nudMontoExtraRt.Value == 0 &
-                chkCobradoRt.Checked == false & chkFacturaRt.Checked == false)
+                chkCobradoRt.Checked == false & chkFacturaRt.Checked == false & txtIdCliente.Text == "")
             {
                 return true;
             }
@@ -181,6 +180,8 @@ namespace ApiBee
         }
         private void limpiar()
         {
+            txtNombreCliente.Clear();
+            txtIdCliente.Clear();
             txtLugarRt.Clear();
             chkFacturaRt.Checked = false;
             chkCobradoRt.Checked = false;
@@ -191,6 +192,7 @@ namespace ApiBee
             nudMontoRt.Value = 0;
             nudMontoExtraRt.Value = 0;
             dtpFechaRt.MaxDate = DateTime.Now;
+            cbxEstadoRt.SelectedIndex = -1;
 
         }
         private void btnGuardarRt_Click(object sender, EventArgs e)
@@ -266,22 +268,14 @@ namespace ApiBee
 
         }
 
-        private void cbxClienteRt_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox1_KeyDown(object sender, KeyEventArgs e)
-        {
-
-        }
+       
 
 
         private void btnBuscarCliente_Click(object sender, EventArgs e)
         {
             Clases.clCliente obe = new Clases.clCliente();
             clConexion conexion = new clConexion();
-            if (conexion.Execute(obe.buscarCliente(), 0) == true)
+            if (conexion.Execute(obe.buscarCliente(), 0, obe.buscarClienteCombo()) == true)
             {
                 if (conexion.FieldValue != "")
                 {

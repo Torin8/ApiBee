@@ -28,16 +28,21 @@ namespace ApiBee.Clases
         {
             get { return mFieldValue; }
         }
-        internal bool Execute(string SQL, int ColumnNumberToRetrive)
+        internal bool Execute(string SQL, int ColumnNumberToRetrive, string sql2)
         {
             DataSet ds = new DataSet();
+            DataSet ds2 = new DataSet();
             SqlDataAdapter da = new SqlDataAdapter(SQL, clConexion.conexion.miconexion);
+            SqlDataAdapter da2 = new SqlDataAdapter(sql2, clConexion.conexion.miconexion);
             da.Fill(ds, "Table");
+            da2.Fill(ds2, "Table");
 
             formBusqueda formBusqueda = new formBusqueda();
             formBusqueda.mColNumber = ColumnNumberToRetrive;
             formBusqueda.mDS = ds;
+            formBusqueda.mDS2 = ds2;
             ds = null;
+            ds2 = null;
             DialogResult resultado = formBusqueda.ShowDialog();
             if (resultado == DialogResult.OK)
             {

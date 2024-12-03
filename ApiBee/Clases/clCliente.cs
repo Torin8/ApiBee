@@ -51,10 +51,14 @@ namespace ApiBee.Clases
             return ("sp_editar_cliente");
         }
 
-
         public string buscarCliente()
         {
-            return "select ID_CLIENTE, NOMBRE, APELLIDO FROM CLIENTE WHERE ";
+            return "select ID_CLIENTE AS ID, NOMBRE, APELLIDO, ACTIVO FROM CLIENTE ";
+        }
+
+        public string buscarClienteCombo()
+        {
+            return "select APELLIDO, ID_CLIENTE as ID, NOMBRE FROM CLIENTE ";
         }
     }
 }

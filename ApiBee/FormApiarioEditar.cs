@@ -30,7 +30,7 @@ namespace ApiBee
 
         public void refrescar()
         {
-            
+
         }
 
         private void apiarioInicial()
@@ -74,7 +74,8 @@ namespace ApiBee
                     rbNoRenta.Checked = !esRenta;
                     if (esRenta == true)
                     {
-                        cbxClienteRe.Text = Convert.ToString(dr.GetValue(2));
+                        txtIdCliente.Text = Convert.ToString(dr.GetValue(1));
+                        txtNombreCliente.Text = Convert.ToString(dr.GetValue(2));
                         txtCultivoRe.Text = Convert.ToString(dr.GetValue(8));
                         nudMontoRe.Value = Convert.ToDecimal(dr.GetValue(9));
                         chkCobradoRe.Checked = Convert.ToBoolean(dr.GetValue(10));
@@ -103,7 +104,7 @@ namespace ApiBee
         {
             if (rbSiRenta.Checked == true)
             {
-                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | cbxClienteRe.Text == "")
+                if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | string.IsNullOrWhiteSpace(txtNombreCliente.Text))
                 {
                     MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
@@ -186,7 +187,7 @@ namespace ApiBee
             {
                 return false;
             }
-            
+
         }
 
         //Botones renta

@@ -78,7 +78,8 @@
             dgvBusqueda.RowTemplate.Height = 25;
             dgvBusqueda.Size = new Size(665, 325);
             dgvBusqueda.TabIndex = 4;
-            dgvBusqueda.MouseDoubleClick += dgvBusqueda_MouseDoubleClick;
+            dgvBusqueda.CellClick += dgvBusqueda_CellClick;
+            dgvBusqueda.CellDoubleClick += dgvBusqueda_CellDoubleClick;
             // 
             // btnCancelar
             // 

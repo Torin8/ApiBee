@@ -28,12 +28,10 @@ namespace ApiBee
         {
             InitializeComponent();
             idcol = sIdcol;
-            CargarApiario1();//para que cargue el apiario
             cargarFolio1(idcol);
             if (estado == "Eliminada")
             {
                 cbxEstadoCo.Enabled = false;
-                cbxApiarioCo.Enabled = false;
                 rbNoAlza.Enabled = false;
                 rbSiAlza.Enabled = false;
                 rbNoReina.Enabled = false;
@@ -114,9 +112,27 @@ namespace ApiBee
 
         //- - - - - - - - - - - - - - METODOS
 
+        private void cargarApiario()
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("SELECT * FROM APIARIO WHERE ID_APIARIO = @IdApiario", con);
+            SqlDataReader dr;
+            cmd.Parameters.AddWithValue("@IdApiario", txtIdApiario.Text);
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txtNombreApiario.Text = dr["NOMBRE"].ToString();
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
         private bool validar()
         {
-            if (cbxApiarioCo.SelectedItem == "" || cbxOrigenCo.SelectedItem == "" || cbxEstadoCo.SelectedItem == "")
+            if (txtNombreApiario.Text == "" || cbxOrigenCo.SelectedItem == "" || cbxEstadoCo.SelectedItem == "")
             {
                 MessageBox.Show("Llene los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
@@ -142,13 +158,7 @@ namespace ApiBee
             return true;
         }
 
-        private void CargarApiario1() 
-        {
-            clColmena re = new clColmena();
-            cbxApiarioCo.DataSource = re.cargarApiario1(); // Eliminar parámetro vacío
-            cbxApiarioCo.DisplayMember = "NOMBRE";
-            cbxApiarioCo.ValueMember = "ID_APIARIO";
-        }
+
 
         public bool Editar1(int idColmena)
         {
@@ -163,7 +173,7 @@ namespace ApiBee
                     con.Open();
 
                     // Primero, obtener el ID_APIARIO usando el nombre seleccionado en el ComboBox
-                    string nombreApiario = cbxApiarioCo.SelectedValue.ToString();
+                    string nombreApiario = txtIdApiario.Text;
 
                     string query = @"UPDATE COLMENA SET 
                 ID_APIARIO = @IdApiario,
@@ -236,10 +246,10 @@ namespace ApiBee
                 if (dr.Read())
                 {
                     // Cargar todos los apiarios antes de establecer el valor seleccionado
-                    CargarApiario1();
 
                     // Establece el apiario correspondiente como seleccionado en el ComboBox
-                    cbxApiarioCo.SelectedValue = dr["ID_APIARIO"];
+                    txtIdApiario.Text = dr["ID_APIARIO"].ToString();
+                    txtNombreApiario.Text = dr["NOMBRE_APIARIO"].ToString();
                     dtpCreacionCo.Value = Convert.ToDateTime(dr["FECHA_CREACION"]);
                     cbxOrigenCo.SelectedItem = dr["ORIGEN"].ToString();
                     nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
@@ -280,7 +290,6 @@ namespace ApiBee
         //cargarFolio
         private void FormColmenaEditar_Load(object sender, EventArgs e)
         {
-            CargarApiario1();
             cargarFolio1(idcol);
         }
 
@@ -343,6 +352,20 @@ namespace ApiBee
         private void FormColmenaEditar_FormClosed(object sender, FormClosedEventArgs e)
         {
             RegistroEditado?.Invoke();
+        }
+
+        private void btnBuscarApiario_Click(object sender, EventArgs e)
+        {
+            Clases.clApiario obe = new Clases.clApiario();
+            clConexion conexion = new clConexion();
+            if (conexion.Execute(obe.buscarApiario(), 0, obe.buscarApiarioCombo()) == true)
+            {
+                if (conexion.FieldValue != "")
+                {
+                    txtIdApiario.Text = conexion.FieldValue;
+                    cargarApiario();
+                }
+            }
         }
     }
 
