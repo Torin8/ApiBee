@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -35,6 +36,24 @@ namespace ApiBee
             cbxProductoVe.DisplayMember = "nombre";
             cbxProductoVe.ValueMember = "id_producto";
 
+        }
+
+        private void cargarCliente()
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("SELECT CONCAT(NOMBRE, ' ', APELLIDO) AS NombreCompleto FROM CLIENTE WHERE ID_CLIENTE = @IdCliente", con);
+            SqlDataReader dr;
+            cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txtNombreCliente.Text = dr["NombreCompleto"].ToString();
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
         private void consecutivo()
@@ -102,7 +121,7 @@ namespace ApiBee
 
             try
             {
-                
+
                 string producto = cbxProductoVe.Text; // Obtener el texto seleccionado del ComboBox
                 decimal importe = Convert.ToDecimal(txtTotalProductoVe.Text); // Convertir el importe a decimal
                 int cantidad = (int)nudCantidadProductoVe.Value; // Obtener el valor del NumericUpDown
@@ -210,6 +229,20 @@ namespace ApiBee
         {
             decimal total = nudCantidadProductoVe.Value * decimal.Parse(txtPrecioProductoVe.Text);
             txtTotalProductoVe.Text = total.ToString();
+        }
+
+        private void btnBuscarCliente_Click(object sender, EventArgs e)
+        {
+            Clases.clCliente obe = new Clases.clCliente();
+            clConexion conexion = new clConexion();
+            if (conexion.Execute(obe.buscarCliente(), 0, obe.buscarClienteCombo()) == true)
+            {
+                if (conexion.FieldValue != "")
+                {
+                    txtIdCliente.Text = conexion.FieldValue;
+                    cargarCliente();
+                }
+            }
         }
     }
 }
