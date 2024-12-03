@@ -49,7 +49,6 @@
             chkCobradoRe = new CheckBox();
             nudMontoRe = new NumericUpDown();
             labelCliente = new Label();
-            cbxClienteRe = new ComboBox();
             txtCultivoRe = new TextBox();
             labelCultivo = new Label();
             labelMonto = new Label();
@@ -58,6 +57,8 @@
             label12 = new Label();
             label11 = new Label();
             dtpEntradaRe = new DateTimePicker();
+            txtNombreCliente = new TextBox();
+            txtIdCliente = new TextBox();
             panelTitulo.SuspendLayout();
             groupBoxGeneralApiarios.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).BeginInit();
@@ -242,11 +243,12 @@
             // 
             // groupBoxRenta
             // 
+            groupBoxRenta.Controls.Add(txtNombreCliente);
+            groupBoxRenta.Controls.Add(txtIdCliente);
             groupBoxRenta.Controls.Add(chkFacturaRe);
             groupBoxRenta.Controls.Add(chkCobradoRe);
             groupBoxRenta.Controls.Add(nudMontoRe);
             groupBoxRenta.Controls.Add(labelCliente);
-            groupBoxRenta.Controls.Add(cbxClienteRe);
             groupBoxRenta.Controls.Add(txtCultivoRe);
             groupBoxRenta.Controls.Add(labelCultivo);
             groupBoxRenta.Controls.Add(labelMonto);
@@ -299,18 +301,6 @@
             labelCliente.Size = new Size(69, 22);
             labelCliente.TabIndex = 81;
             labelCliente.Text = "Cliente:";
-            // 
-            // cbxClienteRe
-            // 
-            cbxClienteRe.DisplayMember = "-";
-            cbxClienteRe.Enabled = false;
-            cbxClienteRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            cbxClienteRe.FormattingEnabled = true;
-            cbxClienteRe.Location = new Point(168, 70);
-            cbxClienteRe.Name = "cbxClienteRe";
-            cbxClienteRe.Size = new Size(346, 28);
-            cbxClienteRe.TabIndex = 112;
-            cbxClienteRe.ValueMember = "-";
             // 
             // txtCultivoRe
             // 
@@ -393,6 +383,28 @@
             dtpEntradaRe.Size = new Size(367, 32);
             dtpEntradaRe.TabIndex = 114;
             // 
+            // txtNombreCliente
+            // 
+            txtNombreCliente.Enabled = false;
+            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtNombreCliente.Location = new Point(235, 69);
+            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
+            txtNombreCliente.MaxLength = 50;
+            txtNombreCliente.Name = "txtNombreCliente";
+            txtNombreCliente.Size = new Size(279, 32);
+            txtNombreCliente.TabIndex = 189;
+            // 
+            // txtIdCliente
+            // 
+            txtIdCliente.Enabled = false;
+            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtIdCliente.Location = new Point(168, 69);
+            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
+            txtIdCliente.MaxLength = 50;
+            txtIdCliente.Name = "txtIdCliente";
+            txtIdCliente.Size = new Size(61, 32);
+            txtIdCliente.TabIndex = 188;
+            // 
             // FormApiarioEditar
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
@@ -446,7 +458,6 @@
         private CheckBox chkCobradoRe;
         private NumericUpDown nudMontoRe;
         private Label labelCliente;
-        private ComboBox cbxClienteRe;
         private TextBox txtCultivoRe;
         private Label labelCultivo;
         private Label labelMonto;
@@ -455,5 +466,7 @@
         private Label label12;
         private Label label11;
         private DateTimePicker dtpEntradaRe;
+        private TextBox txtNombreCliente;
+        private TextBox txtIdCliente;
     }
 }

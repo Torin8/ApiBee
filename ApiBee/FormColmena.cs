@@ -43,13 +43,30 @@ namespace ApiBee
 
         //- - - - - - - - - - MÉTODOS
 
-        
-        private void configuraciondivision ()
+        private void cargarApiario()
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("SELECT * FROM APIARIO WHERE ID_APIARIO = @IdApiario", con);
+            SqlDataReader dr;
+            cmd.Parameters.AddWithValue("@IdApiario", txtIdApiario.Text);
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txtNombreApiario.Text = dr["NOMBRE"].ToString();
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
+        private void configuraciondivision()
         {
             cbxOrigenCo.SelectedItem = "División"; // Asignar el valor fijo al combo box
             cbxOrigenCo.Enabled = false;
             cbxEstadoCo.SelectedItem = "Viva";
-            cbxEstadoCo .Enabled = false;
+            cbxEstadoCo.Enabled = false;
             dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
@@ -57,14 +74,8 @@ namespace ApiBee
             nudBastidoresCo.Maximum = bastis - 1;
             MessageBox.Show("Se restarán bastidores a la colmena original.","División",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
-        
-        private void cargarApiario()
-        {
-            clColmena re = new clColmena();
-            cbxApiarioCo.DataSource = re.cargarApiario1(); //posible error aqui
-            cbxApiarioCo.DisplayMember = "nombre";
-            cbxApiarioCo.ValueMember = "id_apiario";
-        }
+
+
 
         private void consecutivo()
         {
@@ -120,7 +131,7 @@ namespace ApiBee
                         // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdColmena", Guid.NewGuid().ToString()); //Genera un ID para la colmena
                         cmd.Parameters.AddWithValue("@IdColmena", sIdcolmena);
-                        cmd.Parameters.AddWithValue("@IdApiario", cbxApiarioCo.SelectedValue); //ES LLAVE FORANEA
+                        cmd.Parameters.AddWithValue("@IdApiario", txtIdApiario.Text); //ES LLAVE FORANEA
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); //FECHA_CREACION
                         cmd.Parameters.AddWithValue("@Origen", cbxOrigenCo.SelectedItem.ToString()); //ORIGEN
                         cmd.Parameters.AddWithValue("@Reina", rbSiReina.Checked ? 1 : 0); //REINA
@@ -138,7 +149,7 @@ namespace ApiBee
                         int filasAfectadas = cmd.ExecuteNonQuery();
 
                         // Verificar si el registro fue insertado
-                        if (filasAfectadas > 0 )
+                        if (filasAfectadas > 0)
                         {
                             guardado = true;
                             consecutivo();
@@ -158,7 +169,6 @@ namespace ApiBee
                         con.Close();
                         MessageBox.Show("Datos de colmena guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
-                        cbxApiarioCo.Focus();
                         if (division)
                         {
                             bastidoresrestados = bastis - traspaso; //bastidores que quedarán en la colmena orignal
@@ -167,7 +177,7 @@ namespace ApiBee
                         {
                             bastidoresrestados = 0;
                         }
-                        
+
                         guardado = true;
                     }
                 }
@@ -182,7 +192,7 @@ namespace ApiBee
             bool editado = false;
             string cadenaConexion = conexion.miconexion;
             bastidoresrestados = bastis - traspaso;
-            
+
             if (traspaso >= bastis)
             {
                 MessageBox.Show("La colmena original debe tener al menos un bastidor.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -237,7 +247,7 @@ namespace ApiBee
 
         } //resta bastidores a la colmena orignal
 
-        private void tomarBasti (int idColBas) //toma los bastidores de la colmena orignal
+        private void tomarBasti(int idColBas) //toma los bastidores de la colmena orignal
         {
             SqlConnection con = new SqlConnection(conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -275,11 +285,12 @@ namespace ApiBee
             rbNoReina.Checked = false;
             rbSiAlza.Checked = false;
             rbNoAlza.Checked = false;
-            cbxApiarioCo.SelectedIndex = -1;
             cbxOrigenCo.SelectedIndex = -1;
             cbxEstadoCo.SelectedIndex = -1;
             //dtpCreacionCo.Value = DateTime.Today;
             nudBastidoresCo.Value = nudBastidoresCo.Minimum;
+            txtIdApiario.Clear();
+            txtNombreApiario.Clear();
         }
 
         private bool limpio() //verifica que esté vacío 
@@ -287,7 +298,6 @@ namespace ApiBee
             if (nudBastidoresCo.Value == 0 &&
                 !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
                 !rbSiAlza.Checked && !rbNoAlza.Checked &&
-                cbxApiarioCo.SelectedIndex == -1 && // Ningún ítem seleccionado en el ComboBox
                 nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
                 cbxEstadoCo.SelectedIndex == -1)
             {
@@ -302,7 +312,7 @@ namespace ApiBee
 
         private bool validar()
         {
-            if (cbxApiarioCo.SelectedItem == null || cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
+            if (txtNombreApiario.Text=="" | cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
             {
                 MessageBox.Show("Llene los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
@@ -400,22 +410,22 @@ namespace ApiBee
         //Cargar
         private void FormColmena_Load(object sender, EventArgs e)
         {
-            cargarApiario();
-            cbxApiarioCo.SelectedIndex = -1;
             consecutivo();
         }
 
         //Botón Guardar
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
-            
-            if(division)
+
+            if (division)
             {
                 if (validar())
                 {
                     Guardar();
-                    
+
                     restabasti(colbasti);
+
+
 
                     //llamar evento que se encuentra en otro form
                     foreach (Form form in Application.OpenForms)
@@ -427,6 +437,7 @@ namespace ApiBee
                         }
                     }
                     //Evento
+
 
                     this.Close();
                 }
@@ -441,6 +452,8 @@ namespace ApiBee
                 {
                     Guardar();
 
+
+
                     //lamar evento que s encuentra en otro form
                     foreach (Form form in Application.OpenForms)
                     {
@@ -451,6 +464,7 @@ namespace ApiBee
                         }
                     }
                     //evento
+
 
                     this.Close();
                 }
@@ -487,6 +501,8 @@ namespace ApiBee
                                 restabasti(colbasti);
                                 Guardar();
 
+
+
                                 //llamar evento que se encuentra en otro form
                                 foreach (Form form in Application.OpenForms)
                                 {
@@ -497,6 +513,7 @@ namespace ApiBee
                                     }
                                 }
                                 //Evento
+
 
                                 this.Close();
                             }
@@ -512,6 +529,8 @@ namespace ApiBee
                             {
                                 Guardar();
 
+
+
                                 //llamar evento que se encuentra en otro form
                                 foreach (Form form in Application.OpenForms)
                                 {
@@ -522,6 +541,7 @@ namespace ApiBee
                                     }
                                 }
                                 //Evento
+
 
                                 this.Close();
                             }
@@ -541,7 +561,7 @@ namespace ApiBee
                         e.Cancel = true; // Elige Cancel y evitamos el cierre.
                     }
                 }
-                
+
             }
             catch (Exception ex)
             {
@@ -552,6 +572,18 @@ namespace ApiBee
 
         }
 
-
+        private void btnBuscarApiario_Click(object sender, EventArgs e)
+        {
+            Clases.clApiario obe = new Clases.clApiario();
+            clConexion conexion = new clConexion();
+            if (conexion.Execute(obe.buscarApiario(), 0, obe.buscarApiarioCombo()) == true)
+            {
+                if (conexion.FieldValue != "")
+                {
+                    txtIdApiario.Text = conexion.FieldValue;
+                    cargarApiario();
+                }
+            }
+        }
     }
 }

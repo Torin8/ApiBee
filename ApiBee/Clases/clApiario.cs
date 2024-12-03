@@ -95,6 +95,16 @@ namespace ApiBee.Clases
                 "WHERE a.ID_APIARIO = " + id;
         }
 
+        public string buscarApiario()
+        {
+            return "SELECT ID_APIARIO AS ID, NOMBRE, ACTIVO FROM APIARIO ";
+        }
+
+        public string buscarApiarioCombo()
+        {
+            return "SELECT ID_APIARIO AS ID, NOMBRE FROM APIARIO ";
+        }
+
         //METODOS
         public string guardar()
         {

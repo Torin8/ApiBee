@@ -29,7 +29,7 @@ namespace ApiBee
             cargarDatos(sidRetiro);
         }
 
-        
+
         private void cargarDatos(int idRetiro)
         {
             string query = "SELECT * FROM vtaRetiroCliente WHERE ID_RETIRO = '" + idRetiro + "'";
@@ -43,15 +43,16 @@ namespace ApiBee
                 rdr = cmd.ExecuteReader();
                 if (rdr.Read())
                 {
-                    cbxClienteRt.Text = Convert.ToString(rdr.GetString(2)); 
-                    txtLugarRt.Text = Convert.ToString(rdr.GetString(3)); 
-                    dtpFechaRt.Value = Convert.ToDateTime(rdr.GetDateTime(4)); 
-                    nudNumEnjambresRt.Value = Convert.ToDecimal(rdr.GetValue(5)); 
+                    txtIdCliente.Text = Convert.ToString(rdr.GetValue(1));
+                    txtNombreCliente.Text = Convert.ToString(rdr.GetValue(2));
+                    txtLugarRt.Text = Convert.ToString(rdr.GetString(3));
+                    dtpFechaRt.Value = Convert.ToDateTime(rdr.GetDateTime(4));
+                    nudNumEnjambresRt.Value = Convert.ToDecimal(rdr.GetValue(5));
                     txtEstructuraRt.Text = Convert.ToString(rdr.GetValue(6));
-                    txtAvanceRt.Text = Convert.ToString(rdr.GetString(7)); 
-                    r.Estatus = Convert.ToChar(rdr.GetValue(8)); cbxEstadoRt.Text = estado().ToString(); 
-                    chkCobradoRt.Checked = Convert.ToBoolean(rdr.GetBoolean(9)); 
-                    nudMontoRt.Value = Convert.ToDecimal(rdr.GetDecimal(10)); 
+                    txtAvanceRt.Text = Convert.ToString(rdr.GetString(7));
+                    r.Estatus = Convert.ToChar(rdr.GetValue(8)); cbxEstadoRt.Text = estado().ToString();
+                    chkCobradoRt.Checked = Convert.ToBoolean(rdr.GetBoolean(9));
+                    nudMontoRt.Value = Convert.ToDecimal(rdr.GetDecimal(10));
                     nudMontoExtraRt.Value = Convert.ToDecimal(rdr.GetDecimal(11));
                     datosIgual();
                 }
@@ -65,7 +66,6 @@ namespace ApiBee
 
         private void datosIgual()
         {
-            r.ClienteN = cbxClienteRt.Text;
             r.UbicacionRetiro = txtLugarRt.Text;
             r.FechaRetiro = dtpFechaRt.Value;
             r.NumeroEnjambres = Convert.ToInt32(nudNumEnjambresRt.Value);
@@ -93,7 +93,7 @@ namespace ApiBee
         {
 
             //Validando que los campos se llenen
-            if (cbxClienteRt.Text == "" | txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "")
+            if (txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "")
             {
                 MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
@@ -109,7 +109,7 @@ namespace ApiBee
 
         private bool evitarGuardar()
         {
-            if (r.ClienteN == cbxClienteRt.Text & r.UbicacionRetiro == txtLugarRt.Text & r.FechaRetiro == dtpFechaRt.Value &
+            if (r.UbicacionRetiro == txtLugarRt.Text & r.FechaRetiro == dtpFechaRt.Value &
                 r.NumeroEnjambres == Convert.ToInt32(nudNumEnjambresRt.Value) & r.Estructura == txtEstructuraRt.Text &
                 r.GradoAvance == txtAvanceRt.Text & r.Cobrado == chkCobradoRt.Checked & r.MontoAdquirido == nudMontoRt.Value &
                 r.MontoExtra == nudMontoExtraRt.Value & e == cbxEstadoRt.Text)
@@ -152,7 +152,7 @@ namespace ApiBee
                     {
                         // Parámetros para la consulta SQL
                         cmd.Parameters.AddWithValue("@IdRetiro", id_retiro);
-                        cmd.Parameters.AddWithValue("@IdCliente", cbxClienteRt.SelectedValue);
+                        cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
                         cmd.Parameters.AddWithValue("@FechaRetiro", dtpFechaRt.Value);
                         cmd.Parameters.AddWithValue("@NumeroEnjambres", nudNumEnjambresRt.Value);

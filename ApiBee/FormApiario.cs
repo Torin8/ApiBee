@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using static ApiBee.Clases.clConexion;
 using System.Runtime.InteropServices;
 using ApiBee.clasesT;
+using ApiBee.Clases;
 
 namespace ApiBee
 {
@@ -32,6 +33,7 @@ namespace ApiBee
             btnGuardarAp.Location = new Point(400, 459);
             groupBoxRenta.Visible = false;
             groupBoxFechasRenta.Visible = false;
+            btnBuscarCliente.Visible = false;
         }
 
         private void mostrarRenta()
@@ -40,8 +42,26 @@ namespace ApiBee
             btnGuardarAp.Location = new Point(962, 576);
             groupBoxFechasRenta.Visible = true;
             groupBoxRenta.Visible = true;
+            btnBuscarCliente.Visible = true;
         }
 
+        private void cargarCliente()
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("SELECT CONCAT(NOMBRE, ' ', APELLIDO) AS NombreCompleto FROM CLIENTE WHERE ID_CLIENTE = @IdCliente", con);
+            SqlDataReader dr;
+            cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    txtNombreCliente.Text = dr["NombreCompleto"].ToString();
+                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
 
         private void consecutivo()
         {
@@ -103,7 +123,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
                         cmd.Parameters.AddWithValue("@FechaIngreso", dtpCreacionAp.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
-                        cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente);
+                        cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
                         cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
                         cmd.Parameters.AddWithValue("@MontoRenta", nudMontoRe.Value);
                         cmd.Parameters.AddWithValue("@FechaEntrada", dtpEntradaRe.Value);
@@ -232,6 +252,8 @@ namespace ApiBee
         {
             txtUbicacionAp.Clear();
             txtNombreAp.Clear();
+            txtNombreCliente.Clear();
+            txtIdCliente.Clear();
             rbNoRenta.Checked = false;
             rbSiRenta.Checked = false;
             nudCapacidadAp.Value = nudCapacidadAp.Minimum;
@@ -323,6 +345,20 @@ namespace ApiBee
                 // Manejar excepciones que puedan ocurrir durante el cierre
                 MessageBox.Show("Error al cerrar el formulario: " + ex.Message);
                 e.Cancel = true; // Cancelamos el cierre si hay un error inesperado
+            }
+        }
+
+        private void btnBuscarCliente_Click(object sender, EventArgs e)
+        {
+            Clases.clCliente obe = new Clases.clCliente();
+            clConexion conexion = new clConexion();
+            if (conexion.Execute(obe.buscarCliente(), 0, obe.buscarClienteCombo()) == true)
+            {
+                if (conexion.FieldValue != "")
+                {
+                    txtIdCliente.Text = conexion.FieldValue;
+                    cargarCliente();
+                }
             }
         }
     }
