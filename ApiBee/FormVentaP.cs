@@ -17,6 +17,7 @@ namespace ApiBee
         private bool val = false;
         private int count = 0; //para medir cuantas veces se ha hecho un registro
         int IdRenglon;
+        int IdVen;
         int totalSt;
         public FormVentaP()
         {
@@ -41,7 +42,36 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT ISNULL(MAX(ID_STOCK), 0)+ 1 as consecutivo FROM STOCK";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_vENTA), 0)+ 1 as consecutivo FROM VENTA";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    IdVen = dr.GetInt32(0);
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+        }
+
+        private void consecutivoDet()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_renglon), 0)+ 1 as consecutivo FROM VENTADETALLE";
 
             try
             {
@@ -65,23 +95,33 @@ namespace ApiBee
             }
         }
 
-        private void cargarRenglones()
+        private void AgregarRenglon()
         {
-            consecutivo();
-            dgvVenta.Rows.Clear();            
+            consecutivoDet();
+            dgvVenta.Rows.Clear(); // Limpia los renglones del DataGridView
+
             try
             {
                 
-                // llenar el DataGridView según los valores introducidos en los campos del form
- 
+                string producto = cbxProductoVe.Text; // Obtener el texto seleccionado del ComboBox
+                decimal importe = Convert.ToDecimal(txtTotalProductoVe.Text); // Convertir el importe a decimal
+                int cantidad = (int)nudCantidadProductoVe.Value; // Obtener el valor del NumericUpDown
+                decimal precioUnitario = Convert.ToDecimal(txtPrecioProductoVe.Text); // Convertir el precio unitario a decimal
+
+                // Agregar el renglón al DataGridView
+                dgvVenta.Rows.Add(IdRenglon, producto, cantidad, precioUnitario, importe);
             }
             catch (SqlException ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show("Error al procesar la venta: " + ex.Message);
             }
-            finally
+            catch (FormatException ex)
             {
-
+                MessageBox.Show("Por favor, revisa los campos. Hubo un error en el formato: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Se produjo un error inesperado: " + ex.Message);
             }
         }
 
