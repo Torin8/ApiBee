@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static ApiBee.Clases.clVenta;
 
 namespace ApiBee
 {
@@ -16,6 +17,7 @@ namespace ApiBee
     {
         //variable que no permite que el MessageBox del evento closing se ejecute y se agrega la variable count
         private bool val = false;
+        bool cliente = false;
         private int count = 0; //para medir cuantas veces se ha hecho un registro
         int IdRenglon;
         int IdVen;
@@ -27,6 +29,7 @@ namespace ApiBee
             cbxProductoVe.SelectedIndex = -1;
             dtpFechaV.MaxDate = DateTime.Today;
             consecutivo();
+            consecutivoDet();
         }
 
         private void cargarProducto()
@@ -90,7 +93,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT ISNULL(MAX(ID_renglon), 0)+ 1 as consecutivo FROM VENTADETALLE";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_renglon), 0)+ 0 as consecutivo FROM VENTADETALLE";
 
             try
             {
@@ -114,34 +117,53 @@ namespace ApiBee
             }
         }
 
+        private List<VentaRenglon> renglonesVenta = new List<VentaRenglon>();
+
+       
         private void AgregarRenglon()
         {
-            consecutivoDet();
-            dgvVenta.Rows.Clear(); // Limpia los renglones del DataGridView
-
+            IdRenglon++;
             try
             {
+                // Obtener los valores ingresados
+                string producto = cbxProductoVe.Text;
+                decimal importe = Convert.ToDecimal(txtTotalProductoVe.Text);
+                int cantidad = (int)nudCantidadProductoVe.Value;
+                decimal precioUnitario = Convert.ToDecimal(txtPrecioProductoVe.Text);
 
-                string producto = cbxProductoVe.Text; // Obtener el texto seleccionado del ComboBox
-                decimal importe = Convert.ToDecimal(txtTotalProductoVe.Text); // Convertir el importe a decimal
-                int cantidad = (int)nudCantidadProductoVe.Value; // Obtener el valor del NumericUpDown
-                decimal precioUnitario = Convert.ToDecimal(txtPrecioProductoVe.Text); // Convertir el precio unitario a decimal
+                // Crear y agregar un nuevo renglón a la lista
+                var renglon = new VentaRenglon
+                {
+                    IdRenglon = IdRenglon,
+                    Producto = producto,
+                    Cantidad = cantidad,
+                    PrecioUnitario = precioUnitario,
+                    Importe = importe
+                };
+                renglonesVenta.Add(renglon); // Guardar en la lista
 
                 // Agregar el renglón al DataGridView
-                dgvVenta.Rows.Add(IdRenglon, producto, cantidad, precioUnitario, importe);
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Error al procesar la venta: " + ex.Message);
-            }
-            catch (FormatException ex)
-            {
-                MessageBox.Show("Por favor, revisa los campos. Hubo un error en el formato: " + ex.Message);
+                dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.Cantidad, renglon.PrecioUnitario, renglon.Importe);
+
+                // Calcular el total y mostrarlo
+                ActualizarTotal();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Se produjo un error inesperado: " + ex.Message);
+                MessageBox.Show("Error: " + ex.Message);
             }
+        }
+
+        private void ActualizarTotal()
+        {
+            decimal total = renglonesVenta.Sum(r => r.Importe); // Suma los importes de todos los renglones
+
+            if (chkFacturaVe.Checked)
+            {
+                total *= 1.16m; // Agrega el 16% de IVA
+            }
+
+            txtTotalVe.Text = total.ToString("F2"); // Mostrar el total con 2 decimales
         }
 
         private bool validarAgregar()
@@ -167,6 +189,39 @@ namespace ApiBee
             return true;
         }
 
+        private void condicioncliente()
+        {
+            if (cliente == true)
+            {
+                txtNombreCliente.Enabled = false;
+                txtIdCliente.Enabled = false;
+                btnBuscarCliente.Enabled = false;
+            }
+        }
+
+        //condiciónproducto
+        private void condicionproducto()
+        {
+            if (cbxProductoVe.Text == "")
+            {
+                nudCantidadProductoVe.Enabled = false;
+            }
+            else
+            {
+                nudCantidadProductoVe.Enabled = true;
+            }
+        }
+
+        private void limpiarDet()
+        {
+            // Limpia el ComboBox
+            cbxProductoVe.SelectedIndex = -1;
+
+            // Limpia el TextBox del precio
+            txtPrecioProductoVe.Clear();
+
+
+        }
 
         //- - - - - - - - EVENTOS
 
@@ -185,7 +240,26 @@ namespace ApiBee
 
         private void btnAgregarVe_Click(object sender, EventArgs e)
         {
-            validarAgregar();
+            if (validarAgregar())
+            {
+                AgregarRenglon();
+                if (!string.IsNullOrWhiteSpace(txtIdCliente.Text))
+                {
+                    cliente = true;
+                }
+                else
+                {
+                    cliente = false;
+                }
+
+                condicioncliente();
+                limpiarDet();
+            }
+            else
+            {
+                condicioncliente();
+            }
+
 
         }
 
@@ -242,6 +316,66 @@ namespace ApiBee
                     txtIdCliente.Text = conexion.FieldValue;
                     cargarCliente();
                 }
+            }
+        }
+
+        private void chkFacturaVe_CheckedChanged(object sender, EventArgs e)
+        {
+            ActualizarTotal();
+        }
+
+        private void cbxProductoVe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            condicionproducto();
+        }
+
+        private void btnBorrarVe_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Verificar si hay una fila seleccionada
+                if (dgvVenta.CurrentRow != null)
+                {
+                    // Obtener el IdRenglon de la fila seleccionada
+                    int idSeleccionado = Convert.ToInt32(dgvVenta.CurrentRow.Cells["ColumnIdVentaDetalle"].Value);
+
+                    // Eliminar el renglón de la lista en memoria
+                    var renglonAEliminar = renglonesVenta.FirstOrDefault(r => r.IdRenglon == idSeleccionado);
+                    if (renglonesVenta.Remove(renglonAEliminar)) // Si fue eliminado con éxito
+                    {
+                        // Eliminar la fila del DataGridView
+                        dgvVenta.Rows.Remove(dgvVenta.CurrentRow);
+
+                        // Reorganizar los IdRenglon en la lista
+                        int nuevoId = IdRenglon;
+                        foreach (var renglon in renglonesVenta)
+                        {
+                            renglon.IdRenglon = nuevoId++;
+                        }
+
+                        // Reflejar los cambios en el DataGridView
+                        dgvVenta.Rows.Clear();
+                        foreach (var renglon in renglonesVenta)
+                        {
+                            dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.Cantidad, renglon.PrecioUnitario, renglon.Importe);
+                        }
+
+                        // Recalcular el total
+                        ActualizarTotal();
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se pudo eliminar el renglón.");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Selecciona un renglón para borrar.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al intentar borrar el renglón: " + ex.Message);
             }
         }
     }
