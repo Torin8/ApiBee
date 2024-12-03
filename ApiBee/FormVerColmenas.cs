@@ -31,9 +31,6 @@ namespace ApiBee
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
             dgvCo.ClearSelection();
-            //iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
-            //numbasti = dgvCo.Rows[0].Cells["ColumnBastidores"].Value.ToString();
-            //estado = dgvCo.Rows[0].Cells["ColumnEstado"].Value.ToString();
 
 
             //para filtro
@@ -103,8 +100,8 @@ namespace ApiBee
 
         public void refrescar()
         {
-            //cargar(dato);
-        } //este método debería llevarlo a apiario, ordenarle que cierra el vercolmenas y lo vuelva a abrir
+            CargarDatos(dato);
+        }
 
         private void Condenar(int idC)
         {
@@ -244,20 +241,25 @@ namespace ApiBee
 
         private void buttonEditarColmena_Click(object sender, EventArgs e)
         {
-            dgvCo.ClearSelection();
-            if (estado == "Eliminada")
+            if (cbxVerCo.Text == "Habilitadas")
             {
-                FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcoldead);
-                formColmenaEditar.RegistroEditado += refrescar;
-                formColmenaEditar.Show();
-            }
-            else
-            {
-                FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
-                //formColmenaEditar.RegistroEditado += CargarDatos; //para el caso editar
-                formColmenaEditar.RegistroEditado += refrescar;
-                formColmenaEditar.Show();
-            }
+
+                dgvCo.ClearSelection();
+                if (estado == "Eliminada")
+                {
+                    FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcoldead);
+                    formColmenaEditar.RegistroEditado += refrescar;
+                    formColmenaEditar.Show();
+                }
+                else
+                {
+                    FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
+                    //formColmenaEditar.RegistroEditado += CargarDatos; //para el caso editar
+                    formColmenaEditar.RegistroEditado += refrescar;
+                    formColmenaEditar.Show();
+                }
+            }else
+            { MessageBox.Show("Imposible editar: colmena inhabilitada.","Error",MessageBoxButtons.OK,MessageBoxIcon.Stop); }
         }
 
         private void dgvCo_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -389,14 +391,8 @@ namespace ApiBee
 
         //- - - - - - - - - PENDIENTES
 
-
-        //filtros de búsqueda
-        //debería de cambiarse el estado a eliminada cuando se inhabilita?
-        //debería sugerir inhabilitar cuando se cambia el estado a eliminada?
-        //NO INHABILITA
-        //se ve feo abajo
-        //opción de abrir todas las colmenas?????
-        //No refresca la fakin tabla de los co, quizá deba hacerlo en apiario y no en vcolema
+        //NOdejareditarinhabilitado
+        //No refresca la fakin tabla de los co cuando se crea una nueva colmena, aunque no es necesario
 
 
     }
