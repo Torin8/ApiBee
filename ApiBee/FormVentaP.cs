@@ -167,15 +167,8 @@ namespace ApiBee
                 decimal precioUnitario = Convert.ToDecimal(txtPrecioProductoVe.Text);
 
                 // Crear y agregar un nuevo renglón a la lista
-                var renglon = new VentaRenglon
-                {
-                    IdRenglon = IdRenglon,
-                    Producto = producto,
-                    idp = idprod,
-                    PrecioUnitario = precioUnitario,
-                    Cantidad = cantidad,
-                    Importe = importe
-                };
+                var renglon = new VentaRenglon(IdRenglon, producto, idprod, cantidad, precioUnitario, importe);
+                
                 renglonesVenta.Add(renglon); // Guardar en la lista
 
                 // Agregar el renglón al DataGridView
