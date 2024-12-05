@@ -34,6 +34,7 @@
             dgvVenta = new DataGridView();
             ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
             ColumnProductoVenta = new DataGridViewTextBoxColumn();
+            ColumnIdP = new DataGridViewTextBoxColumn();
             ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
             ColumnCantidadVenta = new DataGridViewTextBoxColumn();
             ColumnImporte = new DataGridViewTextBoxColumn();
@@ -55,7 +56,6 @@
             panel1 = new Panel();
             labelRegistrarVenta = new Label();
             btnBorrarVe = new Button();
-            btnEditarVe = new Button();
             btnGuardarVe = new Button();
             btnAgregarVe = new Button();
             label5 = new Label();
@@ -91,7 +91,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvVenta.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvVenta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvVenta.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnProductoVenta, ColumnUnitarioVenta, ColumnCantidadVenta, ColumnImporte });
+            dgvVenta.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnProductoVenta, ColumnIdP, ColumnUnitarioVenta, ColumnCantidadVenta, ColumnImporte });
             dgvVenta.EnableHeadersVisualStyles = false;
             dgvVenta.GridColor = Color.FromArgb(243, 226, 203);
             dgvVenta.Location = new Point(522, 74);
@@ -120,6 +120,13 @@
             ColumnProductoVenta.MinimumWidth = 6;
             ColumnProductoVenta.Name = "ColumnProductoVenta";
             ColumnProductoVenta.ReadOnly = true;
+            // 
+            // ColumnIdP
+            // 
+            ColumnIdP.HeaderText = "Id P";
+            ColumnIdP.Name = "ColumnIdP";
+            ColumnIdP.ReadOnly = true;
+            ColumnIdP.Visible = false;
             // 
             // ColumnUnitarioVenta
             // 
@@ -264,6 +271,7 @@
             nudCantidadProductoVe.Size = new Size(273, 27);
             nudCantidadProductoVe.TabIndex = 175;
             nudCantidadProductoVe.ValueChanged += nudCantidadProductoVe_ValueChanged;
+            nudCantidadProductoVe.KeyPress += nudCantidadProductoVe_KeyPress;
             // 
             // label2
             // 
@@ -352,23 +360,6 @@
             btnBorrarVe.TextAlign = ContentAlignment.MiddleRight;
             btnBorrarVe.UseVisualStyleBackColor = false;
             btnBorrarVe.Click += btnBorrarVe_Click;
-            // 
-            // btnEditarVe
-            // 
-            btnEditarVe.BackColor = Color.FromArgb(175, 73, 73);
-            btnEditarVe.FlatAppearance.BorderSize = 0;
-            btnEditarVe.FlatStyle = FlatStyle.Flat;
-            btnEditarVe.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            btnEditarVe.ForeColor = SystemColors.ControlLightLight;
-            btnEditarVe.Image = (Image)resources.GetObject("btnEditarVe.Image");
-            btnEditarVe.ImageAlign = ContentAlignment.MiddleLeft;
-            btnEditarVe.Location = new Point(825, 422);
-            btnEditarVe.Name = "btnEditarVe";
-            btnEditarVe.Size = new Size(97, 34);
-            btnEditarVe.TabIndex = 178;
-            btnEditarVe.Text = "Editar";
-            btnEditarVe.TextAlign = ContentAlignment.MiddleRight;
-            btnEditarVe.UseVisualStyleBackColor = false;
             // 
             // btnGuardarVe
             // 
@@ -466,7 +457,6 @@
             Controls.Add(btnAgregarVe);
             Controls.Add(btnGuardarVe);
             Controls.Add(btnBorrarVe);
-            Controls.Add(btnEditarVe);
             Controls.Add(panel1);
             Controls.Add(groupBox2);
             Controls.Add(dgvVenta);
@@ -509,7 +499,6 @@
         private Label labelRegistrarVenta;
         private TextBox txtTotalProductoVe;
         private Button btnBorrarVe;
-        private Button btnEditarVe;
         private Button btnGuardarVe;
         private Button btnAgregarVe;
         private Label label5;
@@ -522,6 +511,7 @@
         private Button btnBuscarCliente;
         private DataGridViewTextBoxColumn ColumnIdVentaDetalle;
         private DataGridViewTextBoxColumn ColumnProductoVenta;
+        private DataGridViewTextBoxColumn ColumnIdP;
         private DataGridViewTextBoxColumn ColumnUnitarioVenta;
         private DataGridViewTextBoxColumn ColumnCantidadVenta;
         private DataGridViewTextBoxColumn ColumnImporte;

@@ -21,7 +21,10 @@ namespace ApiBee
         private int count = 0; //para medir cuantas veces se ha hecho un registro
         int IdRenglon;
         int IdVen;
+        int IdFac;
         int totalSt;
+        bool primerren = false;
+        bool guardado = false;
         public FormVentaP()
         {
             InitializeComponent();
@@ -30,6 +33,7 @@ namespace ApiBee
             dtpFechaV.MaxDate = DateTime.Today;
             consecutivo();
             consecutivoDet();
+
         }
 
         private void cargarProducto()
@@ -73,6 +77,7 @@ namespace ApiBee
                 if (dr.Read())
                 {
                     IdVen = dr.GetInt32(0);
+                    labelRegistrarVenta.Text = "Agregar venta [ " + IdVen + " ]";
                 }
                 dr.Close();
             }
@@ -87,6 +92,37 @@ namespace ApiBee
 
             }
         }
+
+        private void consecutivoF()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_Factura), 0)+ 1 as consecutivo FROM FACTURA";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read() || chkFacturaVe.Checked == true)
+                {
+                    IdFac = dr.GetInt32(0);
+
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+        }
+
 
         private void consecutivoDet()
         {
@@ -118,8 +154,6 @@ namespace ApiBee
         }
 
         private List<VentaRenglon> renglonesVenta = new List<VentaRenglon>();
-
-       
         private void AgregarRenglon()
         {
             IdRenglon++;
@@ -127,6 +161,7 @@ namespace ApiBee
             {
                 // Obtener los valores ingresados
                 string producto = cbxProductoVe.Text;
+                int idprod = Convert.ToInt32(cbxProductoVe.SelectedValue);
                 decimal importe = Convert.ToDecimal(txtTotalProductoVe.Text);
                 int cantidad = (int)nudCantidadProductoVe.Value;
                 decimal precioUnitario = Convert.ToDecimal(txtPrecioProductoVe.Text);
@@ -136,21 +171,136 @@ namespace ApiBee
                 {
                     IdRenglon = IdRenglon,
                     Producto = producto,
-                    Cantidad = cantidad,
+                    idp = idprod,
                     PrecioUnitario = precioUnitario,
+                    Cantidad = cantidad,
                     Importe = importe
                 };
                 renglonesVenta.Add(renglon); // Guardar en la lista
 
                 // Agregar el renglón al DataGridView
-                dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.Cantidad, renglon.PrecioUnitario, renglon.Importe);
+                dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.idp, renglon.PrecioUnitario, renglon.Cantidad, renglon.Importe);
 
                 // Calcular el total y mostrarlo
                 ActualizarTotal();
+
+                primerren = true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        public bool Guardar()
+        {
+            guardado = false;
+            string cadenaConexion = Clases.clConexion.conexion.miconexion;
+            consecutivo();
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para insertar en la tabla PRODUCTO
+                    string queryp = @"INSERT INTO VENTA
+                    (ID_venta, ID_FACTURA, FECHA, TOTAL, ID_CLIENTE, ACTIVO) 
+                    VALUES 
+                    (@Idv, @Idf, @Fecha, @Total, @Idc, @ACT)";
+
+                    using (SqlCommand cmd = new SqlCommand(queryp, con))
+                    {
+                        // Parámetros para la consulta SQL    
+                        cmd.Parameters.AddWithValue("@Idv", System.Data.SqlDbType.Int).Value = IdVen;
+                        cmd.Parameters.AddWithValue("@Idf", IdFac > 0 ? IdFac : (object)DBNull.Value); // Permitir nulo si es 0
+                        cmd.Parameters.AddWithValue("@Fecha", dtpFechaV.Value); // Valor del DateTimePicker
+                        cmd.Parameters.AddWithValue("@Total", decimal.Parse(txtTotalVe.Text)); // Convertir el texto a decimal
+                        cmd.Parameters.AddWithValue("@Idc", int.Parse(txtIdCliente.Text)); // Convertir el texto a entero
+                        cmd.Parameters.AddWithValue("@ACT", 1); // Siempre activo (1)
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+
+                        }
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al guardar el producto: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        MessageBox.Show("Venta agregada con éxito", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        //actualizar la tabla va a aquí el invoke
+                        val = true;
+                    }
+                }
+            }
+
+            return guardado;
+        }
+
+        private void GuardarRenglon()
+        {
+            try
+            {
+                // Cadena de conexión a la base de datos
+                using (SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion))
+                {
+                    con.Open();
+                    using (SqlTransaction transaction = con.BeginTransaction()) // Inicia una transacción
+                    {
+                        try
+                        {
+                            foreach (var renglon in renglonesVenta)
+                            {
+                                // Comando SQL para insertar los datos en la tabla VENTADETALLE
+                                string query = @"INSERT INTO VENTADETALLE 
+                                         (ID_RENGLON, UNIDADES_VENDIDAS, PRECIO_PRODUCTO, IMPORTE, ID_PRODUCTO, ID_VENTA) 
+                                         VALUES (@IdRenglon, @Cantidad, @PrecioUnitario, @Importe, @IdProducto, @IdVenta)";
+
+                                using (SqlCommand cmd = new SqlCommand(query, con, transaction))
+                                {
+                                    // Asignar parámetros
+                                    cmd.Parameters.AddWithValue("@IdRenglon", renglon.IdRenglon);
+                                    cmd.Parameters.AddWithValue("@Cantidad", renglon.Cantidad);
+                                    cmd.Parameters.AddWithValue("@PrecioUnitario", renglon.PrecioUnitario);
+                                    cmd.Parameters.AddWithValue("@Importe", renglon.Importe);
+                                    cmd.Parameters.AddWithValue("@IdProducto", renglon.idp);
+                                    cmd.Parameters.AddWithValue("@IdVenta", IdVen); // ID de la venta
+
+                                    // Ejecutar el comando
+                                    cmd.ExecuteNonQuery();
+                                }
+                            }
+
+                            // Si todo se ejecutó correctamente, confirma la transacción
+                            transaction.Commit();
+                        }
+                        catch (Exception ex)
+                        {
+                            // Si ocurre algún error, se revierte la transacción
+                            transaction.Rollback();
+                            MessageBox.Show("Error al guardar los renglones: " + ex.Message);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al conectar con la base de datos: " + ex.Message);
             }
         }
 
@@ -182,10 +332,11 @@ namespace ApiBee
 
         private bool validarGuardar()
         {
-            if (validarAgregar() == false)
+            if (primerren == false)
             {
                 MessageBox.Show("Agrega mínimo una venta", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
             }
+           
             return true;
         }
 
@@ -265,7 +416,19 @@ namespace ApiBee
 
         private void btnGuardarVe_Click(object sender, EventArgs e)
         {
-            validarGuardar();
+            if (txtIdCliente.Text == "")
+            {
+                MessageBox.Show("Seleccione un cliente", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); 
+            }
+            else
+            {
+                if (validarGuardar())
+                {
+                    Guardar();
+                    GuardarRenglon();
+                }
+            }
+            
         }
 
         private void cbxProductoVe_SelectionChangeCommitted(object sender, EventArgs e)
@@ -322,11 +485,13 @@ namespace ApiBee
         private void chkFacturaVe_CheckedChanged(object sender, EventArgs e)
         {
             ActualizarTotal();
+            consecutivoF();
         }
 
         private void cbxProductoVe_SelectedIndexChanged(object sender, EventArgs e)
         {
             condicionproducto();
+            nudCantidadProductoVe.Value = 0;
         }
 
         private void btnBorrarVe_Click(object sender, EventArgs e)
@@ -345,9 +510,9 @@ namespace ApiBee
                     {
                         // Eliminar la fila del DataGridView
                         dgvVenta.Rows.Remove(dgvVenta.CurrentRow);
-
+                        consecutivoDet();
                         // Reorganizar los IdRenglon en la lista
-                        int nuevoId = IdRenglon;
+                        int nuevoId = IdRenglon + 1;
                         foreach (var renglon in renglonesVenta)
                         {
                             renglon.IdRenglon = nuevoId++;
@@ -378,5 +543,16 @@ namespace ApiBee
                 MessageBox.Show("Error al intentar borrar el renglón: " + ex.Message);
             }
         }
+
+        private void nudCantidadProductoVe_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Si el usuario presiona una tecla numérica o borra
+            if (char.IsDigit(e.KeyChar) || e.KeyChar == (char)Keys.Back || nudCantidadProductoVe.Value == null)
+            {
+                // Simular la tecla Enter
+                SendKeys.Send("{ENTER}");
+            }
+        }
+
     }
 }
