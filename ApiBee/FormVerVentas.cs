@@ -157,7 +157,7 @@ namespace ApiBee
         {
             switch (cbxVerVe.Text)
             {
-                case "Inhabilitadas": return "ACTIVO = 0";
+                case "Inhabilitadas": return "ACTIVO = 0" ;
                 case "Habilitadas": return "ACTIVO = 1";
                 case "Con Factura": return "ACTIVO = 1 AND FACTURA <> ''";
                 case "Sin Factura": return "ACTIVO = 1 AND FACTURA = ''";
