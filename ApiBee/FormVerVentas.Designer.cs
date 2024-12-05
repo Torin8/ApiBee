@@ -54,6 +54,7 @@
             // 
             // dgvVe
             // 
+            dgvVe.AllowUserToAddRows = false;
             dgvVe.AllowUserToDeleteRows = false;
             dgvVe.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvVe.BorderStyle = BorderStyle.None;

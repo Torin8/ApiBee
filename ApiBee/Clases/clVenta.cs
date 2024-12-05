@@ -37,7 +37,7 @@ namespace ApiBee.Clases
         public int IdRenglon11 { get => IdRenglon1; set => IdRenglon1 = value; }
         public int IdVenta1 { get => IdVenta; set => IdVenta = value; }
         public decimal Total { get => total; set => total = value; }
-        public bool Factura { get => factura; set => factura = value; }
+        public int Factura { get => factura; set => factura = value; }
         public decimal Subtotal { get => subtotal; set => subtotal = value; }
         public string Producto11 { get => Producto1; set => Producto1 = value; }
         public int Idp1 { get => idp1; set => idp1 = value; }
@@ -47,12 +47,14 @@ namespace ApiBee.Clases
         public decimal Importe11 { get => Importe1; set => Importe1 = value; }
         public DateTime Fecha1 { get => Fecha; set => Fecha = value; }
         public bool Activo { get => activo; set => activo = value; }
+        public string Nofac { get => nofac; set => nofac = value; }
 
         private int IdRenglon1;
         private int IdVenta;
         private decimal total;
         private DateTime Fecha;
-        private bool factura;
+        private int factura;
+        private string nofac;
         private decimal subtotal;
         private string Producto1;
         private int idp1;

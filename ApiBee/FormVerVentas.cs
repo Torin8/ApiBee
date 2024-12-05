@@ -18,6 +18,9 @@ namespace ApiBee
         bool activo = true;
         public static Action ActualizarTabla; //para el caso crear
         string dato = ""; //para fitlro
+        bool fac = false;
+        decimal total = 0;
+        decimal subtotal = 0;
         clVenta r = new clVenta();
         public FormVerVentas()
         {
@@ -26,9 +29,9 @@ namespace ApiBee
 
 
             //para filtro
-            cbxBuscarPorVe.Text = "Nombre";
-            cbxVerVe.Text = "Habilitados";
-            cbxOrdenarVe.Text = "Nombre";
+            cbxBuscarPorVe.Text = "ID";
+            cbxVerVe.Text = "Habilitadas";
+            cbxOrdenarVe.Text = "ID";
             cbxOrdenVe.Text = "Ascendente";
             cargar(dato);
         }
@@ -86,7 +89,7 @@ namespace ApiBee
 
         private void cargar(string dato)
         {
-
+            fac = false;
             dgvVe.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -99,14 +102,39 @@ namespace ApiBee
                 while (reader.Read())
                 {
                     r.IdVenta1 = Convert.ToInt32(reader["ID_Venta"]);
-                    r.Factura = reader.GetBoolean(1);
+
+                    if (reader.GetValue(1) == DBNull.Value)
+                    {
+                        r.Factura = 0;
+                        if (r.Factura == 0)
+                        {
+                            r.Nofac = "-";
+                        }
+                        else
+                        {
+                            fac = false;
+                            r.Nofac = Convert.ToString(r.Factura);
+                        }
+
+                    }
+                    else
+                    { r.Factura = Convert.ToInt32(reader.GetValue(1)); fac = true; }
+
                     r.Fecha1 = Convert.ToDateTime(reader.GetValue(2));
                     r.Total = reader.GetDecimal(3);
+                    total = reader.GetDecimal(3);
                     r.Idc1 = Convert.ToInt32(reader.GetValue(4));
                     r.Activo = reader.GetBoolean(5);
-                    activo = reader.GetBoolean(6);
+                    if (fac == true)
+                    {
+                        subtotal = ((total * 100) / 116);
+                    }
+                    else
+                    {
+                        subtotal = total;
+                    }
 
-                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Idc1, r.Factura, r.Total);
+                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Idc1, subtotal, r.Nofac, r.Total);
                 }
                 reader.Close();
             }
@@ -117,6 +145,7 @@ namespace ApiBee
             }
 
         }
+
 
         private string filtros()
         {
