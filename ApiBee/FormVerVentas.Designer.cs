@@ -75,8 +75,10 @@
             dgvVe.RowHeadersVisible = false;
             dgvVe.RowHeadersWidth = 51;
             dgvVe.RowTemplate.Height = 25;
-            dgvVe.Size = new Size(1280, 324);
+            dgvVe.Size = new Size(1008, 324);
             dgvVe.TabIndex = 4;
+            dgvVe.CellClick += dgvVe_CellClick;
+            dgvVe.CellDoubleClick += dgvVe_CellDoubleClick;
             // 
             // ColumnId
             // 
@@ -136,6 +138,7 @@
             // cbxBuscarPorVe
             // 
             cbxBuscarPorVe.FormattingEnabled = true;
+            cbxBuscarPorVe.Items.AddRange(new object[] { "CLIENTE", "FACTURA", "FECHA", "ID", "TOTAL" });
             cbxBuscarPorVe.Location = new Point(226, 97);
             cbxBuscarPorVe.Margin = new Padding(3, 2, 3, 2);
             cbxBuscarPorVe.Name = "cbxBuscarPorVe";
@@ -160,6 +163,7 @@
             txtBuscarVe.Name = "txtBuscarVe";
             txtBuscarVe.Size = new Size(159, 23);
             txtBuscarVe.TabIndex = 100;
+            txtBuscarVe.KeyPress += txtBuscarVe_KeyPress;
             // 
             // label4
             // 
@@ -174,12 +178,14 @@
             // cbxOrdenVe
             // 
             cbxOrdenVe.FormattingEnabled = true;
+            cbxOrdenVe.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenVe.Location = new Point(782, 97);
             cbxOrdenVe.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenVe.Name = "cbxOrdenVe";
             cbxOrdenVe.Size = new Size(166, 23);
             cbxOrdenVe.Sorted = true;
             cbxOrdenVe.TabIndex = 98;
+            cbxOrdenVe.SelectedIndexChanged += cbxOrdenVe_SelectedIndexChanged;
             // 
             // label2
             // 
@@ -194,12 +200,14 @@
             // cbxOrdenarVe
             // 
             cbxOrdenarVe.FormattingEnabled = true;
+            cbxOrdenarVe.Items.AddRange(new object[] { "CLIENTE", "FACTURA", "FECHA", "ID", "TOTAL" });
             cbxOrdenarVe.Location = new Point(588, 97);
             cbxOrdenarVe.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenarVe.Name = "cbxOrdenarVe";
             cbxOrdenarVe.Size = new Size(166, 23);
             cbxOrdenarVe.Sorted = true;
             cbxOrdenarVe.TabIndex = 96;
+            cbxOrdenarVe.SelectedIndexChanged += cbxOrdenarVe_SelectedIndexChanged;
             // 
             // label3
             // 
@@ -214,12 +222,14 @@
             // cbxVerVe
             // 
             cbxVerVe.FormattingEnabled = true;
+            cbxVerVe.Items.AddRange(new object[] { "Con Factura", "Habilitadas", "Inhabilitadas", "Sin Factura" });
             cbxVerVe.Location = new Point(405, 97);
             cbxVerVe.Margin = new Padding(3, 2, 3, 2);
             cbxVerVe.Name = "cbxVerVe";
             cbxVerVe.Size = new Size(155, 23);
             cbxVerVe.Sorted = true;
             cbxVerVe.TabIndex = 94;
+            cbxVerVe.SelectedIndexChanged += cbxVerVe_SelectedIndexChanged;
             // 
             // label6
             // 
@@ -240,13 +250,14 @@
             buttonInhabilitarVenta.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarVenta.Image = (Image)resources.GetObject("buttonInhabilitarVenta.Image");
             buttonInhabilitarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarVenta.Location = new Point(1055, 494);
+            buttonInhabilitarVenta.Location = new Point(745, 491);
             buttonInhabilitarVenta.Name = "buttonInhabilitarVenta";
             buttonInhabilitarVenta.Size = new Size(135, 34);
             buttonInhabilitarVenta.TabIndex = 104;
             buttonInhabilitarVenta.Text = "Inhabilitar";
             buttonInhabilitarVenta.TextAlign = ContentAlignment.MiddleRight;
             buttonInhabilitarVenta.UseVisualStyleBackColor = false;
+            buttonInhabilitarVenta.Click += buttonInhabilitarVenta_Click;
             // 
             // buttonEditarVenta
             // 
@@ -257,7 +268,7 @@
             buttonEditarVenta.ForeColor = SystemColors.ControlLightLight;
             buttonEditarVenta.Image = (Image)resources.GetObject("buttonEditarVenta.Image");
             buttonEditarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarVenta.Location = new Point(1196, 494);
+            buttonEditarVenta.Location = new Point(886, 491);
             buttonEditarVenta.Name = "buttonEditarVenta";
             buttonEditarVenta.RightToLeft = RightToLeft.No;
             buttonEditarVenta.Size = new Size(144, 34);

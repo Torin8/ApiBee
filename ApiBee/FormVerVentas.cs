@@ -23,7 +23,7 @@ namespace ApiBee
         {
             InitializeComponent();
             ActualizarTabla = RefrescarTabla;
-            
+
 
             //para filtro
             cbxBuscarPorVe.Text = "Nombre";
@@ -86,7 +86,7 @@ namespace ApiBee
 
         private void cargar(string dato)
         {
-            
+
             dgvVe.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -130,8 +130,8 @@ namespace ApiBee
             {
                 case "Inhabilitadas": return "ACTIVO = 0";
                 case "Habilitadas": return "ACTIVO = 1";
-                case "Con Factura": return "ACTIVO = 1 AND EMPRESA <> ''";
-                case "Sin Factura": return "ACTIVO = 1 AND EMPRESA = ''";
+                case "Con Factura": return "ACTIVO = 1 AND FACTURA <> ''";
+                case "Sin Factura": return "ACTIVO = 1 AND FACTURA = ''";
                 default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
             }
 
@@ -206,6 +206,94 @@ namespace ApiBee
         {
             FormVentaDetalle formVentaDetalle = new FormVentaDetalle();
             formVentaDetalle.ShowDialog();
+        }
+
+        private void dgvVe_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
+            {
+                iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+            }
+        }
+
+        private void buttonInhabilitarVenta_Click(object sender, EventArgs e)
+        {
+            if (activo == true)
+            {
+                DialogResult Inhabilitar = MessageBox.Show(
+                           "¿Desea inhabilitar el registro?",
+                           "Advertencia",
+                           MessageBoxButtons.YesNo,
+                           MessageBoxIcon.Exclamation
+                            );
+
+                if (Inhabilitar == DialogResult.Yes)
+                {
+                    Condenar(iIdv);
+                    Matar(iIdv);
+                }
+                else
+                {
+
+                }
+            }
+            else
+            {
+                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvVe_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
+            {
+                iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+            }
+
+            if (cbxVerVe.Text == "Inhabilitadas")
+            {
+                DialogResult Habilitar = MessageBox.Show(
+           "¿Desea habilitar el registro?",
+           "Advertencia",
+           MessageBoxButtons.YesNo,
+           MessageBoxIcon.Exclamation
+            );
+
+                if (Habilitar == DialogResult.Yes)
+                {
+                    Revivir(iIdv);
+                    RefrescarTabla();
+                }
+                else
+                {
+
+                }
+            }
+            else { }
+        }
+
+        private void txtBuscarVe_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
+        }
+
+        private void cbxVerVe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenarVe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenVe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
         }
     }
 }
