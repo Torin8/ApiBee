@@ -233,8 +233,13 @@ namespace ApiBee
         //- - - - - - - - - - EVENTOS
         private void buttonEditarVenta_Click(object sender, EventArgs e)
         {
-            FormVentaDetalle formVentaDetalle = new FormVentaDetalle();
-            formVentaDetalle.ShowDialog();
+
+            if (iIdv != 0 & iIdv != null)
+            {
+                FormVentaDetalle formVD = new FormVentaDetalle(iIdv);
+                formVD.Show();
+            }
+
         }
 
         private void dgvVe_CellClick(object sender, DataGridViewCellEventArgs e)
