@@ -69,7 +69,7 @@
             dgvVe.Columns.AddRange(new DataGridViewColumn[] { ColumnId, ColumnFechaVenta, ColumnClienteVenta, ColumnSubtotalVenta, ColumnFacturaVenta, ColumnTotalVenta });
             dgvVe.EnableHeadersVisualStyles = false;
             dgvVe.GridColor = Color.FromArgb(220, 173, 141);
-            dgvVe.Location = new Point(12, 142);
+            dgvVe.Location = new Point(22, 141);
             dgvVe.Name = "dgvVe";
             dgvVe.ReadOnly = true;
             dgvVe.RowHeadersVisible = false;
@@ -136,7 +136,7 @@
             // cbxBuscarPorVe
             // 
             cbxBuscarPorVe.FormattingEnabled = true;
-            cbxBuscarPorVe.Location = new Point(364, 99);
+            cbxBuscarPorVe.Location = new Point(226, 97);
             cbxBuscarPorVe.Margin = new Padding(3, 2, 3, 2);
             cbxBuscarPorVe.Name = "cbxBuscarPorVe";
             cbxBuscarPorVe.Size = new Size(155, 23);
@@ -147,7 +147,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(279, 101);
+            label5.Location = new Point(226, 77);
             label5.Name = "label5";
             label5.Size = new Size(82, 18);
             label5.TabIndex = 101;
@@ -155,7 +155,7 @@
             // 
             // txtBuscarVe
             // 
-            txtBuscarVe.Location = new Point(83, 99);
+            txtBuscarVe.Location = new Point(39, 97);
             txtBuscarVe.Margin = new Padding(3, 2, 3, 2);
             txtBuscarVe.Name = "txtBuscarVe";
             txtBuscarVe.Size = new Size(159, 23);
@@ -165,7 +165,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(23, 101);
+            label4.Location = new Point(39, 77);
             label4.Name = "label4";
             label4.Size = new Size(57, 18);
             label4.TabIndex = 99;
@@ -174,7 +174,7 @@
             // cbxOrdenVe
             // 
             cbxOrdenVe.FormattingEnabled = true;
-            cbxOrdenVe.Location = new Point(1185, 101);
+            cbxOrdenVe.Location = new Point(782, 97);
             cbxOrdenVe.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenVe.Name = "cbxOrdenVe";
             cbxOrdenVe.Size = new Size(166, 23);
@@ -185,7 +185,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(1131, 103);
+            label2.Location = new Point(782, 77);
             label2.Name = "label2";
             label2.Size = new Size(51, 18);
             label2.TabIndex = 97;
@@ -194,7 +194,7 @@
             // cbxOrdenarVe
             // 
             cbxOrdenarVe.FormattingEnabled = true;
-            cbxOrdenarVe.Location = new Point(917, 100);
+            cbxOrdenarVe.Location = new Point(588, 97);
             cbxOrdenarVe.Margin = new Padding(3, 2, 3, 2);
             cbxOrdenarVe.Name = "cbxOrdenarVe";
             cbxOrdenarVe.Size = new Size(166, 23);
@@ -205,7 +205,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(825, 102);
+            label3.Location = new Point(588, 77);
             label3.Name = "label3";
             label3.Size = new Size(89, 18);
             label3.TabIndex = 95;
@@ -214,7 +214,7 @@
             // cbxVerVe
             // 
             cbxVerVe.FormattingEnabled = true;
-            cbxVerVe.Location = new Point(643, 99);
+            cbxVerVe.Location = new Point(405, 97);
             cbxVerVe.Margin = new Padding(3, 2, 3, 2);
             cbxVerVe.Name = "cbxVerVe";
             cbxVerVe.Size = new Size(155, 23);
@@ -225,7 +225,7 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(560, 101);
+            label6.Location = new Point(405, 77);
             label6.Name = "label6";
             label6.Size = new Size(80, 18);
             label6.TabIndex = 93;

@@ -1,7 +1,9 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -12,11 +14,194 @@ namespace ApiBee
 {
     public partial class FormVerVentas : Form
     {
+        int iIdv;
+        bool activo = true;
+        public static Action ActualizarTabla; //para el caso crear
+        string dato = ""; //para fitlro
+        clVenta r = new clVenta();
         public FormVerVentas()
         {
             InitializeComponent();
+            ActualizarTabla = RefrescarTabla;
+            
+
+            //para filtro
+            cbxBuscarPorVe.Text = "Nombre";
+            cbxVerVe.Text = "Habilitados";
+            cbxOrdenarVe.Text = "Nombre";
+            cbxOrdenVe.Text = "Ascendente";
+            cargar(dato);
         }
 
+        //- - - - - - - - - - METODOS
+
+        private void Condenar(int idv) //cambia el estado del cliente
+        {
+            activo = false;
+            idv = iIdv;
+            // Cadena de conexión a la base de datos
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Comando SQL para actualizar el campo ACTIVO
+                string query = "UPDATE venta SET ACTIVO = @Activo WHERE ID_venta = @Idv";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // Parámetros de la consulta
+                    command.Parameters.AddWithValue("@Activo", activo);
+                    command.Parameters.AddWithValue("@Idve", idv); // Usar el parámetro idCliente
+
+                    // Abre la conexión, ejecuta la consulta y cierra
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        private void Matar(int idv)
+        {
+            iIdv = idv;
+            if (activo == false)
+            {
+                // Después de inhabilitarlo, actualiza la vista del DataGridView
+                foreach (DataGridViewRow row in dgvVe.Rows)
+                {
+                    if (row.Cells["ColumnId"].Value != null && Convert.ToInt32(row.Cells["ColumnId"].Value) == idv)
+                    {
+                        // Oculta la fila inhabilitada
+                        row.Visible = false;
+                        break;
+                    }
+                }
+            }
+        }
+
+        private void RefrescarTabla()
+        {
+            cargar(dato);
+        }
+
+        //filtros
+
+        private void cargar(string dato)
+        {
+            
+            dgvVe.Rows.Clear();
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            cmd.CommandText = filtros();
+            SqlDataReader reader;
+            try
+            {
+                con.Open();
+                reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    r.IdVenta1 = Convert.ToInt32(reader["ID_Venta"]);
+                    r.Factura = reader.GetBoolean(1);
+                    r.Fecha1 = Convert.ToDateTime(reader.GetValue(2));
+                    r.Total = reader.GetDecimal(3);
+                    r.Idc1 = Convert.ToInt32(reader.GetValue(4));
+                    r.Activo = reader.GetBoolean(5);
+                    activo = reader.GetBoolean(6);
+
+                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Idc1, r.Factura, r.Total);
+                }
+                reader.Close();
+            }
+            catch (SqlException ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                con.Close();
+            }
+
+        }
+
+        private string filtros()
+        {
+            return "SELECT ID_venta, id_factura, fecha, total, id_cliente, ACTIVO FROM venta where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verV() + " " + orden();
+
+        }
+
+        private string verV()
+        {
+            switch (cbxVerVe.Text)
+            {
+                case "Inhabilitadas": return "ACTIVO = 0";
+                case "Habilitadas": return "ACTIVO = 1";
+                case "Con Factura": return "ACTIVO = 1 AND EMPRESA <> ''";
+                case "Sin Factura": return "ACTIVO = 1 AND EMPRESA = ''";
+                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
+            }
+
+        }
+
+        private string orden()
+        {
+            switch (cbxOrdenVe.Text)
+            {
+                case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
+                case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
+                default: return ""; // Si no hay un orden especificado
+            }
+        }
+
+        private string ordenarPor()
+        {
+            switch (cbxOrdenarVe.Text)
+            {
+                case "ID": return "ID_VENTA";
+                case "FACTURA": return "ID_FACTURA";
+                case "FECHA": return "FECHA";
+                case "TOTAL": return "TOTAL";
+                case "CLIENTE": return "ID_CLIENTE";
+            }
+            return "";
+        }
+
+        private string buscarPor()
+        {
+            switch (cbxBuscarPorVe.Text)
+            {
+                case "ID": return "ID_VENTA";
+                case "FACTURA": return "ID_FACTURA";
+                case "FECHA": return "FECHA";
+                case "TOTAL": return "TOTAL";
+                case "CLIENTE": return "ID_CLIENTE";
+                default: return "";
+            }
+        }
+
+
+
+
+        private void Revivir(int idv)
+        {
+            activo = true;
+            idv = iIdv;
+            // Cadena de conexión a la base de datos
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                // Comando SQL para actualizar el campo ACTIVO
+                string query = "UPDATE venta SET ACTIVO = @Activo WHERE ID_venta = @Idv";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // Parámetros de la consulta
+                    command.Parameters.AddWithValue("@Activo", activo);
+                    command.Parameters.AddWithValue("@Idv", idv);
+
+                    // Abre la conexión, ejecuta la consulta y cierra
+                    connection.Open();
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+
+        //- - - - - - - - - - EVENTOS
         private void buttonEditarVenta_Click(object sender, EventArgs e)
         {
             FormVentaDetalle formVentaDetalle = new FormVentaDetalle();

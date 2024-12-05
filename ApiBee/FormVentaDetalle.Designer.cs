@@ -31,13 +31,13 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVentaDetalle));
             dgvDetalleVe = new DataGridView();
-            ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
-            ColumnUnidad = new DataGridViewTextBoxColumn();
-            ColumnProductoVenta = new DataGridViewTextBoxColumn();
-            ColumnCantidadVenta = new DataGridViewTextBoxColumn();
-            ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
             panel1 = new Panel();
             labelRegistrarVenta = new Label();
+            ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
+            ColumnProductoVenta = new DataGridViewTextBoxColumn();
+            ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
+            ColumnCantidadVenta = new DataGridViewTextBoxColumn();
+            ColumnImporte = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvDetalleVe).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -57,7 +57,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvDetalleVe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvDetalleVe.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvDetalleVe.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnUnidad, ColumnProductoVenta, ColumnCantidadVenta, ColumnUnitarioVenta });
+            dgvDetalleVe.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnProductoVenta, ColumnUnitarioVenta, ColumnCantidadVenta, ColumnImporte });
             dgvDetalleVe.EnableHeadersVisualStyles = false;
             dgvDetalleVe.GridColor = Color.FromArgb(243, 226, 203);
             dgvDetalleVe.Location = new Point(45, 86);
@@ -69,46 +69,6 @@
             dgvDetalleVe.RowTemplate.Height = 29;
             dgvDetalleVe.Size = new Size(889, 319);
             dgvDetalleVe.TabIndex = 140;
-            // 
-            // ColumnIdVentaDetalle
-            // 
-            ColumnIdVentaDetalle.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnIdVentaDetalle.HeaderText = "ID";
-            ColumnIdVentaDetalle.MinimumWidth = 6;
-            ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
-            ColumnIdVentaDetalle.ReadOnly = true;
-            ColumnIdVentaDetalle.Width = 45;
-            // 
-            // ColumnUnidad
-            // 
-            ColumnUnidad.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnUnidad.HeaderText = "Unidad";
-            ColumnUnidad.Name = "ColumnUnidad";
-            ColumnUnidad.ReadOnly = true;
-            // 
-            // ColumnProductoVenta
-            // 
-            ColumnProductoVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnProductoVenta.HeaderText = "Producto";
-            ColumnProductoVenta.MinimumWidth = 6;
-            ColumnProductoVenta.Name = "ColumnProductoVenta";
-            ColumnProductoVenta.ReadOnly = true;
-            // 
-            // ColumnCantidadVenta
-            // 
-            ColumnCantidadVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCantidadVenta.HeaderText = "Cantidad";
-            ColumnCantidadVenta.MinimumWidth = 6;
-            ColumnCantidadVenta.Name = "ColumnCantidadVenta";
-            ColumnCantidadVenta.ReadOnly = true;
-            // 
-            // ColumnUnitarioVenta
-            // 
-            ColumnUnitarioVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnUnitarioVenta.HeaderText = "Precio unitario";
-            ColumnUnitarioVenta.MinimumWidth = 6;
-            ColumnUnitarioVenta.Name = "ColumnUnitarioVenta";
-            ColumnUnitarioVenta.ReadOnly = true;
             // 
             // panel1
             // 
@@ -133,6 +93,45 @@
             labelRegistrarVenta.Text = "DETALLE DE VENTA";
             labelRegistrarVenta.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // ColumnIdVentaDetalle
+            // 
+            ColumnIdVentaDetalle.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnIdVentaDetalle.HeaderText = "ID";
+            ColumnIdVentaDetalle.MinimumWidth = 6;
+            ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
+            ColumnIdVentaDetalle.ReadOnly = true;
+            ColumnIdVentaDetalle.Width = 45;
+            // 
+            // ColumnProductoVenta
+            // 
+            ColumnProductoVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnProductoVenta.HeaderText = "Producto";
+            ColumnProductoVenta.MinimumWidth = 6;
+            ColumnProductoVenta.Name = "ColumnProductoVenta";
+            ColumnProductoVenta.ReadOnly = true;
+            // 
+            // ColumnUnitarioVenta
+            // 
+            ColumnUnitarioVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnUnitarioVenta.HeaderText = "Precio unitario";
+            ColumnUnitarioVenta.MinimumWidth = 6;
+            ColumnUnitarioVenta.Name = "ColumnUnitarioVenta";
+            ColumnUnitarioVenta.ReadOnly = true;
+            // 
+            // ColumnCantidadVenta
+            // 
+            ColumnCantidadVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnCantidadVenta.HeaderText = "Cantidad";
+            ColumnCantidadVenta.MinimumWidth = 6;
+            ColumnCantidadVenta.Name = "ColumnCantidadVenta";
+            ColumnCantidadVenta.ReadOnly = true;
+            // 
+            // ColumnImporte
+            // 
+            ColumnImporte.HeaderText = "Importe";
+            ColumnImporte.Name = "ColumnImporte";
+            ColumnImporte.ReadOnly = true;
+            // 
             // FormVentaDetalle
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -156,9 +155,9 @@
         private Panel panel1;
         private Label labelRegistrarVenta;
         private DataGridViewTextBoxColumn ColumnIdVentaDetalle;
-        private DataGridViewTextBoxColumn ColumnUnidad;
         private DataGridViewTextBoxColumn ColumnProductoVenta;
-        private DataGridViewTextBoxColumn ColumnCantidadVenta;
         private DataGridViewTextBoxColumn ColumnUnitarioVenta;
+        private DataGridViewTextBoxColumn ColumnCantidadVenta;
+        private DataGridViewTextBoxColumn ColumnImporte;
     }
 }
