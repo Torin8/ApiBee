@@ -18,17 +18,20 @@ namespace ApiBee
         bool activo = true;
         public static Action ActualizarTabla; //para el caso crear
         string dato = ""; //para fitlro
+        bool fac = false;
+        decimal total = 0;
+        decimal subtotal = 0;
         clVenta r = new clVenta();
         public FormVerVentas()
         {
             InitializeComponent();
             ActualizarTabla = RefrescarTabla;
-            
+
 
             //para filtro
-            cbxBuscarPorVe.Text = "Nombre";
-            cbxVerVe.Text = "Habilitados";
-            cbxOrdenarVe.Text = "Nombre";
+            cbxBuscarPorVe.Text = "ID";
+            cbxVerVe.Text = "Habilitadas";
+            cbxOrdenarVe.Text = "ID";
             cbxOrdenVe.Text = "Ascendente";
             cargar(dato);
         }
@@ -86,7 +89,7 @@ namespace ApiBee
 
         private void cargar(string dato)
         {
-            
+            fac = false;
             dgvVe.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -99,14 +102,39 @@ namespace ApiBee
                 while (reader.Read())
                 {
                     r.IdVenta1 = Convert.ToInt32(reader["ID_Venta"]);
-                    r.Factura = reader.GetBoolean(1);
+
+                    if (reader.GetValue(1) == DBNull.Value)
+                    {
+                        r.Factura = 0;
+                        if (r.Factura == 0)
+                        {
+                            r.Nofac = "-";
+                        }
+                        else
+                        {
+                            fac = false;
+                            r.Nofac = Convert.ToString(r.Factura);
+                        }
+
+                    }
+                    else
+                    { r.Factura = Convert.ToInt32(reader.GetValue(1)); fac = true; }
+
                     r.Fecha1 = Convert.ToDateTime(reader.GetValue(2));
                     r.Total = reader.GetDecimal(3);
+                    total = reader.GetDecimal(3);
                     r.Idc1 = Convert.ToInt32(reader.GetValue(4));
                     r.Activo = reader.GetBoolean(5);
-                    activo = reader.GetBoolean(6);
+                    if (fac == true)
+                    {
+                        subtotal = ((total * 100) / 116);
+                    }
+                    else
+                    {
+                        subtotal = total;
+                    }
 
-                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Idc1, r.Factura, r.Total);
+                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Idc1, subtotal, r.Nofac, r.Total);
                 }
                 reader.Close();
             }
@@ -117,6 +145,7 @@ namespace ApiBee
             }
 
         }
+
 
         private string filtros()
         {
@@ -130,8 +159,8 @@ namespace ApiBee
             {
                 case "Inhabilitadas": return "ACTIVO = 0";
                 case "Habilitadas": return "ACTIVO = 1";
-                case "Con Factura": return "ACTIVO = 1 AND EMPRESA <> ''";
-                case "Sin Factura": return "ACTIVO = 1 AND EMPRESA = ''";
+                case "Con Factura": return "ACTIVO = 1 AND FACTURA <> ''";
+                case "Sin Factura": return "ACTIVO = 1 AND FACTURA = ''";
                 default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
             }
 
@@ -206,6 +235,94 @@ namespace ApiBee
         {
             FormVentaDetalle formVentaDetalle = new FormVentaDetalle();
             formVentaDetalle.ShowDialog();
+        }
+
+        private void dgvVe_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
+            {
+                iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+            }
+        }
+
+        private void buttonInhabilitarVenta_Click(object sender, EventArgs e)
+        {
+            if (activo == true)
+            {
+                DialogResult Inhabilitar = MessageBox.Show(
+                           "¿Desea inhabilitar el registro?",
+                           "Advertencia",
+                           MessageBoxButtons.YesNo,
+                           MessageBoxIcon.Exclamation
+                            );
+
+                if (Inhabilitar == DialogResult.Yes)
+                {
+                    Condenar(iIdv);
+                    Matar(iIdv);
+                }
+                else
+                {
+
+                }
+            }
+            else
+            {
+                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvVe_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
+            {
+                iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+            }
+
+            if (cbxVerVe.Text == "Inhabilitadas")
+            {
+                DialogResult Habilitar = MessageBox.Show(
+           "¿Desea habilitar el registro?",
+           "Advertencia",
+           MessageBoxButtons.YesNo,
+           MessageBoxIcon.Exclamation
+            );
+
+                if (Habilitar == DialogResult.Yes)
+                {
+                    Revivir(iIdv);
+                    RefrescarTabla();
+                }
+                else
+                {
+
+                }
+            }
+            else { }
+        }
+
+        private void txtBuscarVe_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
+        }
+
+        private void cbxVerVe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenarVe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
+        }
+
+        private void cbxOrdenVe_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            dato = txtBuscarVe.Text;
+            cargar(dato);
         }
     }
 }
