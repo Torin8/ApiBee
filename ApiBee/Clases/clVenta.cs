@@ -18,6 +18,14 @@ namespace ApiBee.Clases
                 IdRenglon = idRenglon;
                 Producto = producto;
                 this.idp = idp;
+                if (cantidad == null | cantidad == 0)
+                {
+                    cantidad = 0;
+                }
+                else
+                {
+                    Cantidad = cantidad;
+                }
                 Cantidad = cantidad;
                 PrecioUnitario = precioUnitario;
                 Importe = importe;
@@ -48,6 +56,8 @@ namespace ApiBee.Clases
         public DateTime Fecha1 { get => Fecha; set => Fecha = value; }
         public bool Activo { get => activo; set => activo = value; }
         public string Nofac { get => nofac; set => nofac = value; }
+        public string Nombrepr { get => nombrepr; set => nombrepr = value; }
+        public string Nombrec { get => nombrec; set => nombrec = value; }
 
         private int IdRenglon1;
         private int IdVenta;
@@ -58,16 +68,16 @@ namespace ApiBee.Clases
         private decimal subtotal;
         private string Producto1;
         private int idp1;
+        private string nombrepr;
         private int idc1;
         private int Cantidad1;
         private decimal PrecioUnitario1;
         private decimal Importe1;
         private bool activo;
+        private string nombrec;
 
 
 
-
-        
 
     }
 }
