@@ -204,7 +204,11 @@ namespace ApiBee
 
                 object totalStock = cmd.ExecuteScalar();
                 textBoxStockTotal.Text = totalStock != DBNull.Value ? totalStock.ToString() : "0";
-                TOTALST = Convert.ToInt32(totalStock);
+
+               
+                    TOTALST = Convert.ToInt32(textBoxStockTotal.Text);
+
+                
             }
             catch (SqlException ex)
             {

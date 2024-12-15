@@ -31,13 +31,15 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVentaDetalle));
             dgvDetalleVe = new DataGridView();
-            panel1 = new Panel();
-            labelRegistrarVenta = new Label();
             ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
             ColumnProductoVenta = new DataGridViewTextBoxColumn();
             ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
             ColumnCantidadVenta = new DataGridViewTextBoxColumn();
             ColumnImporte = new DataGridViewTextBoxColumn();
+            panel1 = new Panel();
+            labelRegistrarVenta = new Label();
+            txtTotalVe = new TextBox();
+            label5 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvDetalleVe).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -67,31 +69,8 @@
             dgvDetalleVe.RowHeadersVisible = false;
             dgvDetalleVe.RowHeadersWidth = 51;
             dgvDetalleVe.RowTemplate.Height = 29;
-            dgvDetalleVe.Size = new Size(889, 319);
+            dgvDetalleVe.Size = new Size(889, 287);
             dgvDetalleVe.TabIndex = 140;
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.FromArgb(135, 66, 58);
-            panel1.Controls.Add(labelRegistrarVenta);
-            panel1.Dock = DockStyle.Top;
-            panel1.Location = new Point(0, 0);
-            panel1.Margin = new Padding(3, 2, 3, 2);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(981, 62);
-            panel1.TabIndex = 178;
-            // 
-            // labelRegistrarVenta
-            // 
-            labelRegistrarVenta.Dock = DockStyle.Fill;
-            labelRegistrarVenta.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
-            labelRegistrarVenta.ForeColor = Color.FromArgb(248, 241, 241);
-            labelRegistrarVenta.Location = new Point(0, 0);
-            labelRegistrarVenta.Name = "labelRegistrarVenta";
-            labelRegistrarVenta.Size = new Size(981, 62);
-            labelRegistrarVenta.TabIndex = 137;
-            labelRegistrarVenta.Text = "DETALLE DE VENTA";
-            labelRegistrarVenta.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // ColumnIdVentaDetalle
             // 
@@ -100,7 +79,7 @@
             ColumnIdVentaDetalle.MinimumWidth = 6;
             ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
             ColumnIdVentaDetalle.ReadOnly = true;
-            ColumnIdVentaDetalle.Width = 45;
+            ColumnIdVentaDetalle.Visible = false;
             // 
             // ColumnProductoVenta
             // 
@@ -132,12 +111,55 @@
             ColumnImporte.Name = "ColumnImporte";
             ColumnImporte.ReadOnly = true;
             // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.Controls.Add(labelRegistrarVenta);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(3, 2, 3, 2);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(981, 62);
+            panel1.TabIndex = 178;
+            // 
+            // labelRegistrarVenta
+            // 
+            labelRegistrarVenta.Dock = DockStyle.Fill;
+            labelRegistrarVenta.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
+            labelRegistrarVenta.ForeColor = Color.FromArgb(248, 241, 241);
+            labelRegistrarVenta.Location = new Point(0, 0);
+            labelRegistrarVenta.Name = "labelRegistrarVenta";
+            labelRegistrarVenta.Size = new Size(981, 62);
+            labelRegistrarVenta.TabIndex = 137;
+            labelRegistrarVenta.Text = "DETALLE DE VENTA";
+            labelRegistrarVenta.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // txtTotalVe
+            // 
+            txtTotalVe.Enabled = false;
+            txtTotalVe.Location = new Point(809, 378);
+            txtTotalVe.Name = "txtTotalVe";
+            txtTotalVe.Size = new Size(125, 23);
+            txtTotalVe.TabIndex = 188;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Location = new Point(684, 379);
+            label5.Name = "label5";
+            label5.Size = new Size(121, 18);
+            label5.TabIndex = 187;
+            label5.Text = "Total de la venta:";
+            // 
             // FormVentaDetalle
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 226, 203);
             ClientSize = new Size(981, 442);
+            Controls.Add(txtTotalVe);
+            Controls.Add(label5);
             Controls.Add(panel1);
             Controls.Add(dgvDetalleVe);
             Icon = (Icon)resources.GetObject("$this.Icon");
@@ -147,6 +169,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvDetalleVe).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -159,5 +182,7 @@
         private DataGridViewTextBoxColumn ColumnUnitarioVenta;
         private DataGridViewTextBoxColumn ColumnCantidadVenta;
         private DataGridViewTextBoxColumn ColumnImporte;
+        private TextBox txtTotalVe;
+        private Label label5;
     }
 }

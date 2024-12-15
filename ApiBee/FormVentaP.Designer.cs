@@ -32,13 +32,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVentaP));
             label1 = new Label();
             dgvVenta = new DataGridView();
-            ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
-            ColumnProductoVenta = new DataGridViewTextBoxColumn();
-            ColumnIdP = new DataGridViewTextBoxColumn();
-            ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
-            ColumnCantidadVenta = new DataGridViewTextBoxColumn();
-            ColumnImporte = new DataGridViewTextBoxColumn();
             groupBox2 = new GroupBox();
+            txtStock = new TextBox();
             txtNombreCliente = new TextBox();
             txtIdCliente = new TextBox();
             dtpFechaV = new DateTimePicker();
@@ -62,6 +57,12 @@
             txtTotalVe = new TextBox();
             chkFacturaVe = new CheckBox();
             btnBuscarCliente = new Button();
+            ColumnIdVentaDetalle = new DataGridViewTextBoxColumn();
+            ColumnProductoVenta = new DataGridViewTextBoxColumn();
+            ColumnIdP = new DataGridViewTextBoxColumn();
+            ColumnUnitarioVenta = new DataGridViewTextBoxColumn();
+            ColumnCantidadVenta = new DataGridViewTextBoxColumn();
+            ColumnImporte = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvVenta).BeginInit();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCantidadProductoVe).BeginInit();
@@ -104,56 +105,9 @@
             dgvVenta.Size = new Size(525, 259);
             dgvVenta.TabIndex = 139;
             // 
-            // ColumnIdVentaDetalle
-            // 
-            ColumnIdVentaDetalle.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnIdVentaDetalle.HeaderText = "ID";
-            ColumnIdVentaDetalle.MinimumWidth = 6;
-            ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
-            ColumnIdVentaDetalle.ReadOnly = true;
-            ColumnIdVentaDetalle.Width = 45;
-            // 
-            // ColumnProductoVenta
-            // 
-            ColumnProductoVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnProductoVenta.HeaderText = "Producto";
-            ColumnProductoVenta.MinimumWidth = 6;
-            ColumnProductoVenta.Name = "ColumnProductoVenta";
-            ColumnProductoVenta.ReadOnly = true;
-            // 
-            // ColumnIdP
-            // 
-            ColumnIdP.HeaderText = "Id P";
-            ColumnIdP.Name = "ColumnIdP";
-            ColumnIdP.ReadOnly = true;
-            ColumnIdP.Visible = false;
-            // 
-            // ColumnUnitarioVenta
-            // 
-            ColumnUnitarioVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnUnitarioVenta.HeaderText = "Precio unitario";
-            ColumnUnitarioVenta.MinimumWidth = 6;
-            ColumnUnitarioVenta.Name = "ColumnUnitarioVenta";
-            ColumnUnitarioVenta.ReadOnly = true;
-            // 
-            // ColumnCantidadVenta
-            // 
-            ColumnCantidadVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCantidadVenta.HeaderText = "Cantidad";
-            ColumnCantidadVenta.MinimumWidth = 6;
-            ColumnCantidadVenta.Name = "ColumnCantidadVenta";
-            ColumnCantidadVenta.ReadOnly = true;
-            // 
-            // ColumnImporte
-            // 
-            ColumnImporte.HeaderText = "Importe";
-            ColumnImporte.MinimumWidth = 6;
-            ColumnImporte.Name = "ColumnImporte";
-            ColumnImporte.ReadOnly = true;
-            ColumnImporte.Width = 125;
-            // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(txtStock);
             groupBox2.Controls.Add(txtNombreCliente);
             groupBox2.Controls.Add(txtIdCliente);
             groupBox2.Controls.Add(dtpFechaV);
@@ -176,6 +130,17 @@
             groupBox2.Size = new Size(443, 332);
             groupBox2.TabIndex = 173;
             groupBox2.TabStop = false;
+            // 
+            // txtStock
+            // 
+            txtStock.Enabled = false;
+            txtStock.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtStock.Location = new Point(349, 122);
+            txtStock.Margin = new Padding(3, 4, 3, 4);
+            txtStock.MaxLength = 50;
+            txtStock.Name = "txtStock";
+            txtStock.Size = new Size(65, 27);
+            txtStock.TabIndex = 189;
             // 
             // txtNombreCliente
             // 
@@ -257,7 +222,7 @@
             cbxProductoVe.Location = new Point(140, 122);
             cbxProductoVe.Margin = new Padding(3, 2, 3, 2);
             cbxProductoVe.Name = "cbxProductoVe";
-            cbxProductoVe.Size = new Size(273, 24);
+            cbxProductoVe.Size = new Size(203, 24);
             cbxProductoVe.TabIndex = 177;
             cbxProductoVe.SelectedIndexChanged += cbxProductoVe_SelectedIndexChanged;
             cbxProductoVe.SelectionChangeCommitted += cbxProductoVe_SelectionChangeCommitted;
@@ -444,6 +409,55 @@
             btnBuscarCliente.UseVisualStyleBackColor = false;
             btnBuscarCliente.Click += btnBuscarCliente_Click;
             // 
+            // ColumnIdVentaDetalle
+            // 
+            ColumnIdVentaDetalle.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnIdVentaDetalle.HeaderText = "ID";
+            ColumnIdVentaDetalle.MinimumWidth = 6;
+            ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
+            ColumnIdVentaDetalle.ReadOnly = true;
+            ColumnIdVentaDetalle.Visible = false;
+            ColumnIdVentaDetalle.Width = 26;
+            // 
+            // ColumnProductoVenta
+            // 
+            ColumnProductoVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnProductoVenta.HeaderText = "Producto";
+            ColumnProductoVenta.MinimumWidth = 6;
+            ColumnProductoVenta.Name = "ColumnProductoVenta";
+            ColumnProductoVenta.ReadOnly = true;
+            // 
+            // ColumnIdP
+            // 
+            ColumnIdP.HeaderText = "Id P";
+            ColumnIdP.Name = "ColumnIdP";
+            ColumnIdP.ReadOnly = true;
+            ColumnIdP.Visible = false;
+            // 
+            // ColumnUnitarioVenta
+            // 
+            ColumnUnitarioVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnUnitarioVenta.HeaderText = "Precio unitario";
+            ColumnUnitarioVenta.MinimumWidth = 6;
+            ColumnUnitarioVenta.Name = "ColumnUnitarioVenta";
+            ColumnUnitarioVenta.ReadOnly = true;
+            // 
+            // ColumnCantidadVenta
+            // 
+            ColumnCantidadVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnCantidadVenta.HeaderText = "Cantidad";
+            ColumnCantidadVenta.MinimumWidth = 6;
+            ColumnCantidadVenta.Name = "ColumnCantidadVenta";
+            ColumnCantidadVenta.ReadOnly = true;
+            // 
+            // ColumnImporte
+            // 
+            ColumnImporte.HeaderText = "Importe";
+            ColumnImporte.MinimumWidth = 6;
+            ColumnImporte.Name = "ColumnImporte";
+            ColumnImporte.ReadOnly = true;
+            ColumnImporte.Width = 125;
+            // 
             // FormVentaP
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -509,6 +523,7 @@
         private TextBox txtNombreCliente;
         private TextBox txtIdCliente;
         private Button btnBuscarCliente;
+        private TextBox txtStock;
         private DataGridViewTextBoxColumn ColumnIdVentaDetalle;
         private DataGridViewTextBoxColumn ColumnProductoVenta;
         private DataGridViewTextBoxColumn ColumnIdP;

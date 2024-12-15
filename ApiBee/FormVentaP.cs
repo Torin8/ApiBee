@@ -6,6 +6,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -22,17 +23,24 @@ namespace ApiBee
         int IdRenglon;
         int IdVen;
         int IdFac;
-        int totalSt;
+        int sIdStock;
+        int TOTALSTa; // variable que representa el stock del producto agregado al momento
         bool primerren = false;
         bool guardado = false;
+        private int stockTemporal = 0;
+        public event Action Registrado;
+
+
         public FormVentaP()
         {
             InitializeComponent();
             cargarProducto();
             cbxProductoVe.SelectedIndex = -1;
             dtpFechaV.MaxDate = DateTime.Today;
+            dtpFechaV.Value = DateTime.Today;
             consecutivo();
             consecutivoDet();
+            txtStock.Text = "Stock";
 
         }
 
@@ -42,6 +50,7 @@ namespace ApiBee
             cbxProductoVe.DataSource = producto.cargarProducto();
             cbxProductoVe.DisplayMember = "nombre";
             cbxProductoVe.ValueMember = "id_producto";
+
 
         }
 
@@ -129,7 +138,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT ISNULL(MAX(ID_renglon), 0)+ 0 as consecutivo FROM VENTADETALLE";
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_renglon), 0)+ 1 as consecutivo FROM VENTADETALLE";
 
             try
             {
@@ -156,7 +165,17 @@ namespace ApiBee
         private List<VentaRenglon> renglonesVenta = new List<VentaRenglon>();
         private void AgregarRenglon()
         {
-            IdRenglon++;
+            if (dgvVenta.Rows.Count > 0)
+            {
+                // Obtener el valor del último registro de la columna "ColumnIdVentaDetalle"
+                var lastValue = dgvVenta.Rows[dgvVenta.Rows.Count - 1].Cells["ColumnIdVentaDetalle"].Value;
+
+                // Convertir el valor a entero y sumar 1
+                if (lastValue != null && int.TryParse(lastValue.ToString(), out int lastId))
+                {
+                    IdRenglon = lastId + 1;
+                }
+            }
             try
             {
                 // Obtener los valores ingresados
@@ -168,7 +187,7 @@ namespace ApiBee
 
                 // Crear y agregar un nuevo renglón a la lista
                 var renglon = new VentaRenglon(IdRenglon, producto, idprod, cantidad, precioUnitario, importe);
-                
+
                 renglonesVenta.Add(renglon); // Guardar en la lista
 
                 // Agregar el renglón al DataGridView
@@ -178,6 +197,7 @@ namespace ApiBee
                 ActualizarTotal();
 
                 primerren = true;
+
             }
             catch (Exception ex)
             {
@@ -236,7 +256,7 @@ namespace ApiBee
                     {
                         con.Close();
                         MessageBox.Show("Venta agregada con éxito", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        //actualizar la tabla va a aquí el invoke
+                        FormVerVentas.ActualizarTabla?.Invoke();
                         val = true;
                     }
                 }
@@ -273,7 +293,7 @@ namespace ApiBee
                                     cmd.Parameters.AddWithValue("@Importe", renglon.Importe);
                                     cmd.Parameters.AddWithValue("@IdProducto", renglon.idp);
                                     cmd.Parameters.AddWithValue("@IdVenta", IdVen); // ID de la venta
-
+                                    quitarstock(renglon);
                                     // Ejecutar el comando
                                     cmd.ExecuteNonQuery();
                                 }
@@ -329,7 +349,7 @@ namespace ApiBee
             {
                 MessageBox.Show("Agrega mínimo una venta", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
             }
-           
+
             return true;
         }
 
@@ -343,7 +363,69 @@ namespace ApiBee
             }
         }
 
-        //condiciónproducto
+
+        private void cargarStock()
+        {
+            using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
+            {
+                using (SqlCommand cmd = new SqlCommand())
+                {
+                    cmd.Connection = con;
+                    SqlDataReader r;
+                    try
+                    {
+                        con.Open();
+
+                        if (cbxProductoVe.SelectedValue != null && int.TryParse(cbxProductoVe.SelectedValue.ToString(), out int idProducto))
+                        {
+                            // Consultar stock en la base de datos
+                            cmd.CommandText = "SELECT SUM(STOCK) AS TOTAL_STOCK FROM STOCK WHERE ID_PRODUCTO = @IdProducto";
+                            cmd.Parameters.Clear();
+                            cmd.Parameters.AddWithValue("@IdProducto", idProducto);
+
+                            r = cmd.ExecuteReader();
+                            int stockBD = 0;
+
+                            if (r.Read())
+                            {
+                                stockBD = r["TOTAL_STOCK"] != DBNull.Value ? Convert.ToInt32(r["TOTAL_STOCK"]) : 0;
+                            }
+                            r.Close();
+
+                            // Calcular stock temporal basado en las filas activas en dgvVenta
+                            stockTemporal = 0;
+
+                            foreach (DataGridViewRow row in dgvVenta.Rows)
+                            {
+                                if (row.Cells["ColumnIdP"].Value != null &&
+                                    Convert.ToInt32(row.Cells["ColumnIdP"].Value) == idProducto)
+                                {
+                                    stockTemporal += Convert.ToInt32(row.Cells["ColumnCantidadVenta"].Value);
+                                }
+                            }
+
+                            // Ajustar el stock total con base en el cálculo temporal
+                            TOTALSTa = stockBD - stockTemporal;
+
+                            // Log para depuración
+                            Console.WriteLine($"Stock BD: {stockBD}, Stock Temporal: {stockTemporal}, Stock Final: {TOTALSTa}");
+
+                            txtStock.Text = TOTALSTa.ToString();
+                        }
+                        else
+                        {
+                            txtStock.Text = "0"; // Sin producto seleccionado
+                        }
+                    }
+                    catch (SqlException ex)
+                    {
+                        MessageBox.Show("Error al cargar el stock: " + ex.Message);
+                    }
+                }
+            }
+        }
+
+
         private void condicionproducto()
         {
             if (cbxProductoVe.Text == "")
@@ -367,11 +449,84 @@ namespace ApiBee
 
         }
 
+        private void consecutivoSt()
+        {
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_STOCK), 0)+ 1 as consecutivo FROM STOCK";
+
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    sIdStock = dr.GetInt32(0);
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+
+            }
+            finally
+            {
+                con.Close();
+
+            }
+        }
+
+        private void quitarstock(VentaRenglon renglon)
+        {
+            consecutivoSt();
+            string query = "INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVMIENTO, STOCK) " +
+                "VALUES (@IdStock, @IdProducto, @Fecha, @Stock)";
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+
+            try
+            {
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.AddWithValue("@IdStock", sIdStock);
+                    cmd.Parameters.AddWithValue("@IdProducto", renglon.idp);
+                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaV.Value);
+                    cmd.Parameters.AddWithValue("@Stock", -1 * renglon.Cantidad);
+
+                    int filasAfectadas = cmd.ExecuteNonQuery();
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                }
+            }
+        }
+
+        private void condicionstock()
+        {
+            if (TOTALSTa < nudCantidadProductoVe.Value)
+            {
+                MessageBox.Show("Stock insuficiente: " + TOTALSTa, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                nudCantidadProductoVe.Value = 0;
+            }
+            else { }
+        }
+
         //- - - - - - - - EVENTOS
 
         private void FormVentaP_FormClosing(object sender, FormClosingEventArgs e)
         {
-            if (val == false)
+            if (val == true || cbxProductoVe.SelectedItem != null || !string.IsNullOrEmpty(txtNombreCliente.Text))
             {
                 //Pregunta al usuario si desea cerrar el form
                 DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
@@ -411,7 +566,7 @@ namespace ApiBee
         {
             if (txtIdCliente.Text == "")
             {
-                MessageBox.Show("Seleccione un cliente", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); 
+                MessageBox.Show("Seleccione un cliente", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
@@ -419,9 +574,10 @@ namespace ApiBee
                 {
                     Guardar();
                     GuardarRenglon();
+
                 }
             }
-            
+
         }
 
         private void cbxProductoVe_SelectionChangeCommitted(object sender, EventArgs e)
@@ -459,6 +615,7 @@ namespace ApiBee
         {
             decimal total = nudCantidadProductoVe.Value * decimal.Parse(txtPrecioProductoVe.Text);
             txtTotalProductoVe.Text = total.ToString();
+            condicionstock();
         }
 
         private void btnBuscarCliente_Click(object sender, EventArgs e)
@@ -484,6 +641,7 @@ namespace ApiBee
         private void cbxProductoVe_SelectedIndexChanged(object sender, EventArgs e)
         {
             condicionproducto();
+            cargarStock();
             nudCantidadProductoVe.Value = 0;
         }
 
@@ -503,23 +661,30 @@ namespace ApiBee
                     {
                         // Eliminar la fila del DataGridView
                         dgvVenta.Rows.Remove(dgvVenta.CurrentRow);
-                        consecutivoDet();
+
                         // Reorganizar los IdRenglon en la lista
-                        int nuevoId = IdRenglon + 1;
+                        consecutivoDet();
+                        int nuevoId = IdRenglon;
                         foreach (var renglon in renglonesVenta)
                         {
                             renglon.IdRenglon = nuevoId++;
                         }
 
-                        // Reflejar los cambios en el DataGridView
+                        // Actualizar DataGridView con la lista restante
                         dgvVenta.Rows.Clear();
                         foreach (var renglon in renglonesVenta)
                         {
-                            dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.Cantidad, renglon.PrecioUnitario, renglon.Importe);
+                            dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.idp, renglon.PrecioUnitario, renglon.Cantidad, renglon.Importe);
                         }
 
                         // Recalcular el total
                         ActualizarTotal();
+
+                        // *** Forzar la recarga del stock basado en el producto seleccionado ***
+                        if (cbxProductoVe.SelectedValue != null)
+                        {
+                            cargarStock();
+                        }
                     }
                     else
                     {

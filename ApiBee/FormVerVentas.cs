@@ -53,7 +53,7 @@ namespace ApiBee
                 {
                     // Parámetros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
-                    command.Parameters.AddWithValue("@Idve", idv); // Usar el parámetro idCliente
+                    command.Parameters.AddWithValue("@Idv", idv); 
 
                     // Abre la conexión, ejecuta la consulta y cierra
                     connection.Open();
@@ -124,7 +124,8 @@ namespace ApiBee
                     r.Total = reader.GetDecimal(3);
                     total = reader.GetDecimal(3);
                     r.Idc1 = Convert.ToInt32(reader.GetValue(4));
-                    r.Activo = reader.GetBoolean(5);
+                    r.Nombrec = reader.GetString(5);
+                    r.Activo = reader.GetBoolean(6);
                     if (fac == true)
                     {
                         subtotal = ((total * 100) / 116);
@@ -134,7 +135,7 @@ namespace ApiBee
                         subtotal = total;
                     }
 
-                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Idc1, subtotal, r.Nofac, r.Total);
+                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Nombrec, subtotal, r.Nofac, r.Total);
                 }
                 reader.Close();
             }
@@ -149,7 +150,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return "SELECT ID_venta, id_factura, fecha, total, id_cliente, ACTIVO FROM venta where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verV() + " " + orden();
+            return "SELECT v.ID_venta, v.id_factura, v.fecha, v.total, v.id_cliente, c.Nombre, v.ACTIVO FROM venta v join cliente c on c.id_cliente = v.id_cliente where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verV() + " " + orden();
 
         }
 
@@ -157,11 +158,11 @@ namespace ApiBee
         {
             switch (cbxVerVe.Text)
             {
-                case "Inhabilitadas": return "ACTIVO = 0" ;
-                case "Habilitadas": return "ACTIVO = 1";
-                case "Con Factura": return "ACTIVO = 1 AND FACTURA <> ''";
-                case "Sin Factura": return "ACTIVO = 1 AND FACTURA = ''";
-                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
+                case "Inhabilitadas": return "v.ACTIVO = 0" ;
+                case "Habilitadas": return "v.ACTIVO = 1";
+                case "Con Factura": return "v.ACTIVO = 1 AND V.FACTURA <> ''";
+                case "Sin Factura": return "v.ACTIVO = 1 AND V.FACTURA = ''";
+                default: return "v.ACTIVO > 0"; // Valor por defecto (habilitados)
             }
 
         }
@@ -180,11 +181,11 @@ namespace ApiBee
         {
             switch (cbxOrdenarVe.Text)
             {
-                case "ID": return "ID_VENTA";
-                case "FACTURA": return "ID_FACTURA";
-                case "FECHA": return "FECHA";
-                case "TOTAL": return "TOTAL";
-                case "CLIENTE": return "ID_CLIENTE";
+                case "ID": return "v.ID_VENTA";
+                case "FACTURA": return "v.ID_FACTURA";
+                case "FECHA": return "v.FECHA";
+                case "TOTAL": return "v.TOTAL";
+                case "CLIENTE": return "c.Nombre";
             }
             return "";
         }
@@ -193,11 +194,11 @@ namespace ApiBee
         {
             switch (cbxBuscarPorVe.Text)
             {
-                case "ID": return "ID_VENTA";
-                case "FACTURA": return "ID_FACTURA";
-                case "FECHA": return "FECHA";
-                case "TOTAL": return "TOTAL";
-                case "CLIENTE": return "ID_CLIENTE";
+                case "ID": return "v.ID_VENTA";
+                case "FACTURA": return "v.ID_FACTURA";
+                case "FECHA": return "v.FECHA";
+                case "TOTAL": return "v.TOTAL";
+                case "CLIENTE": return "c.Nombre";
                 default: return "";
             }
         }
