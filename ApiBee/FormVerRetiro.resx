@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
-    Microsoft ResX Schema 
+    Microsoft ResX Schema
 
     Version 2.0
 
@@ -48,7 +48,7 @@
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
@@ -174,6 +174,19 @@
         WatJv+D6/3W9NvWd/vt6nbS33t8nC6C33kxvvX9PFoD/wpzU4s1Sbr0mi2AVj6j/asiUW28mCg3gCIdY
         ib8z5dabyUKYwg2W4rfNnbzsejNZDBu4xgxsfgDX7kEr29REwXGcwe9fP9TucALfuQeubFMTRf3WvYXN
         ndy1176PVDxR2INlcyevNUtdSbNG6m4qlW8RPTm86XiJGwAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnReporte.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+        YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAF2SURBVEhL7Ze9SsNQGIYDRSd1EBG8DS/Agjeicwc3i7iq
+        m7g7ew/WRXBRi3R29gfdRPBnrs+bvnqahgg5J4NgH3gg58t3vpc0aUOzP8NwODzBQYT7HhGHh8Ry5DH1
+        YXNs8DW+4qFH1YONscHHuIovWP/K2RQd7P1x4WxIChYc1w+nOTlYsK4XTmNs8C3qPo+rB04ceHw1NMUG
+        /8bA46tR06i3UabBZdQ06m2UaXAZNY16G+X/Bet1uYWzjinDySaC77GLPTzDPXzCG1x0VBFOpAYrbM6z
+        8t9sHy/hOSq8pVoBiinButJ5jyoEC44V/oybLgUopgRve0wO60KwYK2Pve9lgGJK8JrH5LBW8OTrUvf8
+        wy0BiinBbY/JYb2O46HyFN/cEqCYEtz1mEro2cUrLwMUU4If8OfhmoRzy6ivVcelAMWUYKF7WAqntoAX
+        qPkzLgcoxv6F+fYOH3EH21bHqun8iqOahcEt3MA+fuI7XmIHfaVZ9gVB6AMhs6D5lQAAAABJRU5ErkJg
+        gg==
 </value>
   </data>
 </root>

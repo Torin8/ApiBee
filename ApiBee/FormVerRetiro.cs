@@ -1,5 +1,7 @@
 ﻿using ApiBee.Clases;
 using ApiBee.clasesT;
+using ApiBee.FormReporte;
+using log4net.Util;
 using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
@@ -56,8 +58,8 @@ namespace ApiBee
                     r.Cobrado = Convert.ToBoolean(reader.GetValue(9));
                     r.MontoAdquirido = reader.GetDecimal(10);
                     r.MontoExtra = reader.GetDecimal(11);
-                    r.Factura = reader.GetDecimal(12);
-                    dgvRt.Rows.Add(r.RetiroID, r.ClienteN, r.FechaRetiro.ToString("dd/MM/yyyy"), r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, estadoTabla(), r.Cobrado, r.Factura, r.MontoAdquirido, r.MontoExtra);
+                    r.Factura = reader.IsDBNull(13) ? 0 : Convert.ToInt32(reader.GetValue(13));
+                    dgvRt.Rows.Add(r.RetiroID, r.ClienteN, r.FechaRetiro.ToString("dd/MM/yyyy"), r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, estadoTabla(), r.Cobrado, facturaEspacio(), r.MontoAdquirido, r.MontoExtra);
                 }
                 reader.Close();
             }
@@ -65,6 +67,18 @@ namespace ApiBee
             finally
             {
                 con.Close();
+            }
+        }
+
+        private string facturaEspacio()
+        {
+            if (r.Factura == 0)
+            {
+                return "";
+            }
+            else
+            {
+                return r.Factura.ToString();
             }
         }
 
@@ -78,7 +92,7 @@ namespace ApiBee
             }
         }
 
-        private string filtros()
+        public string filtros()
         {
             if (cbxVerRt.Text == "Todos")
             {
@@ -91,7 +105,7 @@ namespace ApiBee
 
         }
 
-        private string orden()
+        public string orden()
         {
             switch (cbxOrdenRt.Text)
             {
@@ -121,9 +135,10 @@ namespace ApiBee
         {
             switch (cbxVerRt.Text)
             {
-                case "Cobrados": return "COBRADO = 1";
-                case "No cobrados": return "COBRADO = 0";
-                case "Con factura": return "FACTURA > 0";
+                case "Cobrados": return "COBRADO = 1 AND ACTIVO = 1";
+                case "No cobrados": return "COBRADO = 0 AND ACTIVO = 1";
+                case "Con factura": return "ID_FACTURA > 0 AND ACTIVO = 1";
+                case "Sin factura": return "ID_FACTURA IS NULL AND ACTIVO = 1";
                 case "Inhabilitados": return "ACTIVO = 0";
                 default: return "";
             }
@@ -280,6 +295,13 @@ namespace ApiBee
                     inhabilitar();
                 }
             }
+        }
+
+        private void btnReporte_Click(object sender, EventArgs e)
+        {
+            formReporteRetiro formReporteRetiro = new formReporteRetiro();
+            formReporteRetiro.query = filtros();
+            formReporteRetiro.ShowDialog();
         }
     }
 }

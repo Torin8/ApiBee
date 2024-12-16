@@ -20,17 +20,17 @@ namespace ApiBee {
     [global::System.ComponentModel.DesignerCategoryAttribute("code")]
     [global::System.ComponentModel.ToolboxItem(true)]
     [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedDataSetSchema")]
-    [global::System.Xml.Serialization.XmlRootAttribute("APIBEEDataSet")]
+    [global::System.Xml.Serialization.XmlRootAttribute("dsRetiro")]
     [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.DataSet")]
-    public partial class APIBEEDataSet : global::System.Data.DataSet {
+    public partial class dsRetiro : global::System.Data.DataSet {
         
-        private RETIRODataTable tableRETIRO;
+        private vtaRetiroClienteDataTable tablevtaRetiroCliente;
         
         private global::System.Data.SchemaSerializationMode _schemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        public APIBEEDataSet() {
+        public dsRetiro() {
             this.BeginInit();
             this.InitClass();
             global::System.ComponentModel.CollectionChangeEventHandler schemaChangedHandler = new global::System.ComponentModel.CollectionChangeEventHandler(this.SchemaChanged);
@@ -41,7 +41,7 @@ namespace ApiBee {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        protected APIBEEDataSet(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+        protected dsRetiro(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                 base(info, context, false) {
             if ((this.IsBinarySerialized(info, context) == true)) {
                 this.InitVars(false);
@@ -54,8 +54,8 @@ namespace ApiBee {
             if ((this.DetermineSchemaSerializationMode(info, context) == global::System.Data.SchemaSerializationMode.IncludeSchema)) {
                 global::System.Data.DataSet ds = new global::System.Data.DataSet();
                 ds.ReadXmlSchema(new global::System.Xml.XmlTextReader(new global::System.IO.StringReader(strSchema)));
-                if ((ds.Tables["RETIRO"] != null)) {
-                    base.Tables.Add(new RETIRODataTable(ds.Tables["RETIRO"]));
+                if ((ds.Tables["vtaRetiroCliente"] != null)) {
+                    base.Tables.Add(new vtaRetiroClienteDataTable(ds.Tables["vtaRetiroCliente"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -79,9 +79,9 @@ namespace ApiBee {
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Browsable(false)]
         [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
-        public RETIRODataTable RETIRO {
+        public vtaRetiroClienteDataTable vtaRetiroCliente {
             get {
-                return this.tableRETIRO;
+                return this.tablevtaRetiroCliente;
             }
         }
         
@@ -127,7 +127,7 @@ namespace ApiBee {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public override global::System.Data.DataSet Clone() {
-            APIBEEDataSet cln = ((APIBEEDataSet)(base.Clone()));
+            dsRetiro cln = ((dsRetiro)(base.Clone()));
             cln.InitVars();
             cln.SchemaSerializationMode = this.SchemaSerializationMode;
             return cln;
@@ -152,8 +152,8 @@ namespace ApiBee {
                 this.Reset();
                 global::System.Data.DataSet ds = new global::System.Data.DataSet();
                 ds.ReadXml(reader);
-                if ((ds.Tables["RETIRO"] != null)) {
-                    base.Tables.Add(new RETIRODataTable(ds.Tables["RETIRO"]));
+                if ((ds.Tables["vtaRetiroCliente"] != null)) {
+                    base.Tables.Add(new vtaRetiroClienteDataTable(ds.Tables["vtaRetiroCliente"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -188,10 +188,10 @@ namespace ApiBee {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         internal void InitVars(bool initTable) {
-            this.tableRETIRO = ((RETIRODataTable)(base.Tables["RETIRO"]));
+            this.tablevtaRetiroCliente = ((vtaRetiroClienteDataTable)(base.Tables["vtaRetiroCliente"]));
             if ((initTable == true)) {
-                if ((this.tableRETIRO != null)) {
-                    this.tableRETIRO.InitVars();
+                if ((this.tablevtaRetiroCliente != null)) {
+                    this.tablevtaRetiroCliente.InitVars();
                 }
             }
         }
@@ -199,18 +199,18 @@ namespace ApiBee {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitClass() {
-            this.DataSetName = "APIBEEDataSet";
+            this.DataSetName = "dsRetiro";
             this.Prefix = "";
-            this.Namespace = "http://tempuri.org/APIBEEDataSet.xsd";
+            this.Namespace = "http://tempuri.org/dsRetiro.xsd";
             this.EnforceConstraints = true;
             this.SchemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
-            this.tableRETIRO = new RETIRODataTable();
-            base.Tables.Add(this.tableRETIRO);
+            this.tablevtaRetiroCliente = new vtaRetiroClienteDataTable();
+            base.Tables.Add(this.tablevtaRetiroCliente);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        private bool ShouldSerializeRETIRO() {
+        private bool ShouldSerializevtaRetiroCliente() {
             return false;
         }
         
@@ -225,7 +225,7 @@ namespace ApiBee {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedDataSetSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
-            APIBEEDataSet ds = new APIBEEDataSet();
+            dsRetiro ds = new dsRetiro();
             global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
             global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
             global::System.Xml.Schema.XmlSchemaAny any = new global::System.Xml.Schema.XmlSchemaAny();
@@ -270,18 +270,20 @@ namespace ApiBee {
         }
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        public delegate void RETIRORowChangeEventHandler(object sender, RETIRORowChangeEvent e);
+        public delegate void vtaRetiroClienteRowChangeEventHandler(object sender, vtaRetiroClienteRowChangeEvent e);
         
         /// <summary>
         ///Represents the strongly named DataTable class.
         ///</summary>
         [global::System.Serializable()]
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
-        public partial class RETIRODataTable : global::System.Data.TypedTableBase<RETIRORow> {
+        public partial class vtaRetiroClienteDataTable : global::System.Data.TypedTableBase<vtaRetiroClienteRow> {
             
             private global::System.Data.DataColumn columnID_RETIRO;
             
             private global::System.Data.DataColumn columnID_CLIENTE;
+            
+            private global::System.Data.DataColumn columnNOMBRE;
             
             private global::System.Data.DataColumn columnUBICACION;
             
@@ -301,14 +303,14 @@ namespace ApiBee {
             
             private global::System.Data.DataColumn columnDINERO_EXTRA;
             
-            private global::System.Data.DataColumn columnFACTURA;
-            
             private global::System.Data.DataColumn columnACTIVO;
+            
+            private global::System.Data.DataColumn columnID_FACTURA;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RETIRODataTable() {
-                this.TableName = "RETIRO";
+            public vtaRetiroClienteDataTable() {
+                this.TableName = "vtaRetiroCliente";
                 this.BeginInit();
                 this.InitClass();
                 this.EndInit();
@@ -316,7 +318,7 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            internal RETIRODataTable(global::System.Data.DataTable table) {
+            internal vtaRetiroClienteDataTable(global::System.Data.DataTable table) {
                 this.TableName = table.TableName;
                 if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
                     this.CaseSensitive = table.CaseSensitive;
@@ -333,7 +335,7 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            protected RETIRODataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+            protected vtaRetiroClienteDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
             }
@@ -351,6 +353,14 @@ namespace ApiBee {
             public global::System.Data.DataColumn ID_CLIENTEColumn {
                 get {
                     return this.columnID_CLIENTE;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn NOMBREColumn {
+                get {
+                    return this.columnNOMBRE;
                 }
             }
             
@@ -428,17 +438,17 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn FACTURAColumn {
+            public global::System.Data.DataColumn ACTIVOColumn {
                 get {
-                    return this.columnFACTURA;
+                    return this.columnACTIVO;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn ACTIVOColumn {
+            public global::System.Data.DataColumn ID_FACTURAColumn {
                 get {
-                    return this.columnACTIVO;
+                    return this.columnID_FACTURA;
                 }
             }
             
@@ -453,37 +463,38 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RETIRORow this[int index] {
+            public vtaRetiroClienteRow this[int index] {
                 get {
-                    return ((RETIRORow)(this.Rows[index]));
+                    return ((vtaRetiroClienteRow)(this.Rows[index]));
                 }
             }
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event RETIRORowChangeEventHandler RETIRORowChanging;
+            public event vtaRetiroClienteRowChangeEventHandler vtaRetiroClienteRowChanging;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event RETIRORowChangeEventHandler RETIRORowChanged;
+            public event vtaRetiroClienteRowChangeEventHandler vtaRetiroClienteRowChanged;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event RETIRORowChangeEventHandler RETIRORowDeleting;
+            public event vtaRetiroClienteRowChangeEventHandler vtaRetiroClienteRowDeleting;
             
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public event RETIRORowChangeEventHandler RETIRORowDeleted;
+            public event vtaRetiroClienteRowChangeEventHandler vtaRetiroClienteRowDeleted;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void AddRETIRORow(RETIRORow row) {
+            public void AddvtaRetiroClienteRow(vtaRetiroClienteRow row) {
                 this.Rows.Add(row);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RETIRORow AddRETIRORow(int ID_RETIRO, int ID_CLIENTE, string UBICACION, System.DateTime FECHA_RETIRO, int NUMERO_ENJAMBRES, string ESTRUCTURA, string GRADO_AVANCE, string ESTATUS, bool COBRADO, decimal MONTO_ADQUIRIDO, decimal DINERO_EXTRA, decimal FACTURA, bool ACTIVO) {
-                RETIRORow rowRETIRORow = ((RETIRORow)(this.NewRow()));
+            public vtaRetiroClienteRow AddvtaRetiroClienteRow(int ID_RETIRO, int ID_CLIENTE, string NOMBRE, string UBICACION, System.DateTime FECHA_RETIRO, int NUMERO_ENJAMBRES, string ESTRUCTURA, string GRADO_AVANCE, string ESTATUS, bool COBRADO, decimal MONTO_ADQUIRIDO, decimal DINERO_EXTRA, bool ACTIVO, int ID_FACTURA) {
+                vtaRetiroClienteRow rowvtaRetiroClienteRow = ((vtaRetiroClienteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ID_RETIRO,
                         ID_CLIENTE,
+                        NOMBRE,
                         UBICACION,
                         FECHA_RETIRO,
                         NUMERO_ENJAMBRES,
@@ -493,24 +504,24 @@ namespace ApiBee {
                         COBRADO,
                         MONTO_ADQUIRIDO,
                         DINERO_EXTRA,
-                        FACTURA,
-                        ACTIVO};
-                rowRETIRORow.ItemArray = columnValuesArray;
-                this.Rows.Add(rowRETIRORow);
-                return rowRETIRORow;
+                        ACTIVO,
+                        ID_FACTURA};
+                rowvtaRetiroClienteRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowvtaRetiroClienteRow);
+                return rowvtaRetiroClienteRow;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RETIRORow FindByID_RETIRO(int ID_RETIRO) {
-                return ((RETIRORow)(this.Rows.Find(new object[] {
+            public vtaRetiroClienteRow FindByID_RETIRO(int ID_RETIRO) {
+                return ((vtaRetiroClienteRow)(this.Rows.Find(new object[] {
                             ID_RETIRO})));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public override global::System.Data.DataTable Clone() {
-                RETIRODataTable cln = ((RETIRODataTable)(base.Clone()));
+                vtaRetiroClienteDataTable cln = ((vtaRetiroClienteDataTable)(base.Clone()));
                 cln.InitVars();
                 return cln;
             }
@@ -518,7 +529,7 @@ namespace ApiBee {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override global::System.Data.DataTable CreateInstance() {
-                return new RETIRODataTable();
+                return new vtaRetiroClienteDataTable();
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -526,6 +537,7 @@ namespace ApiBee {
             internal void InitVars() {
                 this.columnID_RETIRO = base.Columns["ID_RETIRO"];
                 this.columnID_CLIENTE = base.Columns["ID_CLIENTE"];
+                this.columnNOMBRE = base.Columns["NOMBRE"];
                 this.columnUBICACION = base.Columns["UBICACION"];
                 this.columnFECHA_RETIRO = base.Columns["FECHA_RETIRO"];
                 this.columnNUMERO_ENJAMBRES = base.Columns["NUMERO_ENJAMBRES"];
@@ -535,8 +547,8 @@ namespace ApiBee {
                 this.columnCOBRADO = base.Columns["COBRADO"];
                 this.columnMONTO_ADQUIRIDO = base.Columns["MONTO_ADQUIRIDO"];
                 this.columnDINERO_EXTRA = base.Columns["DINERO_EXTRA"];
-                this.columnFACTURA = base.Columns["FACTURA"];
                 this.columnACTIVO = base.Columns["ACTIVO"];
+                this.columnID_FACTURA = base.Columns["ID_FACTURA"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -546,6 +558,8 @@ namespace ApiBee {
                 base.Columns.Add(this.columnID_RETIRO);
                 this.columnID_CLIENTE = new global::System.Data.DataColumn("ID_CLIENTE", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnID_CLIENTE);
+                this.columnNOMBRE = new global::System.Data.DataColumn("NOMBRE", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnNOMBRE);
                 this.columnUBICACION = new global::System.Data.DataColumn("UBICACION", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUBICACION);
                 this.columnFECHA_RETIRO = new global::System.Data.DataColumn("FECHA_RETIRO", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
@@ -564,15 +578,17 @@ namespace ApiBee {
                 base.Columns.Add(this.columnMONTO_ADQUIRIDO);
                 this.columnDINERO_EXTRA = new global::System.Data.DataColumn("DINERO_EXTRA", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDINERO_EXTRA);
-                this.columnFACTURA = new global::System.Data.DataColumn("FACTURA", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFACTURA);
                 this.columnACTIVO = new global::System.Data.DataColumn("ACTIVO", typeof(bool), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnACTIVO);
+                this.columnID_FACTURA = new global::System.Data.DataColumn("ID_FACTURA", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnID_FACTURA);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID_RETIRO}, true));
                 this.columnID_RETIRO.AllowDBNull = false;
                 this.columnID_RETIRO.Unique = true;
                 this.columnID_CLIENTE.AllowDBNull = false;
+                this.columnNOMBRE.ReadOnly = true;
+                this.columnNOMBRE.MaxLength = 101;
                 this.columnUBICACION.AllowDBNull = false;
                 this.columnUBICACION.MaxLength = 50;
                 this.columnFECHA_RETIRO.AllowDBNull = false;
@@ -589,28 +605,28 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RETIRORow NewRETIRORow() {
-                return ((RETIRORow)(this.NewRow()));
+            public vtaRetiroClienteRow NewvtaRetiroClienteRow() {
+                return ((vtaRetiroClienteRow)(this.NewRow()));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
-                return new RETIRORow(builder);
+                return new vtaRetiroClienteRow(builder);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override global::System.Type GetRowType() {
-                return typeof(RETIRORow);
+                return typeof(vtaRetiroClienteRow);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanged(e);
-                if ((this.RETIRORowChanged != null)) {
-                    this.RETIRORowChanged(this, new RETIRORowChangeEvent(((RETIRORow)(e.Row)), e.Action));
+                if ((this.vtaRetiroClienteRowChanged != null)) {
+                    this.vtaRetiroClienteRowChanged(this, new vtaRetiroClienteRowChangeEvent(((vtaRetiroClienteRow)(e.Row)), e.Action));
                 }
             }
             
@@ -618,8 +634,8 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowChanging(e);
-                if ((this.RETIRORowChanging != null)) {
-                    this.RETIRORowChanging(this, new RETIRORowChangeEvent(((RETIRORow)(e.Row)), e.Action));
+                if ((this.vtaRetiroClienteRowChanging != null)) {
+                    this.vtaRetiroClienteRowChanging(this, new vtaRetiroClienteRowChangeEvent(((vtaRetiroClienteRow)(e.Row)), e.Action));
                 }
             }
             
@@ -627,8 +643,8 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleted(e);
-                if ((this.RETIRORowDeleted != null)) {
-                    this.RETIRORowDeleted(this, new RETIRORowChangeEvent(((RETIRORow)(e.Row)), e.Action));
+                if ((this.vtaRetiroClienteRowDeleted != null)) {
+                    this.vtaRetiroClienteRowDeleted(this, new vtaRetiroClienteRowChangeEvent(((vtaRetiroClienteRow)(e.Row)), e.Action));
                 }
             }
             
@@ -636,14 +652,14 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
                 base.OnRowDeleting(e);
-                if ((this.RETIRORowDeleting != null)) {
-                    this.RETIRORowDeleting(this, new RETIRORowChangeEvent(((RETIRORow)(e.Row)), e.Action));
+                if ((this.vtaRetiroClienteRowDeleting != null)) {
+                    this.vtaRetiroClienteRowDeleting(this, new vtaRetiroClienteRowChangeEvent(((vtaRetiroClienteRow)(e.Row)), e.Action));
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void RemoveRETIRORow(RETIRORow row) {
+            public void RemovevtaRetiroClienteRow(vtaRetiroClienteRow row) {
                 this.Rows.Remove(row);
             }
             
@@ -652,7 +668,7 @@ namespace ApiBee {
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
-                APIBEEDataSet ds = new APIBEEDataSet();
+                dsRetiro ds = new dsRetiro();
                 global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal(0);
@@ -670,7 +686,7 @@ namespace ApiBee {
                 type.Attributes.Add(attribute1);
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
                 attribute2.Name = "tableTypeName";
-                attribute2.FixedValue = "RETIRODataTable";
+                attribute2.FixedValue = "vtaRetiroClienteDataTable";
                 type.Attributes.Add(attribute2);
                 type.Particle = sequence;
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
@@ -714,25 +730,25 @@ namespace ApiBee {
         /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
-        public partial class RETIRORow : global::System.Data.DataRow {
+        public partial class vtaRetiroClienteRow : global::System.Data.DataRow {
             
-            private RETIRODataTable tableRETIRO;
+            private vtaRetiroClienteDataTable tablevtaRetiroCliente;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            internal RETIRORow(global::System.Data.DataRowBuilder rb) : 
+            internal vtaRetiroClienteRow(global::System.Data.DataRowBuilder rb) : 
                     base(rb) {
-                this.tableRETIRO = ((RETIRODataTable)(this.Table));
+                this.tablevtaRetiroCliente = ((vtaRetiroClienteDataTable)(this.Table));
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public int ID_RETIRO {
                 get {
-                    return ((int)(this[this.tableRETIRO.ID_RETIROColumn]));
+                    return ((int)(this[this.tablevtaRetiroCliente.ID_RETIROColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.ID_RETIROColumn] = value;
+                    this[this.tablevtaRetiroCliente.ID_RETIROColumn] = value;
                 }
             }
             
@@ -740,10 +756,26 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public int ID_CLIENTE {
                 get {
-                    return ((int)(this[this.tableRETIRO.ID_CLIENTEColumn]));
+                    return ((int)(this[this.tablevtaRetiroCliente.ID_CLIENTEColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.ID_CLIENTEColumn] = value;
+                    this[this.tablevtaRetiroCliente.ID_CLIENTEColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string NOMBRE {
+                get {
+                    try {
+                        return ((string)(this[this.tablevtaRetiroCliente.NOMBREColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("El valor de la columna \'NOMBRE\' de la tabla \'vtaRetiroCliente\' es DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tablevtaRetiroCliente.NOMBREColumn] = value;
                 }
             }
             
@@ -751,10 +783,10 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string UBICACION {
                 get {
-                    return ((string)(this[this.tableRETIRO.UBICACIONColumn]));
+                    return ((string)(this[this.tablevtaRetiroCliente.UBICACIONColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.UBICACIONColumn] = value;
+                    this[this.tablevtaRetiroCliente.UBICACIONColumn] = value;
                 }
             }
             
@@ -762,10 +794,10 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public System.DateTime FECHA_RETIRO {
                 get {
-                    return ((global::System.DateTime)(this[this.tableRETIRO.FECHA_RETIROColumn]));
+                    return ((global::System.DateTime)(this[this.tablevtaRetiroCliente.FECHA_RETIROColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.FECHA_RETIROColumn] = value;
+                    this[this.tablevtaRetiroCliente.FECHA_RETIROColumn] = value;
                 }
             }
             
@@ -773,10 +805,10 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public int NUMERO_ENJAMBRES {
                 get {
-                    return ((int)(this[this.tableRETIRO.NUMERO_ENJAMBRESColumn]));
+                    return ((int)(this[this.tablevtaRetiroCliente.NUMERO_ENJAMBRESColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.NUMERO_ENJAMBRESColumn] = value;
+                    this[this.tablevtaRetiroCliente.NUMERO_ENJAMBRESColumn] = value;
                 }
             }
             
@@ -784,10 +816,10 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string ESTRUCTURA {
                 get {
-                    return ((string)(this[this.tableRETIRO.ESTRUCTURAColumn]));
+                    return ((string)(this[this.tablevtaRetiroCliente.ESTRUCTURAColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.ESTRUCTURAColumn] = value;
+                    this[this.tablevtaRetiroCliente.ESTRUCTURAColumn] = value;
                 }
             }
             
@@ -795,10 +827,10 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string GRADO_AVANCE {
                 get {
-                    return ((string)(this[this.tableRETIRO.GRADO_AVANCEColumn]));
+                    return ((string)(this[this.tablevtaRetiroCliente.GRADO_AVANCEColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.GRADO_AVANCEColumn] = value;
+                    this[this.tablevtaRetiroCliente.GRADO_AVANCEColumn] = value;
                 }
             }
             
@@ -806,10 +838,10 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string ESTATUS {
                 get {
-                    return ((string)(this[this.tableRETIRO.ESTATUSColumn]));
+                    return ((string)(this[this.tablevtaRetiroCliente.ESTATUSColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.ESTATUSColumn] = value;
+                    this[this.tablevtaRetiroCliente.ESTATUSColumn] = value;
                 }
             }
             
@@ -817,10 +849,10 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool COBRADO {
                 get {
-                    return ((bool)(this[this.tableRETIRO.COBRADOColumn]));
+                    return ((bool)(this[this.tablevtaRetiroCliente.COBRADOColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.COBRADOColumn] = value;
+                    this[this.tablevtaRetiroCliente.COBRADOColumn] = value;
                 }
             }
             
@@ -829,14 +861,15 @@ namespace ApiBee {
             public decimal MONTO_ADQUIRIDO {
                 get {
                     try {
-                        return ((decimal)(this[this.tableRETIRO.MONTO_ADQUIRIDOColumn]));
+                        return ((decimal)(this[this.tablevtaRetiroCliente.MONTO_ADQUIRIDOColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("El valor de la columna \'MONTO_ADQUIRIDO\' de la tabla \'RETIRO\' es DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("El valor de la columna \'MONTO_ADQUIRIDO\' de la tabla \'vtaRetiroCliente\' es DBNull" +
+                                ".", e);
                     }
                 }
                 set {
-                    this[this.tableRETIRO.MONTO_ADQUIRIDOColumn] = value;
+                    this[this.tablevtaRetiroCliente.MONTO_ADQUIRIDOColumn] = value;
                 }
             }
             
@@ -845,30 +878,14 @@ namespace ApiBee {
             public decimal DINERO_EXTRA {
                 get {
                     try {
-                        return ((decimal)(this[this.tableRETIRO.DINERO_EXTRAColumn]));
+                        return ((decimal)(this[this.tablevtaRetiroCliente.DINERO_EXTRAColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("El valor de la columna \'DINERO_EXTRA\' de la tabla \'RETIRO\' es DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("El valor de la columna \'DINERO_EXTRA\' de la tabla \'vtaRetiroCliente\' es DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableRETIRO.DINERO_EXTRAColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public decimal FACTURA {
-                get {
-                    try {
-                        return ((decimal)(this[this.tableRETIRO.FACTURAColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("El valor de la columna \'FACTURA\' de la tabla \'RETIRO\' es DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tableRETIRO.FACTURAColumn] = value;
+                    this[this.tablevtaRetiroCliente.DINERO_EXTRAColumn] = value;
                 }
             }
             
@@ -876,47 +893,75 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool ACTIVO {
                 get {
-                    return ((bool)(this[this.tableRETIRO.ACTIVOColumn]));
+                    return ((bool)(this[this.tablevtaRetiroCliente.ACTIVOColumn]));
                 }
                 set {
-                    this[this.tableRETIRO.ACTIVOColumn] = value;
+                    this[this.tablevtaRetiroCliente.ACTIVOColumn] = value;
                 }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public int ID_FACTURA {
+                get {
+                    try {
+                        return ((int)(this[this.tablevtaRetiroCliente.ID_FACTURAColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("El valor de la columna \'ID_FACTURA\' de la tabla \'vtaRetiroCliente\' es DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tablevtaRetiroCliente.ID_FACTURAColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsNOMBRENull() {
+                return this.IsNull(this.tablevtaRetiroCliente.NOMBREColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetNOMBRENull() {
+                this[this.tablevtaRetiroCliente.NOMBREColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsMONTO_ADQUIRIDONull() {
-                return this.IsNull(this.tableRETIRO.MONTO_ADQUIRIDOColumn);
+                return this.IsNull(this.tablevtaRetiroCliente.MONTO_ADQUIRIDOColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetMONTO_ADQUIRIDONull() {
-                this[this.tableRETIRO.MONTO_ADQUIRIDOColumn] = global::System.Convert.DBNull;
+                this[this.tablevtaRetiroCliente.MONTO_ADQUIRIDOColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsDINERO_EXTRANull() {
-                return this.IsNull(this.tableRETIRO.DINERO_EXTRAColumn);
+                return this.IsNull(this.tablevtaRetiroCliente.DINERO_EXTRAColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetDINERO_EXTRANull() {
-                this[this.tableRETIRO.DINERO_EXTRAColumn] = global::System.Convert.DBNull;
+                this[this.tablevtaRetiroCliente.DINERO_EXTRAColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsFACTURANull() {
-                return this.IsNull(this.tableRETIRO.FACTURAColumn);
+            public bool IsID_FACTURANull() {
+                return this.IsNull(this.tablevtaRetiroCliente.ID_FACTURAColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetFACTURANull() {
-                this[this.tableRETIRO.FACTURAColumn] = global::System.Convert.DBNull;
+            public void SetID_FACTURANull() {
+                this[this.tablevtaRetiroCliente.ID_FACTURAColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -924,22 +969,22 @@ namespace ApiBee {
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        public class RETIRORowChangeEvent : global::System.EventArgs {
+        public class vtaRetiroClienteRowChangeEvent : global::System.EventArgs {
             
-            private RETIRORow eventRow;
+            private vtaRetiroClienteRow eventRow;
             
             private global::System.Data.DataRowAction eventAction;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RETIRORowChangeEvent(RETIRORow row, global::System.Data.DataRowAction action) {
+            public vtaRetiroClienteRowChangeEvent(vtaRetiroClienteRow row, global::System.Data.DataRowAction action) {
                 this.eventRow = row;
                 this.eventAction = action;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RETIRORow Row {
+            public vtaRetiroClienteRow Row {
                 get {
                     return this.eventRow;
                 }
@@ -955,7 +1000,7 @@ namespace ApiBee {
         }
     }
 }
-namespace ApiBee.APIBEEDataSetTableAdapters {
+namespace ApiBee.dsRetiroTableAdapters {
     
     
     /// <summary>
@@ -967,7 +1012,7 @@ namespace ApiBee.APIBEEDataSetTableAdapters {
     [global::System.ComponentModel.DesignerAttribute("Microsoft.VSDesigner.DataSource.Design.TableAdapterDesigner, Microsoft.VSDesigner" +
         ", Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a")]
     [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-    public partial class RETIROTableAdapter : global::System.ComponentModel.Component {
+    public partial class vtaRetiroClienteTableAdapter : global::System.ComponentModel.Component {
         
         private global::System.Data.SqlClient.SqlDataAdapter _adapter;
         
@@ -981,7 +1026,7 @@ namespace ApiBee.APIBEEDataSetTableAdapters {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        public RETIROTableAdapter() {
+        public vtaRetiroClienteTableAdapter() {
             this.ClearBeforeFill = true;
         }
         
@@ -1078,9 +1123,10 @@ namespace ApiBee.APIBEEDataSetTableAdapters {
             this._adapter = new global::System.Data.SqlClient.SqlDataAdapter();
             global::System.Data.Common.DataTableMapping tableMapping = new global::System.Data.Common.DataTableMapping();
             tableMapping.SourceTable = "Table";
-            tableMapping.DataSetTable = "RETIRO";
+            tableMapping.DataSetTable = "vtaRetiroCliente";
             tableMapping.ColumnMappings.Add("ID_RETIRO", "ID_RETIRO");
             tableMapping.ColumnMappings.Add("ID_CLIENTE", "ID_CLIENTE");
+            tableMapping.ColumnMappings.Add("NOMBRE", "NOMBRE");
             tableMapping.ColumnMappings.Add("UBICACION", "UBICACION");
             tableMapping.ColumnMappings.Add("FECHA_RETIRO", "FECHA_RETIRO");
             tableMapping.ColumnMappings.Add("NUMERO_ENJAMBRES", "NUMERO_ENJAMBRES");
@@ -1090,88 +1136,17 @@ namespace ApiBee.APIBEEDataSetTableAdapters {
             tableMapping.ColumnMappings.Add("COBRADO", "COBRADO");
             tableMapping.ColumnMappings.Add("MONTO_ADQUIRIDO", "MONTO_ADQUIRIDO");
             tableMapping.ColumnMappings.Add("DINERO_EXTRA", "DINERO_EXTRA");
-            tableMapping.ColumnMappings.Add("FACTURA", "FACTURA");
             tableMapping.ColumnMappings.Add("ACTIVO", "ACTIVO");
+            tableMapping.ColumnMappings.Add("ID_FACTURA", "ID_FACTURA");
             this._adapter.TableMappings.Add(tableMapping);
-            this._adapter.DeleteCommand = new global::System.Data.SqlClient.SqlCommand();
-            this._adapter.DeleteCommand.Connection = this.Connection;
-            this._adapter.DeleteCommand.CommandText = @"DELETE FROM [dbo].[RETIRO] WHERE (([ID_RETIRO] = @Original_ID_RETIRO) AND ([ID_CLIENTE] = @Original_ID_CLIENTE) AND ([UBICACION] = @Original_UBICACION) AND ([FECHA_RETIRO] = @Original_FECHA_RETIRO) AND ([NUMERO_ENJAMBRES] = @Original_NUMERO_ENJAMBRES) AND ([ESTRUCTURA] = @Original_ESTRUCTURA) AND ([GRADO_AVANCE] = @Original_GRADO_AVANCE) AND ([ESTATUS] = @Original_ESTATUS) AND ([COBRADO] = @Original_COBRADO) AND ((@IsNull_MONTO_ADQUIRIDO = 1 AND [MONTO_ADQUIRIDO] IS NULL) OR ([MONTO_ADQUIRIDO] = @Original_MONTO_ADQUIRIDO)) AND ((@IsNull_DINERO_EXTRA = 1 AND [DINERO_EXTRA] IS NULL) OR ([DINERO_EXTRA] = @Original_DINERO_EXTRA)) AND ((@IsNull_FACTURA = 1 AND [FACTURA] IS NULL) OR ([FACTURA] = @Original_FACTURA)) AND ([ACTIVO] = @Original_ACTIVO))";
-            this._adapter.DeleteCommand.CommandType = global::System.Data.CommandType.Text;
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ID_RETIRO", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_RETIRO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ID_CLIENTE", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_CLIENTE", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_UBICACION", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UBICACION", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_FECHA_RETIRO", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FECHA_RETIRO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_NUMERO_ENJAMBRES", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "NUMERO_ENJAMBRES", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ESTRUCTURA", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTRUCTURA", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_GRADO_AVANCE", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "GRADO_AVANCE", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ESTATUS", global::System.Data.SqlDbType.Char, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTATUS", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_COBRADO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "COBRADO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_MONTO_ADQUIRIDO", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MONTO_ADQUIRIDO", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MONTO_ADQUIRIDO", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "MONTO_ADQUIRIDO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_DINERO_EXTRA", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DINERO_EXTRA", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DINERO_EXTRA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "DINERO_EXTRA", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_FACTURA", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FACTURA", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_FACTURA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "FACTURA", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.DeleteCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ACTIVO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ACTIVO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.InsertCommand = new global::System.Data.SqlClient.SqlCommand();
-            this._adapter.InsertCommand.Connection = this.Connection;
-            this._adapter.InsertCommand.CommandText = @"INSERT INTO [dbo].[RETIRO] ([ID_RETIRO], [ID_CLIENTE], [UBICACION], [FECHA_RETIRO], [NUMERO_ENJAMBRES], [ESTRUCTURA], [GRADO_AVANCE], [ESTATUS], [COBRADO], [MONTO_ADQUIRIDO], [DINERO_EXTRA], [FACTURA], [ACTIVO]) VALUES (@ID_RETIRO, @ID_CLIENTE, @UBICACION, @FECHA_RETIRO, @NUMERO_ENJAMBRES, @ESTRUCTURA, @GRADO_AVANCE, @ESTATUS, @COBRADO, @MONTO_ADQUIRIDO, @DINERO_EXTRA, @FACTURA, @ACTIVO);
-SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA, ACTIVO FROM RETIRO WHERE (ID_RETIRO = @ID_RETIRO)";
-            this._adapter.InsertCommand.CommandType = global::System.Data.CommandType.Text;
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ID_RETIRO", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_RETIRO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ID_CLIENTE", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_CLIENTE", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@UBICACION", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UBICACION", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FECHA_RETIRO", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FECHA_RETIRO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@NUMERO_ENJAMBRES", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "NUMERO_ENJAMBRES", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ESTRUCTURA", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTRUCTURA", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@GRADO_AVANCE", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "GRADO_AVANCE", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ESTATUS", global::System.Data.SqlDbType.Char, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTATUS", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@COBRADO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "COBRADO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MONTO_ADQUIRIDO", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "MONTO_ADQUIRIDO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DINERO_EXTRA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "DINERO_EXTRA", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FACTURA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "FACTURA", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.InsertCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ACTIVO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ACTIVO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand = new global::System.Data.SqlClient.SqlCommand();
-            this._adapter.UpdateCommand.Connection = this.Connection;
-            this._adapter.UpdateCommand.CommandText = @"UPDATE [dbo].[RETIRO] SET [ID_RETIRO] = @ID_RETIRO, [ID_CLIENTE] = @ID_CLIENTE, [UBICACION] = @UBICACION, [FECHA_RETIRO] = @FECHA_RETIRO, [NUMERO_ENJAMBRES] = @NUMERO_ENJAMBRES, [ESTRUCTURA] = @ESTRUCTURA, [GRADO_AVANCE] = @GRADO_AVANCE, [ESTATUS] = @ESTATUS, [COBRADO] = @COBRADO, [MONTO_ADQUIRIDO] = @MONTO_ADQUIRIDO, [DINERO_EXTRA] = @DINERO_EXTRA, [FACTURA] = @FACTURA, [ACTIVO] = @ACTIVO WHERE (([ID_RETIRO] = @Original_ID_RETIRO) AND ([ID_CLIENTE] = @Original_ID_CLIENTE) AND ([UBICACION] = @Original_UBICACION) AND ([FECHA_RETIRO] = @Original_FECHA_RETIRO) AND ([NUMERO_ENJAMBRES] = @Original_NUMERO_ENJAMBRES) AND ([ESTRUCTURA] = @Original_ESTRUCTURA) AND ([GRADO_AVANCE] = @Original_GRADO_AVANCE) AND ([ESTATUS] = @Original_ESTATUS) AND ([COBRADO] = @Original_COBRADO) AND ((@IsNull_MONTO_ADQUIRIDO = 1 AND [MONTO_ADQUIRIDO] IS NULL) OR ([MONTO_ADQUIRIDO] = @Original_MONTO_ADQUIRIDO)) AND ((@IsNull_DINERO_EXTRA = 1 AND [DINERO_EXTRA] IS NULL) OR ([DINERO_EXTRA] = @Original_DINERO_EXTRA)) AND ((@IsNull_FACTURA = 1 AND [FACTURA] IS NULL) OR ([FACTURA] = @Original_FACTURA)) AND ([ACTIVO] = @Original_ACTIVO));
-SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA, ACTIVO FROM RETIRO WHERE (ID_RETIRO = @ID_RETIRO)";
-            this._adapter.UpdateCommand.CommandType = global::System.Data.CommandType.Text;
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ID_RETIRO", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_RETIRO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ID_CLIENTE", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_CLIENTE", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@UBICACION", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UBICACION", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FECHA_RETIRO", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FECHA_RETIRO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@NUMERO_ENJAMBRES", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "NUMERO_ENJAMBRES", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ESTRUCTURA", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTRUCTURA", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@GRADO_AVANCE", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "GRADO_AVANCE", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ESTATUS", global::System.Data.SqlDbType.Char, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTATUS", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@COBRADO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "COBRADO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@MONTO_ADQUIRIDO", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "MONTO_ADQUIRIDO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@DINERO_EXTRA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "DINERO_EXTRA", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@FACTURA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "FACTURA", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@ACTIVO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ACTIVO", global::System.Data.DataRowVersion.Current, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ID_RETIRO", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_RETIRO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ID_CLIENTE", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ID_CLIENTE", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_UBICACION", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "UBICACION", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_FECHA_RETIRO", global::System.Data.SqlDbType.Date, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FECHA_RETIRO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_NUMERO_ENJAMBRES", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "NUMERO_ENJAMBRES", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ESTRUCTURA", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTRUCTURA", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_GRADO_AVANCE", global::System.Data.SqlDbType.VarChar, 0, global::System.Data.ParameterDirection.Input, 0, 0, "GRADO_AVANCE", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ESTATUS", global::System.Data.SqlDbType.Char, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ESTATUS", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_COBRADO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "COBRADO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_MONTO_ADQUIRIDO", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "MONTO_ADQUIRIDO", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_MONTO_ADQUIRIDO", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "MONTO_ADQUIRIDO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_DINERO_EXTRA", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "DINERO_EXTRA", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_DINERO_EXTRA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "DINERO_EXTRA", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@IsNull_FACTURA", global::System.Data.SqlDbType.Int, 0, global::System.Data.ParameterDirection.Input, 0, 0, "FACTURA", global::System.Data.DataRowVersion.Original, true, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_FACTURA", global::System.Data.SqlDbType.Decimal, 0, global::System.Data.ParameterDirection.Input, 8, 2, "FACTURA", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
-            this._adapter.UpdateCommand.Parameters.Add(new global::System.Data.SqlClient.SqlParameter("@Original_ACTIVO", global::System.Data.SqlDbType.Bit, 0, global::System.Data.ParameterDirection.Input, 0, 0, "ACTIVO", global::System.Data.DataRowVersion.Original, false, null, "", "", ""));
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private void InitConnection() {
             this._connection = new global::System.Data.SqlClient.SqlConnection();
-            this._connection.ConnectionString = "Data Source=PC2\\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True";
+            this._connection.ConnectionString = "Data Source=PC2\\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True;Encryp" +
+                "t=True;TrustServerCertificate=True";
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1180,9 +1155,9 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
             this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCTU" +
-                "RA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA, ACTI" +
-                "VO FROM dbo.RETIRO";
+            this._commandCollection[0].CommandText = "SELECT ID_RETIRO, ID_CLIENTE, NOMBRE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, " +
+                "ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, ACTIV" +
+                "O, ID_FACTURA FROM dbo.vtaRetiroCliente";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
         }
         
@@ -1190,7 +1165,7 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Fill, true)]
-        public virtual int Fill(APIBEEDataSet.RETIRODataTable dataTable) {
+        public virtual int Fill(dsRetiro.vtaRetiroClienteDataTable dataTable) {
             this.Adapter.SelectCommand = this.CommandCollection[0];
             if ((this.ClearBeforeFill == true)) {
                 dataTable.Clear();
@@ -1203,366 +1178,11 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
         [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Select, true)]
-        public virtual APIBEEDataSet.RETIRODataTable GetData() {
+        public virtual dsRetiro.vtaRetiroClienteDataTable GetData() {
             this.Adapter.SelectCommand = this.CommandCollection[0];
-            APIBEEDataSet.RETIRODataTable dataTable = new APIBEEDataSet.RETIRODataTable();
+            dsRetiro.vtaRetiroClienteDataTable dataTable = new dsRetiro.vtaRetiroClienteDataTable();
             this.Adapter.Fill(dataTable);
             return dataTable;
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        public virtual int Update(APIBEEDataSet.RETIRODataTable dataTable) {
-            return this.Adapter.Update(dataTable);
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        public virtual int Update(APIBEEDataSet dataSet) {
-            return this.Adapter.Update(dataSet, "RETIRO");
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        public virtual int Update(global::System.Data.DataRow dataRow) {
-            return this.Adapter.Update(new global::System.Data.DataRow[] {
-                        dataRow});
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        public virtual int Update(global::System.Data.DataRow[] dataRows) {
-            return this.Adapter.Update(dataRows);
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Delete, true)]
-        public virtual int Delete(int Original_ID_RETIRO, int Original_ID_CLIENTE, string Original_UBICACION, System.DateTime Original_FECHA_RETIRO, int Original_NUMERO_ENJAMBRES, string Original_ESTRUCTURA, string Original_GRADO_AVANCE, string Original_ESTATUS, bool Original_COBRADO, global::System.Nullable<decimal> Original_MONTO_ADQUIRIDO, global::System.Nullable<decimal> Original_DINERO_EXTRA, global::System.Nullable<decimal> Original_FACTURA, bool Original_ACTIVO) {
-            this.Adapter.DeleteCommand.Parameters[0].Value = ((int)(Original_ID_RETIRO));
-            this.Adapter.DeleteCommand.Parameters[1].Value = ((int)(Original_ID_CLIENTE));
-            if ((Original_UBICACION == null)) {
-                throw new global::System.ArgumentNullException("Original_UBICACION");
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[2].Value = ((string)(Original_UBICACION));
-            }
-            this.Adapter.DeleteCommand.Parameters[3].Value = ((System.DateTime)(Original_FECHA_RETIRO));
-            this.Adapter.DeleteCommand.Parameters[4].Value = ((int)(Original_NUMERO_ENJAMBRES));
-            if ((Original_ESTRUCTURA == null)) {
-                throw new global::System.ArgumentNullException("Original_ESTRUCTURA");
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[5].Value = ((string)(Original_ESTRUCTURA));
-            }
-            if ((Original_GRADO_AVANCE == null)) {
-                throw new global::System.ArgumentNullException("Original_GRADO_AVANCE");
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[6].Value = ((string)(Original_GRADO_AVANCE));
-            }
-            if ((Original_ESTATUS == null)) {
-                throw new global::System.ArgumentNullException("Original_ESTATUS");
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[7].Value = ((string)(Original_ESTATUS));
-            }
-            this.Adapter.DeleteCommand.Parameters[8].Value = ((bool)(Original_COBRADO));
-            if ((Original_MONTO_ADQUIRIDO.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[9].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[10].Value = ((decimal)(Original_MONTO_ADQUIRIDO.Value));
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[9].Value = ((object)(1));
-                this.Adapter.DeleteCommand.Parameters[10].Value = global::System.DBNull.Value;
-            }
-            if ((Original_DINERO_EXTRA.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[11].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[12].Value = ((decimal)(Original_DINERO_EXTRA.Value));
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[11].Value = ((object)(1));
-                this.Adapter.DeleteCommand.Parameters[12].Value = global::System.DBNull.Value;
-            }
-            if ((Original_FACTURA.HasValue == true)) {
-                this.Adapter.DeleteCommand.Parameters[13].Value = ((object)(0));
-                this.Adapter.DeleteCommand.Parameters[14].Value = ((decimal)(Original_FACTURA.Value));
-            }
-            else {
-                this.Adapter.DeleteCommand.Parameters[13].Value = ((object)(1));
-                this.Adapter.DeleteCommand.Parameters[14].Value = global::System.DBNull.Value;
-            }
-            this.Adapter.DeleteCommand.Parameters[15].Value = ((bool)(Original_ACTIVO));
-            global::System.Data.ConnectionState previousConnectionState = this.Adapter.DeleteCommand.Connection.State;
-            if (((this.Adapter.DeleteCommand.Connection.State & global::System.Data.ConnectionState.Open) 
-                        != global::System.Data.ConnectionState.Open)) {
-                this.Adapter.DeleteCommand.Connection.Open();
-            }
-            try {
-                int returnValue = this.Adapter.DeleteCommand.ExecuteNonQuery();
-                return returnValue;
-            }
-            finally {
-                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
-                    this.Adapter.DeleteCommand.Connection.Close();
-                }
-            }
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Insert, true)]
-        public virtual int Insert(int ID_RETIRO, int ID_CLIENTE, string UBICACION, System.DateTime FECHA_RETIRO, int NUMERO_ENJAMBRES, string ESTRUCTURA, string GRADO_AVANCE, string ESTATUS, bool COBRADO, global::System.Nullable<decimal> MONTO_ADQUIRIDO, global::System.Nullable<decimal> DINERO_EXTRA, global::System.Nullable<decimal> FACTURA, bool ACTIVO) {
-            this.Adapter.InsertCommand.Parameters[0].Value = ((int)(ID_RETIRO));
-            this.Adapter.InsertCommand.Parameters[1].Value = ((int)(ID_CLIENTE));
-            if ((UBICACION == null)) {
-                throw new global::System.ArgumentNullException("UBICACION");
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[2].Value = ((string)(UBICACION));
-            }
-            this.Adapter.InsertCommand.Parameters[3].Value = ((System.DateTime)(FECHA_RETIRO));
-            this.Adapter.InsertCommand.Parameters[4].Value = ((int)(NUMERO_ENJAMBRES));
-            if ((ESTRUCTURA == null)) {
-                throw new global::System.ArgumentNullException("ESTRUCTURA");
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[5].Value = ((string)(ESTRUCTURA));
-            }
-            if ((GRADO_AVANCE == null)) {
-                throw new global::System.ArgumentNullException("GRADO_AVANCE");
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[6].Value = ((string)(GRADO_AVANCE));
-            }
-            if ((ESTATUS == null)) {
-                throw new global::System.ArgumentNullException("ESTATUS");
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[7].Value = ((string)(ESTATUS));
-            }
-            this.Adapter.InsertCommand.Parameters[8].Value = ((bool)(COBRADO));
-            if ((MONTO_ADQUIRIDO.HasValue == true)) {
-                this.Adapter.InsertCommand.Parameters[9].Value = ((decimal)(MONTO_ADQUIRIDO.Value));
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[9].Value = global::System.DBNull.Value;
-            }
-            if ((DINERO_EXTRA.HasValue == true)) {
-                this.Adapter.InsertCommand.Parameters[10].Value = ((decimal)(DINERO_EXTRA.Value));
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[10].Value = global::System.DBNull.Value;
-            }
-            if ((FACTURA.HasValue == true)) {
-                this.Adapter.InsertCommand.Parameters[11].Value = ((decimal)(FACTURA.Value));
-            }
-            else {
-                this.Adapter.InsertCommand.Parameters[11].Value = global::System.DBNull.Value;
-            }
-            this.Adapter.InsertCommand.Parameters[12].Value = ((bool)(ACTIVO));
-            global::System.Data.ConnectionState previousConnectionState = this.Adapter.InsertCommand.Connection.State;
-            if (((this.Adapter.InsertCommand.Connection.State & global::System.Data.ConnectionState.Open) 
-                        != global::System.Data.ConnectionState.Open)) {
-                this.Adapter.InsertCommand.Connection.Open();
-            }
-            try {
-                int returnValue = this.Adapter.InsertCommand.ExecuteNonQuery();
-                return returnValue;
-            }
-            finally {
-                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
-                    this.Adapter.InsertCommand.Connection.Close();
-                }
-            }
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(
-                    int ID_RETIRO, 
-                    int ID_CLIENTE, 
-                    string UBICACION, 
-                    System.DateTime FECHA_RETIRO, 
-                    int NUMERO_ENJAMBRES, 
-                    string ESTRUCTURA, 
-                    string GRADO_AVANCE, 
-                    string ESTATUS, 
-                    bool COBRADO, 
-                    global::System.Nullable<decimal> MONTO_ADQUIRIDO, 
-                    global::System.Nullable<decimal> DINERO_EXTRA, 
-                    global::System.Nullable<decimal> FACTURA, 
-                    bool ACTIVO, 
-                    int Original_ID_RETIRO, 
-                    int Original_ID_CLIENTE, 
-                    string Original_UBICACION, 
-                    System.DateTime Original_FECHA_RETIRO, 
-                    int Original_NUMERO_ENJAMBRES, 
-                    string Original_ESTRUCTURA, 
-                    string Original_GRADO_AVANCE, 
-                    string Original_ESTATUS, 
-                    bool Original_COBRADO, 
-                    global::System.Nullable<decimal> Original_MONTO_ADQUIRIDO, 
-                    global::System.Nullable<decimal> Original_DINERO_EXTRA, 
-                    global::System.Nullable<decimal> Original_FACTURA, 
-                    bool Original_ACTIVO) {
-            this.Adapter.UpdateCommand.Parameters[0].Value = ((int)(ID_RETIRO));
-            this.Adapter.UpdateCommand.Parameters[1].Value = ((int)(ID_CLIENTE));
-            if ((UBICACION == null)) {
-                throw new global::System.ArgumentNullException("UBICACION");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[2].Value = ((string)(UBICACION));
-            }
-            this.Adapter.UpdateCommand.Parameters[3].Value = ((System.DateTime)(FECHA_RETIRO));
-            this.Adapter.UpdateCommand.Parameters[4].Value = ((int)(NUMERO_ENJAMBRES));
-            if ((ESTRUCTURA == null)) {
-                throw new global::System.ArgumentNullException("ESTRUCTURA");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[5].Value = ((string)(ESTRUCTURA));
-            }
-            if ((GRADO_AVANCE == null)) {
-                throw new global::System.ArgumentNullException("GRADO_AVANCE");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[6].Value = ((string)(GRADO_AVANCE));
-            }
-            if ((ESTATUS == null)) {
-                throw new global::System.ArgumentNullException("ESTATUS");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[7].Value = ((string)(ESTATUS));
-            }
-            this.Adapter.UpdateCommand.Parameters[8].Value = ((bool)(COBRADO));
-            if ((MONTO_ADQUIRIDO.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[9].Value = ((decimal)(MONTO_ADQUIRIDO.Value));
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[9].Value = global::System.DBNull.Value;
-            }
-            if ((DINERO_EXTRA.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[10].Value = ((decimal)(DINERO_EXTRA.Value));
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[10].Value = global::System.DBNull.Value;
-            }
-            if ((FACTURA.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[11].Value = ((decimal)(FACTURA.Value));
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[11].Value = global::System.DBNull.Value;
-            }
-            this.Adapter.UpdateCommand.Parameters[12].Value = ((bool)(ACTIVO));
-            this.Adapter.UpdateCommand.Parameters[13].Value = ((int)(Original_ID_RETIRO));
-            this.Adapter.UpdateCommand.Parameters[14].Value = ((int)(Original_ID_CLIENTE));
-            if ((Original_UBICACION == null)) {
-                throw new global::System.ArgumentNullException("Original_UBICACION");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[15].Value = ((string)(Original_UBICACION));
-            }
-            this.Adapter.UpdateCommand.Parameters[16].Value = ((System.DateTime)(Original_FECHA_RETIRO));
-            this.Adapter.UpdateCommand.Parameters[17].Value = ((int)(Original_NUMERO_ENJAMBRES));
-            if ((Original_ESTRUCTURA == null)) {
-                throw new global::System.ArgumentNullException("Original_ESTRUCTURA");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[18].Value = ((string)(Original_ESTRUCTURA));
-            }
-            if ((Original_GRADO_AVANCE == null)) {
-                throw new global::System.ArgumentNullException("Original_GRADO_AVANCE");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[19].Value = ((string)(Original_GRADO_AVANCE));
-            }
-            if ((Original_ESTATUS == null)) {
-                throw new global::System.ArgumentNullException("Original_ESTATUS");
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[20].Value = ((string)(Original_ESTATUS));
-            }
-            this.Adapter.UpdateCommand.Parameters[21].Value = ((bool)(Original_COBRADO));
-            if ((Original_MONTO_ADQUIRIDO.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[22].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[23].Value = ((decimal)(Original_MONTO_ADQUIRIDO.Value));
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[22].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[23].Value = global::System.DBNull.Value;
-            }
-            if ((Original_DINERO_EXTRA.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[24].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[25].Value = ((decimal)(Original_DINERO_EXTRA.Value));
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[24].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[25].Value = global::System.DBNull.Value;
-            }
-            if ((Original_FACTURA.HasValue == true)) {
-                this.Adapter.UpdateCommand.Parameters[26].Value = ((object)(0));
-                this.Adapter.UpdateCommand.Parameters[27].Value = ((decimal)(Original_FACTURA.Value));
-            }
-            else {
-                this.Adapter.UpdateCommand.Parameters[26].Value = ((object)(1));
-                this.Adapter.UpdateCommand.Parameters[27].Value = global::System.DBNull.Value;
-            }
-            this.Adapter.UpdateCommand.Parameters[28].Value = ((bool)(Original_ACTIVO));
-            global::System.Data.ConnectionState previousConnectionState = this.Adapter.UpdateCommand.Connection.State;
-            if (((this.Adapter.UpdateCommand.Connection.State & global::System.Data.ConnectionState.Open) 
-                        != global::System.Data.ConnectionState.Open)) {
-                this.Adapter.UpdateCommand.Connection.Open();
-            }
-            try {
-                int returnValue = this.Adapter.UpdateCommand.ExecuteNonQuery();
-                return returnValue;
-            }
-            finally {
-                if ((previousConnectionState == global::System.Data.ConnectionState.Closed)) {
-                    this.Adapter.UpdateCommand.Connection.Close();
-                }
-            }
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")]
-        [global::System.ComponentModel.DataObjectMethodAttribute(global::System.ComponentModel.DataObjectMethodType.Update, true)]
-        public virtual int Update(
-                    int ID_CLIENTE, 
-                    string UBICACION, 
-                    System.DateTime FECHA_RETIRO, 
-                    int NUMERO_ENJAMBRES, 
-                    string ESTRUCTURA, 
-                    string GRADO_AVANCE, 
-                    string ESTATUS, 
-                    bool COBRADO, 
-                    global::System.Nullable<decimal> MONTO_ADQUIRIDO, 
-                    global::System.Nullable<decimal> DINERO_EXTRA, 
-                    global::System.Nullable<decimal> FACTURA, 
-                    bool ACTIVO, 
-                    int Original_ID_RETIRO, 
-                    int Original_ID_CLIENTE, 
-                    string Original_UBICACION, 
-                    System.DateTime Original_FECHA_RETIRO, 
-                    int Original_NUMERO_ENJAMBRES, 
-                    string Original_ESTRUCTURA, 
-                    string Original_GRADO_AVANCE, 
-                    string Original_ESTATUS, 
-                    bool Original_COBRADO, 
-                    global::System.Nullable<decimal> Original_MONTO_ADQUIRIDO, 
-                    global::System.Nullable<decimal> Original_DINERO_EXTRA, 
-                    global::System.Nullable<decimal> Original_FACTURA, 
-                    bool Original_ACTIVO) {
-            return this.Update(Original_ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, FACTURA, ACTIVO, Original_ID_RETIRO, Original_ID_CLIENTE, Original_UBICACION, Original_FECHA_RETIRO, Original_NUMERO_ENJAMBRES, Original_ESTRUCTURA, Original_GRADO_AVANCE, Original_ESTATUS, Original_COBRADO, Original_MONTO_ADQUIRIDO, Original_DINERO_EXTRA, Original_FACTURA, Original_ACTIVO);
         }
     }
     
@@ -1578,8 +1198,6 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         
         private UpdateOrderOption _updateOrder;
         
-        private RETIROTableAdapter _rETIROTableAdapter;
-        
         private bool _backupDataSetBeforeUpdate;
         
         private global::System.Data.IDbConnection _connection;
@@ -1592,20 +1210,6 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
             }
             set {
                 this._updateOrder = value;
-            }
-        }
-        
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        [global::System.ComponentModel.EditorAttribute("Microsoft.VSDesigner.DataSource.Design.TableAdapterManagerPropertyEditor, Microso" +
-            "ft.VSDesigner, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3" +
-            "a", "System.Drawing.Design.UITypeEditor")]
-        public RETIROTableAdapter RETIROTableAdapter {
-            get {
-                return this._rETIROTableAdapter;
-            }
-            set {
-                this._rETIROTableAdapter = value;
             }
         }
         
@@ -1628,10 +1232,6 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
                 if ((this._connection != null)) {
                     return this._connection;
                 }
-                if (((this._rETIROTableAdapter != null) 
-                            && (this._rETIROTableAdapter.Connection != null))) {
-                    return this._rETIROTableAdapter.Connection;
-                }
                 return null;
             }
             set {
@@ -1645,9 +1245,6 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         public int TableAdapterInstanceCount {
             get {
                 int count = 0;
-                if ((this._rETIROTableAdapter != null)) {
-                    count = (count + 1);
-                }
                 return count;
             }
         }
@@ -1657,17 +1254,8 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         ///</summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        private int UpdateUpdatedRows(APIBEEDataSet dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows, global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows) {
+        private int UpdateUpdatedRows(dsRetiro dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows, global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows) {
             int result = 0;
-            if ((this._rETIROTableAdapter != null)) {
-                global::System.Data.DataRow[] updatedRows = dataSet.RETIRO.Select(null, null, global::System.Data.DataViewRowState.ModifiedCurrent);
-                updatedRows = this.GetRealUpdatedRows(updatedRows, allAddedRows);
-                if (((updatedRows != null) 
-                            && (0 < updatedRows.Length))) {
-                    result = (result + this._rETIROTableAdapter.Update(updatedRows));
-                    allChangedRows.AddRange(updatedRows);
-                }
-            }
             return result;
         }
         
@@ -1676,16 +1264,8 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         ///</summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        private int UpdateInsertedRows(APIBEEDataSet dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows) {
+        private int UpdateInsertedRows(dsRetiro dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows) {
             int result = 0;
-            if ((this._rETIROTableAdapter != null)) {
-                global::System.Data.DataRow[] addedRows = dataSet.RETIRO.Select(null, null, global::System.Data.DataViewRowState.Added);
-                if (((addedRows != null) 
-                            && (0 < addedRows.Length))) {
-                    result = (result + this._rETIROTableAdapter.Update(addedRows));
-                    allAddedRows.AddRange(addedRows);
-                }
-            }
             return result;
         }
         
@@ -1694,16 +1274,8 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         ///</summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        private int UpdateDeletedRows(APIBEEDataSet dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows) {
+        private int UpdateDeletedRows(dsRetiro dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows) {
             int result = 0;
-            if ((this._rETIROTableAdapter != null)) {
-                global::System.Data.DataRow[] deletedRows = dataSet.RETIRO.Select(null, null, global::System.Data.DataViewRowState.Deleted);
-                if (((deletedRows != null) 
-                            && (0 < deletedRows.Length))) {
-                    result = (result + this._rETIROTableAdapter.Update(deletedRows));
-                    allChangedRows.AddRange(deletedRows);
-                }
-            }
             return result;
         }
         
@@ -1736,17 +1308,12 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
         ///</summary>
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-        public virtual int UpdateAll(APIBEEDataSet dataSet) {
+        public virtual int UpdateAll(dsRetiro dataSet) {
             if ((dataSet == null)) {
                 throw new global::System.ArgumentNullException("dataSet");
             }
             if ((dataSet.HasChanges() == false)) {
                 return 0;
-            }
-            if (((this._rETIROTableAdapter != null) 
-                        && (this.MatchTableAdapterConnection(this._rETIROTableAdapter.Connection) == false))) {
-                throw new global::System.ArgumentException("Todos los TableAdapters administrados por un TableAdapterManager deben usar la mi" +
-                        "sma cadena de conexión.");
             }
             global::System.Data.IDbConnection workConnection = this.Connection;
             if ((workConnection == null)) {
@@ -1780,15 +1347,6 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
             try {
                 // ---- Prepare for update -----------
                 //
-                if ((this._rETIROTableAdapter != null)) {
-                    revertConnections.Add(this._rETIROTableAdapter, this._rETIROTableAdapter.Connection);
-                    this._rETIROTableAdapter.Connection = ((global::System.Data.SqlClient.SqlConnection)(workConnection));
-                    this._rETIROTableAdapter.Transaction = ((global::System.Data.SqlClient.SqlTransaction)(workTransaction));
-                    if (this._rETIROTableAdapter.Adapter.AcceptChangesDuringUpdate) {
-                        this._rETIROTableAdapter.Adapter.AcceptChangesDuringUpdate = false;
-                        adaptersWithAcceptChangesDuringUpdate.Add(this._rETIROTableAdapter.Adapter);
-                    }
-                }
                 // 
                 //---- Perform updates -----------
                 //
@@ -1846,10 +1404,6 @@ SELECT ID_RETIRO, ID_CLIENTE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCT
             finally {
                 if (workConnOpened) {
                     workConnection.Close();
-                }
-                if ((this._rETIROTableAdapter != null)) {
-                    this._rETIROTableAdapter.Connection = ((global::System.Data.SqlClient.SqlConnection)(revertConnections[this._rETIROTableAdapter]));
-                    this._rETIROTableAdapter.Transaction = null;
                 }
                 if ((0 < adaptersWithAcceptChangesDuringUpdate.Count)) {
                     global::System.Data.Common.DataAdapter[] adapters = new System.Data.Common.DataAdapter[adaptersWithAcceptChangesDuringUpdate.Count];
