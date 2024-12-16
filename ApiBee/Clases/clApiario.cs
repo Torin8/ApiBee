@@ -51,21 +51,29 @@ namespace ApiBee.Clases
 
         public string select()
         {
-            return "SELECT " +
-                "a.ID_APIARIO," +
-                "a.ID_CLIENTE," +
+            return "SELECT a.ID_APIARIO," +
+                " a.ID_CLIENTE," +
                 "a.NOMBRE AS NOMBRE_APIARIO," +
-                "a.FECHA_INGRESO," +
-                "a.UBICACION," +
-                "a.CAPACIDAD," +
-                "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1) AS NumeroColmenas," +
-                "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1 AND Colmena.ESTADO = 'Viva') AS ColmenasVivas," +
-                "(SELECT COUNT(*) FROM Colmena WHERE Colmena.ID_APIARIO = a.ID_APIARIO AND Colmena.ACTIVO = 1 AND Colmena.ESTADO = 'Eliminada') AS ColmenasMuertas," +
-                "(SELECT MAX(r.FECHA_REVISION) FROM Revision r WHERE r.ID_APIARIO = a.ID_APIARIO) AS UltimaRevision," +
-                "(SELECT MAX(al.FECHA_ALIMENTACION) FROM Alimentacion al WHERE al.ID_APIARIO = a.ID_APIARIO) AS UltimaAlimentacion," +
+                " a.FECHA_INGRESO," +
+                " a.UBICACION," +
+                " a.CAPACIDAD," +
+                " COUNT(c.ID_COLMENA) AS NumeroColmenas," +
+                " SUM(CASE WHEN c.ESTADO = 'Viva' THEN 1 ELSE 0 END) AS ColmenasVivas," +
+                " SUM(CASE WHEN c.ESTADO = 'Eliminada' THEN 1 ELSE 0 END) AS ColmenasMuertas," +
+                " MAX(r.FECHA_REVISION) AS UltimaRevision," +
+                " MAX(al.FECHA_ALIMENTACION) AS UltimaAlimentacion," +
                 "a.RENTA," +
-                "a.ACTIVO FROM Apiario a " +
+                "a.ACTIVO " +
+                "FROM Apiario a LEFT JOIN Colmena c ON c.ID_APIARIO = a.ID_APIARIO AND c.ACTIVO = 1 " +
+                "LEFT JOIN Revision r ON r.ID_APIARIO = a.ID_APIARIO " +
+                "LEFT JOIN Alimentacion al ON al.ID_APIARIO = a.ID_APIARIO " +
                 "WHERE a.ID_APIARIO > 0 and ";
+        }
+
+        public string grupoApiario()
+        {
+            return "GROUP BY a.ID_APIARIO, a.ID_CLIENTE, a.NOMBRE, a.FECHA_INGRESO, a.UBICACION," +
+                " a.CAPACIDAD, a.RENTA, a.ACTIVO ";
         }
 
         public string selectRentas()

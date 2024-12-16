@@ -58,6 +58,7 @@
             label5 = new Label();
             buttonVerRenta = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            btnReporte = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -386,11 +387,30 @@
             flowLayoutPanel1.Controls.Add(buttonInhabilitarApiario);
             flowLayoutPanel1.Controls.Add(buttonHistorialFechas);
             flowLayoutPanel1.Controls.Add(buttonVerRenta);
+            flowLayoutPanel1.Controls.Add(btnReporte);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
             flowLayoutPanel1.Location = new Point(0, 706);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new Size(1386, 41);
             flowLayoutPanel1.TabIndex = 95;
+            // 
+            // btnReporte
+            // 
+            btnReporte.BackColor = Color.FromArgb(175, 73, 73);
+            btnReporte.FlatAppearance.BorderSize = 0;
+            btnReporte.FlatStyle = FlatStyle.Flat;
+            btnReporte.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnReporte.ForeColor = SystemColors.ControlLightLight;
+            btnReporte.Image = (Image)resources.GetObject("btnReporte.Image");
+            btnReporte.ImageAlign = ContentAlignment.MiddleLeft;
+            btnReporte.Location = new Point(608, 3);
+            btnReporte.Name = "btnReporte";
+            btnReporte.Size = new Size(134, 45);
+            btnReporte.TabIndex = 192;
+            btnReporte.Text = "Reporte";
+            btnReporte.TextAlign = ContentAlignment.MiddleRight;
+            btnReporte.UseVisualStyleBackColor = false;
+            btnReporte.Click += btnReporte_Click;
             // 
             // FormVerApiarios
             // 
@@ -449,6 +469,7 @@
         private DataGridViewTextBoxColumn ColumnFechaAlimentación;
         private DataGridViewTextBoxColumn ColumnFechaRevision;
         private DataGridViewCheckBoxColumn ColumnRentado;
+        private Button btnReporte;
     }
 
     /*private DataGridView dgvAp;
