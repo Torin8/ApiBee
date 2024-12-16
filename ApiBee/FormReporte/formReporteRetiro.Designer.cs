@@ -28,12 +28,35 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "formReporteRetiro";
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(formReporteRetiro));
+            rvRetiro = new Microsoft.Reporting.WinForms.ReportViewer();
+            SuspendLayout();
+            // 
+            // rvRetiro
+            // 
+            rvRetiro.Dock = DockStyle.Fill;
+            rvRetiro.Location = new Point(0, 0);
+            rvRetiro.Name = "ReportViewer";
+            rvRetiro.ServerReport.BearerToken = null;
+            rvRetiro.Size = new Size(975, 449);
+            rvRetiro.TabIndex = 0;
+            // 
+            // formReporteRetiro
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(975, 449);
+            Controls.Add(rvRetiro);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Name = "formReporteRetiro";
+            Text = "Apibee - Reporte de retiros";
+            Load += formReporteRetiro_Load;
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Microsoft.Reporting.WinForms.ReportViewer rvRetiro;
     }
 }

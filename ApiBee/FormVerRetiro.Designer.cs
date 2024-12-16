@@ -31,18 +31,6 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerRetiro));
             dgvRt = new DataGridView();
-            buttonInhabilitarRetiro = new Button();
-            buttonEditarRetiro = new Button();
-            cbxOrdenRt = new ComboBox();
-            label4 = new Label();
-            cbxOrdenarRt = new ComboBox();
-            label2 = new Label();
-            cbxVerRt = new ComboBox();
-            label3 = new Label();
-            label1 = new Label();
-            txtBuscarRt = new TextBox();
-            label5 = new Label();
-            cbxBuscarPorRt = new ComboBox();
             ColumnIdRetiro = new DataGridViewTextBoxColumn();
             ColumnCliente = new DataGridViewTextBoxColumn();
             ColumnFecha = new DataGridViewTextBoxColumn();
@@ -55,6 +43,19 @@
             ColumnFactura = new DataGridViewTextBoxColumn();
             ColumnMontoAdquirido = new DataGridViewTextBoxColumn();
             ColumnMontoExtra = new DataGridViewTextBoxColumn();
+            buttonInhabilitarRetiro = new Button();
+            buttonEditarRetiro = new Button();
+            cbxOrdenRt = new ComboBox();
+            label4 = new Label();
+            cbxOrdenarRt = new ComboBox();
+            label2 = new Label();
+            cbxVerRt = new ComboBox();
+            label3 = new Label();
+            label1 = new Label();
+            txtBuscarRt = new TextBox();
+            label5 = new Label();
+            cbxBuscarPorRt = new ComboBox();
+            btnReporte = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvRt).BeginInit();
             SuspendLayout();
             // 
@@ -86,147 +87,6 @@
             dgvRt.Size = new Size(1542, 668);
             dgvRt.TabIndex = 3;
             dgvRt.CellClick += dgvRt_CellClick;
-            // 
-            // buttonInhabilitarRetiro
-            // 
-            buttonInhabilitarRetiro.BackColor = Color.FromArgb(175, 73, 73);
-            buttonInhabilitarRetiro.FlatAppearance.BorderSize = 0;
-            buttonInhabilitarRetiro.FlatStyle = FlatStyle.Flat;
-            buttonInhabilitarRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonInhabilitarRetiro.ForeColor = SystemColors.ControlLightLight;
-            buttonInhabilitarRetiro.Image = (Image)resources.GetObject("buttonInhabilitarRetiro.Image");
-            buttonInhabilitarRetiro.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarRetiro.Location = new Point(1272, 899);
-            buttonInhabilitarRetiro.Name = "buttonInhabilitarRetiro";
-            buttonInhabilitarRetiro.Size = new Size(154, 45);
-            buttonInhabilitarRetiro.TabIndex = 33;
-            buttonInhabilitarRetiro.Text = "Inhabilitar";
-            buttonInhabilitarRetiro.TextAlign = ContentAlignment.MiddleRight;
-            buttonInhabilitarRetiro.UseVisualStyleBackColor = false;
-            buttonInhabilitarRetiro.Click += buttonInhabilitarRetiro_Click;
-            // 
-            // buttonEditarRetiro
-            // 
-            buttonEditarRetiro.BackColor = Color.FromArgb(175, 73, 73);
-            buttonEditarRetiro.FlatAppearance.BorderSize = 0;
-            buttonEditarRetiro.FlatStyle = FlatStyle.Flat;
-            buttonEditarRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonEditarRetiro.ForeColor = SystemColors.ControlLightLight;
-            buttonEditarRetiro.Image = (Image)resources.GetObject("buttonEditarRetiro.Image");
-            buttonEditarRetiro.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarRetiro.Location = new Point(1445, 899);
-            buttonEditarRetiro.Name = "buttonEditarRetiro";
-            buttonEditarRetiro.Size = new Size(113, 45);
-            buttonEditarRetiro.TabIndex = 32;
-            buttonEditarRetiro.Text = "Editar";
-            buttonEditarRetiro.TextAlign = ContentAlignment.MiddleRight;
-            buttonEditarRetiro.UseVisualStyleBackColor = false;
-            buttonEditarRetiro.Click += buttonEditarRetiro_Click;
-            // 
-            // cbxOrdenRt
-            // 
-            cbxOrdenRt.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxOrdenRt.FormattingEnabled = true;
-            cbxOrdenRt.Items.AddRange(new object[] { "Ascendente", "Descendente" });
-            cbxOrdenRt.Location = new Point(1370, 125);
-            cbxOrdenRt.Name = "cbxOrdenRt";
-            cbxOrdenRt.Size = new Size(189, 28);
-            cbxOrdenRt.Sorted = true;
-            cbxOrdenRt.TabIndex = 39;
-            cbxOrdenRt.SelectedIndexChanged += cbxOrdenRt_SelectedIndexChanged;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(1305, 128);
-            label4.Name = "label4";
-            label4.Size = new Size(62, 22);
-            label4.TabIndex = 38;
-            label4.Text = "Orden:";
-            // 
-            // cbxOrdenarRt
-            // 
-            cbxOrdenarRt.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxOrdenarRt.FormattingEnabled = true;
-            cbxOrdenarRt.Items.AddRange(new object[] { "Cliente", "Estatus", "Estructura", "Grado de avance", "ID", "Monto adquirido", "Número de enjambres retirados", "Ubicación" });
-            cbxOrdenarRt.Location = new Point(1074, 125);
-            cbxOrdenarRt.Name = "cbxOrdenarRt";
-            cbxOrdenarRt.Size = new Size(189, 28);
-            cbxOrdenarRt.Sorted = true;
-            cbxOrdenarRt.TabIndex = 37;
-            cbxOrdenarRt.SelectedIndexChanged += cbxOrdenarRt_SelectedIndexChanged;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(965, 128);
-            label2.Name = "label2";
-            label2.Size = new Size(108, 22);
-            label2.TabIndex = 36;
-            label2.Text = "Ordenar por:";
-            // 
-            // cbxVerRt
-            // 
-            cbxVerRt.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxVerRt.FormattingEnabled = true;
-            cbxVerRt.Items.AddRange(new object[] { "Cobrados", "Con factura", "Inhabilitados", "No cobrados", "Todos" });
-            cbxVerRt.Location = new Point(757, 124);
-            cbxVerRt.Name = "cbxVerRt";
-            cbxVerRt.Size = new Size(189, 28);
-            cbxVerRt.Sorted = true;
-            cbxVerRt.TabIndex = 35;
-            cbxVerRt.SelectedIndexChanged += cbxVerRt_SelectedIndexChanged;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(663, 127);
-            label3.Name = "label3";
-            label3.Size = new Size(95, 22);
-            label3.TabIndex = 34;
-            label3.Text = "Ver retiros:";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(35, 125);
-            label1.Name = "label1";
-            label1.Size = new Size(70, 22);
-            label1.TabIndex = 40;
-            label1.Text = "Buscar:";
-            // 
-            // txtBuscarRt
-            // 
-            txtBuscarRt.Location = new Point(111, 123);
-            txtBuscarRt.Name = "txtBuscarRt";
-            txtBuscarRt.Size = new Size(207, 27);
-            txtBuscarRt.TabIndex = 41;
-            txtBuscarRt.KeyPress += txtBuscarRt_KeyPress;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(334, 127);
-            label5.Name = "label5";
-            label5.Size = new Size(101, 22);
-            label5.TabIndex = 42;
-            label5.Text = "Buscar por:";
-            // 
-            // cbxBuscarPorRt
-            // 
-            cbxBuscarPorRt.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxBuscarPorRt.FormattingEnabled = true;
-            cbxBuscarPorRt.Items.AddRange(new object[] { "Cliente", "Estatus", "Estructura", "Grado de avance", "ID", "Monto adquirido", "Número de enjambres retirados", "Ubicación" });
-            cbxBuscarPorRt.Location = new Point(437, 124);
-            cbxBuscarPorRt.Name = "cbxBuscarPorRt";
-            cbxBuscarPorRt.Size = new Size(189, 28);
-            cbxBuscarPorRt.Sorted = true;
-            cbxBuscarPorRt.TabIndex = 43;
             // 
             // ColumnIdRetiro
             // 
@@ -337,12 +197,172 @@
             ColumnMontoExtra.ReadOnly = true;
             ColumnMontoExtra.Width = 120;
             // 
+            // buttonInhabilitarRetiro
+            // 
+            buttonInhabilitarRetiro.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarRetiro.FlatAppearance.BorderSize = 0;
+            buttonInhabilitarRetiro.FlatStyle = FlatStyle.Flat;
+            buttonInhabilitarRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonInhabilitarRetiro.ForeColor = SystemColors.ControlLightLight;
+            buttonInhabilitarRetiro.Image = (Image)resources.GetObject("buttonInhabilitarRetiro.Image");
+            buttonInhabilitarRetiro.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonInhabilitarRetiro.Location = new Point(1272, 899);
+            buttonInhabilitarRetiro.Name = "buttonInhabilitarRetiro";
+            buttonInhabilitarRetiro.Size = new Size(154, 45);
+            buttonInhabilitarRetiro.TabIndex = 33;
+            buttonInhabilitarRetiro.Text = "Inhabilitar";
+            buttonInhabilitarRetiro.TextAlign = ContentAlignment.MiddleRight;
+            buttonInhabilitarRetiro.UseVisualStyleBackColor = false;
+            buttonInhabilitarRetiro.Click += buttonInhabilitarRetiro_Click;
+            // 
+            // buttonEditarRetiro
+            // 
+            buttonEditarRetiro.BackColor = Color.FromArgb(175, 73, 73);
+            buttonEditarRetiro.FlatAppearance.BorderSize = 0;
+            buttonEditarRetiro.FlatStyle = FlatStyle.Flat;
+            buttonEditarRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonEditarRetiro.ForeColor = SystemColors.ControlLightLight;
+            buttonEditarRetiro.Image = (Image)resources.GetObject("buttonEditarRetiro.Image");
+            buttonEditarRetiro.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonEditarRetiro.Location = new Point(1445, 899);
+            buttonEditarRetiro.Name = "buttonEditarRetiro";
+            buttonEditarRetiro.Size = new Size(113, 45);
+            buttonEditarRetiro.TabIndex = 32;
+            buttonEditarRetiro.Text = "Editar";
+            buttonEditarRetiro.TextAlign = ContentAlignment.MiddleRight;
+            buttonEditarRetiro.UseVisualStyleBackColor = false;
+            buttonEditarRetiro.Click += buttonEditarRetiro_Click;
+            // 
+            // cbxOrdenRt
+            // 
+            cbxOrdenRt.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxOrdenRt.FormattingEnabled = true;
+            cbxOrdenRt.Items.AddRange(new object[] { "Ascendente", "Descendente" });
+            cbxOrdenRt.Location = new Point(1370, 125);
+            cbxOrdenRt.Name = "cbxOrdenRt";
+            cbxOrdenRt.Size = new Size(189, 28);
+            cbxOrdenRt.Sorted = true;
+            cbxOrdenRt.TabIndex = 39;
+            cbxOrdenRt.SelectedIndexChanged += cbxOrdenRt_SelectedIndexChanged;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Location = new Point(1305, 128);
+            label4.Name = "label4";
+            label4.Size = new Size(62, 22);
+            label4.TabIndex = 38;
+            label4.Text = "Orden:";
+            // 
+            // cbxOrdenarRt
+            // 
+            cbxOrdenarRt.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxOrdenarRt.FormattingEnabled = true;
+            cbxOrdenarRt.Items.AddRange(new object[] { "Cliente", "Estatus", "Estructura", "Grado de avance", "ID", "Monto adquirido", "Número de enjambres retirados", "Ubicación" });
+            cbxOrdenarRt.Location = new Point(1074, 125);
+            cbxOrdenarRt.Name = "cbxOrdenarRt";
+            cbxOrdenarRt.Size = new Size(189, 28);
+            cbxOrdenarRt.Sorted = true;
+            cbxOrdenarRt.TabIndex = 37;
+            cbxOrdenarRt.SelectedIndexChanged += cbxOrdenarRt_SelectedIndexChanged;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.Location = new Point(965, 128);
+            label2.Name = "label2";
+            label2.Size = new Size(108, 22);
+            label2.TabIndex = 36;
+            label2.Text = "Ordenar por:";
+            // 
+            // cbxVerRt
+            // 
+            cbxVerRt.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxVerRt.FormattingEnabled = true;
+            cbxVerRt.Items.AddRange(new object[] { "Cobrados", "Con factura", "Inhabilitados", "No cobrados", "Sin factura", "Todos" });
+            cbxVerRt.Location = new Point(757, 124);
+            cbxVerRt.Name = "cbxVerRt";
+            cbxVerRt.Size = new Size(189, 28);
+            cbxVerRt.Sorted = true;
+            cbxVerRt.TabIndex = 35;
+            cbxVerRt.SelectedIndexChanged += cbxVerRt_SelectedIndexChanged;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label3.Location = new Point(663, 127);
+            label3.Name = "label3";
+            label3.Size = new Size(95, 22);
+            label3.TabIndex = 34;
+            label3.Text = "Ver retiros:";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.Location = new Point(35, 125);
+            label1.Name = "label1";
+            label1.Size = new Size(70, 22);
+            label1.TabIndex = 40;
+            label1.Text = "Buscar:";
+            // 
+            // txtBuscarRt
+            // 
+            txtBuscarRt.Location = new Point(111, 123);
+            txtBuscarRt.Name = "txtBuscarRt";
+            txtBuscarRt.Size = new Size(207, 27);
+            txtBuscarRt.TabIndex = 41;
+            txtBuscarRt.KeyPress += txtBuscarRt_KeyPress;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Location = new Point(334, 127);
+            label5.Name = "label5";
+            label5.Size = new Size(101, 22);
+            label5.TabIndex = 42;
+            label5.Text = "Buscar por:";
+            // 
+            // cbxBuscarPorRt
+            // 
+            cbxBuscarPorRt.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxBuscarPorRt.FormattingEnabled = true;
+            cbxBuscarPorRt.Items.AddRange(new object[] { "Cliente", "Estatus", "Estructura", "Grado de avance", "ID", "Monto adquirido", "Número de enjambres retirados", "Ubicación" });
+            cbxBuscarPorRt.Location = new Point(437, 124);
+            cbxBuscarPorRt.Name = "cbxBuscarPorRt";
+            cbxBuscarPorRt.Size = new Size(189, 28);
+            cbxBuscarPorRt.Sorted = true;
+            cbxBuscarPorRt.TabIndex = 43;
+            // 
+            // btnReporte
+            // 
+            btnReporte.BackColor = Color.FromArgb(175, 73, 73);
+            btnReporte.FlatAppearance.BorderSize = 0;
+            btnReporte.FlatStyle = FlatStyle.Flat;
+            btnReporte.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnReporte.ForeColor = SystemColors.ControlLightLight;
+            btnReporte.Image = (Image)resources.GetObject("btnReporte.Image");
+            btnReporte.ImageAlign = ContentAlignment.MiddleLeft;
+            btnReporte.Location = new Point(1120, 899);
+            btnReporte.Name = "btnReporte";
+            btnReporte.Size = new Size(134, 45);
+            btnReporte.TabIndex = 44;
+            btnReporte.Text = "Reporte";
+            btnReporte.TextAlign = ContentAlignment.MiddleRight;
+            btnReporte.UseVisualStyleBackColor = false;
+            btnReporte.Click += btnReporte_Click;
+            // 
             // FormVerRetiro
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1584, 987);
+            Controls.Add(btnReporte);
             Controls.Add(cbxBuscarPorRt);
             Controls.Add(label5);
             Controls.Add(txtBuscarRt);
@@ -392,5 +412,6 @@
         private DataGridViewTextBoxColumn ColumnFactura;
         private DataGridViewTextBoxColumn ColumnMontoAdquirido;
         private DataGridViewTextBoxColumn ColumnMontoExtra;
+        private Button btnReporte;
     }
 }

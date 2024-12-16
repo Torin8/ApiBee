@@ -23,7 +23,7 @@ namespace ApiBee.clasesT
         private bool cobrado;
         private decimal montoAdquirido;
         private decimal montoExtra;
-        private decimal factura;
+        private int factura;
         public clRetiro() 
         {
             
@@ -43,7 +43,7 @@ namespace ApiBee.clasesT
         public bool Cobrado { get => cobrado; set => cobrado = value; }
         public decimal MontoAdquirido { get => montoAdquirido; set => montoAdquirido = value; }
         public decimal MontoExtra { get => montoExtra; set => montoExtra = value; }
-        public decimal Factura { get => factura; set => factura = value; }
+        public int Factura { get => factura; set => factura = value; }
         
     }
 }

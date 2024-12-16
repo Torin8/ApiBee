@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsRetiro" targetNamespace="http://tempuri.org/dsRetiro.xsd" xmlns:mstns="http://tempuri.org/dsRetiro.xsd" xmlns="http://tempuri.org/dsRetiro.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=PC2\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True;Encrypt=True;TrustServerCertificate=True" IsAppSettingsProperty="false" Modifier="Assembly" Name="pc2\sqlexpress.APIBEE.dbo" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vtaRetiroClienteTableAdapter" GeneratorDataComponentClassName="vtaRetiroClienteTableAdapter" Name="vtaRetiroCliente" UserDataComponentName="vtaRetiroClienteTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="pc2\sqlexpress.APIBEE.dbo" DbObjectName="APIBEE.dbo.vtaRetiroCliente" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT ID_RETIRO, ID_CLIENTE, NOMBRE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, ACTIVO, ID_FACTURA FROM dbo.vtaRetiroCliente</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ID_RETIRO" DataSetColumn="ID_RETIRO" />
+              <Mapping SourceColumn="ID_CLIENTE" DataSetColumn="ID_CLIENTE" />
+              <Mapping SourceColumn="NOMBRE" DataSetColumn="NOMBRE" />
+              <Mapping SourceColumn="UBICACION" DataSetColumn="UBICACION" />
+              <Mapping SourceColumn="FECHA_RETIRO" DataSetColumn="FECHA_RETIRO" />
+              <Mapping SourceColumn="NUMERO_ENJAMBRES" DataSetColumn="NUMERO_ENJAMBRES" />
+              <Mapping SourceColumn="ESTRUCTURA" DataSetColumn="ESTRUCTURA" />
+              <Mapping SourceColumn="GRADO_AVANCE" DataSetColumn="GRADO_AVANCE" />
+              <Mapping SourceColumn="ESTATUS" DataSetColumn="ESTATUS" />
+              <Mapping SourceColumn="COBRADO" DataSetColumn="COBRADO" />
+              <Mapping SourceColumn="MONTO_ADQUIRIDO" DataSetColumn="MONTO_ADQUIRIDO" />
+              <Mapping SourceColumn="DINERO_EXTRA" DataSetColumn="DINERO_EXTRA" />
+              <Mapping SourceColumn="ACTIVO" DataSetColumn="ACTIVO" />
+              <Mapping SourceColumn="ID_FACTURA" DataSetColumn="ID_FACTURA" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsRetiro" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="dsRetiro" msprop:Generator_DataSetName="dsRetiro">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vtaRetiroCliente" msprop:Generator_RowEvHandlerName="vtaRetiroClienteRowChangeEventHandler" msprop:Generator_RowDeletedName="vtaRetiroClienteRowDeleted" msprop:Generator_RowDeletingName="vtaRetiroClienteRowDeleting" msprop:Generator_RowEvArgName="vtaRetiroClienteRowChangeEvent" msprop:Generator_TablePropName="vtaRetiroCliente" msprop:Generator_RowChangedName="vtaRetiroClienteRowChanged" msprop:Generator_RowChangingName="vtaRetiroClienteRowChanging" msprop:Generator_TableClassName="vtaRetiroClienteDataTable" msprop:Generator_RowClassName="vtaRetiroClienteRow" msprop:Generator_TableVarName="tablevtaRetiroCliente" msprop:Generator_UserTableName="vtaRetiroCliente">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID_RETIRO" msprop:Generator_ColumnPropNameInRow="ID_RETIRO" msprop:Generator_ColumnPropNameInTable="ID_RETIROColumn" msprop:Generator_ColumnVarNameInTable="columnID_RETIRO" msprop:Generator_UserColumnName="ID_RETIRO" type="xs:int" />
+              <xs:element name="ID_CLIENTE" msprop:Generator_ColumnPropNameInRow="ID_CLIENTE" msprop:Generator_ColumnPropNameInTable="ID_CLIENTEColumn" msprop:Generator_ColumnVarNameInTable="columnID_CLIENTE" msprop:Generator_UserColumnName="ID_CLIENTE" type="xs:int" />
+              <xs:element name="NOMBRE" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="NOMBRE" msprop:Generator_ColumnPropNameInTable="NOMBREColumn" msprop:Generator_ColumnVarNameInTable="columnNOMBRE" msprop:Generator_UserColumnName="NOMBRE" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="101" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="UBICACION" msprop:Generator_ColumnPropNameInRow="UBICACION" msprop:Generator_ColumnPropNameInTable="UBICACIONColumn" msprop:Generator_ColumnVarNameInTable="columnUBICACION" msprop:Generator_UserColumnName="UBICACION">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FECHA_RETIRO" msprop:Generator_ColumnPropNameInRow="FECHA_RETIRO" msprop:Generator_ColumnPropNameInTable="FECHA_RETIROColumn" msprop:Generator_ColumnVarNameInTable="columnFECHA_RETIRO" msprop:Generator_UserColumnName="FECHA_RETIRO" type="xs:dateTime" />
+              <xs:element name="NUMERO_ENJAMBRES" msprop:Generator_ColumnPropNameInRow="NUMERO_ENJAMBRES" msprop:Generator_ColumnPropNameInTable="NUMERO_ENJAMBRESColumn" msprop:Generator_ColumnVarNameInTable="columnNUMERO_ENJAMBRES" msprop:Generator_UserColumnName="NUMERO_ENJAMBRES" type="xs:int" />
+              <xs:element name="ESTRUCTURA" msprop:Generator_ColumnPropNameInRow="ESTRUCTURA" msprop:Generator_ColumnPropNameInTable="ESTRUCTURAColumn" msprop:Generator_ColumnVarNameInTable="columnESTRUCTURA" msprop:Generator_UserColumnName="ESTRUCTURA">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="GRADO_AVANCE" msprop:Generator_ColumnPropNameInRow="GRADO_AVANCE" msprop:Generator_ColumnPropNameInTable="GRADO_AVANCEColumn" msprop:Generator_ColumnVarNameInTable="columnGRADO_AVANCE" msprop:Generator_UserColumnName="GRADO_AVANCE">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ESTATUS" msprop:Generator_ColumnPropNameInRow="ESTATUS" msprop:Generator_ColumnPropNameInTable="ESTATUSColumn" msprop:Generator_ColumnVarNameInTable="columnESTATUS" msprop:Generator_UserColumnName="ESTATUS">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="COBRADO" msprop:Generator_ColumnPropNameInRow="COBRADO" msprop:Generator_ColumnPropNameInTable="COBRADOColumn" msprop:Generator_ColumnVarNameInTable="columnCOBRADO" msprop:Generator_UserColumnName="COBRADO" type="xs:boolean" />
+              <xs:element name="MONTO_ADQUIRIDO" msprop:Generator_ColumnPropNameInRow="MONTO_ADQUIRIDO" msprop:Generator_ColumnPropNameInTable="MONTO_ADQUIRIDOColumn" msprop:Generator_ColumnVarNameInTable="columnMONTO_ADQUIRIDO" msprop:Generator_UserColumnName="MONTO_ADQUIRIDO" type="xs:decimal" minOccurs="0" />
+              <xs:element name="DINERO_EXTRA" msprop:Generator_ColumnPropNameInRow="DINERO_EXTRA" msprop:Generator_ColumnPropNameInTable="DINERO_EXTRAColumn" msprop:Generator_ColumnVarNameInTable="columnDINERO_EXTRA" msprop:Generator_UserColumnName="DINERO_EXTRA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ACTIVO" msprop:Generator_ColumnPropNameInRow="ACTIVO" msprop:Generator_ColumnPropNameInTable="ACTIVOColumn" msprop:Generator_ColumnVarNameInTable="columnACTIVO" msprop:Generator_UserColumnName="ACTIVO" type="xs:boolean" />
+              <xs:element name="ID_FACTURA" msprop:Generator_ColumnPropNameInRow="ID_FACTURA" msprop:Generator_ColumnPropNameInTable="ID_FACTURAColumn" msprop:Generator_ColumnVarNameInTable="columnID_FACTURA" msprop:Generator_UserColumnName="ID_FACTURA" type="xs:int" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:vtaRetiroCliente" />
+      <xs:field xpath="mstns:ID_RETIRO" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
