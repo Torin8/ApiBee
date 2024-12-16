@@ -140,12 +140,5 @@ namespace ApiBee
         {
             abrirPanel(new FormVerVentas());
         }
-
-        private void buttonGanancias_Click(object sender, EventArgs e)
-        {
-            //abrirPanel(new FormGanancias());
-            formReporteColmena formReporteColmena = new formReporteColmena();
-            formReporteColmena.ShowDialog();
-        }
     }
 }
