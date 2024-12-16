@@ -1,4 +1,5 @@
 ﻿using ApiBee.Clases;
+using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -171,7 +172,7 @@ namespace ApiBee
 
         //filtros
 
-        private string filtros()
+        public string filtros()
         {
 
             return "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
@@ -258,8 +259,9 @@ namespace ApiBee
                     formColmenaEditar.RegistroEditado += refrescar;
                     formColmenaEditar.Show();
                 }
-            }else
-            { MessageBox.Show("Imposible editar: colmena inhabilitada.","Error",MessageBoxButtons.OK,MessageBoxIcon.Stop); }
+            }
+            else
+            { MessageBox.Show("Imposible editar: colmena inhabilitada.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop); }
         }
 
         private void dgvCo_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -383,6 +385,13 @@ namespace ApiBee
             dato = txtBuscarCo.Text;
             //cargar(dato);
             CargarDatos(dato);
+        }
+
+        private void btnReporte_Click(object sender, EventArgs e)
+        {
+            formReporteColmena formReporteColmena = new formReporteColmena();
+            formReporteColmena.query = filtros();
+            formReporteColmena.ShowDialog();
         }
 
 

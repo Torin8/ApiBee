@@ -144,8 +144,8 @@ namespace ApiBee
         private void buttonGanancias_Click(object sender, EventArgs e)
         {
             //abrirPanel(new FormGanancias());
-            formReporteRetiro r = new formReporteRetiro();
-            r.Show();
+            formReporteColmena formReporteColmena = new formReporteColmena();
+            formReporteColmena.ShowDialog();
         }
     }
 }
