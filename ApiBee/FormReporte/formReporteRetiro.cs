@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace ApiBee.FormReporte
 {
@@ -19,14 +20,28 @@ namespace ApiBee.FormReporte
         {
             InitializeComponent();
         }
-
+        
         public string query;
+
+        private static string obtenerRuta(string fileName)
+        {
+            string userDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+            string[] files = Directory.GetFiles(userDocumentsPath, fileName, SearchOption.AllDirectories);
+
+            if (files.Length > 0)
+            {
+                return files[0]; // Retorna la primera ruta encontrada
+            }
+
+            return string.Empty; // Retorna vacío si no se encuentra el archivo
+        }
 
         private void formReporteRetiro_Load(object sender, EventArgs e)
         {
-            // Ruta del archivo .rdlc
-            string reportPath = @"C:\Users\hjoel\OneDrive - Universidad de Occidente\Documentos\Joel\Uadeo\Proyecto\ApiBee\ApiBee\Reporte\rpRetiro.rdlc";
 
+
+            // Ruta del archivo .rdlc
+            string reportPath = obtenerRuta("rpRetiro.rdlc");
             // Configurar el informe
             rvRetiro.LocalReport.ReportPath = reportPath;
 

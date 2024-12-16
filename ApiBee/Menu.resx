@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
-    Microsoft ResX Schema 
+    Microsoft ResX Schema
 
     Version 2.0
 
@@ -48,7 +48,7 @@
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
@@ -118,27 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnGanancias.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1
-        MAAA6mAAADqYAAAXcJy6UTwAAAAJcEhZcwAACwwAAAsMAT9AIsgAAAAHdElNRQfoBQgDHDoZqq5mAAAD
-        NUlEQVRIS+2Wv2sUQRTHBwJJFxvTKSgIWqiICiZ3m0Rikt1L/IGR+wNsbAQR1OzenV5AGwtRTGlvtFRE
-        EKNYWOh/IFrYiRba+AtURD/f2bmwXGY3G2OZBx9md368N/PmvZkx65In9XrdNKOKiacC04iqoDIwCd+z
-        tq5i+/w3iaMR057elxqqBaYJSVjpScKgT8R8q05tYvzgKdOqDbnR/yDxYVZllbkyCvopD0Eb7sCiQ99t
-        2mmrbkgyY5LpwGkrKXawWyFKeiln4Al8gT85qO0pnEjSMXYCzXDYaV1BNEvtG4M1gQEUzMNX8Bnz8Q00
-        ZkALEHE46rQXCAPsTDEuo3KjT3kZ7uK1AXkugUJpTaTuda7SrH0KO9x2+No6zJMBvcqCZm3QWfHImfqg
-        aSg12CeQy3zKxFtQoNXgvavzoS1SfJjzE5Gz0iXKQXUARa8CyadILOC+XbhvJ57Zw38FFN2+vmKRbeuX
-        u7153oyGOoa1krzofQ3bQSmllX5w30Pu2zdGusbAXAw9ex0r9FPDUuRTIO4TeJsoX2XqPsJleJOp66bd
-        mNJpN+KsZcSmUFTpoVNRJD+3kVoLrsNqUmwBV/cowpcJjTLeR1m0X98hZtWbKQ9CAo/gM/j6d3ic6q46
-        axmhsYxh8RNewlU4xgGxhbIO78DXX+QblqvjlV0t92bTTJPQRLXv11ydD+tq70ESs+ISwXUDzsLvTJ2M
-        j8PpTF03l8B6dZnoPnWNRel0D3dtpXwAP+AXvCCft1HeAt+YpXRqTHrO7JIHiIJrFpfJUARHYAechE/g
-        G7NIHEinmZtzxrrlytHdHeM65vLSRSt9BvthLzyEPA8tHZnn8o5MyWw0SpDZ20SXxE03OI9Sl0R64VRN
-        a6rgkpAoyR0bGbjGa5GrNV2I014gurTtIyA1rlNKK1/NKaW+XKn2PreL0DOqlOi5opdDOlt7Nx8H5Wve
-        Xgq1KShn4jB1r9D5sCppTQ7bQNPAtLSRqbRQTi6AJiL0rbox18eOkddaEyXfWz65QMC1awdk2E7APm/T
-        U6jPwWnXmWRAgIb0WcPztluUg4n2nxeKfcTZbehMBq9MjuTn6boYY/4CkdN92M2LmCsAAAAASUVORK5C
-        YII=
-</value>
-  </data>
   <data name="btnProductos.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1

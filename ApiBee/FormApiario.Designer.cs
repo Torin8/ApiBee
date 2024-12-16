@@ -344,6 +344,7 @@
             chkFacturaRe.TabIndex = 118;
             chkFacturaRe.Text = "FACTURA";
             chkFacturaRe.UseVisualStyleBackColor = true;
+            chkFacturaRe.CheckedChanged += chkFacturaRe_CheckedChanged;
             // 
             // chkCobradoRe
             // 

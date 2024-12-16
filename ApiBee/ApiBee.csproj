@@ -21,6 +21,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="dsApiario.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>dsApiario.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="dsColmena.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>dsColmena.xsd</DependentUpon>
+    </Compile>
     <Compile Update="dsRetiro.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -45,6 +55,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="dsApiario.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsApiario.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="dsColmena.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsColmena.Designer.cs</LastGenOutput>
+    </None>
     <None Update="dsRetiro.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>dsRetiro.Designer.cs</LastGenOutput>

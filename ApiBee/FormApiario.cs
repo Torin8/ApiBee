@@ -18,6 +18,9 @@ namespace ApiBee
     public partial class FormApiario : Form
     {
         int sIdapiario;
+        int fac;
+        decimal total;
+        DateTime facD;
         public FormApiario()
         {
             InitializeComponent();
@@ -61,6 +64,32 @@ namespace ApiBee
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
+
+        private void consecutivoFac()
+        {
+            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_FACTURA), 0) + 1 as Consecutivo from factura";
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    fac = Convert.ToInt32(dr.GetValue(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
         }
 
         private void consecutivo()
@@ -109,9 +138,9 @@ namespace ApiBee
 
                     // Consulta SQL para insertar en la tabla APIARIO
                     string query = @"INSERT INTO APIARIO 
-                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_INGRESO, RENTA, ID_CLIENTE, CULTIVO, MONTO_RENTA, FECHA_ENTRADA, FECHA_SALIDA, COBRADO, ACTIVO, FACTURA) 
+                (ID_APIARIO, NOMBRE, CAPACIDAD, UBICACION, FECHA_INGRESO, RENTA, ID_CLIENTE, CULTIVO, MONTO_RENTA, FECHA_ENTRADA, FECHA_SALIDA, COBRADO, ACTIVO, ID_FACTURA) 
                 VALUES 
-                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaIngreso, @Renta, @IdCliente, @Cultivo, @MontoRenta, @FechaEntrada, @FechaSalida, @Cobrado, @Activo, @Factura)";
+                (@IdApiario, @Nombre, @Capacidad, @Ubicacion, @FechaIngreso, @Renta, @IdCliente, @Cultivo, @MontoRenta, @FechaEntrada, @FechaSalida, @Cobrado, @Activo, @IdFactura)";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -123,14 +152,14 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Ubicacion", txtUbicacionAp.Text);
                         cmd.Parameters.AddWithValue("@FechaIngreso", dtpCreacionAp.Value);
                         cmd.Parameters.AddWithValue("@Renta", rbSiRenta.Checked ? 1 : 0); // RENTA es tipo bit
-                        cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
-                        cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
-                        cmd.Parameters.AddWithValue("@MontoRenta", nudMontoRe.Value);
-                        cmd.Parameters.AddWithValue("@FechaEntrada", dtpEntradaRe.Value);
-                        cmd.Parameters.AddWithValue("@FechaSalida", dtpSalidaRe.Value);
+                        cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text == "" ? DBNull.Value : Convert.ToInt32(txtIdCliente.Text));
+                        cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text == "" ? DBNull.Value : txtCultivoRe.Text);
+                        cmd.Parameters.AddWithValue("@MontoRenta", nudMontoRe.Value == 0 ? DBNull.Value : nudMontoRe.Value);
+                        cmd.Parameters.AddWithValue("@FechaEntrada", rbNoRenta.Checked ? DBNull.Value : dtpEntradaRe.Value);
+                        cmd.Parameters.AddWithValue("@FechaSalida", rbNoRenta.Checked ? DBNull.Value : dtpSalidaRe.Value);
                         cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRe.Checked ? 1 : 0);
                         cmd.Parameters.AddWithValue("@Activo", 1);
-                        cmd.Parameters.AddWithValue("@Factura", chkFacturaRe.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@IdFactura", DBNull.Value);
 
 
                         //Ejecutar la consulta SQL
@@ -156,13 +185,71 @@ namespace ApiBee
                     {
                         con.Close();
                         MessageBox.Show("Apiario guardado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        LimpiarCampos();
                         txtNombreAp.Focus();
                     }
                 }
             }
 
             return guardado;
+        }
+
+        private void guardarFactura()
+        {
+            total = nudMontoRe.Value;
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            try
+            {
+                con.Open();
+                cmd.CommandText = "INSERT INTO FACTURA (ID_FACTURA, FECHA, TOTAL, ID_CLIENTE, ID_APIARIO, ACTIVO) " +
+                "VALUES (@IdFactura, @Fecha, @Total, @IdCliente, @IdRetiro, @Activo)";
+                cmd.Parameters.AddWithValue("@IdFactura", fac);
+                cmd.Parameters.AddWithValue("@Fecha", facD);
+                cmd.Parameters.AddWithValue("@Total", total);
+                cmd.Parameters.AddWithValue("@IdCliente", Convert.ToInt32(txtIdCliente.Text));
+                cmd.Parameters.AddWithValue("@IdRetiro", sIdapiario);
+                cmd.Parameters.AddWithValue("@Activo", 1);
+
+                int filasAfectadas = cmd.ExecuteNonQuery();
+
+                if (filasAfectadas > 0)
+                {
+
+                }
+            }
+            catch (Exception ex) { }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                }
+
+            }
+        }
+
+        private void ponerFactura()
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            try
+            {
+                con.Open();
+                cmd.CommandText = "UPDATE APIARIO SET ID_FACTURA = @IdFactura WHERE ID_APIARIO = @IdApiario";
+                cmd.Parameters.AddWithValue("@IdFactura", fac);
+                cmd.Parameters.AddWithValue("@IdRetiro", sIdapiario);
+
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex) { }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                }
+
+            }
         }
 
         //Validar
@@ -224,6 +311,11 @@ namespace ApiBee
                     MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
+                if (chkCobradoRe.Checked == true & chkCobradoRe.Checked == false)
+                {
+                    MessageBox.Show("No puede agregar factura si no está cobrado", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
             }
 
             return true;
@@ -278,7 +370,13 @@ namespace ApiBee
             if (validarApiario()) // Si la validación es correcta
             {
                 Guardar();
+                if (chkFacturaRe.Checked)
+                {
+                    guardarFactura();
+                    ponerFactura();
+                }
                 apiarioInicial();
+                LimpiarCampos();
             }
 
 
@@ -323,7 +421,13 @@ namespace ApiBee
                     if (validarApiario()) // Si la validación pasa
                     {
                         Guardar();
+                        if (chkFacturaRe.Checked)
+                        {
+                            guardarFactura();
+                            ponerFactura();
+                        }
                         apiarioInicial();
+                        LimpiarCampos();
                     }
                     else
                     {
@@ -360,6 +464,11 @@ namespace ApiBee
                     cargarCliente();
                 }
             }
+        }
+
+        private void chkFacturaRe_CheckedChanged(object sender, EventArgs e)
+        {
+            facD = DateTime.Today;
         }
     }
 }

@@ -10,6 +10,7 @@ using System.Data.SqlClient;
 using System.Windows.Forms;
 using System.Xml.Serialization;
 using ApiBee.Clases;
+using ApiBee.FormReporte;
 
 namespace ApiBee
 {
@@ -87,7 +88,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return a.select() + buscarPor() + " like '%" + dato + "%' and " + verApiarios() + " " + orden();
+            return a.select() + buscarPor() + " like '%" + dato + "%' and " + verApiarios() + " " + a.grupoApiario() + orden();
         }
 
         private string orden()
@@ -312,6 +313,13 @@ namespace ApiBee
             {
                 MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnReporte_Click(object sender, EventArgs e)
+        {
+            formReporteApiario formReporteApiario = new formReporteApiario();
+            formReporteApiario.query = filtros();
+            formReporteApiario.ShowDialog();
         }
     }
 }
