@@ -49,6 +49,7 @@
             label6 = new Label();
             buttonInhabilitarVenta = new Button();
             buttonEditarVenta = new Button();
+            btnReporte = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvVe).BeginInit();
             SuspendLayout();
             // 
@@ -70,13 +71,14 @@
             dgvVe.Columns.AddRange(new DataGridViewColumn[] { ColumnId, ColumnFechaVenta, ColumnClienteVenta, ColumnSubtotalVenta, ColumnFacturaVenta, ColumnTotalVenta });
             dgvVe.EnableHeadersVisualStyles = false;
             dgvVe.GridColor = Color.FromArgb(220, 173, 141);
-            dgvVe.Location = new Point(22, 141);
+            dgvVe.Location = new Point(25, 188);
+            dgvVe.Margin = new Padding(3, 4, 3, 4);
             dgvVe.Name = "dgvVe";
             dgvVe.ReadOnly = true;
             dgvVe.RowHeadersVisible = false;
             dgvVe.RowHeadersWidth = 51;
             dgvVe.RowTemplate.Height = 25;
-            dgvVe.Size = new Size(1008, 324);
+            dgvVe.Size = new Size(1152, 432);
             dgvVe.TabIndex = 4;
             dgvVe.CellClick += dgvVe_CellClick;
             dgvVe.CellDoubleClick += dgvVe_CellDoubleClick;
@@ -89,7 +91,7 @@
             ColumnId.Name = "ColumnId";
             ColumnId.ReadOnly = true;
             ColumnId.Resizable = DataGridViewTriState.False;
-            ColumnId.Width = 45;
+            ColumnId.Width = 55;
             // 
             // ColumnFechaVenta
             // 
@@ -140,10 +142,9 @@
             // 
             cbxBuscarPorVe.FormattingEnabled = true;
             cbxBuscarPorVe.Items.AddRange(new object[] { "CLIENTE", "FACTURA", "FECHA", "ID", "TOTAL" });
-            cbxBuscarPorVe.Location = new Point(226, 97);
-            cbxBuscarPorVe.Margin = new Padding(3, 2, 3, 2);
+            cbxBuscarPorVe.Location = new Point(258, 129);
             cbxBuscarPorVe.Name = "cbxBuscarPorVe";
-            cbxBuscarPorVe.Size = new Size(155, 23);
+            cbxBuscarPorVe.Size = new Size(177, 28);
             cbxBuscarPorVe.Sorted = true;
             cbxBuscarPorVe.TabIndex = 102;
             // 
@@ -151,18 +152,17 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(226, 77);
+            label5.Location = new Point(258, 103);
             label5.Name = "label5";
-            label5.Size = new Size(82, 18);
+            label5.Size = new Size(101, 22);
             label5.TabIndex = 101;
             label5.Text = "Buscar por:";
             // 
             // txtBuscarVe
             // 
-            txtBuscarVe.Location = new Point(39, 97);
-            txtBuscarVe.Margin = new Padding(3, 2, 3, 2);
+            txtBuscarVe.Location = new Point(45, 129);
             txtBuscarVe.Name = "txtBuscarVe";
-            txtBuscarVe.Size = new Size(159, 23);
+            txtBuscarVe.Size = new Size(181, 27);
             txtBuscarVe.TabIndex = 100;
             txtBuscarVe.KeyPress += txtBuscarVe_KeyPress;
             // 
@@ -170,9 +170,9 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(39, 77);
+            label4.Location = new Point(45, 103);
             label4.Name = "label4";
-            label4.Size = new Size(57, 18);
+            label4.Size = new Size(70, 22);
             label4.TabIndex = 99;
             label4.Text = "Buscar:";
             // 
@@ -180,10 +180,9 @@
             // 
             cbxOrdenVe.FormattingEnabled = true;
             cbxOrdenVe.Items.AddRange(new object[] { "Ascendente", "Descendente" });
-            cbxOrdenVe.Location = new Point(782, 97);
-            cbxOrdenVe.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenVe.Location = new Point(894, 129);
             cbxOrdenVe.Name = "cbxOrdenVe";
-            cbxOrdenVe.Size = new Size(166, 23);
+            cbxOrdenVe.Size = new Size(189, 28);
             cbxOrdenVe.Sorted = true;
             cbxOrdenVe.TabIndex = 98;
             cbxOrdenVe.SelectedIndexChanged += cbxOrdenVe_SelectedIndexChanged;
@@ -192,9 +191,9 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(782, 77);
+            label2.Location = new Point(894, 103);
             label2.Name = "label2";
-            label2.Size = new Size(51, 18);
+            label2.Size = new Size(62, 22);
             label2.TabIndex = 97;
             label2.Text = "Orden:";
             // 
@@ -202,10 +201,9 @@
             // 
             cbxOrdenarVe.FormattingEnabled = true;
             cbxOrdenarVe.Items.AddRange(new object[] { "CLIENTE", "FACTURA", "FECHA", "ID", "TOTAL" });
-            cbxOrdenarVe.Location = new Point(588, 97);
-            cbxOrdenarVe.Margin = new Padding(3, 2, 3, 2);
+            cbxOrdenarVe.Location = new Point(672, 129);
             cbxOrdenarVe.Name = "cbxOrdenarVe";
-            cbxOrdenarVe.Size = new Size(166, 23);
+            cbxOrdenarVe.Size = new Size(189, 28);
             cbxOrdenarVe.Sorted = true;
             cbxOrdenarVe.TabIndex = 96;
             cbxOrdenarVe.SelectedIndexChanged += cbxOrdenarVe_SelectedIndexChanged;
@@ -214,9 +212,9 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(588, 77);
+            label3.Location = new Point(672, 103);
             label3.Name = "label3";
-            label3.Size = new Size(89, 18);
+            label3.Size = new Size(108, 22);
             label3.TabIndex = 95;
             label3.Text = "Ordenar por:";
             // 
@@ -224,10 +222,9 @@
             // 
             cbxVerVe.FormattingEnabled = true;
             cbxVerVe.Items.AddRange(new object[] { "Con Factura", "Habilitadas", "Inhabilitadas", "Sin Factura" });
-            cbxVerVe.Location = new Point(405, 97);
-            cbxVerVe.Margin = new Padding(3, 2, 3, 2);
+            cbxVerVe.Location = new Point(463, 129);
             cbxVerVe.Name = "cbxVerVe";
-            cbxVerVe.Size = new Size(155, 23);
+            cbxVerVe.Size = new Size(177, 28);
             cbxVerVe.Sorted = true;
             cbxVerVe.TabIndex = 94;
             cbxVerVe.SelectedIndexChanged += cbxVerVe_SelectedIndexChanged;
@@ -236,9 +233,9 @@
             // 
             label6.AutoSize = true;
             label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(405, 77);
+            label6.Location = new Point(463, 103);
             label6.Name = "label6";
-            label6.Size = new Size(80, 18);
+            label6.Size = new Size(96, 22);
             label6.TabIndex = 93;
             label6.Text = "Ver ventas:";
             // 
@@ -251,9 +248,10 @@
             buttonInhabilitarVenta.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarVenta.Image = (Image)resources.GetObject("buttonInhabilitarVenta.Image");
             buttonInhabilitarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarVenta.Location = new Point(745, 491);
+            buttonInhabilitarVenta.Location = new Point(851, 655);
+            buttonInhabilitarVenta.Margin = new Padding(3, 4, 3, 4);
             buttonInhabilitarVenta.Name = "buttonInhabilitarVenta";
-            buttonInhabilitarVenta.Size = new Size(135, 34);
+            buttonInhabilitarVenta.Size = new Size(154, 45);
             buttonInhabilitarVenta.TabIndex = 104;
             buttonInhabilitarVenta.Text = "Inhabilitar";
             buttonInhabilitarVenta.TextAlign = ContentAlignment.MiddleRight;
@@ -269,22 +267,42 @@
             buttonEditarVenta.ForeColor = SystemColors.ControlLightLight;
             buttonEditarVenta.Image = (Image)resources.GetObject("buttonEditarVenta.Image");
             buttonEditarVenta.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarVenta.Location = new Point(886, 491);
+            buttonEditarVenta.Location = new Point(1013, 655);
+            buttonEditarVenta.Margin = new Padding(3, 4, 3, 4);
             buttonEditarVenta.Name = "buttonEditarVenta";
             buttonEditarVenta.RightToLeft = RightToLeft.No;
-            buttonEditarVenta.Size = new Size(144, 34);
+            buttonEditarVenta.Size = new Size(165, 45);
             buttonEditarVenta.TabIndex = 103;
             buttonEditarVenta.Text = "Ver detalles";
             buttonEditarVenta.TextAlign = ContentAlignment.MiddleRight;
             buttonEditarVenta.UseVisualStyleBackColor = false;
             buttonEditarVenta.Click += buttonEditarVenta_Click;
             // 
+            // btnReporte
+            // 
+            btnReporte.BackColor = Color.FromArgb(175, 73, 73);
+            btnReporte.FlatAppearance.BorderSize = 0;
+            btnReporte.FlatStyle = FlatStyle.Flat;
+            btnReporte.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnReporte.ForeColor = SystemColors.ControlLightLight;
+            btnReporte.Image = (Image)resources.GetObject("btnReporte.Image");
+            btnReporte.ImageAlign = ContentAlignment.MiddleLeft;
+            btnReporte.Location = new Point(711, 655);
+            btnReporte.Name = "btnReporte";
+            btnReporte.Size = new Size(134, 45);
+            btnReporte.TabIndex = 193;
+            btnReporte.Text = "Reporte";
+            btnReporte.TextAlign = ContentAlignment.MiddleRight;
+            btnReporte.UseVisualStyleBackColor = false;
+            btnReporte.Click += btnReporte_Click;
+            // 
             // FormVerVentas
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1386, 548);
+            ClientSize = new Size(1584, 731);
+            Controls.Add(btnReporte);
             Controls.Add(buttonInhabilitarVenta);
             Controls.Add(buttonEditarVenta);
             Controls.Add(cbxBuscarPorVe);
@@ -299,6 +317,7 @@
             Controls.Add(label6);
             Controls.Add(dgvVe);
             FormBorderStyle = FormBorderStyle.None;
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FormVerVentas";
             Text = "FormVerVentas";
             ((System.ComponentModel.ISupportInitialize)dgvVe).EndInit();
@@ -326,5 +345,6 @@
         private DataGridViewTextBoxColumn ColumnSubtotalVenta;
         private DataGridViewTextBoxColumn ColumnFacturaVenta;
         private DataGridViewTextBoxColumn ColumnTotalVenta;
+        private Button btnReporte;
     }
 }
