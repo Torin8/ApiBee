@@ -1,4 +1,5 @@
 ﻿using ApiBee.Clases;
+using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -53,7 +54,7 @@ namespace ApiBee
                 {
                     // Parámetros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
-                    command.Parameters.AddWithValue("@Idv", idv); 
+                    command.Parameters.AddWithValue("@Idv", idv);
 
                     // Abre la conexión, ejecuta la consulta y cierra
                     connection.Open();
@@ -158,7 +159,7 @@ namespace ApiBee
         {
             switch (cbxVerVe.Text)
             {
-                case "Inhabilitadas": return "v.ACTIVO = 0" ;
+                case "Inhabilitadas": return "v.ACTIVO = 0";
                 case "Habilitadas": return "v.ACTIVO = 1";
                 case "Con Factura": return "v.ACTIVO = 1 AND V.FACTURA <> ''";
                 case "Sin Factura": return "v.ACTIVO = 1 AND V.FACTURA = ''";
@@ -329,6 +330,13 @@ namespace ApiBee
         {
             dato = txtBuscarVe.Text;
             cargar(dato);
+        }
+
+        private void btnReporte_Click(object sender, EventArgs e)
+        {
+            formReporteVenta formReporteVenta = new formReporteVenta();
+            formReporteVenta.query = filtros();
+            formReporteVenta.ShowDialog();
         }
     }
 }
