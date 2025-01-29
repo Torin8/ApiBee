@@ -56,9 +56,6 @@
             panelFormHijo = new Panel();
             pictureBoxLogoMelanica = new PictureBox();
             panelBarra = new Panel();
-            buttonRendo = new Button();
-            buttonUndo = new Button();
-            label1 = new Label();
             panelMenu.SuspendLayout();
             panelProductos.SuspendLayout();
             panelClientes.SuspendLayout();
@@ -69,7 +66,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoApi).BeginInit();
             panelFormHijo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoMelanica).BeginInit();
-            panelBarra.SuspendLayout();
             SuspendLayout();
             // 
             // panelMenu
@@ -524,48 +520,12 @@
             // panelBarra
             // 
             panelBarra.BackColor = Color.FromArgb(171, 87, 73);
-            panelBarra.Controls.Add(buttonRendo);
-            panelBarra.Controls.Add(buttonUndo);
-            panelBarra.Controls.Add(label1);
             panelBarra.Dock = DockStyle.Top;
             panelBarra.Location = new Point(295, 0);
             panelBarra.Margin = new Padding(3, 4, 3, 4);
             panelBarra.Name = "panelBarra";
             panelBarra.Size = new Size(1075, 76);
             panelBarra.TabIndex = 2;
-            // 
-            // buttonRendo
-            // 
-            buttonRendo.FlatAppearance.BorderSize = 0;
-            buttonRendo.FlatStyle = FlatStyle.Flat;
-            buttonRendo.Image = (Image)resources.GetObject("buttonRendo.Image");
-            buttonRendo.Location = new Point(87, 17);
-            buttonRendo.Name = "buttonRendo";
-            buttonRendo.Size = new Size(65, 51);
-            buttonRendo.TabIndex = 4;
-            buttonRendo.UseVisualStyleBackColor = true;
-            // 
-            // buttonUndo
-            // 
-            buttonUndo.FlatAppearance.BorderSize = 0;
-            buttonUndo.FlatStyle = FlatStyle.Flat;
-            buttonUndo.Image = (Image)resources.GetObject("buttonUndo.Image");
-            buttonUndo.Location = new Point(16, 17);
-            buttonUndo.Name = "buttonUndo";
-            buttonUndo.Size = new Size(65, 51);
-            buttonUndo.TabIndex = 3;
-            buttonUndo.UseVisualStyleBackColor = true;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Tempus Sans ITC", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point);
-            label1.ForeColor = Color.FromArgb(248, 241, 241);
-            label1.Location = new Point(190, 17);
-            label1.Name = "label1";
-            label1.Size = new Size(113, 45);
-            label1.TabIndex = 2;
-            label1.Text = "Título";
             // 
             // FormPrincipal
             // 
@@ -593,8 +553,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoApi).EndInit();
             panelFormHijo.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoMelanica).EndInit();
-            panelBarra.ResumeLayout(false);
-            panelBarra.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -627,8 +585,5 @@
         private Button btnAgregarCliente;
         private Button btnVerRetiros;
         private Button btnAgregarRetiro;
-        private Label label1;
-        private Button buttonUndo;
-        private Button buttonRendo;
     }
 }
