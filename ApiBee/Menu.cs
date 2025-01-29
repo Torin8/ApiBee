@@ -129,16 +129,19 @@ namespace ApiBee
         private void buttonVerRetiros_Click(object sender, EventArgs e)
         {
             abrirPanel(new FormVerRetiro());
+            
         }
 
         private void buttonVerProductos_Click(object sender, EventArgs e)
         {
             abrirPanel(new FormVerProducto());
+            
         }
 
         private void buttonVerVenta_Click(object sender, EventArgs e)
         {
             abrirPanel(new FormVerVentas());
+            
         }
     }
 }
