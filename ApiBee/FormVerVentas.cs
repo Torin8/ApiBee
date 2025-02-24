@@ -102,41 +102,16 @@ namespace ApiBee
                 reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    r.IdVenta1 = Convert.ToInt32(reader["ID_Venta"]);
-
-                    if (reader.GetValue(1) == DBNull.Value)
-                    {
-                        r.Factura = 0;
-                        if (r.Factura == 0)
-                        {
-                            r.Nofac = "-";
-                        }
-                        else
-                        {
-                            fac = false;
-                            r.Nofac = Convert.ToString(r.Factura);
-                        }
-
-                    }
-                    else
-                    { r.Factura = Convert.ToInt32(reader.GetValue(1)); fac = true; }
-
+                    r.IdVenta1 = Convert.ToInt32(reader.GetValue(0));
+                    r.Factura = reader.IsDBNull(1) ? 0 : Convert.ToInt32(reader.GetValue(1));
                     r.Fecha1 = Convert.ToDateTime(reader.GetValue(2));
                     r.Total = reader.GetDecimal(3);
                     total = reader.GetDecimal(3);
                     r.Idc1 = Convert.ToInt32(reader.GetValue(4));
                     r.Nombrec = reader.GetString(5);
                     r.Activo = reader.GetBoolean(6);
-                    if (fac == true)
-                    {
-                        subtotal = ((total * 100) / 116);
-                    }
-                    else
-                    {
-                        subtotal = total;
-                    }
 
-                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Nombrec, subtotal, r.Nofac, r.Total);
+                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Nombrec, obtenerSubtotal(), facturaEspacio(), r.Total);
                 }
                 reader.Close();
             }
@@ -148,10 +123,38 @@ namespace ApiBee
 
         }
 
+        private decimal obtenerSubtotal()
+        {
+            if (facturaEspacio() == "-")
+            {
+                subtotal = total;
+                return subtotal;
+            }
+            else
+            {
+                subtotal = total * 100 / 116;
+                return subtotal;
+            }
+        }
+
+        private string facturaEspacio()
+        {
+            if (r.Factura == 0)
+            {
+                return "-";
+            }
+            else
+            {
+                return r.Factura.ToString();
+            }
+        }
+
 
         private string filtros()
         {
-            return "SELECT v.ID_venta, v.id_factura, v.fecha, v.total, v.id_cliente, c.Nombre, v.ACTIVO FROM venta v join cliente c on c.id_cliente = v.id_cliente where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verV() + " " + orden();
+            return "SELECT v.ID_venta, v.id_factura, v.fecha, v.total, v.id_cliente, concat(c.nombre,' ',c.apellido) as Cliente, v.ACTIVO" +
+                " FROM venta v join cliente c on v.id_cliente = c.id_cliente" +
+                " where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verV() + " " + orden();
 
         }
 
@@ -161,8 +164,8 @@ namespace ApiBee
             {
                 case "Inhabilitadas": return "v.ACTIVO = 0";
                 case "Habilitadas": return "v.ACTIVO = 1";
-                case "Con Factura": return "v.ACTIVO = 1 AND V.FACTURA <> ''";
-                case "Sin Factura": return "v.ACTIVO = 1 AND V.FACTURA = ''";
+                case "Con Factura": return "v.ACTIVO = 1 AND V.ID_FACTURA > 0";
+                case "Sin Factura": return "v.ACTIVO = 1 AND V.ID_FACTURA IS NULL";
                 default: return "v.ACTIVO > 0"; // Valor por defecto (habilitados)
             }
 
@@ -204,7 +207,33 @@ namespace ApiBee
             }
         }
 
-
+        private string consultaReporte()
+        {
+            return "SELECT " +
+                   "v.ID_venta, " +
+                   "v.id_factura, " +
+                   "v.fecha, " +
+                   "v.total, " +
+                   "v.id_cliente, " +
+                   "CONCAT(c.nombre, ' ', c.apellido) AS Cliente, " +
+                   "v.ACTIVO, " +
+                   "c.EMPRESA, " +
+                   "c.RFC, " +
+                   "c.NUMERO_TELEFONICO, " +
+                   "ve.ID_RENGLON, " +
+                   "ve.UNIDADES_VENDIDAS, " +
+                   "ve.PRECIO_PRODUCTO, " +
+                   "ve.IMPORTE, " +
+                   "p.NOMBRE AS Producto " +
+                   "FROM " +
+                   "ventadetalle ve " +
+                   "JOIN venta v ON ve.id_venta = v.id_venta " +
+                   "JOIN cliente c ON c.id_cliente = v.id_cliente " +
+                   "JOIN producto p ON ve.id_producto = p.id_producto " +
+                   "WHERE " + buscarPor() + " LIKE '%" + dato + "%' " +
+                   "AND " + verV() + " " +
+                   orden();
+        }
 
 
         private void Revivir(int idv)
@@ -231,6 +260,34 @@ namespace ApiBee
             }
         }
 
+        private bool filtroFactura()
+        {
+            if (iIdv != 0)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public string consultaFactura(int id)
+        {
+            return "select f.ID_FACTURA," +
+                "f.FECHA," +
+                "f.TOTAL," +
+                "CONCAT(c.NOMBRE, ' ', c.APELLIDO) as Cliente," +
+                "f.ID_VENTA," +
+                "p.NOMBRE as Producto," +
+                "fd.UNIDADES_VENDIDAS," +
+                "fd.PRECIO_PRODUCTO," +
+                "fd.IMPORTE " +
+                "from FACTURADETALLE fd join FACTURA f on fd.ID_FACTURA = f.ID_FACTURA " +
+                "join CLIENTE c on f.ID_CLIENTE = c.ID_CLIENTE " +
+                "join PRODUCTO p on fd.ID_PRODUCTO = p.ID_PRODUCTO " +
+                "where f.ID_VENTA = " + id;
+        }
 
         //- - - - - - - - - - EVENTOS
         private void buttonEditarVenta_Click(object sender, EventArgs e)
@@ -308,6 +365,7 @@ namespace ApiBee
             else { }
         }
 
+
         private void txtBuscarVe_KeyPress(object sender, KeyPressEventArgs e)
         {
             dato = txtBuscarVe.Text;
@@ -335,8 +393,22 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteVenta formReporteVenta = new formReporteVenta();
-            formReporteVenta.query = filtros();
+            formReporteVenta.query = consultaReporte();
             formReporteVenta.ShowDialog();
+        }
+
+        private void btnFactura_Click(object sender, EventArgs e)
+        {
+            if(filtroFactura() == true)
+            {
+                formFacturaVenta formFacturaVenta = new formFacturaVenta();
+                formFacturaVenta.query = consultaFactura(iIdv);
+                formFacturaVenta.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Selecciona una venta", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

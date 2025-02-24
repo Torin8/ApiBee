@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace ApiBee.Clases
 {
@@ -76,8 +77,60 @@ namespace ApiBee.Clases
         private bool activo;
         private string nombrec;
 
+        public string reporteVenta()
+        {
+            return "c.EMPRESA," +
+                "c.RFC," +
+                "c.NUMERO_TELEFONICO," +
+                "ve.UNIDADES_VENDIDAS," +
+                "ve.PRECIO_PRODUCTO," +
+                "ve.IMPORTE," +
+                "p.NOMBRE as Producto";
+        }
 
+        public string groupBy()
+        {
+            return "v.ID_venta, v.id_factura, v.fecha, v.total, v.id_cliente, c.nombre, c.apellido, v.ACTIVO," +
+                "c.empresa, c.rfc, c.numero_telefonico, ve.unidades_vendidas, ve.precio_producto, ve.importe, p.nombre ";
+        }
 
+        public string generarConsulta()
+        {
+            return "SELECT " +
+                   "v.ID_venta, " +
+                   "v.id_factura, " +
+                   "v.fecha, " +
+                   "v.total, " +
+                   "v.id_cliente, " +
+                   "CONCAT(c.nombre, ' ', c.apellido) AS Cliente, " +
+                   "v.ACTIVO, " +
+                   "c.EMPRESA, " +
+                   "c.RFC, " +
+                   "c.NUMERO_TELEFONICO, " +
+                   "MAX(ve.ID_RENGLON) AS ID_RENGLON, " +
+                   "SUM(ve.UNIDADES_VENDIDAS) AS UNIDADES_VENDIDAS, " +
+                   "AVG(ve.PRECIO_PRODUCTO) AS PRECIO_PRODUCTO, " +
+                   "SUM(ve.IMPORTE) AS IMPORTE, " +
+                   "MAX(p.NOMBRE) AS Producto " +
+                   "FROM " +
+                   "ventadetalle ve " +
+                   "JOIN venta v ON ve.id_venta = v.id_venta " +
+                   "JOIN cliente c ON c.id_cliente = v.id_cliente " +
+                   "JOIN producto p ON ve.id_producto = p.id_producto " +
+                   "GROUP BY " +
+                   "v.ID_venta, " +
+                   "v.id_factura, " +
+                   "v.fecha, " +
+                   "v.total, " +
+                   "v.id_cliente, " +
+                   "c.nombre, " +
+                   "c.apellido, " +
+                   "v.ACTIVO, " +
+                   "c.EMPRESA, " +
+                   "c.RFC, " +
+                   "c.NUMERO_TELEFONICO ";
+        }
+        
 
     }
 }

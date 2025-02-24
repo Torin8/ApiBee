@@ -20,12 +20,16 @@ namespace ApiBee
         int Idapi;
         bool editado = false;
         public event Action ApiarioEditado;
+        int fac;
+        bool facturaBusca;
+        DateTime facD;
         public FormApiarioEditar(int sIdapi)
         {
             InitializeComponent();
             apiarioInicial();
             Idapi = sIdapi;
             cargarfolio(Idapi);
+            buscarFactura();
         }
 
         public void refrescar()
@@ -79,17 +83,17 @@ namespace ApiBee
                         txtCultivoRe.Text = Convert.ToString(dr.GetValue(8));
                         nudMontoRe.Value = Convert.ToDecimal(dr.GetValue(9));
                         chkCobradoRe.Checked = Convert.ToBoolean(dr.GetValue(10));
-                        chkFacturaRe.Checked = Convert.ToBoolean(dr.GetValue(11));
                         dtpEntradaRe.Value = Convert.ToDateTime(dr.GetValue(12));
                         dtpSalidaRe.Value = Convert.ToDateTime(dr.GetValue(13));
+                        chkFacturaRe.Checked = Convert.ToBoolean(dr.GetValue(11));
                     }
                     datosIguales();
                 }
                 dr.Close();
             }
-            catch (Exception ex)
+            catch 
             {
-                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+                
 
             }
             finally
@@ -97,6 +101,138 @@ namespace ApiBee
                 con.Close();
 
             }
+        }
+
+        //Funciones de facturas
+        private void consecutivoFac()
+        {
+            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader dr;
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_FACTURA), 0) + 1 as Consecutivo from factura";
+            try
+            {
+                con.Open();
+                dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    fac = Convert.ToInt32(dr.GetValue(0));
+                }
+                dr.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No se pudo obtener el folio " + ex.Message);
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        private void buscarFactura()
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            SqlDataReader r;
+            try
+            {
+                con.Open();
+                cmd.CommandText = "SELECT ID_FACTURA FROM FACTURA WHERE ID_APIARIO = @IdApiario";
+                cmd.Parameters.AddWithValue("@IdApiario", Idapi);
+                r = cmd.ExecuteReader();
+                if (r.Read())
+                {
+                    fac = r.GetInt32(0);
+                    facturaBusca = true;
+                }
+                else
+                {
+                    facturaBusca = false;
+                }
+
+            }
+            catch (Exception ex) { }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                }
+            }
+        }
+
+        private void facturaNueva()
+        {
+            if (chkFacturaRe.Checked == true & facturaBusca == false)
+            {
+                consecutivoFac();
+                decimal total = nudMontoRe.Value;
+                SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+                SqlCommand cmd = new SqlCommand("", con);
+                try
+                {
+                    con.Open();
+                    cmd.CommandText = "INSERT INTO FACTURA (ID_FACTURA, FECHA, TOTAL, ID_CLIENTE, ID_APIARIO, ACTIVO) " +
+                    "VALUES (@IdFactura, @Fecha, @Total, @IdCliente, @IdApiario, @Activo)";
+                    cmd.Parameters.AddWithValue("@IdFactura", fac);
+                    cmd.Parameters.AddWithValue("@Fecha", facD);
+                    cmd.Parameters.AddWithValue("@Total", total);
+                    cmd.Parameters.AddWithValue("@IdCliente", Convert.ToInt32(txtIdCliente.Text));
+                    cmd.Parameters.AddWithValue("@IdApiario", Idapi);
+                    cmd.Parameters.AddWithValue("@Activo", 1);
+
+                    cmd.ExecuteNonQuery();
+                }
+                catch (Exception ex) { }
+                finally
+                {
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                    }
+
+                }
+            }
+        }
+
+        private void ponerFactura()
+        {
+            if (chkFacturaRe.Checked == true & facturaBusca == false)
+            {
+                SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+                SqlCommand cmd = new SqlCommand("", con);
+                try
+                {
+                    con.Open();
+                    cmd.CommandText = "UPDATE RETIRO SET ID_FACTURA = @IdFactura WHERE ID_RETIRO = @IdRetiro";
+                    cmd.Parameters.AddWithValue("@IdFactura", fac);
+                    cmd.Parameters.AddWithValue("@IdRetiro", Idapi);
+
+                    cmd.ExecuteNonQuery();
+                }
+                catch (Exception ex) { }
+                finally
+                {
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                    }
+                }
+            }
+        }
+
+        private int guardarFactura()
+        {
+            if (chkFacturaRe.Checked == true & facturaBusca == true)
+            {
+                return fac;
+            }
+            else
+            {
+                return 0;
+            }
+
         }
 
         //validar campos
@@ -227,7 +363,7 @@ namespace ApiBee
                     // Consulta SQL para actualizar la tabla APIARIO
                     string query = "UPDATE APIARIO SET " +
                         "NOMBRE = @Nombre, UBICACION = @Ubicacion, CAPACIDAD = @Capacidad, CULTIVO = @Cultivo," +
-                        "MONTO_RENTA = @Monto, COBRADO = @Cobrado, FACTURA = @Factura, FECHA_ENTRADA = @FechaE, FECHA_SALIDA = @FechaS " +
+                        "MONTO_RENTA = @Monto, COBRADO = @Cobrado, ID_FACTURA = @IdFactura, FECHA_ENTRADA = @FechaE, FECHA_SALIDA = @FechaS " +
                         "WHERE ID_APIARIO = @IdApiario";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
@@ -241,7 +377,7 @@ namespace ApiBee
                         cmd.Parameters.AddWithValue("@Cultivo", txtCultivoRe.Text);
                         cmd.Parameters.AddWithValue("@Monto", nudMontoRe.Value);
                         cmd.Parameters.AddWithValue("@Cobrado", chkCobradoRe.Checked ? 1 : 0);
-                        cmd.Parameters.AddWithValue("@Factura", chkFacturaRe.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@IdFactura", guardarFactura() == 0 ? DBNull.Value : guardarFactura());
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -281,6 +417,9 @@ namespace ApiBee
             if (validar())
             {
                 Editar(Idapi);
+                facturaNueva();
+                ponerFactura();
+                buscarFactura();
                 datosIguales();
             }
         }
@@ -303,6 +442,8 @@ namespace ApiBee
                     if (validar()) // Llamamos a una función que hace todas las validaciones
                     {
                         Editar(Idapi);
+                        facturaNueva();
+                        ponerFactura();
                         this.Close();
                     }
                     else
@@ -320,6 +461,14 @@ namespace ApiBee
                     // Cancelar el cierre si elige "Cancelar"
                     e.Cancel = true;
                 }
+            }
+        }
+
+        private void chkFacturaRe_CheckedChanged(object sender, EventArgs e)
+        {
+            if (facturaBusca == false)
+            {
+                facD = DateTime.Today;
             }
         }
     }

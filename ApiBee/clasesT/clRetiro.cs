@@ -44,6 +44,25 @@ namespace ApiBee.clasesT
         public decimal MontoAdquirido { get => montoAdquirido; set => montoAdquirido = value; }
         public decimal MontoExtra { get => montoExtra; set => montoExtra = value; }
         public int Factura { get => factura; set => factura = value; }
+
+
+
+        public string consultaFactura(int id)
+        {
+            return "select f.ID_FACTURA," +
+                "f.FECHA," +
+                "f.TOTAL," +
+                "CONCAT(c.NOMBRE, ' ', c.APELLIDO) as Cliente," +
+                "f.ID_RETIRO," +
+                "r.UBICACION," +
+                "r.NUMERO_ENJAMBRES," +
+                "r.ESTRUCTURA," +
+                "r.MONTO_ADQUIRIDO," +
+                "r.DINERO_EXTRA " +
+                "from FACTURA f join CLIENTE c on f.ID_CLIENTE = c.ID_CLIENTE " +
+                "join RETIRO r on f.ID_RETIRO = r.ID_RETIRO " +
+                "where f.ID_RETIRO = " + id;
+        }
         
     }
 }

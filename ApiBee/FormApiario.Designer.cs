@@ -196,6 +196,7 @@
             // nudCapacidadAp
             // 
             nudCapacidadAp.Location = new Point(181, 177);
+            nudCapacidadAp.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
             nudCapacidadAp.Name = "nudCapacidadAp";
             nudCapacidadAp.Size = new Size(310, 32);
             nudCapacidadAp.TabIndex = 109;
@@ -356,6 +357,7 @@
             chkCobradoRe.TabIndex = 117;
             chkCobradoRe.Text = "COBRADO";
             chkCobradoRe.UseVisualStyleBackColor = true;
+            chkCobradoRe.CheckedChanged += chkCobradoRe_CheckedChanged;
             // 
             // nudMontoRe
             // 

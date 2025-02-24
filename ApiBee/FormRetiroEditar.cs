@@ -372,11 +372,14 @@ namespace ApiBee
             //Si se marca que se cobró, los campos monto y monto extra se habilitarán. Si se desmarcán se inhabilitará de nuevo
             if (chkCobradoRt.Checked)
             {
+                chkFacturaRt.Enabled = true;
                 nudMontoExtraRt.Enabled = true;
                 nudMontoRt.Enabled = true;
             }
             else
             {
+                chkFacturaRt.Enabled = false;
+                chkFacturaRt.Checked = false;
                 nudMontoExtraRt.Enabled = false;
                 nudMontoRt.Enabled = false;
                 nudMontoRt.Value = 0;

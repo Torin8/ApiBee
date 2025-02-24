@@ -43,6 +43,8 @@
             ColumnFactura = new DataGridViewTextBoxColumn();
             ColumnMontoAdquirido = new DataGridViewTextBoxColumn();
             ColumnMontoExtra = new DataGridViewTextBoxColumn();
+            ColumnSubtotal = new DataGridViewTextBoxColumn();
+            ColumnTotal = new DataGridViewTextBoxColumn();
             buttonInhabilitarRetiro = new Button();
             buttonEditarRetiro = new Button();
             cbxOrdenRt = new ComboBox();
@@ -56,6 +58,7 @@
             label5 = new Label();
             cbxBuscarPorRt = new ComboBox();
             btnReporte = new Button();
+            btnFacturaRetiro = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvRt).BeginInit();
             SuspendLayout();
             // 
@@ -74,7 +77,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvRt.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvRt.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRt.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRetiro, ColumnCliente, ColumnFecha, ColumnEnjambresRetirados, ColumnUbicacion, ColumnEstructura, ColumnGradoAvance, ColumnEstatus, ColumnCobrado, ColumnFactura, ColumnMontoAdquirido, ColumnMontoExtra });
+            dgvRt.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRetiro, ColumnCliente, ColumnFecha, ColumnEnjambresRetirados, ColumnUbicacion, ColumnEstructura, ColumnGradoAvance, ColumnEstatus, ColumnCobrado, ColumnFactura, ColumnMontoAdquirido, ColumnMontoExtra, ColumnSubtotal, ColumnTotal });
             dgvRt.EnableHeadersVisualStyles = false;
             dgvRt.GridColor = Color.FromArgb(220, 173, 141);
             dgvRt.Location = new Point(16, 197);
@@ -197,6 +200,22 @@
             ColumnMontoExtra.ReadOnly = true;
             ColumnMontoExtra.Width = 120;
             // 
+            // ColumnSubtotal
+            // 
+            ColumnSubtotal.HeaderText = "Subtotal";
+            ColumnSubtotal.MinimumWidth = 6;
+            ColumnSubtotal.Name = "ColumnSubtotal";
+            ColumnSubtotal.ReadOnly = true;
+            ColumnSubtotal.Width = 125;
+            // 
+            // ColumnTotal
+            // 
+            ColumnTotal.HeaderText = "Total";
+            ColumnTotal.MinimumWidth = 6;
+            ColumnTotal.Name = "ColumnTotal";
+            ColumnTotal.ReadOnly = true;
+            ColumnTotal.Width = 125;
+            // 
             // buttonInhabilitarRetiro
             // 
             buttonInhabilitarRetiro.BackColor = Color.FromArgb(175, 73, 73);
@@ -206,7 +225,7 @@
             buttonInhabilitarRetiro.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarRetiro.Image = (Image)resources.GetObject("buttonInhabilitarRetiro.Image");
             buttonInhabilitarRetiro.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarRetiro.Location = new Point(1272, 899);
+            buttonInhabilitarRetiro.Location = new Point(1285, 899);
             buttonInhabilitarRetiro.Name = "buttonInhabilitarRetiro";
             buttonInhabilitarRetiro.Size = new Size(154, 45);
             buttonInhabilitarRetiro.TabIndex = 33;
@@ -347,7 +366,7 @@
             btnReporte.ForeColor = SystemColors.ControlLightLight;
             btnReporte.Image = (Image)resources.GetObject("btnReporte.Image");
             btnReporte.ImageAlign = ContentAlignment.MiddleLeft;
-            btnReporte.Location = new Point(1120, 899);
+            btnReporte.Location = new Point(1145, 899);
             btnReporte.Name = "btnReporte";
             btnReporte.Size = new Size(134, 45);
             btnReporte.TabIndex = 44;
@@ -356,12 +375,31 @@
             btnReporte.UseVisualStyleBackColor = false;
             btnReporte.Click += btnReporte_Click;
             // 
+            // btnFacturaRetiro
+            // 
+            btnFacturaRetiro.BackColor = Color.FromArgb(175, 73, 73);
+            btnFacturaRetiro.FlatAppearance.BorderSize = 0;
+            btnFacturaRetiro.FlatStyle = FlatStyle.Flat;
+            btnFacturaRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnFacturaRetiro.ForeColor = SystemColors.ControlLightLight;
+            btnFacturaRetiro.Image = (Image)resources.GetObject("btnFacturaRetiro.Image");
+            btnFacturaRetiro.ImageAlign = ContentAlignment.MiddleLeft;
+            btnFacturaRetiro.Location = new Point(1005, 899);
+            btnFacturaRetiro.Name = "btnFacturaRetiro";
+            btnFacturaRetiro.Size = new Size(134, 45);
+            btnFacturaRetiro.TabIndex = 46;
+            btnFacturaRetiro.Text = "Factura";
+            btnFacturaRetiro.TextAlign = ContentAlignment.MiddleRight;
+            btnFacturaRetiro.UseVisualStyleBackColor = false;
+            btnFacturaRetiro.Click += btnFacturaRetiro_Click;
+            // 
             // FormVerRetiro
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1584, 987);
+            Controls.Add(btnFacturaRetiro);
             Controls.Add(btnReporte);
             Controls.Add(cbxBuscarPorRt);
             Controls.Add(label5);
@@ -400,6 +438,7 @@
         private TextBox txtBuscarRt;
         private Label label5;
         private ComboBox cbxBuscarPorRt;
+        private Button btnReporte;
         private DataGridViewTextBoxColumn ColumnIdRetiro;
         private DataGridViewTextBoxColumn ColumnCliente;
         private DataGridViewTextBoxColumn ColumnFecha;
@@ -412,6 +451,8 @@
         private DataGridViewTextBoxColumn ColumnFactura;
         private DataGridViewTextBoxColumn ColumnMontoAdquirido;
         private DataGridViewTextBoxColumn ColumnMontoExtra;
-        private Button btnReporte;
+        private DataGridViewTextBoxColumn ColumnSubtotal;
+        private DataGridViewTextBoxColumn ColumnTotal;
+        private Button btnFacturaRetiro;
     }
 }

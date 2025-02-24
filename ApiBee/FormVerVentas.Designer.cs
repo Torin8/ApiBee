@@ -50,6 +50,7 @@
             buttonInhabilitarVenta = new Button();
             buttonEditarVenta = new Button();
             btnReporte = new Button();
+            btnFactura = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvVe).BeginInit();
             SuspendLayout();
             // 
@@ -140,6 +141,7 @@
             // 
             // cbxBuscarPorVe
             // 
+            cbxBuscarPorVe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxBuscarPorVe.FormattingEnabled = true;
             cbxBuscarPorVe.Items.AddRange(new object[] { "CLIENTE", "FACTURA", "FECHA", "ID", "TOTAL" });
             cbxBuscarPorVe.Location = new Point(258, 129);
@@ -178,6 +180,7 @@
             // 
             // cbxOrdenVe
             // 
+            cbxOrdenVe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenVe.FormattingEnabled = true;
             cbxOrdenVe.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenVe.Location = new Point(894, 129);
@@ -199,6 +202,7 @@
             // 
             // cbxOrdenarVe
             // 
+            cbxOrdenarVe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenarVe.FormattingEnabled = true;
             cbxOrdenarVe.Items.AddRange(new object[] { "CLIENTE", "FACTURA", "FECHA", "ID", "TOTAL" });
             cbxOrdenarVe.Location = new Point(672, 129);
@@ -220,6 +224,7 @@
             // 
             // cbxVerVe
             // 
+            cbxVerVe.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxVerVe.FormattingEnabled = true;
             cbxVerVe.Items.AddRange(new object[] { "Con Factura", "Habilitadas", "Inhabilitadas", "Sin Factura" });
             cbxVerVe.Location = new Point(463, 129);
@@ -296,12 +301,31 @@
             btnReporte.UseVisualStyleBackColor = false;
             btnReporte.Click += btnReporte_Click;
             // 
+            // btnFactura
+            // 
+            btnFactura.BackColor = Color.FromArgb(175, 73, 73);
+            btnFactura.FlatAppearance.BorderSize = 0;
+            btnFactura.FlatStyle = FlatStyle.Flat;
+            btnFactura.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnFactura.ForeColor = SystemColors.ControlLightLight;
+            btnFactura.Image = (Image)resources.GetObject("btnFactura.Image");
+            btnFactura.ImageAlign = ContentAlignment.MiddleLeft;
+            btnFactura.Location = new Point(571, 655);
+            btnFactura.Name = "btnFactura";
+            btnFactura.Size = new Size(134, 45);
+            btnFactura.TabIndex = 194;
+            btnFactura.Text = "Factura";
+            btnFactura.TextAlign = ContentAlignment.MiddleRight;
+            btnFactura.UseVisualStyleBackColor = false;
+            btnFactura.Click += btnFactura_Click;
+            // 
             // FormVerVentas
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1584, 731);
+            Controls.Add(btnFactura);
             Controls.Add(btnReporte);
             Controls.Add(buttonInhabilitarVenta);
             Controls.Add(buttonEditarVenta);
@@ -346,5 +370,6 @@
         private DataGridViewTextBoxColumn ColumnFacturaVenta;
         private DataGridViewTextBoxColumn ColumnTotalVenta;
         private Button btnReporte;
+        private Button btnFactura;
     }
 }

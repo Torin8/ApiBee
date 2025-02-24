@@ -45,6 +45,8 @@
             rbSiRenta = new RadioButton();
             labelRentado = new Label();
             groupBoxRenta = new GroupBox();
+            txtNombreCliente = new TextBox();
+            txtIdCliente = new TextBox();
             chkFacturaRe = new CheckBox();
             chkCobradoRe = new CheckBox();
             nudMontoRe = new NumericUpDown();
@@ -57,8 +59,6 @@
             label12 = new Label();
             label11 = new Label();
             dtpEntradaRe = new DateTimePicker();
-            txtNombreCliente = new TextBox();
-            txtIdCliente = new TextBox();
             panelTitulo.SuspendLayout();
             groupBoxGeneralApiarios.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).BeginInit();
@@ -261,6 +261,28 @@
             groupBoxRenta.Text = "Información de la renta";
             groupBoxRenta.Visible = false;
             // 
+            // txtNombreCliente
+            // 
+            txtNombreCliente.Enabled = false;
+            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtNombreCliente.Location = new Point(235, 69);
+            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
+            txtNombreCliente.MaxLength = 50;
+            txtNombreCliente.Name = "txtNombreCliente";
+            txtNombreCliente.Size = new Size(279, 32);
+            txtNombreCliente.TabIndex = 189;
+            // 
+            // txtIdCliente
+            // 
+            txtIdCliente.Enabled = false;
+            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            txtIdCliente.Location = new Point(168, 69);
+            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
+            txtIdCliente.MaxLength = 50;
+            txtIdCliente.Name = "txtIdCliente";
+            txtIdCliente.Size = new Size(61, 32);
+            txtIdCliente.TabIndex = 188;
+            // 
             // chkFacturaRe
             // 
             chkFacturaRe.AutoSize = true;
@@ -271,6 +293,7 @@
             chkFacturaRe.TabIndex = 118;
             chkFacturaRe.Text = "FACTURA";
             chkFacturaRe.UseVisualStyleBackColor = true;
+            chkFacturaRe.CheckedChanged += chkFacturaRe_CheckedChanged;
             // 
             // chkCobradoRe
             // 
@@ -382,28 +405,6 @@
             dtpEntradaRe.Name = "dtpEntradaRe";
             dtpEntradaRe.Size = new Size(367, 32);
             dtpEntradaRe.TabIndex = 114;
-            // 
-            // txtNombreCliente
-            // 
-            txtNombreCliente.Enabled = false;
-            txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtNombreCliente.Location = new Point(235, 69);
-            txtNombreCliente.Margin = new Padding(3, 4, 3, 4);
-            txtNombreCliente.MaxLength = 50;
-            txtNombreCliente.Name = "txtNombreCliente";
-            txtNombreCliente.Size = new Size(279, 32);
-            txtNombreCliente.TabIndex = 189;
-            // 
-            // txtIdCliente
-            // 
-            txtIdCliente.Enabled = false;
-            txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtIdCliente.Location = new Point(168, 69);
-            txtIdCliente.Margin = new Padding(3, 4, 3, 4);
-            txtIdCliente.MaxLength = 50;
-            txtIdCliente.Name = "txtIdCliente";
-            txtIdCliente.Size = new Size(61, 32);
-            txtIdCliente.TabIndex = 188;
             // 
             // FormApiarioEditar
             // 

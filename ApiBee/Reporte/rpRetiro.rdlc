@@ -89,7 +89,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>NOMBRE</Value>
+                              <Value>CLIENTE</Value>
                               <Style>
                                 <FontFamily>Candara</FontFamily>
                                 <FontSize>12pt</FontSize>
@@ -495,14 +495,14 @@
                 </TablixCell>
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="NOMBRE">
+                    <Textbox Name="Cliente">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!NOMBRE.Value</Value>
+                              <Value>=Fields!Cliente.Value</Value>
                               <Style>
                                 <FontFamily>Candara</FontFamily>
                                 <FontSize>12pt</FontSize>
@@ -514,7 +514,7 @@
                           </Style>
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>NOMBRE</rd:DefaultName>
+                      <rd:DefaultName>Cliente</rd:DefaultName>
                       <Style>
                         <Border>
                           <Style>Solid</Style>
@@ -898,10 +898,10 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>dsRetiro</DataSetName>
-        <Top>0.43633cm</Top>
-        <Left>2.02827cm</Left>
+        <Top>0.69033cm</Top>
+        <Left>0.50777cm</Left>
         <Height>1.2cm</Height>
-        <Width>33.99674cm</Width>
+        <Width>33.9967cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -910,7 +910,7 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>2in</Height>
+    <Height>2.23403in</Height>
     <Style />
   </Body>
   <Width>14.78708in</Width>
@@ -1337,8 +1337,8 @@
         </Border>
       </Style>
     </PageFooter>
-    <PageHeight>29.7cm</PageHeight>
-    <PageWidth>21cm</PageWidth>
+    <PageHeight>21cm</PageHeight>
+    <PageWidth>29.7cm</PageWidth>
     <LeftMargin>2cm</LeftMargin>
     <RightMargin>2cm</RightMargin>
     <TopMargin>2cm</TopMargin>
@@ -1370,10 +1370,6 @@
         <Field Name="ID_CLIENTE">
           <DataField>ID_CLIENTE</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
-        </Field>
-        <Field Name="NOMBRE">
-          <DataField>NOMBRE</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="UBICACION">
           <DataField>UBICACION</DataField>
@@ -1418,6 +1414,10 @@
         <Field Name="ID_FACTURA">
           <DataField>ID_FACTURA</DataField>
           <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Cliente">
+          <DataField>Cliente</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>
