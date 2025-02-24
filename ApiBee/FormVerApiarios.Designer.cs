@@ -82,14 +82,14 @@
             dgvAp.Columns.AddRange(new DataGridViewColumn[] { idapiario, nombreapi, fechadecreacionap, ubicacionap, capacidadcolmenasap, ColumnNumeroColmena, ColumnColmenasVivas, ColumnColmenasMuertas, ColumnEspacioColmena, ColumnFechaAlimentación, ColumnFechaRevision, ColumnRentado });
             dgvAp.EnableHeadersVisualStyles = false;
             dgvAp.GridColor = Color.FromArgb(220, 173, 141);
-            dgvAp.Location = new Point(22, 165);
+            dgvAp.Location = new Point(19, 179);
             dgvAp.Margin = new Padding(3, 4, 3, 4);
             dgvAp.Name = "dgvAp";
             dgvAp.ReadOnly = true;
             dgvAp.RowHeadersVisible = false;
             dgvAp.RowHeadersWidth = 51;
             dgvAp.RowTemplate.Height = 25;
-            dgvAp.Size = new Size(990, 555);
+            dgvAp.Size = new Size(1320, 555);
             dgvAp.TabIndex = 14;
             dgvAp.CellClick += dgvAp_CellClick;
             dgvAp.CellDoubleClick += dataGridViewApiario_CellDoubleClick;
@@ -208,7 +208,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(407, 64);
+            label2.Location = new Point(404, 97);
             label2.Name = "label2";
             label2.Size = new Size(106, 22);
             label2.TabIndex = 16;
@@ -219,7 +219,7 @@
             cbxVerAp.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxVerAp.FormattingEnabled = true;
             cbxVerAp.Items.AddRange(new object[] { "Habilitados", "Inhabilitados", "No rentados", "Rentados" });
-            cbxVerAp.Location = new Point(407, 84);
+            cbxVerAp.Location = new Point(404, 117);
             cbxVerAp.Name = "cbxVerAp";
             cbxVerAp.Size = new Size(177, 28);
             cbxVerAp.Sorted = true;
@@ -230,7 +230,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(611, 64);
+            label3.Location = new Point(608, 97);
             label3.Name = "label3";
             label3.Size = new Size(108, 22);
             label3.TabIndex = 18;
@@ -241,7 +241,7 @@
             cbxOrdenarAp.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenarAp.FormattingEnabled = true;
             cbxOrdenarAp.Items.AddRange(new object[] { "Capacidad de colmenas", "Fecha de creación", "ID", "Nombre", "Número de colmenas", "Rentado", "Ubicación" });
-            cbxOrdenarAp.Location = new Point(611, 84);
+            cbxOrdenarAp.Location = new Point(608, 117);
             cbxOrdenarAp.Name = "cbxOrdenarAp";
             cbxOrdenarAp.Size = new Size(189, 28);
             cbxOrdenarAp.Sorted = true;
@@ -253,7 +253,7 @@
             cbxOrdenAp.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenAp.FormattingEnabled = true;
             cbxOrdenAp.Items.AddRange(new object[] { "Ascendente", "Descendente" });
-            cbxOrdenAp.Location = new Point(823, 84);
+            cbxOrdenAp.Location = new Point(820, 117);
             cbxOrdenAp.Name = "cbxOrdenAp";
             cbxOrdenAp.Size = new Size(189, 28);
             cbxOrdenAp.Sorted = true;
@@ -264,7 +264,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(823, 64);
+            label1.Location = new Point(820, 97);
             label1.Name = "label1";
             label1.Size = new Size(62, 22);
             label1.TabIndex = 20;
@@ -328,7 +328,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(19, 64);
+            label4.Location = new Point(16, 97);
             label4.Name = "label4";
             label4.Size = new Size(70, 22);
             label4.TabIndex = 89;
@@ -336,7 +336,7 @@
             // 
             // txtBuscarAp
             // 
-            txtBuscarAp.Location = new Point(19, 84);
+            txtBuscarAp.Location = new Point(16, 117);
             txtBuscarAp.Name = "txtBuscarAp";
             txtBuscarAp.Size = new Size(181, 27);
             txtBuscarAp.TabIndex = 90;
@@ -347,7 +347,7 @@
             cbxBuscarPorAp.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxBuscarPorAp.FormattingEnabled = true;
             cbxBuscarPorAp.Items.AddRange(new object[] { "Capacidad de colmenas", "ID", "Nombre", "Número de colmenas", "Ubicación" });
-            cbxBuscarPorAp.Location = new Point(217, 84);
+            cbxBuscarPorAp.Location = new Point(214, 117);
             cbxBuscarPorAp.Name = "cbxBuscarPorAp";
             cbxBuscarPorAp.Size = new Size(177, 28);
             cbxBuscarPorAp.Sorted = true;
@@ -357,7 +357,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(217, 64);
+            label5.Location = new Point(214, 97);
             label5.Name = "label5";
             label5.Size = new Size(101, 22);
             label5.TabIndex = 91;

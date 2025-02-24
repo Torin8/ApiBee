@@ -338,9 +338,12 @@ namespace ApiBee
             {
                 nudMontoExtraRt.Enabled = true;
                 nudMontoRt.Enabled = true;
+                chkFacturaRt.Enabled = true;
             }
             else
             {
+                chkFacturaRt.Enabled = false;
+                chkFacturaRt.Checked = false;
                 nudMontoExtraRt.Enabled = false;
                 nudMontoRt.Enabled = false;
                 nudMontoRt.Value = 0;

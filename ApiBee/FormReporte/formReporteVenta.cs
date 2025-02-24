@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using ApiBee.Clases;
 
+
 namespace ApiBee.FormReporte
 {
     public partial class formReporteVenta : Form
@@ -38,17 +39,17 @@ namespace ApiBee.FormReporte
         private void formReporteVenta_Load(object sender, EventArgs e)
         {
             // Ruta del archivo .rdlc
-            string reportPath = obtenerRuta("rpRetiro.rdlc");
+            string reportPath = obtenerRuta("rpVenta.rdlc");
             // Configurar el informe
             rvVenta.LocalReport.ReportPath = reportPath;
 
             // Obtener los datos para el reporte (por ejemplo, desde la base de datos)
-            DataTable datosReporte = ObtenerDatosRetiro();
+            DataTable datosReporte = ObtenerDatosVenta();
 
             if (datosReporte != null && datosReporte.Rows.Count > 0)
             {
                 // Configurar la fuente de datos
-                ReportDataSource rds = new ReportDataSource("dsRetiro", datosReporte);
+                ReportDataSource rds = new ReportDataSource("dsVentas", datosReporte);
 
                 // Agrega la fuente de datos al ReportViewer
                 rvVenta.LocalReport.DataSources.Clear(); // Limpiar las fuentes anteriores
@@ -58,12 +59,12 @@ namespace ApiBee.FormReporte
             // Refrescar para mostrar el informe
             rvVenta.RefreshReport();
         }
-        private DataTable ObtenerDatosRetiro()
+        private DataTable ObtenerDatosVenta()
         {
             // Realiza la consulta y llena un DataTable
             // Aquí un ejemplo básico:
             DataTable dt = new DataTable();
-            FormVerRetiro r = new FormVerRetiro();
+            FormVerVentas v = new FormVerVentas();
             using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
             {
 

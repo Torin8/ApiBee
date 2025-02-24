@@ -21,6 +21,7 @@ namespace ApiBee
     {
         clRetiro r = new clRetiro();
         int idRetiro;
+        decimal subtotal;
         string dato = "%%";
         public FormVerRetiro()
         {
@@ -59,7 +60,7 @@ namespace ApiBee
                     r.MontoAdquirido = reader.GetDecimal(10);
                     r.MontoExtra = reader.GetDecimal(11);
                     r.Factura = reader.IsDBNull(13) ? 0 : Convert.ToInt32(reader.GetValue(13));
-                    dgvRt.Rows.Add(r.RetiroID, r.ClienteN, r.FechaRetiro.ToString("dd/MM/yyyy"), r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, estadoTabla(), r.Cobrado, facturaEspacio(), r.MontoAdquirido, r.MontoExtra);
+                    dgvRt.Rows.Add(r.RetiroID, r.ClienteN, r.FechaRetiro.ToString("dd/MM/yyyy"), r.NumeroEnjambres, r.UbicacionRetiro, r.Estructura, r.GradoAvance, estadoTabla(), r.Cobrado, facturaEspacio(), r.MontoAdquirido, r.MontoExtra, obtenerSubtotal(), obtenerTotal());
                 }
                 reader.Close();
             }
@@ -74,7 +75,7 @@ namespace ApiBee
         {
             if (r.Factura == 0)
             {
-                return "";
+                return "-";
             }
             else
             {
@@ -82,6 +83,25 @@ namespace ApiBee
             }
         }
 
+        private decimal obtenerTotal()
+        {
+            if (facturaEspacio() == "-")
+            {
+                return obtenerSubtotal();
+            }
+            else
+            {
+                subtotal += subtotal / 100 * 16;
+                return subtotal;
+            }
+
+        }
+
+        private decimal obtenerSubtotal()
+        {
+            subtotal = r.MontoAdquirido + r.MontoExtra;
+            return subtotal;
+        }
         private string estadoTabla()
         {
             switch (r.Estatus.ToString())
@@ -302,6 +322,25 @@ namespace ApiBee
             formReporteRetiro formReporteRetiro = new formReporteRetiro();
             formReporteRetiro.query = filtros();
             formReporteRetiro.ShowDialog();
+        }
+
+        private void btnFacturaRetiro_Click(object sender, EventArgs e)
+        {
+            if (idRetiro == 0)
+            {
+                MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+            else if (cbxVerRt.Text == "Inhabilitados")
+            {
+                MessageBox.Show("Este retiro está inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                formFacturaRetiro formFacturaRetiro = new formFacturaRetiro();
+                formFacturaRetiro.query = r.consultaFactura(idRetiro);
+                formFacturaRetiro.ShowDialog();
+            }
         }
     }
 }

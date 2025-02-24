@@ -25,6 +25,7 @@ namespace ApiBee
         {
             InitializeComponent();
             consecutivo();
+            consecutivoFac();
             apiarioInicial();
 
         }
@@ -169,7 +170,6 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             guardado = true;
-                            consecutivo();
                         }
                     }
                 }
@@ -202,12 +202,12 @@ namespace ApiBee
             {
                 con.Open();
                 cmd.CommandText = "INSERT INTO FACTURA (ID_FACTURA, FECHA, TOTAL, ID_CLIENTE, ID_APIARIO, ACTIVO) " +
-                "VALUES (@IdFactura, @Fecha, @Total, @IdCliente, @IdRetiro, @Activo)";
+                "VALUES (@IdFactura, @Fecha, @Total, @IdCliente, @IdApiario, @Activo)";
                 cmd.Parameters.AddWithValue("@IdFactura", fac);
                 cmd.Parameters.AddWithValue("@Fecha", facD);
                 cmd.Parameters.AddWithValue("@Total", total);
                 cmd.Parameters.AddWithValue("@IdCliente", Convert.ToInt32(txtIdCliente.Text));
-                cmd.Parameters.AddWithValue("@IdRetiro", sIdapiario);
+                cmd.Parameters.AddWithValue("@IdApiario", sIdapiario);
                 cmd.Parameters.AddWithValue("@Activo", 1);
 
                 int filasAfectadas = cmd.ExecuteNonQuery();
@@ -237,7 +237,7 @@ namespace ApiBee
                 con.Open();
                 cmd.CommandText = "UPDATE APIARIO SET ID_FACTURA = @IdFactura WHERE ID_APIARIO = @IdApiario";
                 cmd.Parameters.AddWithValue("@IdFactura", fac);
-                cmd.Parameters.AddWithValue("@IdRetiro", sIdapiario);
+                cmd.Parameters.AddWithValue("@IdApiario", sIdapiario);
 
                 cmd.ExecuteNonQuery();
             }
@@ -469,6 +469,19 @@ namespace ApiBee
         private void chkFacturaRe_CheckedChanged(object sender, EventArgs e)
         {
             facD = DateTime.Today;
+        }
+
+        private void chkCobradoRe_CheckedChanged(object sender, EventArgs e)
+        {
+            if(chkCobradoRe.Checked == true)
+            {
+                chkFacturaRe.Enabled = true;
+            }
+            else
+            {
+                chkFacturaRe.Enabled = false;
+                chkFacturaRe.Checked = false;
+            }
         }
     }
 }

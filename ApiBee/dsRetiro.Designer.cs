@@ -283,8 +283,6 @@ namespace ApiBee {
             
             private global::System.Data.DataColumn columnID_CLIENTE;
             
-            private global::System.Data.DataColumn columnNOMBRE;
-            
             private global::System.Data.DataColumn columnUBICACION;
             
             private global::System.Data.DataColumn columnFECHA_RETIRO;
@@ -306,6 +304,8 @@ namespace ApiBee {
             private global::System.Data.DataColumn columnACTIVO;
             
             private global::System.Data.DataColumn columnID_FACTURA;
+            
+            private global::System.Data.DataColumn columnCliente;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
@@ -353,14 +353,6 @@ namespace ApiBee {
             public global::System.Data.DataColumn ID_CLIENTEColumn {
                 get {
                     return this.columnID_CLIENTE;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn NOMBREColumn {
-                get {
-                    return this.columnNOMBRE;
                 }
             }
             
@@ -454,6 +446,14 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ClienteColumn {
+                get {
+                    return this.columnCliente;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -489,12 +489,11 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public vtaRetiroClienteRow AddvtaRetiroClienteRow(int ID_RETIRO, int ID_CLIENTE, string NOMBRE, string UBICACION, System.DateTime FECHA_RETIRO, int NUMERO_ENJAMBRES, string ESTRUCTURA, string GRADO_AVANCE, string ESTATUS, bool COBRADO, decimal MONTO_ADQUIRIDO, decimal DINERO_EXTRA, bool ACTIVO, int ID_FACTURA) {
+            public vtaRetiroClienteRow AddvtaRetiroClienteRow(int ID_RETIRO, int ID_CLIENTE, string UBICACION, System.DateTime FECHA_RETIRO, int NUMERO_ENJAMBRES, string ESTRUCTURA, string GRADO_AVANCE, string ESTATUS, bool COBRADO, decimal MONTO_ADQUIRIDO, decimal DINERO_EXTRA, bool ACTIVO, int ID_FACTURA, string Cliente) {
                 vtaRetiroClienteRow rowvtaRetiroClienteRow = ((vtaRetiroClienteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ID_RETIRO,
                         ID_CLIENTE,
-                        NOMBRE,
                         UBICACION,
                         FECHA_RETIRO,
                         NUMERO_ENJAMBRES,
@@ -505,7 +504,8 @@ namespace ApiBee {
                         MONTO_ADQUIRIDO,
                         DINERO_EXTRA,
                         ACTIVO,
-                        ID_FACTURA};
+                        ID_FACTURA,
+                        Cliente};
                 rowvtaRetiroClienteRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowvtaRetiroClienteRow);
                 return rowvtaRetiroClienteRow;
@@ -537,7 +537,6 @@ namespace ApiBee {
             internal void InitVars() {
                 this.columnID_RETIRO = base.Columns["ID_RETIRO"];
                 this.columnID_CLIENTE = base.Columns["ID_CLIENTE"];
-                this.columnNOMBRE = base.Columns["NOMBRE"];
                 this.columnUBICACION = base.Columns["UBICACION"];
                 this.columnFECHA_RETIRO = base.Columns["FECHA_RETIRO"];
                 this.columnNUMERO_ENJAMBRES = base.Columns["NUMERO_ENJAMBRES"];
@@ -549,6 +548,7 @@ namespace ApiBee {
                 this.columnDINERO_EXTRA = base.Columns["DINERO_EXTRA"];
                 this.columnACTIVO = base.Columns["ACTIVO"];
                 this.columnID_FACTURA = base.Columns["ID_FACTURA"];
+                this.columnCliente = base.Columns["Cliente"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -558,8 +558,6 @@ namespace ApiBee {
                 base.Columns.Add(this.columnID_RETIRO);
                 this.columnID_CLIENTE = new global::System.Data.DataColumn("ID_CLIENTE", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnID_CLIENTE);
-                this.columnNOMBRE = new global::System.Data.DataColumn("NOMBRE", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnNOMBRE);
                 this.columnUBICACION = new global::System.Data.DataColumn("UBICACION", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUBICACION);
                 this.columnFECHA_RETIRO = new global::System.Data.DataColumn("FECHA_RETIRO", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
@@ -582,13 +580,13 @@ namespace ApiBee {
                 base.Columns.Add(this.columnACTIVO);
                 this.columnID_FACTURA = new global::System.Data.DataColumn("ID_FACTURA", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnID_FACTURA);
+                this.columnCliente = new global::System.Data.DataColumn("Cliente", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCliente);
                 this.Constraints.Add(new global::System.Data.UniqueConstraint("Constraint1", new global::System.Data.DataColumn[] {
                                 this.columnID_RETIRO}, true));
                 this.columnID_RETIRO.AllowDBNull = false;
                 this.columnID_RETIRO.Unique = true;
                 this.columnID_CLIENTE.AllowDBNull = false;
-                this.columnNOMBRE.ReadOnly = true;
-                this.columnNOMBRE.MaxLength = 101;
                 this.columnUBICACION.AllowDBNull = false;
                 this.columnUBICACION.MaxLength = 50;
                 this.columnFECHA_RETIRO.AllowDBNull = false;
@@ -601,6 +599,8 @@ namespace ApiBee {
                 this.columnESTATUS.MaxLength = 1;
                 this.columnCOBRADO.AllowDBNull = false;
                 this.columnACTIVO.AllowDBNull = false;
+                this.columnCliente.ReadOnly = true;
+                this.columnCliente.MaxLength = 101;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -765,22 +765,6 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string NOMBRE {
-                get {
-                    try {
-                        return ((string)(this[this.tablevtaRetiroCliente.NOMBREColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("El valor de la columna \'NOMBRE\' de la tabla \'vtaRetiroCliente\' es DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tablevtaRetiroCliente.NOMBREColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string UBICACION {
                 get {
                     return ((string)(this[this.tablevtaRetiroCliente.UBICACIONColumn]));
@@ -918,14 +902,18 @@ namespace ApiBee {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsNOMBRENull() {
-                return this.IsNull(this.tablevtaRetiroCliente.NOMBREColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetNOMBRENull() {
-                this[this.tablevtaRetiroCliente.NOMBREColumn] = global::System.Convert.DBNull;
+            public string Cliente {
+                get {
+                    try {
+                        return ((string)(this[this.tablevtaRetiroCliente.ClienteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("El valor de la columna \'Cliente\' de la tabla \'vtaRetiroCliente\' es DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tablevtaRetiroCliente.ClienteColumn] = value;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -962,6 +950,18 @@ namespace ApiBee {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetID_FACTURANull() {
                 this[this.tablevtaRetiroCliente.ID_FACTURAColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsClienteNull() {
+                return this.IsNull(this.tablevtaRetiroCliente.ClienteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetClienteNull() {
+                this[this.tablevtaRetiroCliente.ClienteColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -1126,7 +1126,6 @@ namespace ApiBee.dsRetiroTableAdapters {
             tableMapping.DataSetTable = "vtaRetiroCliente";
             tableMapping.ColumnMappings.Add("ID_RETIRO", "ID_RETIRO");
             tableMapping.ColumnMappings.Add("ID_CLIENTE", "ID_CLIENTE");
-            tableMapping.ColumnMappings.Add("NOMBRE", "NOMBRE");
             tableMapping.ColumnMappings.Add("UBICACION", "UBICACION");
             tableMapping.ColumnMappings.Add("FECHA_RETIRO", "FECHA_RETIRO");
             tableMapping.ColumnMappings.Add("NUMERO_ENJAMBRES", "NUMERO_ENJAMBRES");
@@ -1138,6 +1137,7 @@ namespace ApiBee.dsRetiroTableAdapters {
             tableMapping.ColumnMappings.Add("DINERO_EXTRA", "DINERO_EXTRA");
             tableMapping.ColumnMappings.Add("ACTIVO", "ACTIVO");
             tableMapping.ColumnMappings.Add("ID_FACTURA", "ID_FACTURA");
+            tableMapping.ColumnMappings.Add("Cliente", "Cliente");
             this._adapter.TableMappings.Add(tableMapping);
         }
         
@@ -1155,9 +1155,7 @@ namespace ApiBee.dsRetiroTableAdapters {
             this._commandCollection = new global::System.Data.SqlClient.SqlCommand[1];
             this._commandCollection[0] = new global::System.Data.SqlClient.SqlCommand();
             this._commandCollection[0].Connection = this.Connection;
-            this._commandCollection[0].CommandText = "SELECT ID_RETIRO, ID_CLIENTE, NOMBRE, UBICACION, FECHA_RETIRO, NUMERO_ENJAMBRES, " +
-                "ESTRUCTURA, GRADO_AVANCE, ESTATUS, COBRADO, MONTO_ADQUIRIDO, DINERO_EXTRA, ACTIV" +
-                "O, ID_FACTURA FROM dbo.vtaRetiroCliente";
+            this._commandCollection[0].CommandText = "SELECT * FROM VtaRetiroCliente";
             this._commandCollection[0].CommandType = global::System.Data.CommandType.Text;
         }
         

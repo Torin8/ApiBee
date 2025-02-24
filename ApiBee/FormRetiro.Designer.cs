@@ -67,6 +67,7 @@
             // chkFacturaRt
             // 
             chkFacturaRt.AutoSize = true;
+            chkFacturaRt.Enabled = false;
             chkFacturaRt.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             chkFacturaRt.Location = new Point(32, 64);
             chkFacturaRt.Name = "chkFacturaRt";

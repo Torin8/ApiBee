@@ -50,14 +50,26 @@ namespace ApiBee
                     a.FechaEntrada1 = Convert.ToDateTime(reader.GetValue(5));
                     a.FechaSalida1 = Convert.ToDateTime(reader.GetValue(6));
                     a.Cultivo = Convert.ToString(reader.GetValue(8));
-                    a.FacturaCheck = Convert.ToBoolean(reader.GetValue(9));
-                    dgvRe.Rows.Add(a.IdApiario1, a.NombreCliente, a.Cultivo, a.Cobrado, validarFactura(), a.MontoRenta1, a.FechaEntrada1.ToString("dd/MM/yyyy"), a.FechaSalida1.ToString("dd/MM/yyyy"));
+                    a.Factura = reader.IsDBNull(9) ? 0 : Convert.ToInt32(reader.GetValue(9));
+                    dgvRe.Rows.Add(a.IdApiario1, a.NombreCliente, a.Cultivo, a.Cobrado, facturaEspacio(), a.MontoRenta1, a.FechaEntrada1.ToString("dd/MM/yyyy"), a.FechaSalida1.ToString("dd/MM/yyyy"));
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
             finally
             {
                 con.Close();
+            }
+        }
+
+        private string facturaEspacio()
+        {
+            if (a.Factura == 0)
+            {
+                return "-";
+            }
+            else
+            {
+                return a.Factura.ToString();
             }
         }
 
@@ -72,7 +84,7 @@ namespace ApiBee
             {
                 case "Cliente": return "c.NOMBRE";
                 case "Cultivo": return "a.CULTIVO";
-                case "Factura": return "a.FACTURA";
+                case "Factura": return "a.ID_FACTURA";
                 case "ID": return "a.ID_APIARIO";
                 case "Monto adquirido": return "a.MONTO_RENTA";
             }
@@ -113,15 +125,6 @@ namespace ApiBee
             return "";
         }
 
-        private decimal validarFactura()
-        {
-            if (a.FacturaCheck == true)
-            {
-                a.Factura = a.MontoRenta1 / 100 * 16;
-                return a.Factura;
-            }
-            return 0;
-        }
 
         private void txtBuscarRe_KeyPress(object sender, KeyPressEventArgs e)
         {

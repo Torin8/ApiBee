@@ -286,9 +286,13 @@ namespace ApiBee
         //RFC mayus
         private void txtRFC_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if (!char.IsDigit(e.KeyChar) && !char.IsUpper(e.KeyChar) && !char.IsControl(e.KeyChar))
+            if (!char.IsDigit(e.KeyChar) && !char.IsLetter(e.KeyChar) && !char.IsControl(e.KeyChar))
             {
                 e.Handled = true;
+            }
+            else
+            {
+                txtRFC.CharacterCasing = CharacterCasing.Upper;
             }
         }
 

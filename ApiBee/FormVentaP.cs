@@ -1,4 +1,5 @@
 ﻿using ApiBee.Clases;
+using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,6 +25,7 @@ namespace ApiBee
         int IdVen;
         int IdFac;
         int sIdStock;
+        decimal iva;
         int TOTALSTa; // variable que representa el stock del producto agregado al momento
         bool primerren = false;
         bool guardado = false;
@@ -227,7 +229,7 @@ namespace ApiBee
                     {
                         // Parámetros para la consulta SQL    
                         cmd.Parameters.AddWithValue("@Idv", System.Data.SqlDbType.Int).Value = IdVen;
-                        cmd.Parameters.AddWithValue("@Idf", IdFac > 0 ? IdFac : (object)DBNull.Value); // Permitir nulo si es 0
+                        cmd.Parameters.AddWithValue("@Idf", (object)DBNull.Value); 
                         cmd.Parameters.AddWithValue("@Fecha", dtpFechaV.Value); // Valor del DateTimePicker
                         cmd.Parameters.AddWithValue("@Total", decimal.Parse(txtTotalVe.Text)); // Convertir el texto a decimal
                         cmd.Parameters.AddWithValue("@Idc", int.Parse(txtIdCliente.Text)); // Convertir el texto a entero
@@ -317,16 +319,152 @@ namespace ApiBee
             }
         }
 
+        private bool guardarFactura()
+        {
+            guardado = false;
+            string cadenaConexion = Clases.clConexion.conexion.miconexion;
+            consecutivoF();
+            using (SqlConnection con = new SqlConnection(cadenaConexion))
+            {
+                try
+                {
+                    // Abrir la conexión
+                    con.Open();
+
+                    // Consulta SQL para insertar en la tabla PRODUCTO
+                    string queryp = @"INSERT INTO FACTURA
+                    (ID_FACTURA, FECHA, TOTAL, ID_CLIENTE, ID_VENTA, ACTIVO) 
+                    VALUES 
+                    (@Idf, @Fecha, @Total, @Idc, @Idv, @ACT)";
+
+                    using (SqlCommand cmd = new SqlCommand(queryp, con))
+                    {
+                        // Parámetros para la consulta SQL    
+                        cmd.Parameters.AddWithValue("@Idv", System.Data.SqlDbType.Int).Value = IdVen;
+                        cmd.Parameters.AddWithValue("@Idf", IdFac);
+                        cmd.Parameters.AddWithValue("@Fecha", dtpFechaV.Value); // Valor del DateTimePicker
+                        cmd.Parameters.AddWithValue("@Total", decimal.Parse(txtTotalVe.Text)); // Convertir el texto a decimal
+                        cmd.Parameters.AddWithValue("@Idc", int.Parse(txtIdCliente.Text)); // Convertir el texto a entero
+                        cmd.Parameters.AddWithValue("@ACT", 1); // Siempre activo (1)
+                        // Ejecutar la consulta SQL
+                        int filasAfectadas = cmd.ExecuteNonQuery();
+
+                        // Verificar si el registro fue insertado
+                        if (filasAfectadas > 0)
+                        {
+                            guardado = true;
+
+                        }
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    // Manejar excepciones en caso de error
+                    Console.WriteLine("Error al guardar el producto: " + ex.Message);
+                }
+                finally
+                {
+                    // Cerrar la conexión
+                    if (con.State == System.Data.ConnectionState.Open)
+                    {
+                        con.Close();
+                        FormVerVentas.ActualizarTabla?.Invoke();
+                        val = true;
+                    }
+                }
+            }
+
+            return guardado;
+        }
+
+        private void guardarRenglonFactura()
+        {
+            try
+            {
+                // Cadena de conexión a la base de datos
+                using (SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion))
+                {
+                    con.Open();
+                    using (SqlTransaction transaction = con.BeginTransaction()) // Inicia una transacción
+                    {
+                        try
+                        {
+                            foreach (var renglon in renglonesVenta)
+                            {
+                                // Comando SQL para insertar los datos en la tabla VENTADETALLE
+                                string query = @"INSERT INTO FACTURADETALLE 
+                                         (ID_RENGLON, UNIDADES_VENDIDAS, PRECIO_PRODUCTO, IMPORTE, ID_PRODUCTO, ID_FACTURA) 
+                                         VALUES (@IdRenglon, @Cantidad, @PrecioUnitario, @Importe, @IdProducto, @IdFactura)";
+
+                                using (SqlCommand cmd = new SqlCommand(query, con, transaction))
+                                {
+                                    // Asignar parámetros
+                                    cmd.Parameters.AddWithValue("@IdRenglon", renglon.IdRenglon);
+                                    cmd.Parameters.AddWithValue("@Cantidad", renglon.Cantidad);
+                                    cmd.Parameters.AddWithValue("@PrecioUnitario", renglon.PrecioUnitario);
+                                    cmd.Parameters.AddWithValue("@Importe", renglon.Importe);
+                                    cmd.Parameters.AddWithValue("@IdProducto", renglon.idp);
+                                    cmd.Parameters.AddWithValue("@IdFactura", IdFac); // ID de la venta
+                                    // Ejecutar el comando
+                                    cmd.ExecuteNonQuery();
+                                }
+                            }
+
+                            // Si todo se ejecutó correctamente, confirma la transacción
+                            transaction.Commit();
+                        }
+                        catch (Exception ex)
+                        {
+                            // Si ocurre algún error, se revierte la transacción
+                            transaction.Rollback();
+                            MessageBox.Show("Error al guardar los renglones: " + ex.Message);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al conectar con la base de datos: " + ex.Message);
+            }
+        }
+
+        private void ponerFactura()
+        {
+            SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
+            SqlCommand cmd = new SqlCommand("", con);
+            try
+            {
+                con.Open();
+                cmd.CommandText = "UPDATE VENTA SET ID_FACTURA = @IdFactura WHERE ID_VENTA = @IdVenta";
+                cmd.Parameters.AddWithValue("@IdFactura", IdFac);
+                cmd.Parameters.AddWithValue("@IdVenta", IdVen);
+
+                cmd.ExecuteNonQuery();
+            }
+            catch (Exception ex) { }
+            finally
+            {
+                if (con.State == System.Data.ConnectionState.Open)
+                {
+                    con.Close();
+                }
+
+            }
+        }
+
         private void ActualizarTotal()
         {
             decimal total = renglonesVenta.Sum(r => r.Importe); // Suma los importes de todos los renglones
 
             if (chkFacturaVe.Checked)
             {
-                total *= 1.16m; // Agrega el 16% de IVA
+                iva = total * 0.16m;
+                total += iva; // Agrega el 16% de IVA
             }
+           
 
-            txtTotalVe.Text = total.ToString("F2"); // Mostrar el total con 2 decimales
+                txtTotalVe.Text = total.ToString("F2"); // Mostrar el total con 2 decimales
         }
 
         private bool validarAgregar()
@@ -447,6 +585,76 @@ namespace ApiBee
             txtPrecioProductoVe.Clear();
 
 
+        }
+
+        private void limpiarRenglones()
+        {
+            try
+            {
+                // Verificar si hay una fila seleccionada
+                if (dgvVenta.CurrentRow != null)
+                {
+                    // Obtener el IdRenglon de la fila seleccionada
+                    int idSeleccionado = Convert.ToInt32(dgvVenta.CurrentRow.Cells["ColumnIdVentaDetalle"].Value);
+
+                    // Eliminar el renglón de la lista en memoria
+                    var renglonAEliminar = renglonesVenta.FirstOrDefault(r => r.IdRenglon == idSeleccionado);
+                    if (renglonesVenta.Remove(renglonAEliminar)) // Si fue eliminado con éxito
+                    {
+                        // Eliminar la fila del DataGridView
+                        dgvVenta.Rows.Remove(dgvVenta.CurrentRow);
+
+                        // Reorganizar los IdRenglon en la lista
+                        consecutivoDet();
+                        int nuevoId = IdRenglon;
+                        foreach (var renglon in renglonesVenta)
+                        {
+                            renglon.IdRenglon = nuevoId++;
+                        }
+
+                        // Actualizar DataGridView con la lista restante
+                        dgvVenta.Rows.Clear();
+                        foreach (var renglon in renglonesVenta)
+                        {
+                            dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.idp, renglon.PrecioUnitario, renglon.Cantidad, renglon.Importe);
+                        }
+
+                        // Recalcular el total
+                        ActualizarTotal();
+
+                        // *** Forzar la recarga del stock basado en el producto seleccionado ***
+                        if (cbxProductoVe.SelectedValue != null)
+                        {
+                            cargarStock();
+                        }
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se pudo eliminar el renglón.");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Selecciona un renglón para borrar.");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al intentar borrar el renglón: " + ex.Message);
+            }
+        }
+
+        private void limpiarCampos()
+        {
+            dtpFechaV.Value = DateTime.Today;
+            txtIdCliente.Clear();
+            txtNombreCliente.Clear();
+            cbxProductoVe.SelectedIndex = -1;
+            txtPrecioProductoVe.Clear();
+            nudCantidadProductoVe.Value = 0;
+            txtTotalProductoVe.Clear();
+            chkFacturaVe.Checked = false;
+            txtTotalVe.Clear();
         }
 
         private void consecutivoSt()
@@ -570,11 +778,18 @@ namespace ApiBee
             }
             else
             {
-                if (validarGuardar())
+                if (validarGuardar() == true)
                 {
                     Guardar();
                     GuardarRenglon();
-
+                    if (chkFacturaVe.Checked == true)
+                    {
+                        guardarFactura();
+                        guardarRenglonFactura();
+                        ponerFactura();
+                    }
+                    limpiarRenglones();
+                    limpiarCampos();
                 }
             }
 
@@ -634,8 +849,16 @@ namespace ApiBee
 
         private void chkFacturaVe_CheckedChanged(object sender, EventArgs e)
         {
-            ActualizarTotal();
-            consecutivoF();
+            if(chkFacturaVe.Checked == true)
+            {
+                ActualizarTotal();
+                consecutivoF();
+            }
+            else
+            {
+                IdFac = 0;
+                ActualizarTotal();
+            }
         }
 
         private void cbxProductoVe_SelectedIndexChanged(object sender, EventArgs e)
@@ -647,59 +870,7 @@ namespace ApiBee
 
         private void btnBorrarVe_Click(object sender, EventArgs e)
         {
-            try
-            {
-                // Verificar si hay una fila seleccionada
-                if (dgvVenta.CurrentRow != null)
-                {
-                    // Obtener el IdRenglon de la fila seleccionada
-                    int idSeleccionado = Convert.ToInt32(dgvVenta.CurrentRow.Cells["ColumnIdVentaDetalle"].Value);
-
-                    // Eliminar el renglón de la lista en memoria
-                    var renglonAEliminar = renglonesVenta.FirstOrDefault(r => r.IdRenglon == idSeleccionado);
-                    if (renglonesVenta.Remove(renglonAEliminar)) // Si fue eliminado con éxito
-                    {
-                        // Eliminar la fila del DataGridView
-                        dgvVenta.Rows.Remove(dgvVenta.CurrentRow);
-
-                        // Reorganizar los IdRenglon en la lista
-                        consecutivoDet();
-                        int nuevoId = IdRenglon;
-                        foreach (var renglon in renglonesVenta)
-                        {
-                            renglon.IdRenglon = nuevoId++;
-                        }
-
-                        // Actualizar DataGridView con la lista restante
-                        dgvVenta.Rows.Clear();
-                        foreach (var renglon in renglonesVenta)
-                        {
-                            dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.idp, renglon.PrecioUnitario, renglon.Cantidad, renglon.Importe);
-                        }
-
-                        // Recalcular el total
-                        ActualizarTotal();
-
-                        // *** Forzar la recarga del stock basado en el producto seleccionado ***
-                        if (cbxProductoVe.SelectedValue != null)
-                        {
-                            cargarStock();
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("No se pudo eliminar el renglón.");
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Selecciona un renglón para borrar.");
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al intentar borrar el renglón: " + ex.Message);
-            }
+            limpiarRenglones();
         }
 
         private void nudCantidadProductoVe_KeyPress(object sender, KeyPressEventArgs e)
