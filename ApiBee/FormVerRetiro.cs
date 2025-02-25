@@ -21,6 +21,7 @@ namespace ApiBee
     {
         clRetiro r = new clRetiro();
         int idRetiro;
+        string idfac;
         decimal subtotal;
         string dato = "%%";
         public FormVerRetiro()
@@ -264,6 +265,7 @@ namespace ApiBee
             try
             {
                 idRetiro = Convert.ToInt32((dgvRt.Rows[e.RowIndex].Cells[0].Value));
+                idfac = Convert.ToString((dgvRt.Rows[e.RowIndex].Cells["ColumnFactura"].Value));
             }
             catch { }
 
@@ -333,7 +335,11 @@ namespace ApiBee
             }
             else if (cbxVerRt.Text == "Inhabilitados")
             {
-                MessageBox.Show("Este retiro está inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este retiro está inhabilitado", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else if(idfac == "-")
+            {
+                MessageBox.Show("Este retiro no tiene factura", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -342,6 +348,7 @@ namespace ApiBee
                 formFacturaRetiro.ShowDialog();
             }
         }
+                
     }
 }
 

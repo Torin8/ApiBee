@@ -44,12 +44,15 @@
             lbColmenasDe = new Label();
             panel1 = new Panel();
             labelRegistrarP = new Label();
+            btnReporteRenta = new Button();
+            btnFacturaRenta = new Button();
             idapiario = new DataGridViewTextBoxColumn();
             ColumnClienteA = new DataGridViewTextBoxColumn();
             ColumnCultivo = new DataGridViewTextBoxColumn();
             ColumnCobrado = new DataGridViewCheckBoxColumn();
             ColumnFactura = new DataGridViewTextBoxColumn();
             ColumnMonto = new DataGridViewTextBoxColumn();
+            ColumnTotal = new DataGridViewTextBoxColumn();
             ColumnEntrada = new DataGridViewTextBoxColumn();
             ColumnSalida = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvRe).BeginInit();
@@ -72,7 +75,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvRe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvRe.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRe.Columns.AddRange(new DataGridViewColumn[] { idapiario, ColumnClienteA, ColumnCultivo, ColumnCobrado, ColumnFactura, ColumnMonto, ColumnEntrada, ColumnSalida });
+            dgvRe.Columns.AddRange(new DataGridViewColumn[] { idapiario, ColumnClienteA, ColumnCultivo, ColumnCobrado, ColumnFactura, ColumnMonto, ColumnTotal, ColumnEntrada, ColumnSalida });
             dgvRe.EnableHeadersVisualStyles = false;
             dgvRe.GridColor = Color.FromArgb(220, 173, 141);
             dgvRe.Location = new Point(32, 183);
@@ -84,6 +87,7 @@
             dgvRe.RowTemplate.Height = 25;
             dgvRe.Size = new Size(1527, 550);
             dgvRe.TabIndex = 15;
+            dgvRe.CellClick += dgvRe_CellClick;
             // 
             // cbxBuscarPorRe
             // 
@@ -192,13 +196,12 @@
             // 
             // lbColmenasDe
             // 
-            lbColmenasDe.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             lbColmenasDe.BackColor = Color.FromArgb(135, 66, 58);
             lbColmenasDe.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
             lbColmenasDe.ForeColor = Color.FromArgb(248, 241, 241);
             lbColmenasDe.Location = new Point(0, -1);
             lbColmenasDe.Name = "lbColmenasDe";
-            lbColmenasDe.Size = new Size(1572, 0);
+            lbColmenasDe.Size = new Size(1572, 84);
             lbColmenasDe.TabIndex = 191;
             lbColmenasDe.Text = "RENTAS";
             lbColmenasDe.TextAlign = ContentAlignment.MiddleCenter;
@@ -224,6 +227,42 @@
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "RENTAS";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // btnReporteRenta
+            // 
+            btnReporteRenta.BackColor = Color.FromArgb(175, 73, 73);
+            btnReporteRenta.FlatAppearance.BorderSize = 0;
+            btnReporteRenta.FlatStyle = FlatStyle.Flat;
+            btnReporteRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnReporteRenta.ForeColor = SystemColors.ControlLightLight;
+            btnReporteRenta.Image = (Image)resources.GetObject("btnReporteRenta.Image");
+            btnReporteRenta.ImageAlign = ContentAlignment.MiddleLeft;
+            btnReporteRenta.Location = new Point(1425, 770);
+            btnReporteRenta.Name = "btnReporteRenta";
+            btnReporteRenta.Size = new Size(134, 45);
+            btnReporteRenta.TabIndex = 194;
+            btnReporteRenta.Text = "Reporte";
+            btnReporteRenta.TextAlign = ContentAlignment.MiddleRight;
+            btnReporteRenta.UseVisualStyleBackColor = false;
+            btnReporteRenta.Click += btnReporteRenta_Click;
+            // 
+            // btnFacturaRenta
+            // 
+            btnFacturaRenta.BackColor = Color.FromArgb(175, 73, 73);
+            btnFacturaRenta.FlatAppearance.BorderSize = 0;
+            btnFacturaRenta.FlatStyle = FlatStyle.Flat;
+            btnFacturaRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnFacturaRenta.ForeColor = SystemColors.ControlLightLight;
+            btnFacturaRenta.Image = (Image)resources.GetObject("btnFacturaRenta.Image");
+            btnFacturaRenta.ImageAlign = ContentAlignment.MiddleLeft;
+            btnFacturaRenta.Location = new Point(1285, 770);
+            btnFacturaRenta.Name = "btnFacturaRenta";
+            btnFacturaRenta.Size = new Size(134, 45);
+            btnFacturaRenta.TabIndex = 195;
+            btnFacturaRenta.Text = "Factura";
+            btnFacturaRenta.TextAlign = ContentAlignment.MiddleRight;
+            btnFacturaRenta.UseVisualStyleBackColor = false;
+            btnFacturaRenta.Click += btnFacturaRenta_Click;
             // 
             // idapiario
             // 
@@ -262,11 +301,12 @@
             // 
             // ColumnFactura
             // 
-            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             ColumnFactura.HeaderText = "Factura";
             ColumnFactura.MinimumWidth = 6;
             ColumnFactura.Name = "ColumnFactura";
             ColumnFactura.ReadOnly = true;
+            ColumnFactura.Width = 94;
             // 
             // ColumnMonto
             // 
@@ -275,6 +315,14 @@
             ColumnMonto.MinimumWidth = 6;
             ColumnMonto.Name = "ColumnMonto";
             ColumnMonto.ReadOnly = true;
+            // 
+            // ColumnTotal
+            // 
+            ColumnTotal.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnTotal.HeaderText = "Total";
+            ColumnTotal.MinimumWidth = 6;
+            ColumnTotal.Name = "ColumnTotal";
+            ColumnTotal.ReadOnly = true;
             // 
             // ColumnEntrada
             // 
@@ -297,7 +345,9 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1571, 746);
+            ClientSize = new Size(1571, 850);
+            Controls.Add(btnFacturaRenta);
+            Controls.Add(btnReporteRenta);
             Controls.Add(panel1);
             Controls.Add(lbColmenasDe);
             Controls.Add(cbxBuscarPorRe);
@@ -338,12 +388,15 @@
         private Label lbColmenasDe;
         private Panel panel1;
         private Label labelRegistrarP;
+        private Button btnReporteRenta;
+        private Button btnFacturaRenta;
         private DataGridViewTextBoxColumn idapiario;
         private DataGridViewTextBoxColumn ColumnClienteA;
         private DataGridViewTextBoxColumn ColumnCultivo;
         private DataGridViewCheckBoxColumn ColumnCobrado;
         private DataGridViewTextBoxColumn ColumnFactura;
         private DataGridViewTextBoxColumn ColumnMonto;
+        private DataGridViewTextBoxColumn ColumnTotal;
         private DataGridViewTextBoxColumn ColumnEntrada;
         private DataGridViewTextBoxColumn ColumnSalida;
     }

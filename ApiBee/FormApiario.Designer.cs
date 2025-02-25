@@ -338,6 +338,7 @@
             // chkFacturaRe
             // 
             chkFacturaRe.AutoSize = true;
+            chkFacturaRe.Enabled = false;
             chkFacturaRe.Location = new Point(404, 257);
             chkFacturaRe.Margin = new Padding(3, 4, 3, 4);
             chkFacturaRe.Name = "chkFacturaRe";

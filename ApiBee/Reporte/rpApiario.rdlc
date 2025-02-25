@@ -816,7 +816,7 @@
         </TablixRowHierarchy>
         <DataSetName>dsApiario</DataSetName>
         <Top>0.6894cm</Top>
-        <Left>0.71943cm</Left>
+        <Left>0.35279cm</Left>
         <Height>1.28467cm</Height>
         <Width>33.91496cm</Width>
         <Style>
@@ -829,7 +829,7 @@
     <Height>3.05in</Height>
     <Style />
   </Body>
-  <Width>13.85919in</Width>
+  <Width>13.65919in</Width>
   <Page>
     <PageHeader>
       <Height>9.623cm</Height>
@@ -1173,8 +1173,8 @@
         </Border>
       </Style>
     </PageHeader>
-    <PageHeight>29.7cm</PageHeight>
-    <PageWidth>21cm</PageWidth>
+    <PageHeight>21cm</PageHeight>
+    <PageWidth>29.7cm</PageWidth>
     <LeftMargin>2cm</LeftMargin>
     <RightMargin>2cm</RightMargin>
     <TopMargin>2cm</TopMargin>

@@ -1,5 +1,6 @@
 ﻿using ApiBee.Clases;
 using ApiBee.clasesT;
+using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +20,9 @@ namespace ApiBee
     {
         clApiario a = new clApiario();
         string dato;
+        string idfac;
+        int idRenta;
+        decimal total;
         public FormVerRenta()
         {
             InitializeComponent();
@@ -51,7 +55,7 @@ namespace ApiBee
                     a.FechaSalida1 = Convert.ToDateTime(reader.GetValue(6));
                     a.Cultivo = Convert.ToString(reader.GetValue(8));
                     a.Factura = reader.IsDBNull(9) ? 0 : Convert.ToInt32(reader.GetValue(9));
-                    dgvRe.Rows.Add(a.IdApiario1, a.NombreCliente, a.Cultivo, a.Cobrado, facturaEspacio(), a.MontoRenta1, a.FechaEntrada1.ToString("dd/MM/yyyy"), a.FechaSalida1.ToString("dd/MM/yyyy"));
+                    dgvRe.Rows.Add(a.IdApiario1, a.NombreCliente, a.Cultivo, a.Cobrado, facturaEspacio(), a.MontoRenta1, obtenerTotal(), a.FechaEntrada1.ToString("dd/MM/yyyy"), a.FechaSalida1.ToString("dd/MM/yyyy"));
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
@@ -70,6 +74,18 @@ namespace ApiBee
             else
             {
                 return a.Factura.ToString();
+            }
+        }
+        private decimal obtenerTotal()
+        {
+            if(facturaEspacio() == "-")
+            {
+                return a.MontoRenta1;
+            }
+            else
+            {
+                total = a.MontoRenta1 / 100 * 116;
+                return total;
             }
         }
 
@@ -148,6 +164,63 @@ namespace ApiBee
         {
             dato = txtBuscarRe.Text;
             cargarRenta(dato);
+        }
+
+        private void btnHistorial_Click(object sender, EventArgs e)
+        {
+            if (idRenta != 0)
+            {
+                if (cbxVerRe.Text == "Inhabilitados")
+                {
+                    MessageBox.Show("Esta renta está inhabilitada", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                }
+
+            }
+
+            else
+            {
+                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvRe_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                idRenta = Convert.ToInt32((dgvRe.Rows[e.RowIndex].Cells[0].Value));
+                idfac = Convert.ToString((dgvRe.Rows[e.RowIndex].Cells["ColumnFactura"].Value));
+            }
+            catch { }
+        }
+
+        private void btnReporteRenta_Click(object sender, EventArgs e)
+        {
+            formReporteRenta formReporteRenta = new formReporteRenta();
+            formReporteRenta.query = filtro();
+            formReporteRenta.ShowDialog();
+        }
+
+        private void btnFacturaRenta_Click(object sender, EventArgs e)
+        {
+            if (idRenta == 0)
+            {
+                MessageBox.Show("Selecciona un renta", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+            }
+            else if (cbxVerRe.Text == "Inhabilitados")
+            {
+                MessageBox.Show("Esta renta está inhabilitada", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else if (idfac == "-")
+            {
+                MessageBox.Show("Esta renta no tiene factura", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                formFacturaRenta formFacturaRenta = new formFacturaRenta();
+                formFacturaRenta.query = a.consultaFactura(idRenta);
+                formFacturaRenta.ShowDialog();
+            }
         }
     }
 }

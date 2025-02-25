@@ -6,25 +6,25 @@
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
-              <Width>3.49786cm</Width>
+              <Width>4.55782cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.49786cm</Width>
+              <Width>4.55782cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.49786cm</Width>
+              <Width>4.55782cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.49786cm</Width>
+              <Width>4.55782cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.49786cm</Width>
+              <Width>4.55782cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.49786cm</Width>
+              <Width>4.55782cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>3.49786cm</Width>
+              <Width>4.55782cm</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -538,10 +538,10 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>dsColmena</DataSetName>
-        <Top>2.19583cm</Top>
-        <Left>3.61155cm</Left>
+        <Top>0.71416cm</Top>
+        <Left>0.3175cm</Left>
         <Height>1.2cm</Height>
-        <Width>24.48502cm</Width>
+        <Width>31.90475cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
@@ -549,10 +549,10 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>2.75in</Height>
+    <Height>1.15in</Height>
     <Style />
   </Body>
-  <Width>12.41752in</Width>
+  <Width>13.00085in</Width>
   <Page>
     <PageHeader>
       <Height>10.5719cm</Height>
@@ -581,7 +581,7 @@
           </Paragraphs>
           <rd:DefaultName>Textbox1</rd:DefaultName>
           <Top>0.55202cm</Top>
-          <Left>12.40106cm</Left>
+          <Left>9.47548cm</Left>
           <Height>1.23871cm</Height>
           <Width>10.12244cm</Width>
           <Style>
@@ -1175,8 +1175,8 @@
         </Border>
       </Style>
     </PageHeader>
-    <PageHeight>29.7cm</PageHeight>
-    <PageWidth>21cm</PageWidth>
+    <PageHeight>21cm</PageHeight>
+    <PageWidth>38cm</PageWidth>
     <LeftMargin>2cm</LeftMargin>
     <RightMargin>2cm</RightMargin>
     <TopMargin>2cm</TopMargin>

@@ -239,7 +239,7 @@ namespace ApiBee
             {
                 if (cbxVerAp.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Este apiario está inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Este apiario está inhabilitado", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
                 FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapi);
                 formApiarioFecha.Show();

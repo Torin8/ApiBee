@@ -261,8 +261,15 @@ namespace ApiBee
 
         private void buttonStockProducto_Click(object sender, EventArgs e)
         {
-            FormProductoStock formProductoStock = new FormProductoStock(iIdp);
-            formProductoStock.Show();
+            if(iIdp > 0)
+            {
+                FormProductoStock formProductoStock = new FormProductoStock(iIdp);
+                formProductoStock.Show();
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un producto", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void dgvPr_CellContentClick(object sender, DataGridViewCellEventArgs e)

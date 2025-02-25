@@ -31,6 +31,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>dsColmena.xsd</DependentUpon>
     </Compile>
+    <Compile Update="dsFacturaRenta.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>dsFacturaRenta.xsd</DependentUpon>
+    </Compile>
     <Compile Update="dsFacturaRetiro.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -40,6 +45,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>dsFacturaVenta.xsd</DependentUpon>
+    </Compile>
+    <Compile Update="dsRentas.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>dsRentas.xsd</DependentUpon>
     </Compile>
     <Compile Update="dsRetiro.Designer.cs">
       <DesignTime>True</DesignTime>
@@ -78,6 +88,10 @@
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>dsColmena.Designer.cs</LastGenOutput>
     </None>
+    <None Update="dsFacturaRenta.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsFacturaRenta.Designer.cs</LastGenOutput>
+    </None>
     <None Update="dsFacturaRetiro.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>dsFacturaRetiro.Designer.cs</LastGenOutput>
@@ -85,6 +99,10 @@
     <None Update="dsFacturaVenta.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>dsFacturaVenta.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="dsRentas.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRentas.Designer.cs</LastGenOutput>
     </None>
     <None Update="dsRetiro.xsd">
       <Generator>MSDataSetGenerator</Generator>
