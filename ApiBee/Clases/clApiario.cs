@@ -78,8 +78,17 @@ namespace ApiBee.Clases
 
         public string selectRentas()
         {
-            return "select a.ID_APIARIO, a.ID_CLIENTE, c.NOMBRE as NombreCliente," +
-                "a.COBRADO, a.MONTO_RENTA, a.FECHA_ENTRADA, a.FECHA_SALIDA, a.ACTIVO, a.CULTIVO, a.ID_FACTURA from APIARIO a JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE ";
+            return "select a.ID_APIARIO," +
+                " a.ID_CLIENTE," +
+                "concat(c.NOMBRE,' ',c.APELLIDO) as Cliente," +
+                "a.COBRADO," +
+                " a.MONTO_RENTA," +
+                " a.FECHA_ENTRADA," +
+                " a.FECHA_SALIDA," +
+                " a.ACTIVO, a.CULTIVO," +
+                " a.ID_FACTURA " +
+                "from APIARIO a " +
+                "JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE ";
         }
 
         public string selectEditarApiario(int id)
@@ -99,7 +108,8 @@ namespace ApiBee.Clases
                 "a.ID_FACTURA,"+
                 "a.FECHA_ENTRADA,"+
                 "a.FECHA_SALIDA,"+
-                "a.ACTIVO FROM APIARIO a LEFT JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE " +
+                "a.ACTIVO FROM APIARIO a on r.ID_APIARIO = a.ID_APIARIO " +
+                "LEFT JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE " +
                 "WHERE a.ID_APIARIO = " + id;
         }
 
@@ -111,6 +121,21 @@ namespace ApiBee.Clases
         public string buscarApiarioCombo()
         {
             return "SELECT ID_APIARIO AS ID, NOMBRE FROM APIARIO ";
+        }
+
+        public string consultaFactura(int id)
+        {
+            return "select a.ID_APIARIO," +
+                "f.ID_FACTURA," +
+                "f.FECHA," +
+                "f.ID_CLIENTE," +
+                "CONCAT(c.NOMBRE, ' ', c.APELLIDO) as Cliente," +
+                "a.MONTO_RENTA," +
+                "f.ID_APIARIO," +
+                "a.ACTIVO " +
+                "from FACTURA f join APIARIO a on f.ID_APIARIO = a.ID_APIARIO " +
+                "join CLIENTE c on f.ID_CLIENTE = c.ID_CLIENTE " +
+                "where f.id_apiario = "+id;
         }
 
         //METODOS

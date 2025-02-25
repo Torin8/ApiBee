@@ -19,6 +19,7 @@ namespace ApiBee
     {
         int sIdapiario;
         int fac;
+        string idfac;
         decimal total;
         DateTime facD;
         public FormApiario()

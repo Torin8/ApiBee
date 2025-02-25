@@ -820,7 +820,7 @@
                 </Style>
               </TextRun>
               <TextRun>
-                <Value>=Sum(Fields!IMPORTE.Value * 0.16, "dsFacturaVenta")</Value>
+                <Value>=Sum(Fields!IMPORTE.Value / 100 * 16, "dsFacturaVenta")</Value>
                 <Style>
                   <FontSize>8pt</FontSize>
                 </Style>

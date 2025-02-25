@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsFacturaRenta" targetNamespace="http://tempuri.org/dsFacturaRenta.xsd" xmlns:mstns="http://tempuri.org/dsFacturaRenta.xsd" xmlns="http://tempuri.org/dsFacturaRenta.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=PC2\SQLEXPRESS;Initial Catalog=APIBEE;Integrated Security=True;Encrypt=True;TrustServerCertificate=True" IsAppSettingsProperty="false" Modifier="Assembly" Name="pc2\sqlexpress.APIBEE.dbo" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="DataTable1TableAdapter" GeneratorDataComponentClassName="DataTable1TableAdapter" Name="DataTable1" UserDataComponentName="DataTable1TableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="pc2\sqlexpress.APIBEE.dbo" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>select f.ID_FACTURA,
+f.FECHA,
+f.ID_CLIENTE,
+CONCAT(c.NOMBRE, ' ', c.APELLIDO) as Cliente,
+a.MONTO_RENTA,
+f.ID_APIARIO,
+a.ACTIVO
+from FACTURA f join APIARIO a on f.ID_APIARIO = a.ID_APIARIO
+join CLIENTE c on f.ID_CLIENTE = c.ID_CLIENTE</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="ID_FACTURA" DataSetColumn="ID_FACTURA" />
+              <Mapping SourceColumn="FECHA" DataSetColumn="FECHA" />
+              <Mapping SourceColumn="ID_CLIENTE" DataSetColumn="ID_CLIENTE" />
+              <Mapping SourceColumn="Cliente" DataSetColumn="Cliente" />
+              <Mapping SourceColumn="MONTO_RENTA" DataSetColumn="MONTO_RENTA" />
+              <Mapping SourceColumn="ID_APIARIO" DataSetColumn="ID_APIARIO" />
+              <Mapping SourceColumn="ACTIVO" DataSetColumn="ACTIVO" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsFacturaRenta" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="dsFacturaRenta" msprop:Generator_DataSetName="dsFacturaRenta">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DataTable1" msprop:Generator_RowEvHandlerName="DataTable1RowChangeEventHandler" msprop:Generator_RowDeletedName="DataTable1RowDeleted" msprop:Generator_RowDeletingName="DataTable1RowDeleting" msprop:Generator_RowEvArgName="DataTable1RowChangeEvent" msprop:Generator_TablePropName="DataTable1" msprop:Generator_RowChangedName="DataTable1RowChanged" msprop:Generator_RowChangingName="DataTable1RowChanging" msprop:Generator_TableClassName="DataTable1DataTable" msprop:Generator_RowClassName="DataTable1Row" msprop:Generator_TableVarName="tableDataTable1" msprop:Generator_UserTableName="DataTable1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ID_FACTURA" msprop:Generator_ColumnPropNameInRow="ID_FACTURA" msprop:Generator_ColumnPropNameInTable="ID_FACTURAColumn" msprop:Generator_ColumnVarNameInTable="columnID_FACTURA" msprop:Generator_UserColumnName="ID_FACTURA" type="xs:int" />
+              <xs:element name="FECHA" msprop:Generator_ColumnPropNameInRow="FECHA" msprop:Generator_ColumnPropNameInTable="FECHAColumn" msprop:Generator_ColumnVarNameInTable="columnFECHA" msprop:Generator_UserColumnName="FECHA" type="xs:dateTime" />
+              <xs:element name="ID_CLIENTE" msprop:Generator_ColumnPropNameInRow="ID_CLIENTE" msprop:Generator_ColumnPropNameInTable="ID_CLIENTEColumn" msprop:Generator_ColumnVarNameInTable="columnID_CLIENTE" msprop:Generator_UserColumnName="ID_CLIENTE" type="xs:int" />
+              <xs:element name="Cliente" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="Cliente" msprop:Generator_ColumnPropNameInTable="ClienteColumn" msprop:Generator_ColumnVarNameInTable="columnCliente" msprop:Generator_UserColumnName="Cliente" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="101" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MONTO_RENTA" msprop:Generator_ColumnPropNameInRow="MONTO_RENTA" msprop:Generator_ColumnPropNameInTable="MONTO_RENTAColumn" msprop:Generator_ColumnVarNameInTable="columnMONTO_RENTA" msprop:Generator_UserColumnName="MONTO_RENTA" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ID_APIARIO" msprop:Generator_ColumnPropNameInRow="ID_APIARIO" msprop:Generator_ColumnPropNameInTable="ID_APIARIOColumn" msprop:Generator_ColumnVarNameInTable="columnID_APIARIO" msprop:Generator_UserColumnName="ID_APIARIO" type="xs:int" minOccurs="0" />
+              <xs:element name="ACTIVO" msprop:Generator_ColumnPropNameInRow="ACTIVO" msprop:Generator_ColumnPropNameInTable="ACTIVOColumn" msprop:Generator_ColumnVarNameInTable="columnACTIVO" msprop:Generator_UserColumnName="ACTIVO" type="xs:boolean" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:DataTable1" />
+      <xs:field xpath="mstns:ID_FACTURA" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

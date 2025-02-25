@@ -16,6 +16,7 @@ namespace ApiBee
     public partial class FormVerVentas : Form
     {
         int iIdv;
+        string idfac;
         bool activo = true;
         public static Action ActualizarTabla; //para el caso crear
         string dato = ""; //para fitlro
@@ -148,6 +149,7 @@ namespace ApiBee
                 return r.Factura.ToString();
             }
         }
+        
 
 
         private string filtros()
@@ -306,6 +308,8 @@ namespace ApiBee
             if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
             {
                 iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+                idfac = Convert.ToString(dgvVe.Rows[e.RowIndex].Cells["ColumnFacturaVenta"].Value);
+                
             }
         }
 
@@ -341,6 +345,7 @@ namespace ApiBee
             if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
             {
                 iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+                idfac = Convert.ToString(dgvVe.Rows[e.RowIndex].Cells["ColumnFacturaVenta"].Value);
             }
 
             if (cbxVerVe.Text == "Inhabilitadas")
@@ -401,9 +406,22 @@ namespace ApiBee
         {
             if(filtroFactura() == true)
             {
-                formFacturaVenta formFacturaVenta = new formFacturaVenta();
-                formFacturaVenta.query = consultaFactura(iIdv);
-                formFacturaVenta.ShowDialog();
+                if(cbxVerVe.Text == "Inhabilitadas")
+                {
+                    MessageBox.Show("Esta venta está inhabilitada","ERROR", MessageBoxButtons.OK,MessageBoxIcon.Error);
+                }
+                else if(idfac == "-")
+                {
+                    MessageBox.Show("Esta venta no tiene factura", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                else
+                {
+                    formFacturaVenta formFacturaVenta = new formFacturaVenta();
+                    formFacturaVenta.query = consultaFactura(iIdv);
+                    formFacturaVenta.ShowDialog();
+                }
+
+                    
             }
             else
             {

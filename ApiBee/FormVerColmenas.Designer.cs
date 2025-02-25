@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerColmenas));
             dgvCo = new DataGridView();
             ColumnIdColmena = new DataGridViewTextBoxColumn();
@@ -65,14 +65,14 @@
             dgvCo.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvCo.BorderStyle = BorderStyle.None;
             dgvCo.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvCo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCo.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnIdApiario, ColumnLugarApiario, ColumnFechaAgregado, ColumnOrigen, ColumnBastidores, ColumnEstado, ColumnReina, ColumnAlza });
             dgvCo.EnableHeadersVisualStyles = false;
@@ -338,7 +338,7 @@
             lbColmenasDe.Name = "lbColmenasDe";
             lbColmenasDe.Size = new Size(1406, 83);
             lbColmenasDe.TabIndex = 190;
-            lbColmenasDe.Text = "COLMENAS DEL APIARIO";
+            lbColmenasDe.Text = "COLMENAS DE ";
             lbColmenasDe.TextAlign = ContentAlignment.MiddleCenter;
             lbColmenasDe.Click += labelRegistrarP_Click;
             // 
@@ -383,9 +383,11 @@
             Controls.Add(label3);
             Controls.Add(dgvCo);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
             Name = "FormVerColmenas";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "FormVerColmenas";
+            Text = "ApiBee - Colmenas";
             Load += FormVerColmenas_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCo).EndInit();
             ResumeLayout(false);
