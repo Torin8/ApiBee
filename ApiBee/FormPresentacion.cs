@@ -18,6 +18,8 @@ namespace ApiBee
         int sIdp;
         bool guardado = false;
 
+        public event Action<string, string> PresentacionGuardada;
+
         public FormPresentacion()
         {
             InitializeComponent();
@@ -92,7 +94,7 @@ namespace ApiBee
                             
                             consecutivo();
                             guardado = true;
-
+                            PresentacionGuardada?.Invoke(txtNombrePr.Text, txtUnidad.Text);
                         }
                         
 
@@ -109,7 +111,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Presentación grabada exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Presentación grabada exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         guardado = true;
                         this.Close();
@@ -126,7 +128,7 @@ namespace ApiBee
         {
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) || string.IsNullOrWhiteSpace(txtUnidad.Text))
             {
-                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             return true;
@@ -170,9 +172,7 @@ namespace ApiBee
             if (validar()) // Si la validación es correcta
             {
                 Guardar();
-                clProducto re = new clProducto();
-                FormProducto Producto = new FormProducto();
-                Producto.Close();
+                this.Close();
                 
             }
         }
@@ -201,9 +201,7 @@ namespace ApiBee
                         if (validar())
                         {
                             Guardar();
-                            clProducto re = new clProducto();
-                            FormProducto Producto = new FormProducto();
-                            Producto.Close();
+                            this.Close();
                         }
                         else
                         {
@@ -232,9 +230,7 @@ namespace ApiBee
 
         private void FormPresentacion_FormClosed(object sender, FormClosedEventArgs e)
         {
-            clProducto re = new clProducto();
-            FormProducto Producto = new FormProducto();
-            Producto.ShowDialog();
+            
         }
 
    

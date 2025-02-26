@@ -59,6 +59,7 @@
             cbxBuscarPorRt = new ComboBox();
             btnReporte = new Button();
             btnFacturaRetiro = new Button();
+            btnHabilitar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvRt).BeginInit();
             SuspendLayout();
             // 
@@ -72,7 +73,7 @@
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.InactiveBorder;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.ActiveBorder;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvRt.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -82,11 +83,13 @@
             dgvRt.GridColor = Color.FromArgb(220, 173, 141);
             dgvRt.Location = new Point(16, 197);
             dgvRt.Margin = new Padding(3, 4, 3, 4);
+            dgvRt.MultiSelect = false;
             dgvRt.Name = "dgvRt";
             dgvRt.ReadOnly = true;
             dgvRt.RowHeadersVisible = false;
             dgvRt.RowHeadersWidth = 51;
             dgvRt.RowTemplate.Height = 25;
+            dgvRt.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRt.Size = new Size(1542, 668);
             dgvRt.TabIndex = 3;
             dgvRt.CellClick += dgvRt_CellClick;
@@ -98,7 +101,8 @@
             ColumnIdRetiro.MinimumWidth = 6;
             ColumnIdRetiro.Name = "ColumnIdRetiro";
             ColumnIdRetiro.ReadOnly = true;
-            ColumnIdRetiro.Width = 55;
+            ColumnIdRetiro.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnIdRetiro.Width = 32;
             // 
             // ColumnCliente
             // 
@@ -107,7 +111,8 @@
             ColumnCliente.MinimumWidth = 6;
             ColumnCliente.Name = "ColumnCliente";
             ColumnCliente.ReadOnly = true;
-            ColumnCliente.Width = 90;
+            ColumnCliente.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnCliente.Width = 67;
             // 
             // ColumnFecha
             // 
@@ -116,7 +121,8 @@
             ColumnFecha.MinimumWidth = 6;
             ColumnFecha.Name = "ColumnFecha";
             ColumnFecha.ReadOnly = true;
-            ColumnFecha.Width = 82;
+            ColumnFecha.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnFecha.Width = 59;
             // 
             // ColumnEnjambresRetirados
             // 
@@ -125,7 +131,8 @@
             ColumnEnjambresRetirados.MinimumWidth = 6;
             ColumnEnjambresRetirados.Name = "ColumnEnjambresRetirados";
             ColumnEnjambresRetirados.ReadOnly = true;
-            ColumnEnjambresRetirados.Width = 197;
+            ColumnEnjambresRetirados.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnEnjambresRetirados.Width = 174;
             // 
             // ColumnUbicacion
             // 
@@ -134,7 +141,8 @@
             ColumnUbicacion.MinimumWidth = 6;
             ColumnUbicacion.Name = "ColumnUbicacion";
             ColumnUbicacion.ReadOnly = true;
-            ColumnUbicacion.Width = 110;
+            ColumnUbicacion.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnUbicacion.Width = 87;
             // 
             // ColumnEstructura
             // 
@@ -143,7 +151,8 @@
             ColumnEstructura.MinimumWidth = 6;
             ColumnEstructura.Name = "ColumnEstructura";
             ColumnEstructura.ReadOnly = true;
-            ColumnEstructura.Width = 115;
+            ColumnEstructura.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnEstructura.Width = 92;
             // 
             // ColumnGradoAvance
             // 
@@ -152,7 +161,8 @@
             ColumnGradoAvance.MinimumWidth = 6;
             ColumnGradoAvance.Name = "ColumnGradoAvance";
             ColumnGradoAvance.ReadOnly = true;
-            ColumnGradoAvance.Width = 146;
+            ColumnGradoAvance.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnGradoAvance.Width = 123;
             // 
             // ColumnEstatus
             // 
@@ -161,7 +171,8 @@
             ColumnEstatus.MinimumWidth = 6;
             ColumnEstatus.Name = "ColumnEstatus";
             ColumnEstatus.ReadOnly = true;
-            ColumnEstatus.Width = 94;
+            ColumnEstatus.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnEstatus.Width = 71;
             // 
             // ColumnCobrado
             // 
@@ -171,7 +182,7 @@
             ColumnCobrado.Name = "ColumnCobrado";
             ColumnCobrado.ReadOnly = true;
             ColumnCobrado.Resizable = DataGridViewTriState.True;
-            ColumnCobrado.SortMode = DataGridViewColumnSortMode.Automatic;
+            ColumnCobrado.Width = 77;
             // 
             // ColumnFactura
             // 
@@ -180,7 +191,8 @@
             ColumnFactura.MinimumWidth = 6;
             ColumnFactura.Name = "ColumnFactura";
             ColumnFactura.ReadOnly = true;
-            ColumnFactura.Width = 94;
+            ColumnFactura.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnFactura.Width = 71;
             // 
             // ColumnMontoAdquirido
             // 
@@ -189,7 +201,8 @@
             ColumnMontoAdquirido.MinimumWidth = 6;
             ColumnMontoAdquirido.Name = "ColumnMontoAdquirido";
             ColumnMontoAdquirido.ReadOnly = true;
-            ColumnMontoAdquirido.Width = 144;
+            ColumnMontoAdquirido.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnMontoAdquirido.Width = 121;
             // 
             // ColumnMontoExtra
             // 
@@ -198,7 +211,8 @@
             ColumnMontoExtra.MinimumWidth = 6;
             ColumnMontoExtra.Name = "ColumnMontoExtra";
             ColumnMontoExtra.ReadOnly = true;
-            ColumnMontoExtra.Width = 120;
+            ColumnMontoExtra.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnMontoExtra.Width = 97;
             // 
             // ColumnSubtotal
             // 
@@ -206,6 +220,7 @@
             ColumnSubtotal.MinimumWidth = 6;
             ColumnSubtotal.Name = "ColumnSubtotal";
             ColumnSubtotal.ReadOnly = true;
+            ColumnSubtotal.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnSubtotal.Width = 125;
             // 
             // ColumnTotal
@@ -214,6 +229,7 @@
             ColumnTotal.MinimumWidth = 6;
             ColumnTotal.Name = "ColumnTotal";
             ColumnTotal.ReadOnly = true;
+            ColumnTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnTotal.Width = 125;
             // 
             // buttonInhabilitarRetiro
@@ -393,12 +409,31 @@
             btnFacturaRetiro.UseVisualStyleBackColor = false;
             btnFacturaRetiro.Click += btnFacturaRetiro_Click;
             // 
+            // btnHabilitar
+            // 
+            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.FlatAppearance.BorderSize = 0;
+            btnHabilitar.FlatStyle = FlatStyle.Flat;
+            btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnHabilitar.ForeColor = SystemColors.ControlLightLight;
+            btnHabilitar.Image = Properties.Resources.agregarLogo;
+            btnHabilitar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnHabilitar.Location = new Point(861, 899);
+            btnHabilitar.Name = "btnHabilitar";
+            btnHabilitar.Size = new Size(138, 45);
+            btnHabilitar.TabIndex = 47;
+            btnHabilitar.Text = "Habilitar";
+            btnHabilitar.TextAlign = ContentAlignment.MiddleRight;
+            btnHabilitar.UseVisualStyleBackColor = false;
+            btnHabilitar.Click += btnHabilitar_Click;
+            // 
             // FormVerRetiro
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1584, 987);
+            Controls.Add(btnHabilitar);
             Controls.Add(btnFacturaRetiro);
             Controls.Add(btnReporte);
             Controls.Add(cbxBuscarPorRt);
@@ -439,6 +474,7 @@
         private Label label5;
         private ComboBox cbxBuscarPorRt;
         private Button btnReporte;
+        private Button btnFacturaRetiro;
         private DataGridViewTextBoxColumn ColumnIdRetiro;
         private DataGridViewTextBoxColumn ColumnCliente;
         private DataGridViewTextBoxColumn ColumnFecha;
@@ -453,6 +489,6 @@
         private DataGridViewTextBoxColumn ColumnMontoExtra;
         private DataGridViewTextBoxColumn ColumnSubtotal;
         private DataGridViewTextBoxColumn ColumnTotal;
-        private Button btnFacturaRetiro;
+        private Button btnHabilitar;
     }
 }

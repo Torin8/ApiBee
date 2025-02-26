@@ -66,7 +66,7 @@ namespace ApiBee
                 }
                 else
                 {
-                    MessageBox.Show("Introduzca el valor a buscar");
+                    MessageBox.Show("Introduzca el valor a buscar.");
                 }
             }
             catch (Exception ex)
@@ -134,6 +134,7 @@ namespace ApiBee
             {
                 MessageBox.Show(ex.ToString());
             }
+            dgvBusqueda.CurrentCell = null;
         }
 
         internal class DataGridTableStyle

@@ -121,7 +121,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Cliente grabado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Cliente grabado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombreCL.Focus();
                         FormVerClientes.ActualizarTabla?.Invoke();
@@ -141,21 +141,26 @@ namespace ApiBee
             // Validación de campos obligatorios
             if (string.IsNullOrWhiteSpace(txtApellidoCL.Text) || string.IsNullOrWhiteSpace(txtNombreCL.Text) || string.IsNullOrWhiteSpace(txtTel.Text))
             {
-                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
             // Validación RFC
-            if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
+            if (txtRFC.Text != "")
             {
-                MessageBox.Show("RFC de 12 o 13 caracteres", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false;
+                if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
+                {
+                    MessageBox.Show("RFC de 12 o 13 caracteres.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return false;
+                }
             }
+           
+            
 
             // Validación del correo electrónico
             if (!Regex.IsMatch(txtCorrElec.Text, pattern))
             {
-                MessageBox.Show("Correo electrónico inválido", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Correo electrónico inválido.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 

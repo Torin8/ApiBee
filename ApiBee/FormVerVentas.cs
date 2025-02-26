@@ -27,7 +27,10 @@ namespace ApiBee
         public FormVerVentas()
         {
             InitializeComponent();
-            ActualizarTabla = RefrescarTabla;
+            ActualizarTabla = () =>
+            {
+                cargar(dato); // Llama al método cargar con el dato actual
+            };
 
 
             //para filtro
@@ -36,6 +39,7 @@ namespace ApiBee
             cbxOrdenarVe.Text = "ID";
             cbxOrdenVe.Text = "Ascendente";
             cargar(dato);
+
         }
 
         //- - - - - - - - - - METODOS
@@ -112,7 +116,12 @@ namespace ApiBee
                     r.Nombrec = reader.GetString(5);
                     r.Activo = reader.GetBoolean(6);
 
-                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Nombrec, obtenerSubtotal(), facturaEspacio(), r.Total);
+                    // Recalcular subtotal, IVA y total basado en si tiene factura o no
+                    decimal subtotal = obtenerSubtotal(r.Factura, r.Total);
+                    decimal iva = r.Factura > 0 ? subtotal * 0.16m : 0;
+                    decimal totalConIva = r.Factura > 0 ? subtotal + iva : r.Total;
+
+                    dgvVe.Rows.Add(r.IdVenta1, r.Fecha1.ToString("dd/MM/yyyy"), r.Nombrec, subtotal, facturaEspacio(r.Factura), totalConIva);
                 }
                 reader.Close();
             }
@@ -124,33 +133,40 @@ namespace ApiBee
 
         }
 
-        private decimal obtenerSubtotal()
+        private decimal obtenerSubtotal(int factura, decimal total)
         {
-            if (facturaEspacio() == "-")
+            if (factura == 0)
             {
-                subtotal = total;
-                return subtotal;
+                return total; // Sin factura, el total es el subtotal
             }
             else
             {
-                subtotal = total * 100 / 116;
-                return subtotal;
+                return total / 1.16m; // Con factura, el subtotal es el total / 1.16
             }
         }
 
-        private string facturaEspacio()
+        private string facturaEspacio(int factura)
         {
-            if (r.Factura == 0)
+            return factura == 0 ? "-" : factura.ToString();
+        }
+
+        private void cambioBtn()
+        {
+            if (cbxVerVe.Text == "Inhabilitadas")
             {
-                return "-";
+                btnHabilitar.Location = new Point(851, 655);
+                btnHabilitar.Visible = true;
+                buttonInhabilitarVenta.Visible = false;
+                buttonInhabilitarVenta.Location = new Point(427, 655);
             }
             else
             {
-                return r.Factura.ToString();
+                btnHabilitar.Location = new Point(427, 655);
+                btnHabilitar.Visible = false;
+                buttonInhabilitarVenta.Visible = true;
+                buttonInhabilitarVenta.Location = new Point(851, 655);
             }
         }
-        
-
 
         private string filtros()
         {
@@ -300,6 +316,10 @@ namespace ApiBee
                 FormVentaDetalle formVD = new FormVentaDetalle(iIdv);
                 formVD.Show();
             }
+            else
+            {
+                MessageBox.Show("Seleccione una venta.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
 
@@ -309,13 +329,13 @@ namespace ApiBee
             {
                 iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
                 idfac = Convert.ToString(dgvVe.Rows[e.RowIndex].Cells["ColumnFacturaVenta"].Value);
-                
+
             }
         }
 
         private void buttonInhabilitarVenta_Click(object sender, EventArgs e)
         {
-            if (activo == true)
+            if (iIdv > 0)
             {
                 DialogResult Inhabilitar = MessageBox.Show(
                            "¿Desea inhabilitar el registro?",
@@ -336,7 +356,7 @@ namespace ApiBee
             }
             else
             {
-                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona una venta.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -379,6 +399,7 @@ namespace ApiBee
 
         private void cbxVerVe_SelectedIndexChanged(object sender, EventArgs e)
         {
+            cambioBtn();
             dato = txtBuscarVe.Text;
             cargar(dato);
         }
@@ -404,15 +425,15 @@ namespace ApiBee
 
         private void btnFactura_Click(object sender, EventArgs e)
         {
-            if(filtroFactura() == true)
+            if (filtroFactura() == true)
             {
-                if(cbxVerVe.Text == "Inhabilitadas")
+                if (cbxVerVe.Text == "Inhabilitadas")
                 {
-                    MessageBox.Show("Esta venta está inhabilitada","ERROR", MessageBoxButtons.OK,MessageBoxIcon.Error);
+                    MessageBox.Show("Esta venta está inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-                else if(idfac == "-")
+                else if (idfac == "-")
                 {
-                    MessageBox.Show("Esta venta no tiene factura", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Esta venta no tiene factura.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else
                 {
@@ -421,11 +442,29 @@ namespace ApiBee
                     formFacturaVenta.ShowDialog();
                 }
 
-                    
+
             }
             else
             {
-                MessageBox.Show("Selecciona una venta", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona una venta.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void FormVerVentas_Load(object sender, EventArgs e)
+        {
+            dgvVe.CurrentCell = null;
+        }
+
+        private void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            if (iIdv > 0)
+            {
+                Revivir(iIdv);
+                cargar(dato);
+            }
+            else
+            {
+                MessageBox.Show("Selecciona una venta.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

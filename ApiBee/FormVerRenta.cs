@@ -31,6 +31,8 @@ namespace ApiBee
             cbxOrdenarPorRe.Text = "ID";
             cbxOrdenRe.Text = "Ascendente";
             cargarRenta(dato);
+            idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
+            idfac = Convert.ToString((dgvRe.Rows[0].Cells["ColumnFactura"].Value));
         }
 
         private void cargarRenta(string dato)
@@ -70,6 +72,8 @@ namespace ApiBee
             if (a.Factura == 0)
             {
                 return "-";
+                
+                
             }
             else
             {
@@ -78,7 +82,7 @@ namespace ApiBee
         }
         private decimal obtenerTotal()
         {
-            if(facturaEspacio() == "-")
+            if (facturaEspacio() == "-")
             {
                 return a.MontoRenta1;
             }
@@ -146,24 +150,49 @@ namespace ApiBee
         {
             dato = txtBuscarRe.Text;
             cargarRenta(dato);
+            dgvRe.ClearSelection();
+            try
+            {
+                idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
+            }
+            catch { }
+            
         }
 
         private void cbxVerRe_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarRe.Text;
             cargarRenta(dato);
+            dgvRe.ClearSelection();
+            try
+            {
+                idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
+            }
+            catch { }
         }
 
         private void cbxOrdenarPorRe_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarRe.Text;
             cargarRenta(dato);
+            dgvRe.ClearSelection();
+            try
+            {
+                idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
+            }
+            catch { }
         }
 
         private void cbxOrdenRe_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarRe.Text;
             cargarRenta(dato);
+            dgvRe.ClearSelection();
+            try
+            {
+                idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
+            }
+            catch { }
         }
 
         private void btnHistorial_Click(object sender, EventArgs e)
@@ -172,14 +201,14 @@ namespace ApiBee
             {
                 if (cbxVerRe.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Esta renta está inhabilitada", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Esta renta está inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
 
             }
 
             else
             {
-                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione un apiario.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -204,16 +233,16 @@ namespace ApiBee
         {
             if (idRenta == 0)
             {
-                MessageBox.Show("Selecciona un renta", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona un renta.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
             else if (cbxVerRe.Text == "Inhabilitados")
             {
-                MessageBox.Show("Esta renta está inhabilitada", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Esta renta está inhabilitada.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else if (idfac == "-")
             {
-                MessageBox.Show("Esta renta no tiene factura", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Esta renta no tiene factura.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -221,6 +250,11 @@ namespace ApiBee
                 formFacturaRenta.query = a.consultaFactura(idRenta);
                 formFacturaRenta.ShowDialog();
             }
+        }
+
+        private void FormVerRenta_Load(object sender, EventArgs e)
+        {
+            dgvRe.CurrentCell = null;
         }
     }
 }

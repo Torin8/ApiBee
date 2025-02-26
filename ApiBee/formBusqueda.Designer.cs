@@ -62,7 +62,7 @@
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvBusqueda.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -71,11 +71,13 @@
             dgvBusqueda.GridColor = Color.FromArgb(247, 225, 202);
             dgvBusqueda.Location = new Point(52, 130);
             dgvBusqueda.Margin = new Padding(3, 4, 3, 4);
+            dgvBusqueda.MultiSelect = false;
             dgvBusqueda.Name = "dgvBusqueda";
             dgvBusqueda.ReadOnly = true;
             dgvBusqueda.RowHeadersVisible = false;
             dgvBusqueda.RowHeadersWidth = 51;
             dgvBusqueda.RowTemplate.Height = 25;
+            dgvBusqueda.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBusqueda.Size = new Size(665, 325);
             dgvBusqueda.TabIndex = 4;
             dgvBusqueda.CellClick += dgvBusqueda_CellClick;

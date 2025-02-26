@@ -56,6 +56,7 @@
             txtIdCliente = new TextBox();
             txtNombreCliente = new TextBox();
             btnBuscarCliente = new Button();
+            btnAgregarCliente = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudNumEnjambresRt).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudMontoRt).BeginInit();
@@ -237,7 +238,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(662, 83);
+            panel1.Size = new Size(729, 83);
             panel1.TabIndex = 176;
             // 
             // labelRegistrarP
@@ -246,7 +247,7 @@
             labelRegistrarP.AutoSize = true;
             labelRegistrarP.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
-            labelRegistrarP.Location = new Point(228, 27);
+            labelRegistrarP.Location = new Point(261, 27);
             labelRegistrarP.Name = "labelRegistrarP";
             labelRegistrarP.Size = new Size(234, 33);
             labelRegistrarP.TabIndex = 137;
@@ -294,7 +295,7 @@
             btnGuardarRt.ForeColor = SystemColors.ControlLightLight;
             btnGuardarRt.Image = (Image)resources.GetObject("btnGuardarRt.Image");
             btnGuardarRt.ImageAlign = ContentAlignment.MiddleLeft;
-            btnGuardarRt.Location = new Point(493, 573);
+            btnGuardarRt.Location = new Point(493, 571);
             btnGuardarRt.Margin = new Padding(3, 4, 3, 4);
             btnGuardarRt.Name = "btnGuardarRt";
             btnGuardarRt.Size = new Size(131, 34);
@@ -355,22 +356,38 @@
             btnBuscarCliente.FlatStyle = FlatStyle.Flat;
             btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
             btnBuscarCliente.ForeColor = SystemColors.ControlLightLight;
-            btnBuscarCliente.ImageAlign = ContentAlignment.MiddleLeft;
-            btnBuscarCliente.Location = new Point(317, 573);
+            btnBuscarCliente.Image = Properties.Resources.buscarIco;
+            btnBuscarCliente.Location = new Point(630, 149);
             btnBuscarCliente.Margin = new Padding(3, 4, 3, 4);
             btnBuscarCliente.Name = "btnBuscarCliente";
-            btnBuscarCliente.Size = new Size(170, 34);
+            btnBuscarCliente.Size = new Size(41, 34);
             btnBuscarCliente.TabIndex = 186;
-            btnBuscarCliente.Text = "Buscar cliente";
             btnBuscarCliente.UseVisualStyleBackColor = false;
             btnBuscarCliente.Click += btnBuscarCliente_Click;
+            // 
+            // btnAgregarCliente
+            // 
+            btnAgregarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarCliente.FlatAppearance.BorderSize = 0;
+            btnAgregarCliente.FlatStyle = FlatStyle.Flat;
+            btnAgregarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnAgregarCliente.ForeColor = SystemColors.ControlLightLight;
+            btnAgregarCliente.Image = Properties.Resources.agregarLogo;
+            btnAgregarCliente.Location = new Point(677, 149);
+            btnAgregarCliente.Margin = new Padding(3, 4, 3, 4);
+            btnAgregarCliente.Name = "btnAgregarCliente";
+            btnAgregarCliente.Size = new Size(41, 34);
+            btnAgregarCliente.TabIndex = 187;
+            btnAgregarCliente.UseVisualStyleBackColor = false;
+            btnAgregarCliente.Click += btnAgregarCliente_Click;
             // 
             // FormRetiro
             // 
             AutoScaleMode = AutoScaleMode.None;
             AutoSize = true;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(662, 634);
+            ClientSize = new Size(729, 634);
+            Controls.Add(btnAgregarCliente);
             Controls.Add(btnBuscarCliente);
             Controls.Add(txtNombreCliente);
             Controls.Add(txtIdCliente);
@@ -444,5 +461,6 @@
         private TextBox txtIdCliente;
         private TextBox txtNombreCliente;
         private Button btnBuscarCliente;
+        private Button btnAgregarCliente;
     }
 }

@@ -31,7 +31,7 @@ namespace ApiBee.Clases
 
         public clProducto()
         {
-            
+
         }
 
 
@@ -57,6 +57,21 @@ namespace ApiBee.Clases
             return dt;
         }
 
+        public string selectProducto()
+        {
+            return "select p.ID_PRODUCTO," +
+                "p.NOMBRE," +
+                "p.CANTIDAD," +
+                "p.PRECIO_UNITARIO," +
+                "p.UNIDADP," +
+                "p.FORMATOP," +
+                "SUM(s.STOCK) as STOCK " +
+                "from STOCK s right join PRODUCTO p on s.ID_PRODUCTO = p.ID_PRODUCTO WHERE ";
+        }
+        public string agruparConsulta()
+        {
+            return "group by p.ID_PRODUCTO, p.NOMBRE, p.CANTIDAD, p.PRECIO_UNITARIO, p.UNIDADP, p.FORMATOP ";
+        }
 
     }
 }

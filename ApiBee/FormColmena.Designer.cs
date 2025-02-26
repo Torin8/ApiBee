@@ -42,6 +42,8 @@
             panel1 = new Panel();
             labelRegistrarP = new Label();
             groupBox1 = new GroupBox();
+            btnAgregarColmena = new Button();
+            btnBuscarApiario = new Button();
             txtNombreApiario = new TextBox();
             txtIdApiario = new TextBox();
             cbxEstadoCo = new ComboBox();
@@ -52,7 +54,6 @@
             groupBox2 = new GroupBox();
             groupBox3 = new GroupBox();
             btnGuardarCo = new Button();
-            btnBuscarApiario = new Button();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudBastidoresCo).BeginInit();
@@ -180,7 +181,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(639, 83);
+            panel1.Size = new Size(712, 83);
             panel1.TabIndex = 175;
             // 
             // labelRegistrarP
@@ -190,13 +191,15 @@
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
-            labelRegistrarP.Size = new Size(639, 83);
+            labelRegistrarP.Size = new Size(712, 83);
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "AGREGAR COLMENA";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnAgregarColmena);
+            groupBox1.Controls.Add(btnBuscarApiario);
             groupBox1.Controls.Add(txtNombreApiario);
             groupBox1.Controls.Add(txtIdApiario);
             groupBox1.Controls.Add(cbxEstadoCo);
@@ -210,9 +213,41 @@
             groupBox1.Controls.Add(labelCapacidadC);
             groupBox1.Location = new Point(29, 89);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(576, 244);
+            groupBox1.Size = new Size(651, 244);
             groupBox1.TabIndex = 176;
             groupBox1.TabStop = false;
+            // 
+            // btnAgregarColmena
+            // 
+            btnAgregarColmena.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarColmena.FlatAppearance.BorderSize = 0;
+            btnAgregarColmena.FlatStyle = FlatStyle.Flat;
+            btnAgregarColmena.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnAgregarColmena.ForeColor = SystemColors.ControlLightLight;
+            btnAgregarColmena.Image = Properties.Resources.agregarLogo;
+            btnAgregarColmena.Location = new Point(600, 71);
+            btnAgregarColmena.Margin = new Padding(3, 4, 3, 4);
+            btnAgregarColmena.Name = "btnAgregarColmena";
+            btnAgregarColmena.Size = new Size(45, 32);
+            btnAgregarColmena.TabIndex = 188;
+            btnAgregarColmena.UseVisualStyleBackColor = false;
+            btnAgregarColmena.Click += btnAgregarColmena_Click;
+            // 
+            // btnBuscarApiario
+            // 
+            btnBuscarApiario.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarApiario.FlatAppearance.BorderSize = 0;
+            btnBuscarApiario.FlatStyle = FlatStyle.Flat;
+            btnBuscarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBuscarApiario.ForeColor = SystemColors.ControlLightLight;
+            btnBuscarApiario.Image = Properties.Resources.buscarIco;
+            btnBuscarApiario.Location = new Point(549, 71);
+            btnBuscarApiario.Margin = new Padding(3, 4, 3, 4);
+            btnBuscarApiario.Name = "btnBuscarApiario";
+            btnBuscarApiario.Size = new Size(45, 32);
+            btnBuscarApiario.TabIndex = 187;
+            btnBuscarApiario.UseVisualStyleBackColor = false;
+            btnBuscarApiario.Click += btnBuscarApiario_Click;
             // 
             // txtNombreApiario
             // 
@@ -241,7 +276,7 @@
             cbxEstadoCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxEstadoCo.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
             cbxEstadoCo.FormattingEnabled = true;
-            cbxEstadoCo.Items.AddRange(new object[] { "Eliminada", "Viva" });
+            cbxEstadoCo.Items.AddRange(new object[] { "Viva" });
             cbxEstadoCo.Location = new Point(171, 160);
             cbxEstadoCo.Name = "cbxEstadoCo";
             cbxEstadoCo.Size = new Size(372, 28);
@@ -295,7 +330,7 @@
             groupBox2.Controls.Add(rbNoReina);
             groupBox2.Location = new Point(29, 341);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(297, 69);
+            groupBox2.Size = new Size(329, 69);
             groupBox2.TabIndex = 177;
             groupBox2.TabStop = false;
             // 
@@ -304,9 +339,9 @@
             groupBox3.Controls.Add(labelAlza);
             groupBox3.Controls.Add(rbSiAlza);
             groupBox3.Controls.Add(rbNoAlza);
-            groupBox3.Location = new Point(331, 341);
+            groupBox3.Location = new Point(389, 341);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(273, 69);
+            groupBox3.Size = new Size(291, 69);
             groupBox3.TabIndex = 178;
             groupBox3.TabStop = false;
             // 
@@ -319,7 +354,7 @@
             btnGuardarCo.ForeColor = SystemColors.ControlLightLight;
             btnGuardarCo.Image = (Image)resources.GetObject("btnGuardarCo.Image");
             btnGuardarCo.ImageAlign = ContentAlignment.MiddleLeft;
-            btnGuardarCo.Location = new Point(473, 445);
+            btnGuardarCo.Location = new Point(549, 430);
             btnGuardarCo.Margin = new Padding(3, 4, 3, 4);
             btnGuardarCo.Name = "btnGuardarCo";
             btnGuardarCo.Size = new Size(131, 45);
@@ -329,30 +364,12 @@
             btnGuardarCo.UseVisualStyleBackColor = false;
             btnGuardarCo.Click += btnGuardarCo_Click;
             // 
-            // btnBuscarApiario
-            // 
-            btnBuscarApiario.BackColor = Color.FromArgb(175, 73, 73);
-            btnBuscarApiario.FlatAppearance.BorderSize = 0;
-            btnBuscarApiario.FlatStyle = FlatStyle.Flat;
-            btnBuscarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            btnBuscarApiario.ForeColor = SystemColors.ControlLightLight;
-            btnBuscarApiario.ImageAlign = ContentAlignment.MiddleLeft;
-            btnBuscarApiario.Location = new Point(303, 445);
-            btnBuscarApiario.Margin = new Padding(3, 4, 3, 4);
-            btnBuscarApiario.Name = "btnBuscarApiario";
-            btnBuscarApiario.Size = new Size(164, 45);
-            btnBuscarApiario.TabIndex = 187;
-            btnBuscarApiario.Text = "Buscar apiario";
-            btnBuscarApiario.UseVisualStyleBackColor = false;
-            btnBuscarApiario.Click += btnBuscarApiario_Click;
-            // 
             // FormColmena
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(639, 507);
-            Controls.Add(btnBuscarApiario);
+            ClientSize = new Size(712, 507);
             Controls.Add(btnGuardarCo);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
@@ -402,5 +419,6 @@
         private TextBox txtNombreApiario;
         private TextBox txtIdApiario;
         private Button btnBuscarApiario;
+        private Button btnAgregarColmena;
     }
 }

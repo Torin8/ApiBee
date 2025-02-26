@@ -51,29 +51,25 @@ namespace ApiBee.Clases
 
         public string select()
         {
-            return "SELECT a.ID_APIARIO," +
-                " a.ID_CLIENTE," +
+            return "SELECT a.ID_APIARIO, " +
+                "a.ID_CLIENTE," +
                 "a.NOMBRE AS NOMBRE_APIARIO," +
-                " a.FECHA_INGRESO," +
-                " a.UBICACION," +
-                " a.CAPACIDAD," +
-                " COUNT(c.ID_COLMENA) AS NumeroColmenas," +
-                " SUM(CASE WHEN c.ESTADO = 'Viva' THEN 1 ELSE 0 END) AS ColmenasVivas," +
-                " SUM(CASE WHEN c.ESTADO = 'Eliminada' THEN 1 ELSE 0 END) AS ColmenasMuertas," +
-                " MAX(r.FECHA_REVISION) AS UltimaRevision," +
-                " MAX(al.FECHA_ALIMENTACION) AS UltimaAlimentacion," +
+                "a.FECHA_INGRESO," +
+                "a.UBICACION," +
+                "a.CAPACIDAD," +
+                "COUNT(c.ID_COLMENA) AS NumeroColmenas," +
+                "SUM(CASE WHEN c.ESTADO = 'Viva' THEN 1 ELSE 0 END) AS ColmenasVivas," +
+                "SUM(CASE WHEN c.ESTADO = 'Eliminada' THEN 1 ELSE 0 END) AS ColmenasMuertas," +
+                "(SELECT MAX(r.FECHA_REVISION) FROM Revision r WHERE r.ID_APIARIO = a.ID_APIARIO) AS UltimaRevision," +
+                "(SELECT MAX(al.FECHA_ALIMENTACION) FROM Alimentacion al WHERE al.ID_APIARIO = a.ID_APIARIO) AS UltimaAlimentacion," +
                 "a.RENTA," +
-                "a.ACTIVO " +
-                "FROM Apiario a LEFT JOIN Colmena c ON c.ID_APIARIO = a.ID_APIARIO AND c.ACTIVO = 1 " +
-                "LEFT JOIN Revision r ON r.ID_APIARIO = a.ID_APIARIO " +
-                "LEFT JOIN Alimentacion al ON al.ID_APIARIO = a.ID_APIARIO " +
-                "WHERE a.ID_APIARIO > 0 and ";
+                "a.ACTIVO FROM Apiario a " +
+                "LEFT JOIN Colmena c ON c.ID_APIARIO = a.ID_APIARIO AND c.ACTIVO = 1 WHERE a.ID_APIARIO > 0 AND ";
         }
 
         public string grupoApiario()
         {
-            return "GROUP BY a.ID_APIARIO, a.ID_CLIENTE, a.NOMBRE, a.FECHA_INGRESO, a.UBICACION," +
-                " a.CAPACIDAD, a.RENTA, a.ACTIVO ";
+            return " GROUP BY a.ID_APIARIO, a.ID_CLIENTE, a.NOMBRE, a.FECHA_INGRESO, a.UBICACION, a.CAPACIDAD, a.RENTA, a.ACTIVO";
         }
 
         public string selectRentas()
@@ -108,7 +104,7 @@ namespace ApiBee.Clases
                 "a.ID_FACTURA,"+
                 "a.FECHA_ENTRADA,"+
                 "a.FECHA_SALIDA,"+
-                "a.ACTIVO FROM APIARIO a on r.ID_APIARIO = a.ID_APIARIO " +
+                "a.ACTIVO FROM APIARIO a "+
                 "LEFT JOIN CLIENTE c on c.ID_CLIENTE = a.ID_CLIENTE " +
                 "WHERE a.ID_APIARIO = " + id;
         }

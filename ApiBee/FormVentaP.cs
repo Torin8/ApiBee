@@ -229,9 +229,9 @@ namespace ApiBee
                     {
                         // Parámetros para la consulta SQL    
                         cmd.Parameters.AddWithValue("@Idv", System.Data.SqlDbType.Int).Value = IdVen;
-                        cmd.Parameters.AddWithValue("@Idf", (object)DBNull.Value); 
+                        cmd.Parameters.AddWithValue("@Idf", (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@Fecha", dtpFechaV.Value); // Valor del DateTimePicker
-                        cmd.Parameters.AddWithValue("@Total", decimal.Parse(txtTotalVe.Text)); // Convertir el texto a decimal
+                        cmd.Parameters.AddWithValue("@Total", Convert.ToDecimal(txtTotalVe.Text)); // Convertir el texto a decimal
                         cmd.Parameters.AddWithValue("@Idc", int.Parse(txtIdCliente.Text)); // Convertir el texto a entero
                         cmd.Parameters.AddWithValue("@ACT", 1); // Siempre activo (1)
                         // Ejecutar la consulta SQL
@@ -257,7 +257,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Venta agregada con éxito", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Venta agregada con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         FormVerVentas.ActualizarTabla?.Invoke();
                         val = true;
                     }
@@ -457,35 +457,41 @@ namespace ApiBee
         {
             decimal total = renglonesVenta.Sum(r => r.Importe); // Suma los importes de todos los renglones
 
-            if (chkFacturaVe.Checked)
+            if (chkFacturaVe.Checked == true)
             {
                 iva = total * 0.16m;
                 total += iva; // Agrega el 16% de IVA
+                txtTotalVe.Text = total.ToString("F2");
+                txtIvaVe.Text = iva.ToString("F2");
+                txtSubtotalVe.Text = (total - iva).ToString("F2");
             }
-           
-
+            else
+            {
                 txtTotalVe.Text = total.ToString("F2"); // Mostrar el total con 2 decimales
+                txtSubtotalVe.Text = total.ToString("F2");
+                txtIvaVe.Text = "0.00";
+            }
         }
 
         private bool validarAgregar()
         {
             if (cbxProductoVe.Text == "")
             {
-                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
+                MessageBox.Show("Rellena los datos obligatorios.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
             }
 
             if (nudCantidadProductoVe.Value == 0)
             {
-                MessageBox.Show("Ingresa la cantidad", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
+                MessageBox.Show("Ingresa la cantidad.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
             }
             return true;
         }
 
         private bool validarGuardar()
         {
-            if (primerren == false)
+            if (primerren == false | dgvVenta.RowCount == 0)
             {
-                MessageBox.Show("Agrega mínimo una venta", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
+                MessageBox.Show("Agrega mínimo una venta.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
             }
 
             return true;
@@ -724,7 +730,7 @@ namespace ApiBee
         {
             if (TOTALSTa < nudCantidadProductoVe.Value)
             {
-                MessageBox.Show("Stock insuficiente: " + TOTALSTa, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Stock insuficiente: " + TOTALSTa + ".", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 nudCantidadProductoVe.Value = 0;
             }
             else { }
@@ -774,7 +780,7 @@ namespace ApiBee
         {
             if (txtIdCliente.Text == "")
             {
-                MessageBox.Show("Seleccione un cliente", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Seleccione un cliente.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
@@ -790,6 +796,9 @@ namespace ApiBee
                     }
                     limpiarRenglones();
                     limpiarCampos();
+
+                    // Invocar el evento para actualizar la tabla en FormVerVentas
+                    FormVerVentas.ActualizarTabla?.Invoke();
                 }
             }
 
@@ -849,7 +858,7 @@ namespace ApiBee
 
         private void chkFacturaVe_CheckedChanged(object sender, EventArgs e)
         {
-            if(chkFacturaVe.Checked == true)
+            if (chkFacturaVe.Checked == true)
             {
                 ActualizarTotal();
                 consecutivoF();
@@ -883,5 +892,15 @@ namespace ApiBee
             }
         }
 
+        private void FormVentaP_Load(object sender, EventArgs e)
+        {
+            dgvVenta.CurrentCell = null;
+        }
+
+        private void btnAgregarCliente_Click(object sender, EventArgs e)
+        {
+            FormCliente formCliente = new FormCliente();
+            formCliente.ShowDialog();
+        }
     }
 }

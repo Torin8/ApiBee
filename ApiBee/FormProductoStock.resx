@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
-    Microsoft ResX Schema 
+    Microsoft ResX Schema
 
     Version 2.0
 
@@ -48,7 +48,7 @@
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
@@ -130,22 +130,21 @@
   <data name="btnAgregarStock.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DAAACwwBP0AiyAAAAXZJREFUSEvtlktOAkEARLmECxWM5wA9gIkSr6EInsUlUTcu3aPeBIynEN2pGV/N
-        lBubpnuG+FnwkkomdFV1uun5tNb8O4qi2EFD9IBm6NXStX47Qx3bV4eybTRG7yjFB7pFu443g4Jj9ILq
-        Mkd919SD4DnSCpqi7Mh1eRDQSleZ9At15K0cYxs12d4Y2vYt18fBdF3a03TRXnWZ5NL1i8GgWybn9BaO
-        KJODOtuOhDA4Km0ZOJI7sRg4EsLgfeVJ40idiSeOhDD4VHnSOFJn4pkjIQzqBC6ia0sSvLEDN7clRIOV
-        J6BnSxK8+1UkYOnEj5UnjSPK5DJ1JITBPztcerVl4UidiU8cCWGwg37iAfKG4g8QgeGqtKbpodhB+s7Y
-        9XEw6cUfO91NeEabrl8OxgOUteUJ9Fo8cm0eBPTcXvVDYOi6ehDsoybbru09dE0zKNhAF0gnM4VWeYPy
-        /tMcKNOXyQDdoSnSV4qk6wk6RctvmTW/T6v1CVc40RhkqHVJAAAAAElFTkSuQmCC
+        DAAACwwBP0AiyAAAAV5JREFUSEvt1kFKA0EQheFcwoUaxXMkegBBxWtojJ7FZVA3Lt1HvYkRT2F0p/JL
+        QSvVL+lOZYLERT4YGIauKrqnpntarZX/BtgG+sAjMALe02X39uwM2NK4xoBNYAB8MtsXcAfsaJ65AMfA
+        m2YPGANHmi8EuEgzaMpizzVvVZrpIkV/WI7YzIF2w+UtsWXf0DoTgBuNLOgAu/qw4ErrZNInE+leXEyE
+        5Wzn1RxrBo0ocTFRvbyaAzzo6BIXEzXMqznAi44ucTFRo7yakzpwmo6OLak03FjH/qoU7urYEmBPg5Nq
+        4WcdXeJiop7yas4ym8uOthAXE3WSV3PsPP2jDeSjuoEY4FqjCrqVRlIDrTMhHfyl7m7iFVjXOlMB+9El
+        n8GOxUPNX5X27UXOZIvta94QO8QbLrst74HmmwuwBlymzpzFZnkbfqcR6c+kB9zbLpT+Uuyy+yFwOvOT
+        WVmGb1c40Rhs9kRhAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="btnInhabilitarStock.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DAAACwwBP0AiyAAAAJZJREFUSEvt0EEKg0AUBNE5nrl2BHMPc5Dxy9RKAmkoF4HMg7/SLsE2/aze+6vu
-        auOxU6F19G6xkv3ufHlsbvEkO33Gb9LI5dhp5HLsNHI5dhq5HDuNXI6dRi7HTiOXY6eRy7HTyOXYaeRy
-        7DRyOXYauRw7jVyOnUYux04jl2OnkcvV5j2myk4uV6NHnfn4XreQm/5OaweIAr9DAlRwTAAAAABJRU5E
-        rkJggg==
+        DAAACwwBP0AiyAAAAI9JREFUSEvt0EEKg1AQBFGPZ66tkNxDD9KurRAaShcB/1sP1TDTNPyrJJ98e/NO
+        SbKyfMHK/k83Dy/sDyf8l8VuxYDFbsWAxW7FgMVuxYDFbsWAxW7FgMVuxYDFbsWAxW7FgMVuxYDFbsWA
+        xW7FgMVuxYDFbsWAxW7FgMVulWRnRNjYrZK8Lo5vSWZ2h+c4AIgCv0OSxrPlAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

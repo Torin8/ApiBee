@@ -50,6 +50,8 @@
             label11 = new Label();
             dtpEntradaRe = new DateTimePicker();
             groupBoxRenta = new GroupBox();
+            btnAgregarCliente = new Button();
+            btnBuscarCliente = new Button();
             txtNombreCliente = new TextBox();
             txtIdCliente = new TextBox();
             chkFacturaRe = new CheckBox();
@@ -59,7 +61,6 @@
             txtCultivoRe = new TextBox();
             labelCultivo = new Label();
             labelMonto = new Label();
-            btnBuscarCliente = new Button();
             groupBoxGeneralApiarios.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudCapacidadAp).BeginInit();
             panelTitulo.SuspendLayout();
@@ -208,7 +209,7 @@
             panelTitulo.Dock = DockStyle.Top;
             panelTitulo.Location = new Point(0, 0);
             panelTitulo.Name = "panelTitulo";
-            panelTitulo.Size = new Size(1141, 83);
+            panelTitulo.Size = new Size(1218, 83);
             panelTitulo.TabIndex = 175;
             // 
             // labelRegistrarP
@@ -218,7 +219,7 @@
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
-            labelRegistrarP.Size = new Size(1141, 83);
+            labelRegistrarP.Size = new Size(1218, 83);
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "AGREGAR APIARIO";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
@@ -232,7 +233,7 @@
             btnGuardarAp.ForeColor = SystemColors.ControlLightLight;
             btnGuardarAp.Image = (Image)resources.GetObject("btnGuardarAp.Image");
             btnGuardarAp.ImageAlign = ContentAlignment.MiddleLeft;
-            btnGuardarAp.Location = new Point(962, 576);
+            btnGuardarAp.Location = new Point(1046, 576);
             btnGuardarAp.Margin = new Padding(3, 4, 3, 4);
             btnGuardarAp.Name = "btnGuardarAp";
             btnGuardarAp.Size = new Size(131, 41);
@@ -251,7 +252,7 @@
             groupBoxFechasRenta.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxFechasRenta.Location = new Point(27, 435);
             groupBoxFechasRenta.Name = "groupBoxFechasRenta";
-            groupBoxFechasRenta.Size = new Size(1066, 125);
+            groupBoxFechasRenta.Size = new Size(1150, 125);
             groupBoxFechasRenta.TabIndex = 188;
             groupBoxFechasRenta.TabStop = false;
             groupBoxFechasRenta.Text = "Fechas";
@@ -260,7 +261,7 @@
             // dtpSalidaRe
             // 
             dtpSalidaRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            dtpSalidaRe.Location = new Point(375, 80);
+            dtpSalidaRe.Location = new Point(430, 80);
             dtpSalidaRe.Name = "dtpSalidaRe";
             dtpSalidaRe.Size = new Size(367, 32);
             dtpSalidaRe.TabIndex = 115;
@@ -269,7 +270,7 @@
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label12.Location = new Point(300, 41);
+            label12.Location = new Point(355, 41);
             label12.Name = "label12";
             label12.Size = new Size(76, 22);
             label12.TabIndex = 112;
@@ -279,7 +280,7 @@
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label11.Location = new Point(311, 86);
+            label11.Location = new Point(366, 86);
             label11.Name = "label11";
             label11.Size = new Size(62, 22);
             label11.TabIndex = 113;
@@ -288,13 +289,15 @@
             // dtpEntradaRe
             // 
             dtpEntradaRe.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            dtpEntradaRe.Location = new Point(375, 34);
+            dtpEntradaRe.Location = new Point(430, 34);
             dtpEntradaRe.Name = "dtpEntradaRe";
             dtpEntradaRe.Size = new Size(367, 32);
             dtpEntradaRe.TabIndex = 114;
             // 
             // groupBoxRenta
             // 
+            groupBoxRenta.Controls.Add(btnAgregarCliente);
+            groupBoxRenta.Controls.Add(btnBuscarCliente);
             groupBoxRenta.Controls.Add(txtNombreCliente);
             groupBoxRenta.Controls.Add(txtIdCliente);
             groupBoxRenta.Controls.Add(chkFacturaRe);
@@ -307,11 +310,47 @@
             groupBoxRenta.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             groupBoxRenta.Location = new Point(548, 104);
             groupBoxRenta.Name = "groupBoxRenta";
-            groupBoxRenta.Size = new Size(545, 325);
+            groupBoxRenta.Size = new Size(629, 325);
             groupBoxRenta.TabIndex = 187;
             groupBoxRenta.TabStop = false;
             groupBoxRenta.Text = "Información de la renta";
             groupBoxRenta.Visible = false;
+            // 
+            // btnAgregarCliente
+            // 
+            btnAgregarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarCliente.FlatAppearance.BorderSize = 0;
+            btnAgregarCliente.FlatStyle = FlatStyle.Flat;
+            btnAgregarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnAgregarCliente.ForeColor = SystemColors.ControlLightLight;
+            btnAgregarCliente.Image = Properties.Resources.agregarLogo;
+            btnAgregarCliente.ImageAlign = ContentAlignment.MiddleLeft;
+            btnAgregarCliente.Location = new Point(567, 69);
+            btnAgregarCliente.Margin = new Padding(3, 4, 3, 4);
+            btnAgregarCliente.Name = "btnAgregarCliente";
+            btnAgregarCliente.Size = new Size(41, 32);
+            btnAgregarCliente.TabIndex = 190;
+            btnAgregarCliente.UseVisualStyleBackColor = false;
+            btnAgregarCliente.Visible = false;
+            btnAgregarCliente.Click += btnAgregarCliente_Click;
+            // 
+            // btnBuscarCliente
+            // 
+            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarCliente.FlatAppearance.BorderSize = 0;
+            btnBuscarCliente.FlatStyle = FlatStyle.Flat;
+            btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnBuscarCliente.ForeColor = SystemColors.ControlLightLight;
+            btnBuscarCliente.Image = (Image)resources.GetObject("btnBuscarCliente.Image");
+            btnBuscarCliente.ImageAlign = ContentAlignment.MiddleLeft;
+            btnBuscarCliente.Location = new Point(520, 69);
+            btnBuscarCliente.Margin = new Padding(3, 4, 3, 4);
+            btnBuscarCliente.Name = "btnBuscarCliente";
+            btnBuscarCliente.Size = new Size(41, 32);
+            btnBuscarCliente.TabIndex = 189;
+            btnBuscarCliente.UseVisualStyleBackColor = false;
+            btnBuscarCliente.Visible = false;
+            btnBuscarCliente.Click += btnBuscarCliente_Click;
             // 
             // txtNombreCliente
             // 
@@ -373,7 +412,7 @@
             // 
             labelCliente.AutoSize = true;
             labelCliente.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCliente.Location = new Point(97, 74);
+            labelCliente.Location = new Point(92, 72);
             labelCliente.Name = "labelCliente";
             labelCliente.Size = new Size(69, 22);
             labelCliente.TabIndex = 81;
@@ -393,7 +432,7 @@
             // 
             labelCultivo.AutoSize = true;
             labelCultivo.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelCultivo.Location = new Point(98, 131);
+            labelCultivo.Location = new Point(93, 129);
             labelCultivo.Name = "labelCultivo";
             labelCultivo.Size = new Size(69, 22);
             labelCultivo.TabIndex = 88;
@@ -403,37 +442,18 @@
             // 
             labelMonto.AutoSize = true;
             labelMonto.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            labelMonto.Location = new Point(29, 188);
+            labelMonto.Location = new Point(16, 187);
             labelMonto.Name = "labelMonto";
             labelMonto.Size = new Size(145, 22);
             labelMonto.TabIndex = 90;
             labelMonto.Text = "Monto adquirido:";
-            // 
-            // btnBuscarCliente
-            // 
-            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
-            btnBuscarCliente.FlatAppearance.BorderSize = 0;
-            btnBuscarCliente.FlatStyle = FlatStyle.Flat;
-            btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            btnBuscarCliente.ForeColor = SystemColors.ControlLightLight;
-            btnBuscarCliente.ImageAlign = ContentAlignment.MiddleLeft;
-            btnBuscarCliente.Location = new Point(783, 576);
-            btnBuscarCliente.Margin = new Padding(3, 4, 3, 4);
-            btnBuscarCliente.Name = "btnBuscarCliente";
-            btnBuscarCliente.Size = new Size(170, 41);
-            btnBuscarCliente.TabIndex = 189;
-            btnBuscarCliente.Text = "Buscar cliente";
-            btnBuscarCliente.UseVisualStyleBackColor = false;
-            btnBuscarCliente.Visible = false;
-            btnBuscarCliente.Click += btnBuscarCliente_Click;
             // 
             // FormApiario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
-            ClientSize = new Size(1141, 639);
-            Controls.Add(btnBuscarCliente);
+            ClientSize = new Size(1218, 639);
             Controls.Add(groupBoxFechasRenta);
             Controls.Add(groupBoxRenta);
             Controls.Add(btnGuardarAp);
@@ -491,5 +511,6 @@
         private TextBox txtNombreCliente;
         private TextBox txtIdCliente;
         private Button btnBuscarCliente;
+        private Button btnAgregarCliente;
     }
 }

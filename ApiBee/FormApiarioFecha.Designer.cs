@@ -28,9 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormApiarioFecha));
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             panelTitulo = new Panel();
             labelRegistrarP = new Label();
             dgvFechasR = new DataGridView();
@@ -87,23 +88,32 @@
             dgvFechasR.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
             dgvFechasR.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvFechasR.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle3.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle3.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dgvFechasR.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dgvFechasR.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvFechasR.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvFechasR.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRevision, ColumnRevision });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvFechasR.DefaultCellStyle = dataGridViewCellStyle2;
             dgvFechasR.EnableHeadersVisualStyles = false;
-            dgvFechasR.Location = new Point(75, 307);
+            dgvFechasR.Location = new Point(86, 307);
+            dgvFechasR.MultiSelect = false;
             dgvFechasR.Name = "dgvFechasR";
             dgvFechasR.ReadOnly = true;
             dgvFechasR.RowHeadersVisible = false;
             dgvFechasR.RowHeadersWidth = 51;
             dgvFechasR.RowTemplate.Height = 29;
+            dgvFechasR.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvFechasR.Size = new Size(475, 415);
             dgvFechasR.TabIndex = 179;
             dgvFechasR.CellClick += dgvFechasR_CellClick;
@@ -114,6 +124,7 @@
             ColumnIdRevision.MinimumWidth = 6;
             ColumnIdRevision.Name = "ColumnIdRevision";
             ColumnIdRevision.ReadOnly = true;
+            ColumnIdRevision.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnIdRevision.Visible = false;
             ColumnIdRevision.Width = 6;
             // 
@@ -124,6 +135,7 @@
             ColumnRevision.MinimumWidth = 6;
             ColumnRevision.Name = "ColumnRevision";
             ColumnRevision.ReadOnly = true;
+            ColumnRevision.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // label1
             // 
@@ -247,23 +259,25 @@
             dgvFechasA.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
             dgvFechasA.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvFechasA.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle4.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle4.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dgvFechasA.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle3.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle3.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dgvFechasA.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvFechasA.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvFechasA.Columns.AddRange(new DataGridViewColumn[] { ColumnIdAlimentacion, ColumnAlimentacion });
             dgvFechasA.EnableHeadersVisualStyles = false;
             dgvFechasA.Location = new Point(581, 307);
+            dgvFechasA.MultiSelect = false;
             dgvFechasA.Name = "dgvFechasA";
             dgvFechasA.ReadOnly = true;
             dgvFechasA.RowHeadersVisible = false;
             dgvFechasA.RowHeadersWidth = 51;
             dgvFechasA.RowTemplate.Height = 29;
+            dgvFechasA.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvFechasA.Size = new Size(475, 415);
             dgvFechasA.TabIndex = 192;
             dgvFechasA.CellClick += dgvFechasA_CellClick;
@@ -274,6 +288,7 @@
             ColumnIdAlimentacion.MinimumWidth = 6;
             ColumnIdAlimentacion.Name = "ColumnIdAlimentacion";
             ColumnIdAlimentacion.ReadOnly = true;
+            ColumnIdAlimentacion.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnIdAlimentacion.Visible = false;
             ColumnIdAlimentacion.Width = 6;
             // 
@@ -284,6 +299,7 @@
             ColumnAlimentacion.MinimumWidth = 6;
             ColumnAlimentacion.Name = "ColumnAlimentacion";
             ColumnAlimentacion.ReadOnly = true;
+            ColumnAlimentacion.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnAlimentacion.Width = 474;
             // 
             // dtpBuscarHasta
@@ -370,6 +386,7 @@
             MaximizeBox = false;
             Name = "FormApiarioFecha";
             Text = "ApiBee - Historial de fechas";
+            Load += FormApiarioFecha_Load;
             panelTitulo.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvFechasR).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvFechasA).EndInit();
@@ -395,11 +412,11 @@
         private DataGridView dgvFechasA;
         private DateTimePicker dtpBuscarHasta;
         private Label label2;
-        private DataGridViewTextBoxColumn ColumnIdRevision;
-        private DataGridViewTextBoxColumn ColumnRevision;
-        private DataGridViewTextBoxColumn ColumnIdAlimentacion;
-        private DataGridViewTextBoxColumn ColumnAlimentacion;
         private Button btnBorrarAlimentacion;
         private Button btnBorrarRevision;
+        private DataGridViewTextBoxColumn ColumnIdAlimentacion;
+        private DataGridViewTextBoxColumn ColumnAlimentacion;
+        private DataGridViewTextBoxColumn ColumnIdRevision;
+        private DataGridViewTextBoxColumn ColumnRevision;
     }
 }

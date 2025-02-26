@@ -39,7 +39,7 @@ namespace ApiBee
         {
             if (nudStock.Value <= 0)
             {
-                MessageBox.Show("Ingresa el stock", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Ingresa el stock.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             return true;
@@ -118,7 +118,7 @@ namespace ApiBee
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
-                    MessageBox.Show("Stock agregado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Stock agregado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     fechaHoy();
                     nudStock.Value = 0;
 
@@ -161,7 +161,7 @@ namespace ApiBee
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
-                    MessageBox.Show("Stock retirado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Stock retirado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     fechaHoy();
                     nudStock.Value = 0;
 
@@ -298,7 +298,7 @@ namespace ApiBee
 
         private void FormProductoStock_Load(object sender, EventArgs e)
         {
-
+            dgvStock.CurrentCell = null;
         }
 
         private void btnAgregarStock_Click(object sender, EventArgs e)

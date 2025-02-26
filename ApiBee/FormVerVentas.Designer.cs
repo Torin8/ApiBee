@@ -51,6 +51,7 @@
             buttonEditarVenta = new Button();
             btnReporte = new Button();
             btnFactura = new Button();
+            btnHabilitar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvVe).BeginInit();
             SuspendLayout();
             // 
@@ -64,7 +65,7 @@
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvVe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -74,11 +75,13 @@
             dgvVe.GridColor = Color.FromArgb(220, 173, 141);
             dgvVe.Location = new Point(25, 188);
             dgvVe.Margin = new Padding(3, 4, 3, 4);
+            dgvVe.MultiSelect = false;
             dgvVe.Name = "dgvVe";
             dgvVe.ReadOnly = true;
             dgvVe.RowHeadersVisible = false;
             dgvVe.RowHeadersWidth = 51;
             dgvVe.RowTemplate.Height = 25;
+            dgvVe.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvVe.Size = new Size(1152, 432);
             dgvVe.TabIndex = 4;
             dgvVe.CellClick += dgvVe_CellClick;
@@ -92,7 +95,8 @@
             ColumnId.Name = "ColumnId";
             ColumnId.ReadOnly = true;
             ColumnId.Resizable = DataGridViewTriState.False;
-            ColumnId.Width = 55;
+            ColumnId.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnId.Width = 32;
             // 
             // ColumnFechaVenta
             // 
@@ -102,6 +106,7 @@
             ColumnFechaVenta.Name = "ColumnFechaVenta";
             ColumnFechaVenta.ReadOnly = true;
             ColumnFechaVenta.Resizable = DataGridViewTriState.False;
+            ColumnFechaVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnClienteVenta
             // 
@@ -111,6 +116,7 @@
             ColumnClienteVenta.Name = "ColumnClienteVenta";
             ColumnClienteVenta.ReadOnly = true;
             ColumnClienteVenta.Resizable = DataGridViewTriState.False;
+            ColumnClienteVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnSubtotalVenta
             // 
@@ -120,6 +126,7 @@
             ColumnSubtotalVenta.Name = "ColumnSubtotalVenta";
             ColumnSubtotalVenta.ReadOnly = true;
             ColumnSubtotalVenta.Resizable = DataGridViewTriState.False;
+            ColumnSubtotalVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnFacturaVenta
             // 
@@ -129,6 +136,7 @@
             ColumnFacturaVenta.Name = "ColumnFacturaVenta";
             ColumnFacturaVenta.ReadOnly = true;
             ColumnFacturaVenta.Resizable = DataGridViewTriState.False;
+            ColumnFacturaVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnTotalVenta
             // 
@@ -138,6 +146,7 @@
             ColumnTotalVenta.Name = "ColumnTotalVenta";
             ColumnTotalVenta.ReadOnly = true;
             ColumnTotalVenta.Resizable = DataGridViewTriState.False;
+            ColumnTotalVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // cbxBuscarPorVe
             // 
@@ -319,12 +328,31 @@
             btnFactura.UseVisualStyleBackColor = false;
             btnFactura.Click += btnFactura_Click;
             // 
+            // btnHabilitar
+            // 
+            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.FlatAppearance.BorderSize = 0;
+            btnHabilitar.FlatStyle = FlatStyle.Flat;
+            btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnHabilitar.ForeColor = SystemColors.ControlLightLight;
+            btnHabilitar.Image = Properties.Resources.agregarLogo;
+            btnHabilitar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnHabilitar.Location = new Point(427, 655);
+            btnHabilitar.Name = "btnHabilitar";
+            btnHabilitar.Size = new Size(138, 45);
+            btnHabilitar.TabIndex = 195;
+            btnHabilitar.Text = "Habilitar";
+            btnHabilitar.TextAlign = ContentAlignment.MiddleRight;
+            btnHabilitar.UseVisualStyleBackColor = false;
+            btnHabilitar.Click += btnHabilitar_Click;
+            // 
             // FormVerVentas
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1584, 731);
+            Controls.Add(btnHabilitar);
             Controls.Add(btnFactura);
             Controls.Add(btnReporte);
             Controls.Add(buttonInhabilitarVenta);
@@ -344,6 +372,7 @@
             Margin = new Padding(3, 4, 3, 4);
             Name = "FormVerVentas";
             Text = "FormVerVentas";
+            Load += FormVerVentas_Load;
             ((System.ComponentModel.ISupportInitialize)dgvVe).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -363,13 +392,14 @@
         private Label label6;
         private Button buttonInhabilitarVenta;
         private Button buttonEditarVenta;
+        private Button btnReporte;
+        private Button btnFactura;
         private DataGridViewTextBoxColumn ColumnId;
         private DataGridViewTextBoxColumn ColumnFechaVenta;
         private DataGridViewTextBoxColumn ColumnClienteVenta;
         private DataGridViewTextBoxColumn ColumnSubtotalVenta;
         private DataGridViewTextBoxColumn ColumnFacturaVenta;
         private DataGridViewTextBoxColumn ColumnTotalVenta;
-        private Button btnReporte;
-        private Button btnFactura;
+        private Button btnHabilitar;
     }
 }

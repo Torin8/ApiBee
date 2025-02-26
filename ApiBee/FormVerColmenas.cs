@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -24,6 +25,7 @@ namespace ApiBee
         string numbasti;
         string estado;
         string dato = ""; //para fitlro
+        public bool division;
         clColmena r = new clColmena();
 
 
@@ -31,14 +33,18 @@ namespace ApiBee
         {
             InitializeComponent();
             Idapia = ApSelec;//apiario seleciconado
-            dgvCo.ClearSelection();
-
 
             //para filtro
             cbxBuscarPorCo.Text = "ID";
             cbxVerCo.Text = "Habilitadas";
             cbxOrdenarCo.Text = "ID";
             cbxOrdenCo.Text = "Ascendente";
+            try
+            {
+                iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
+            }
+            catch { }
+
             //cargar(dato);
         }
 
@@ -170,6 +176,24 @@ namespace ApiBee
             }
         }
 
+        private void cambioBtn()
+        {
+            if (cbxVerCo.Text == "Inhabilitadas")
+            {
+                btnHabilitar.Location = new Point(152, 687);
+                btnHabilitar.Visible = true;
+                buttonInhabilitarColmena.Visible = false;
+                buttonInhabilitarColmena.Location = new Point(589, 687);
+            }
+            else
+            {
+                btnHabilitar.Location = new Point(589, 687);
+                btnHabilitar.Visible = false;
+                buttonInhabilitarColmena.Visible = true;
+                buttonInhabilitarColmena.Location = new Point(152, 687);
+            }
+        }
+
         //filtros
 
         public string filtros()
@@ -237,27 +261,33 @@ namespace ApiBee
 
         private void FormVerColmenas_Load(object sender, EventArgs e)
         {
-            //CargarDatos(dato);
+
         }
 
         private void buttonEditarColmena_Click(object sender, EventArgs e)
         {
             if (cbxVerCo.Text == "Habilitadas")
             {
-
-                dgvCo.ClearSelection();
-                if (estado == "Eliminada")
+                if (iIdcol > 0)
                 {
-                    FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcoldead);
-                    formColmenaEditar.RegistroEditado += refrescar;
-                    formColmenaEditar.Show();
+                    dgvCo.ClearSelection();
+                    if (estado == "Eliminada")
+                    {
+                        FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcoldead);
+                        formColmenaEditar.RegistroEditado += refrescar;
+                        formColmenaEditar.Show();
+                    }
+                    else
+                    {
+                        FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
+                        //formColmenaEditar.RegistroEditado += CargarDatos; //para el caso editar
+                        formColmenaEditar.RegistroEditado += refrescar;
+                        formColmenaEditar.Show();
+                    }
                 }
                 else
                 {
-                    FormColmenaEditar formColmenaEditar = new FormColmenaEditar(iIdcol);
-                    //formColmenaEditar.RegistroEditado += CargarDatos; //para el caso editar
-                    formColmenaEditar.RegistroEditado += refrescar;
-                    formColmenaEditar.Show();
+                    MessageBox.Show("Seleccione una colmena.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             else
@@ -266,7 +296,6 @@ namespace ApiBee
 
         private void dgvCo_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            dgvCo.ClearSelection();
             if (e.RowIndex >= 0 && dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value != null)
             {
                 iIdcol = Convert.ToInt32(dgvCo.Rows[e.RowIndex].Cells["ColumnIdColmena"].Value);
@@ -292,17 +321,13 @@ namespace ApiBee
             }
             else
             {
+                division = true;
                 FormColmena formColmena = new FormColmena(coldivi);
                 formColmena.Show();
             }
 
 
         } //Botón dividir
-
-        private void labelRegistrarP_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void buttonInhabilitarColmena_Click(object sender, EventArgs e)
         {
@@ -364,13 +389,20 @@ namespace ApiBee
             dato = txtBuscarCo.Text;
             //cargar(dato);
             CargarDatos(dato);
+            iIdcol = 0;
+            dgvCo.ClearSelection();
+            dgvCo.CurrentCell = null;
         }
 
         private void cbxVerCo_SelectedIndexChanged(object sender, EventArgs e)
         {
             dato = txtBuscarCo.Text;
+            cambioBtn();
             //cargar(dato);
             CargarDatos(dato);
+            iIdcol = 0;
+            dgvCo.ClearSelection();
+            dgvCo.CurrentCell = null;
         }
 
         private void cbxOrdenarCo_SelectedIndexChanged(object sender, EventArgs e)
@@ -378,6 +410,9 @@ namespace ApiBee
             dato = txtBuscarCo.Text;
             //cargar(dato);
             CargarDatos(dato);
+            iIdcol = 0;
+            dgvCo.ClearSelection();
+            dgvCo.CurrentCell = null;
         }
 
         private void cbxOrdenCo_SelectedIndexChanged(object sender, EventArgs e)
@@ -385,6 +420,9 @@ namespace ApiBee
             dato = txtBuscarCo.Text;
             //cargar(dato);
             CargarDatos(dato);
+            iIdcol = 0;
+            dgvCo.ClearSelection();
+            dgvCo.CurrentCell = null;
         }
 
         private void btnReporte_Click(object sender, EventArgs e)
@@ -393,6 +431,14 @@ namespace ApiBee
             formReporteColmena.query = filtros();
             formReporteColmena.ShowDialog();
         }
+
+        private void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            Revivir(iIdcol);
+            CargarDatos(dato);
+
+        }
+
 
 
 

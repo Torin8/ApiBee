@@ -16,11 +16,14 @@ namespace ApiBee
 {
     public partial class FormColmenaEditar : Form
     {
+        clColmena c = new clColmena();
         int idcol; //ID de la colmena seleccionada
         string estado; //Ve si la colmena ta muerta
         int IDA;
         int idApiario;
         bool editado = false;
+        bool alza;
+        bool reina;
         public event Action RegistroEditado;
 
 
@@ -130,11 +133,13 @@ namespace ApiBee
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
+
+
         private bool validar()
         {
             if (txtNombreApiario.Text == "" || cbxOrigenCo.SelectedItem == "" || cbxEstadoCo.SelectedItem == "")
             {
-                MessageBox.Show("Llene los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Llene los campos obligatorios.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             //verificar bastidores
@@ -218,7 +223,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de colmena actualizados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de colmena actualizados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         editado = true;
                     }
                 }
@@ -255,18 +260,18 @@ namespace ApiBee
                     nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
 
                     // Configuración de REINA
-                    bool reina = Convert.ToBoolean(dr["REINA"]);
+                    reina = Convert.ToBoolean(dr["REINA"]);
                     rbSiReina.Checked = reina;
                     rbNoReina.Checked = !reina;
 
                     // Configuración de ALZA
-                    bool alza = Convert.ToBoolean(dr["ALZA"]);
+                    alza = Convert.ToBoolean(dr["ALZA"]);
                     rbSiAlza.Checked = alza;
                     rbNoAlza.Checked = !alza;
 
                     cbxEstadoCo.SelectedItem = dr["ESTADO"].ToString();
                     estado = dr["ESTADO"].ToString();
-
+                    datosIgual();
                     dr.Close();
                 }
                 else
@@ -281,6 +286,27 @@ namespace ApiBee
             finally
             {
                 con.Close();
+            }
+        }
+
+        private void datosIgual()
+        {
+            c.IdApiario1 = txtIdApiario.Text;
+            reina = rbSiReina.Checked;
+            alza = rbSiAlza.Checked;
+            c.Bastidores1 = (int)nudBastidoresCo.Value;
+            estado = cbxEstadoCo.Text;
+        }
+        private bool evitarGuardar()
+        {
+            if (reina == rbSiReina.Checked & alza == rbSiAlza.Checked & c.Bastidores1 == Convert.ToInt32(nudBastidoresCo.Value)
+                & estado == cbxEstadoCo.Text & c.IdApiario1 == txtIdApiario.Text)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
             }
         }
 
@@ -301,7 +327,7 @@ namespace ApiBee
                 Editar1(idcol);
                 RegistroEditado?.Invoke();
                 this.Refresh();
-
+                datosIgual();
             }
         }
 
@@ -309,7 +335,7 @@ namespace ApiBee
         private void FormColmenaEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
+            if (editado == false & evitarGuardar() == true) // si el formulario ya está editado, cerrarlo sin confirmación
             {
                 e.Cancel = false; // Permitir el cierre
                 return;
@@ -366,6 +392,12 @@ namespace ApiBee
                     cargarApiario();
                 }
             }
+        }
+
+        private void btnAgregarColmena_Click(object sender, EventArgs e)
+        {
+            FormColmena formColmena = new FormColmena();
+            formColmena.ShowDialog();
         }
     }
 
