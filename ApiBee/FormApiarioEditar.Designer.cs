@@ -151,6 +151,7 @@
             // nudCapacidadAp
             // 
             nudCapacidadAp.Location = new Point(180, 177);
+            nudCapacidadAp.Maximum = new decimal(new int[] { 99999, 0, 0, 0 });
             nudCapacidadAp.Name = "nudCapacidadAp";
             nudCapacidadAp.Size = new Size(324, 32);
             nudCapacidadAp.TabIndex = 109;

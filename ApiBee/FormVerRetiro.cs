@@ -20,6 +20,7 @@ namespace ApiBee
     public partial class FormVerRetiro : Form
     {
         clRetiro r = new clRetiro();
+        public static Action ActualizarTabla;
         int idRetiro;
         string idfac;
         decimal subtotal;
@@ -27,6 +28,10 @@ namespace ApiBee
         public FormVerRetiro()
         {
             InitializeComponent();
+            ActualizarTabla = () =>
+            {
+                cargar(dato); // Llama al método cargar con el dato actual
+            };
             cbxBuscarPorRt.Text = "ID";
             cbxVerRt.Text = "Todos";
             cbxOrdenarRt.Text = "ID";
@@ -113,6 +118,23 @@ namespace ApiBee
             }
         }
 
+        private void cambioBtn()
+        {
+            if (cbxVerRt.Text == "Inhabilitados")
+            {
+                btnHabilitar.Location = new Point(1285, 899);
+                btnHabilitar.Visible = true;
+                buttonInhabilitarRetiro.Visible = false;
+                buttonInhabilitarRetiro.Location = new Point(861, 899);
+            }
+            else
+            {
+                btnHabilitar.Location = new Point(861, 899);
+                btnHabilitar.Visible = false;
+                buttonInhabilitarRetiro.Visible = true;
+                buttonInhabilitarRetiro.Location = new Point(1285, 899);
+            }
+        }
         public string filtros()
         {
             if (cbxVerRt.Text == "Todos")
@@ -201,7 +223,7 @@ namespace ApiBee
                 if (conn.State == System.Data.ConnectionState.Open)
                 {
                     conn.Close();
-                    MessageBox.Show("Retiro inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Retiro inhabilitado.", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 }
             }
@@ -224,7 +246,7 @@ namespace ApiBee
                 if (conn.State == System.Data.ConnectionState.Open)
                 {
                     conn.Close();
-                    MessageBox.Show("Retiro habilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Retiro habilitado.", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 }
             }
@@ -233,7 +255,7 @@ namespace ApiBee
 
         private void FormVerRetiro_Load(object sender, EventArgs e)
         {
-
+            dgvRt.CurrentCell = null;
         }
 
 
@@ -241,12 +263,12 @@ namespace ApiBee
         {
             if (idRetiro == 0)
             {
-                MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona un retiro.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
             else if (cbxVerRt.Text == "Inhabilitados")
             {
-                MessageBox.Show("Este retiro está inhabilitado", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este retiro está inhabilitado.", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -279,6 +301,7 @@ namespace ApiBee
 
         private void cbxVerRt_SelectedIndexChanged(object sender, EventArgs e)
         {
+            cambioBtn();
             dato = "%" + txtBuscarRt.Text + "%";
             cargar(dato);
         }
@@ -307,6 +330,7 @@ namespace ApiBee
                 if (ina == DialogResult.Yes)
                 {
                     habilitar();
+                    cargar(dato);
                 }
             }
             else
@@ -315,6 +339,7 @@ namespace ApiBee
                 if (ina == DialogResult.Yes)
                 {
                     inhabilitar();
+                    cargar(dato);
                 }
             }
         }
@@ -330,16 +355,16 @@ namespace ApiBee
         {
             if (idRetiro == 0)
             {
-                MessageBox.Show("Selecciona un retiro", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona un retiro.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
             }
             else if (cbxVerRt.Text == "Inhabilitados")
             {
-                MessageBox.Show("Este retiro está inhabilitado", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este retiro está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else if(idfac == "-")
+            else if (idfac == "-")
             {
-                MessageBox.Show("Este retiro no tiene factura", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este retiro no tiene factura.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -348,7 +373,20 @@ namespace ApiBee
                 formFacturaRetiro.ShowDialog();
             }
         }
-                
+
+        private void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            if(idRetiro > 0)
+            {
+                habilitar();
+                cargar(dato);
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un retiro.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
+        }
     }
 }
 

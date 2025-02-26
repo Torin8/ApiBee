@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!--
-    Microsoft ResX Schema 
+    Microsoft ResX Schema
 
     Version 2.0
 
@@ -48,7 +48,7 @@
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
             : and then encoded with base64 encoding.
-    
+
     mimetype: application/x-microsoft.net.object.soap.base64
     value   : The object must be serialized with
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
@@ -145,22 +145,20 @@
   <data name="buttonInhabilitarProducto.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DAAACwwBP0AiyAAAAJZJREFUSEvt0EEKg0AUBNE5nrl2BHMPc5Dxy9RKAmkoF4HMg7/SLsE2/aze+6vu
-        auOxU6F19G6xkv3ufHlsbvEkO33Gb9LI5dhp5HLsNHI5dhq5HDuNXI6dRi7HTiOXY6eRy7HTyOXYaeRy
-        7DRyOXYauRw7jVyOnUYux04jl2OnkcvV5j2myk4uV6NHnfn4XreQm/5OaweIAr9DAlRwTAAAAABJRU5E
-        rkJggg==
+        DAAACwwBP0AiyAAAAI9JREFUSEvt0EEKg1AQBFGPZ66tkNxDD9KurRAaShcB/1sP1TDTNPyrJJ98e/NO
+        SbKyfMHK/k83Dy/sDyf8l8VuxYDFbsWAxW7FgMVuxYDFbsWAxW7FgMVuxYDFbsWAxW7FgMVuxYDFbsWA
+        xW7FgMVuxYDFbsWAxW7FgMVulWRnRNjYrZK8Lo5vSWZ2h+c4AIgCv0OSxrPlAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="buttonStockProducto.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DAAACwwBP0AiyAAAAVxJREFUWEftlr1NA1EQhC9yB9CBawCZAqAF6ABaMCn/LUBMAi2ABLkJTWhLNrlz
-        pGX27XDCcPj85tCJ4D5ppXuzO/P2JMt20dHx77BlFpTbgxd/ZYOtdsHFL3G/bVFqF1x8H/fbPuo2HpvB
-        6PXA/FXYbIg6i8dmMHo9MH8UNrumJMOc7AX2wmYPlGSYk71AP2w2oVQCrYd6Td2fPHOshHr2An7JO6tH
-        OcHeGFXFE8dKqOct4MAzDav1KUkwQ1rgMay2S0mCGdICN2G1Q0oSzJAWOA6rXVKSYIa0wEFY7Y6SBDOk
-        BbbDaiNKEsyQFtgM69/A2DzgW4S9OYzUgN+/fC5Qb6g5yn+gqr6gVs7IIOgc9Z1TthM4187IIMjfyBmg
-        duLR5mwn/Bzy7zMyHhR5KfgzfMZ2AufaGRkEVf0pOWE7gXPtjAyC/APmF/hbzjzYNbYTfkatnOnoWKYo
-        PgCXgnJsatRPQwAAAABJRU5ErkJggg==
+        DAAACwwBP0AiyAAAAS5JREFUWEftlr1NA0EUhB25A9yBawBBAdACdAAtQArmpwWISaAFkCCHEEJbssnJ
+        kT601hw6j47DbxcsgvskS9bNzHuz1ul8vV5Hx3+DRd5d/3OsQGLNPSsBeFaBdddWAnCrArvAde0XycZ3
+        tAJcKHcIjGxWFr6jFeBAuUvXouQW2FHuzrUouQWGyo0btD7wWg02Hhv8c/x6K1ryoU+/QXtZ3PvFQ90r
+        /xy//iPARNmhaxFKCtwru+1ahJICV8ruuxahpMCRsueuRSgpsKfsjWsRSgpsKPvkWoSSAoMq/Bv4/KVI
+        7wQ+KBefHUIPnzPgDZjpD6rpAdXqyQY49RMBJ1FPNjpRYhPY0vdZ1JNNbXgaXA2fRj3ZfPNSchz1ZKMb
+        LC1Ip5ymwX6DLePp6HA+AZeCcmyL2pyNAAAAAElFTkSuQmCC
 </value>
   </data>
 </root>

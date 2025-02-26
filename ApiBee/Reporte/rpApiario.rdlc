@@ -826,7 +826,7 @@
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>3.05in</Height>
+    <Height>0.96045in</Height>
     <Style />
   </Body>
   <Width>13.65919in</Width>
@@ -1174,7 +1174,7 @@
       </Style>
     </PageHeader>
     <PageHeight>21cm</PageHeight>
-    <PageWidth>29.7cm</PageWidth>
+    <PageWidth>40cm</PageWidth>
     <LeftMargin>2cm</LeftMargin>
     <RightMargin>2cm</RightMargin>
     <TopMargin>2cm</TopMargin>

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ApiBee.Clases;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,6 +15,7 @@ namespace ApiBee
 {
     public partial class FormClienteEditar : Form
     {
+        clCliente c = new clCliente();
         int idcliente;
         bool editado = false;
         public event Action RegistroEditado;
@@ -36,7 +38,7 @@ namespace ApiBee
             {
                 // Si no es un número ni una tecla de control, cancelar el evento
                 e.Handled = true;
-                MessageBox.Show("Introducir únicamente números");
+                MessageBox.Show("Introducir únicamente números.");
             }
         }
 
@@ -67,7 +69,7 @@ namespace ApiBee
                     txtTel.Text = Convert.ToString(dr.GetString(6));
                     txtCorrElec.Text = Convert.ToString(dr.GetString(7));
                     dtpIngresoCL.Value = (dr.GetDateTime(8));
-
+                    datosIguales();
                 }
                 dr.Close();
             }
@@ -84,6 +86,30 @@ namespace ApiBee
 
 
         }
+        private void datosIguales()
+        {
+            c.Nombre1 = txtNombreCL.Text;
+            c.Apellido1 = txtApellidoCL.Text;
+            c.RFC1 = txtRFC.Text;
+            c.Puesto1 = txtPuesto.Text;
+            c.RazonSocial1 = txtRSocial.Text;
+            c.NumeroTelefonico1 = txtTel.Text;
+            c.Email1 = txtCorrElec.Text;
+            c.Empresa1 = txtEmpresa.Text;
+        }
+        private bool evitarGuardar()
+        {
+            if(c.Nombre1 == txtNombreCL.Text & c.Apellido1 == txtApellidoCL.Text & c.RFC1 == txtRFC.Text
+                & c.Puesto1 == txtPuesto.Text & c.RazonSocial1 == txtRSocial.Text & c.NumeroTelefonico1 == txtTel.Text
+                & c.Email1 == txtCorrElec.Text & c.Empresa1 == txtEmpresa.Text)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
 
         private bool validar()
         {
@@ -93,21 +119,21 @@ namespace ApiBee
             // Validación de campos obligatorios
             if (string.IsNullOrWhiteSpace(txtApellidoCL.Text) || string.IsNullOrWhiteSpace(txtNombreCL.Text) || string.IsNullOrWhiteSpace(txtTel.Text))
             {
-                MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
             // Validación RFC
             if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
             {
-                MessageBox.Show("RFC de 12 o 13 caracteres", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("RFC de 12 o 13 caracteres.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
             // Validación del correo electrónico
             if (!Regex.IsMatch(txtCorrElec.Text, pattern))
             {
-                MessageBox.Show("Correo electrónico inválido", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Correo electrónico inválido.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -159,6 +185,7 @@ namespace ApiBee
                         if (filasAfectadas > 0)
                         {
                             editado = true;
+                            datosIguales();
                         }
                     }
                 }
@@ -173,7 +200,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de cliente editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de cliente editados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreCL.Focus();
                         editado = true;
 
@@ -200,7 +227,7 @@ namespace ApiBee
             if (validar())
             {
                 Editar(idcliente);
-
+                
                 RegistroEditado?.Invoke(); // notificar que se debe refrescar dgvCL
 
                 this.Refresh(); //REFRESCA EL REGISTRO
@@ -212,7 +239,7 @@ namespace ApiBee
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            if (editado == false) // si el formulario ya está editado, cerrarlo sin confirmación
+            if (editado == false & evitarGuardar() == true) // si el formulario ya está editado, cerrarlo sin confirmación
             {
                 e.Cancel = false; // Permitir el cierre
                 return;

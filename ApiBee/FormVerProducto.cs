@@ -25,7 +25,6 @@ namespace ApiBee
         public FormVerProducto()
         {
             InitializeComponent();
-            CargarPro();
             ActualizarDgvPr = RefrescarTabla;
             dgvPr.ClearSelection();
             iIdp = iIdp;
@@ -182,8 +181,9 @@ namespace ApiBee
                     r.PrecioUnitario1 = Convert.ToDecimal(reader.GetValue(3));  // PRECIO_UNITARIO (numeric)
                     r.UnidadP1 = reader.GetString(4);                      // UNIDADP (varchar)
                     r.FormatoP1 = reader.GetString(5);                     // FORMATOP (varchar)
+                    r.stock = !reader.IsDBNull(6) ? reader.GetInt32(6) : 0;
 
-                    dgvPr.Rows.Add(r.IdProduto, r.Nombre1, r.FormatoP1, r.Cantidad1, r.UnidadP1, r.PrecioUnitario1);
+                    dgvPr.Rows.Add(r.IdProduto, r.Nombre1, r.FormatoP1, r.Cantidad1, r.UnidadP1, r.PrecioUnitario1, r.stock.ToString());
                 }
                 reader.Close();
             }
@@ -195,19 +195,38 @@ namespace ApiBee
 
         }
 
+        private void cambioBtn()
+        {
+            if (cbxVerPr.Text == "Inhabilitados")
+            {
+                btnHabilitar.Location = new Point(112, 3);
+                btnHabilitar.Visible = true;
+                buttonInhabilitarProducto.Visible = false;
+                buttonInhabilitarProducto.Location = new Point(265, 3);
+            }
+            else
+            {
+                btnHabilitar.Location = new Point(265, 3);
+                btnHabilitar.Visible = false;
+                buttonInhabilitarProducto.Visible = true;
+                buttonInhabilitarProducto.Location = new Point(112, 3);
+            }
+        }
+
         private string filtros()
         {
-            return "SELECT * FROM PRODUCTO WHERE " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verProductos() + " " + orden(); ;
+            return r.selectProducto() + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verProductos() + " " + r.agruparConsulta()
+                + orden();
 
-        } 
+        }
 
         private string verProductos()
         {
             switch (cbxVerPr.Text)
             {
-                case "Inhabilitados": return "ACTIVO = 0";
-                case "Habilitados": return "ACTIVO > 0";
-                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
+                case "Inhabilitados": return "p.ACTIVO = 0";
+                case "Habilitados": return "p.ACTIVO > 0";
+                default: return "p.ACTIVO > 0"; // Valor por defecto (habilitados)
             }
 
         }
@@ -226,11 +245,12 @@ namespace ApiBee
         {
             switch (cbxOrdenarPorPr.Text)
             {
-                case "Nombre": return "NOMBRE";
-                case "Contenido": return "CANTIDAD";
-                case "Precio Unitario": return "PRECIO_UNITARIO";
-                case "Unidad": return "UNIDADP";
-                case "Formato": return "FORMATOP";
+                case "Nombre": return "p.NOMBRE";
+                case "Contenido": return "p.CANTIDAD";
+                case "Precio Unitario": return "p.PRECIO_UNITARIO";
+                case "Unidad": return "p.UNIDADP";
+                case "Formato": return "p.FORMATOP";
+                case "Stock": return "STOCK";
             }
             return "";
         }
@@ -239,11 +259,11 @@ namespace ApiBee
         {
             switch (cbxBuscarPorPr.Text)
             {
-                case "Nombre": return "NOMBRE";
-                case "Cantidad": return "CANTIDAD";
-                case "Precio Unitario": return "PRECIO_UNITARIO";
-                case "Unidad": return "UNIDADP";
-                case "Formato": return "FORMATOP";
+                case "Nombre": return "p.NOMBRE";
+                case "Cantidad": return "p.CANTIDAD";
+                case "Precio Unitario": return "p.PRECIO_UNITARIO";
+                case "Unidad": return "p.UNIDADP";
+                case "Formato": return "p.FORMATOP";
                 default: return "";
             }
         }
@@ -255,27 +275,23 @@ namespace ApiBee
         //- - - - - - - - - EVENTOS
         private void FormVerProducto_Load(object sender, EventArgs e)
         {
-            CargarPro();
+
             dgvPr.ClearSelection();
         }
 
         private void buttonStockProducto_Click(object sender, EventArgs e)
         {
-            if(iIdp > 0)
+            if (iIdp > 0)
             {
                 FormProductoStock formProductoStock = new FormProductoStock(iIdp);
                 formProductoStock.Show();
             }
             else
             {
-                MessageBox.Show("Selecciona un producto", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona un producto.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void dgvPr_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
 
         private void dgvPr_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -287,7 +303,7 @@ namespace ApiBee
 
         private void buttonInhabilitarProducto_Click(object sender, EventArgs e)
         {
-            if(activo == true)
+            if (iIdp > 0)
             {
                 DialogResult Inhabilitar = MessageBox.Show(
            "¿Desea inhabilitar el registro?",
@@ -300,19 +316,20 @@ namespace ApiBee
                 {
                     Condenar(iIdp);
                     Matar(iIdp);
+                    cargar(dato);
                 }
                 else
                 {
-
+                    
                 }
             }
             else
             {
-                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona un producto.", "Erorr", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            
-            
-            
+
+
+
         }
 
         private void dgvPr_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -351,6 +368,7 @@ namespace ApiBee
 
         private void cbxVerPr_SelectedIndexChanged(object sender, EventArgs e)
         {
+            cambioBtn();
             dato = txtBuscarPr.Text;
             cargar(dato);
         }
@@ -367,8 +385,22 @@ namespace ApiBee
             cargar(dato);
         }
 
+        private void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            if(iIdp > 0)
+            {
+                Revivir(iIdp);
+                cargar(dato);
+            }
+            else
+            {
+                MessageBox.Show("Selecciona un producto.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+                
+        }
 
-        
+
+
 
 
 

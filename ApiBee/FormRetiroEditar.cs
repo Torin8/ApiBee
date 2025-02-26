@@ -20,6 +20,8 @@ namespace ApiBee
     {
         clRetiro r = new clRetiro();
         FormRetiro retiro = new FormRetiro();
+        public event Action Registrado;
+        private bool val = false;
         DateTime facD;
         string e;
         bool facturaCheck;
@@ -177,7 +179,7 @@ namespace ApiBee
                     chkCobradoRt.Checked = Convert.ToBoolean(rdr.GetBoolean(9));
                     nudMontoRt.Value = Convert.ToDecimal(rdr.GetDecimal(10));
                     nudMontoExtraRt.Value = Convert.ToDecimal(rdr.GetDecimal(11));
-                    chkFacturaRt.Checked = Convert.ToBoolean(rdr.GetValue(13));
+                    chkFacturaRt.Checked = rdr.IsDBNull(13) ? false : Convert.ToBoolean(rdr.GetValue(13));
                     datosIgual();
                 }
                 rdr.Close();
@@ -208,18 +210,18 @@ namespace ApiBee
             //Validando que los campos se llenen
             if (txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "")
             {
-                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Rellena los datos obligatorios.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             if (nudNumEnjambresRt.Value == 0)
             {
-                MessageBox.Show("Ingresa el número de ejambres retirados", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Ingresa el número de ejambres retirados.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             if (chkFacturaRt.Checked == true & chkCobradoRt.Checked == false)
             {
-                MessageBox.Show("No puede agregar factura si no está cobrado", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No puede agregar factura si no está cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             return true;
@@ -313,7 +315,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de retiro editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de retiro editados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         editado = true;
 
@@ -359,6 +361,7 @@ namespace ApiBee
                 ponerFactura();
                 buscarFactura();
                 datosIgual();
+                FormVerRetiro.ActualizarTabla?.Invoke();
             }
         }
 
@@ -407,6 +410,7 @@ namespace ApiBee
                         Editar(sidRetiro);
                         facturaNueva();
                         ponerFactura();
+                        FormVerRetiro.ActualizarTabla?.Invoke();
                         this.Close();
                     }
                     else

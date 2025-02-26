@@ -22,6 +22,8 @@ namespace ApiBee
         string idfac;
         decimal total;
         DateTime facD;
+        public event Action Registrado;
+        private bool val = false;
         public FormApiario()
         {
             InitializeComponent();
@@ -39,15 +41,17 @@ namespace ApiBee
             groupBoxRenta.Visible = false;
             groupBoxFechasRenta.Visible = false;
             btnBuscarCliente.Visible = false;
+            btnAgregarCliente.Visible = false;
         }
 
         private void mostrarRenta()
         {
-            this.Size = new Size(1159, 686);
-            btnGuardarAp.Location = new Point(962, 576);
+            this.Size = new Size(1236, 686);
+            btnGuardarAp.Location = new Point(1046, 576);
             groupBoxFechasRenta.Visible = true;
             groupBoxRenta.Visible = true;
             btnBuscarCliente.Visible = true;
+            btnAgregarCliente.Visible = true;
         }
 
         private void cargarCliente()
@@ -185,8 +189,10 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Apiario guardado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Apiario guardado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreAp.Focus();
+                        FormVerApiarios.ActualizarTabla?.Invoke();
+                        val = true;
                     }
                 }
             }
@@ -260,13 +266,13 @@ namespace ApiBee
             {
                 if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | txtNombreCliente.Text == "")
                 {
-                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
                 if (nudMontoRe.Value <= 0)
                 {
-                    MessageBox.Show("Ingresa un monto adquirido", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Ingresa un monto adquirido.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
 
@@ -284,12 +290,12 @@ namespace ApiBee
                 }
                 if (dtpEntradaRe.Value == dtpSalidaRe.Value)
                 {
-                    MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
                 if (dtpEntradaRe.Value > dtpSalidaRe.Value)
                 {
-                    MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
             }
@@ -297,7 +303,7 @@ namespace ApiBee
             {
                 if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
                 {
-                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 // Validar que el campo "Capacidad" sea mayor a 0
@@ -314,7 +320,7 @@ namespace ApiBee
                 }
                 if (chkCobradoRe.Checked == true & chkCobradoRe.Checked == false)
                 {
-                    MessageBox.Show("No puede agregar factura si no está cobrado", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("No puede agregar factura si no está cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
             }
@@ -377,6 +383,7 @@ namespace ApiBee
                     ponerFactura();
                 }
                 apiarioInicial();
+                FormVerApiarios.ActualizarTabla?.Invoke();
                 LimpiarCampos();
             }
 
@@ -429,6 +436,7 @@ namespace ApiBee
                         }
                         apiarioInicial();
                         LimpiarCampos();
+                        FormVerApiarios.ActualizarTabla?.Invoke();
                     }
                     else
                     {
@@ -474,7 +482,7 @@ namespace ApiBee
 
         private void chkCobradoRe_CheckedChanged(object sender, EventArgs e)
         {
-            if(chkCobradoRe.Checked == true)
+            if (chkCobradoRe.Checked == true)
             {
                 chkFacturaRe.Enabled = true;
             }
@@ -483,6 +491,12 @@ namespace ApiBee
                 chkFacturaRe.Enabled = false;
                 chkFacturaRe.Checked = false;
             }
+        }
+
+        private void btnAgregarCliente_Click(object sender, EventArgs e)
+        {
+            FormCliente formCliente = new FormCliente();
+            formCliente.ShowDialog();
         }
     }
 }

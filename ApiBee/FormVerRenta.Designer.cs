@@ -31,6 +31,15 @@
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerRenta));
             dgvRe = new DataGridView();
+            idapiario = new DataGridViewTextBoxColumn();
+            ColumnClienteA = new DataGridViewTextBoxColumn();
+            ColumnCultivo = new DataGridViewTextBoxColumn();
+            ColumnCobrado = new DataGridViewCheckBoxColumn();
+            ColumnFactura = new DataGridViewTextBoxColumn();
+            ColumnMonto = new DataGridViewTextBoxColumn();
+            ColumnTotal = new DataGridViewTextBoxColumn();
+            ColumnEntrada = new DataGridViewTextBoxColumn();
+            ColumnSalida = new DataGridViewTextBoxColumn();
             cbxBuscarPorRe = new ComboBox();
             label5 = new Label();
             txtBuscarRe = new TextBox();
@@ -46,15 +55,6 @@
             labelRegistrarP = new Label();
             btnReporteRenta = new Button();
             btnFacturaRenta = new Button();
-            idapiario = new DataGridViewTextBoxColumn();
-            ColumnClienteA = new DataGridViewTextBoxColumn();
-            ColumnCultivo = new DataGridViewTextBoxColumn();
-            ColumnCobrado = new DataGridViewCheckBoxColumn();
-            ColumnFactura = new DataGridViewTextBoxColumn();
-            ColumnMonto = new DataGridViewTextBoxColumn();
-            ColumnTotal = new DataGridViewTextBoxColumn();
-            ColumnEntrada = new DataGridViewTextBoxColumn();
-            ColumnSalida = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvRe).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -70,7 +70,7 @@
             dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvRe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -80,14 +80,100 @@
             dgvRe.GridColor = Color.FromArgb(220, 173, 141);
             dgvRe.Location = new Point(32, 183);
             dgvRe.Margin = new Padding(3, 4, 3, 4);
+            dgvRe.MultiSelect = false;
             dgvRe.Name = "dgvRe";
             dgvRe.ReadOnly = true;
             dgvRe.RowHeadersVisible = false;
             dgvRe.RowHeadersWidth = 51;
             dgvRe.RowTemplate.Height = 25;
+            dgvRe.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvRe.Size = new Size(1527, 550);
             dgvRe.TabIndex = 15;
             dgvRe.CellClick += dgvRe_CellClick;
+            // 
+            // idapiario
+            // 
+            idapiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            idapiario.HeaderText = "ID";
+            idapiario.MinimumWidth = 6;
+            idapiario.Name = "idapiario";
+            idapiario.ReadOnly = true;
+            idapiario.SortMode = DataGridViewColumnSortMode.NotSortable;
+            idapiario.Width = 32;
+            // 
+            // ColumnClienteA
+            // 
+            ColumnClienteA.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnClienteA.HeaderText = "Cliente";
+            ColumnClienteA.MinimumWidth = 6;
+            ColumnClienteA.Name = "ColumnClienteA";
+            ColumnClienteA.ReadOnly = true;
+            ColumnClienteA.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColumnCultivo
+            // 
+            ColumnCultivo.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnCultivo.HeaderText = "Cultivo";
+            ColumnCultivo.MinimumWidth = 6;
+            ColumnCultivo.Name = "ColumnCultivo";
+            ColumnCultivo.ReadOnly = true;
+            ColumnCultivo.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColumnCobrado
+            // 
+            ColumnCobrado.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnCobrado.HeaderText = "Cobrado";
+            ColumnCobrado.MinimumWidth = 6;
+            ColumnCobrado.Name = "ColumnCobrado";
+            ColumnCobrado.ReadOnly = true;
+            ColumnCobrado.Resizable = DataGridViewTriState.True;
+            ColumnCobrado.Width = 77;
+            // 
+            // ColumnFactura
+            // 
+            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnFactura.HeaderText = "Factura";
+            ColumnFactura.MinimumWidth = 6;
+            ColumnFactura.Name = "ColumnFactura";
+            ColumnFactura.ReadOnly = true;
+            ColumnFactura.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnFactura.Width = 71;
+            // 
+            // ColumnMonto
+            // 
+            ColumnMonto.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnMonto.HeaderText = "Monto adquirido";
+            ColumnMonto.MinimumWidth = 6;
+            ColumnMonto.Name = "ColumnMonto";
+            ColumnMonto.ReadOnly = true;
+            ColumnMonto.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColumnTotal
+            // 
+            ColumnTotal.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnTotal.HeaderText = "Total";
+            ColumnTotal.MinimumWidth = 6;
+            ColumnTotal.Name = "ColumnTotal";
+            ColumnTotal.ReadOnly = true;
+            ColumnTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColumnEntrada
+            // 
+            ColumnEntrada.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnEntrada.HeaderText = "Fecha de entrada";
+            ColumnEntrada.MinimumWidth = 6;
+            ColumnEntrada.Name = "ColumnEntrada";
+            ColumnEntrada.ReadOnly = true;
+            ColumnEntrada.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // ColumnSalida
+            // 
+            ColumnSalida.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnSalida.HeaderText = "Fecha de salida";
+            ColumnSalida.MinimumWidth = 6;
+            ColumnSalida.Name = "ColumnSalida";
+            ColumnSalida.ReadOnly = true;
+            ColumnSalida.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // cbxBuscarPorRe
             // 
@@ -264,82 +350,6 @@
             btnFacturaRenta.UseVisualStyleBackColor = false;
             btnFacturaRenta.Click += btnFacturaRenta_Click;
             // 
-            // idapiario
-            // 
-            idapiario.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            idapiario.HeaderText = "ID";
-            idapiario.MinimumWidth = 6;
-            idapiario.Name = "idapiario";
-            idapiario.ReadOnly = true;
-            idapiario.Width = 55;
-            // 
-            // ColumnClienteA
-            // 
-            ColumnClienteA.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnClienteA.HeaderText = "Cliente";
-            ColumnClienteA.MinimumWidth = 6;
-            ColumnClienteA.Name = "ColumnClienteA";
-            ColumnClienteA.ReadOnly = true;
-            // 
-            // ColumnCultivo
-            // 
-            ColumnCultivo.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnCultivo.HeaderText = "Cultivo";
-            ColumnCultivo.MinimumWidth = 6;
-            ColumnCultivo.Name = "ColumnCultivo";
-            ColumnCultivo.ReadOnly = true;
-            // 
-            // ColumnCobrado
-            // 
-            ColumnCobrado.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnCobrado.HeaderText = "Cobrado";
-            ColumnCobrado.MinimumWidth = 6;
-            ColumnCobrado.Name = "ColumnCobrado";
-            ColumnCobrado.ReadOnly = true;
-            ColumnCobrado.Resizable = DataGridViewTriState.True;
-            ColumnCobrado.SortMode = DataGridViewColumnSortMode.Automatic;
-            // 
-            // ColumnFactura
-            // 
-            ColumnFactura.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            ColumnFactura.HeaderText = "Factura";
-            ColumnFactura.MinimumWidth = 6;
-            ColumnFactura.Name = "ColumnFactura";
-            ColumnFactura.ReadOnly = true;
-            ColumnFactura.Width = 94;
-            // 
-            // ColumnMonto
-            // 
-            ColumnMonto.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnMonto.HeaderText = "Monto adquirido";
-            ColumnMonto.MinimumWidth = 6;
-            ColumnMonto.Name = "ColumnMonto";
-            ColumnMonto.ReadOnly = true;
-            // 
-            // ColumnTotal
-            // 
-            ColumnTotal.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnTotal.HeaderText = "Total";
-            ColumnTotal.MinimumWidth = 6;
-            ColumnTotal.Name = "ColumnTotal";
-            ColumnTotal.ReadOnly = true;
-            // 
-            // ColumnEntrada
-            // 
-            ColumnEntrada.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnEntrada.HeaderText = "Fecha de entrada";
-            ColumnEntrada.MinimumWidth = 6;
-            ColumnEntrada.Name = "ColumnEntrada";
-            ColumnEntrada.ReadOnly = true;
-            // 
-            // ColumnSalida
-            // 
-            ColumnSalida.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            ColumnSalida.HeaderText = "Fecha de salida";
-            ColumnSalida.MinimumWidth = 6;
-            ColumnSalida.Name = "ColumnSalida";
-            ColumnSalida.ReadOnly = true;
-            // 
             // FormVerRenta
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -367,6 +377,7 @@
             MaximizeBox = false;
             Name = "FormVerRenta";
             Text = "ApiBee - Ver renta";
+            Load += FormVerRenta_Load;
             ((System.ComponentModel.ISupportInitialize)dgvRe).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);

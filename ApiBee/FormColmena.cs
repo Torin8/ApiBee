@@ -15,6 +15,7 @@ namespace ApiBee
 {
     public partial class FormColmena : Form
     {
+
         int sIdcolmena;
         int colbasti = 0; //toma el id de la colmena dividida
         int traspaso = 0; //toma el número de bastidores de la colmena a crear o dividir.
@@ -42,6 +43,7 @@ namespace ApiBee
 
 
         //- - - - - - - - - - MÉTODOS
+
 
         private void cargarApiario()
         {
@@ -72,7 +74,7 @@ namespace ApiBee
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
             tomarBasti(colbasti); //toma cantidad de bastidores de la colmena original
             nudBastidoresCo.Maximum = bastis - 1;
-            MessageBox.Show("Se restarán bastidores a la colmena original.","División",MessageBoxButtons.OK,MessageBoxIcon.Information);
+            MessageBox.Show("Se restarán bastidores a la colmena original.", "División", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 
@@ -167,7 +169,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de colmena guardados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de colmena guardados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         if (division)
                         {
@@ -237,7 +239,7 @@ namespace ApiBee
                         if (con.State == System.Data.ConnectionState.Open)
                         {
                             con.Close();
-                            MessageBox.Show("División realizada con éxito", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show("División realizada con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             editado = true;
                         }
                     }
@@ -312,9 +314,9 @@ namespace ApiBee
 
         private bool validar()
         {
-            if (txtNombreApiario.Text=="" | cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
+            if (txtNombreApiario.Text == "" | cbxOrigenCo.SelectedItem == null || cbxEstadoCo.SelectedItem == null)
             {
-                MessageBox.Show("Llene los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Llene los campos obligatorios.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             //verificar bastidores
@@ -410,6 +412,14 @@ namespace ApiBee
         //Cargar
         private void FormColmena_Load(object sender, EventArgs e)
         {
+            if (division == true)
+            {
+                labelRegistrarP.Text = "AGREGAR DIVISIÓN";
+            }
+            else
+            {
+                labelRegistrarP.Text = "AGREGAR COLMENA";
+            }
             consecutivo();
         }
 
@@ -584,6 +594,12 @@ namespace ApiBee
                     cargarApiario();
                 }
             }
+        }
+
+        private void btnAgregarColmena_Click(object sender, EventArgs e)
+        {
+            FormApiario formApiario = new FormApiario();
+            formApiario.ShowDialog();
         }
     }
 }

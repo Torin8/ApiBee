@@ -78,6 +78,7 @@ namespace ApiBee
 
             txtNombrePr.Clear();
             cbxFormatoPr.SelectedIndex = -1;
+            txtUnidad.Clear();
             nudPrecioPr.Value = nudPrecioPr.Minimum;
             nudCantidadPr.Value = nudCantidadPr.Minimum;
         }
@@ -87,14 +88,14 @@ namespace ApiBee
             // Verificar 
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) || cbxFormatoPr.SelectedItem == null)
             {
-                MessageBox.Show("Debe llenar los campos obligatorios", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Debe llenar los campos obligatorios.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
             // Verificar que el "precio unitario" sea mayor a 0
             if (nudPrecioPr.Value == 0)
             {
-                MessageBox.Show("Indique el precio unitario", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Indique el precio unitario.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             return true;
@@ -153,7 +154,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Producto registrado exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Producto registrado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombrePr.Focus();
                         FormVerProducto.ActualizarDgvPr?.Invoke();
@@ -283,8 +284,13 @@ namespace ApiBee
         private void btnAgregarPresentacion_Click(object sender, EventArgs e)
         {
             FormPresentacion presentacion = new FormPresentacion();
-            this.Close();
-            presentacion.Show();
+            presentacion.PresentacionGuardada += (formato, unidad) =>
+            {
+                // Actualizar el ComboBox con la nueva presentación
+                cargarPre();
+                cbxFormatoPr.SelectedValue = formato;
+            };
+            presentacion.ShowDialog();
         }
 
         private void FormProducto_FormClosed(object sender, FormClosedEventArgs e)

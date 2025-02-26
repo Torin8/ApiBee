@@ -20,13 +20,18 @@ namespace ApiBee
         int ApiarioId;
         int RevisionID;
         int AlimentacionID;
+        int i;
         string Tabla;
         bool guardado;
+        public event Action Registrado;
+        private bool val = false;
+        List<DateTime> fechas;
 
         clApiario a = new clApiario();
         public FormApiarioFecha(int IdApiario)
         {
             InitializeComponent();
+            fechas = new List<DateTime>();
             dtpBuscarDesde.Value = Convert.ToDateTime("01/11/2024");
             ApiarioId = IdApiario;
             fechaHoy();
@@ -35,6 +40,7 @@ namespace ApiBee
             cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             Tabla = "ALIMENTACION";
             cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
+            i = 0;
         }
 
         private void fechaHoy()
@@ -72,8 +78,14 @@ namespace ApiBee
             return id;
         }
 
+        private bool validarFecha(DateTime dtpFecha)
+        {
+            return !fechas.Contains(dtpFecha); // Verificar si la fecha ya existe en la lista
+        }
+
         private void cargarRegistro(string tabla, int id, DateTime fecha)
         {
+            
             switch (tabla)
             {
                 case "REVISION": dgvFechasR.Rows.Clear(); break;
@@ -102,7 +114,8 @@ namespace ApiBee
                     {
                         dgvFechasA.Rows.Add(id, fecha.ToString("dd/MM/yyyy"));
                     }
-
+                    fechas.Add(fecha);
+                    i++;
                 }
                 reader.Close();
             }
@@ -150,6 +163,7 @@ namespace ApiBee
                 {
                     con.Close();
                     fechaHoy();
+                    
                 }
             }
         }
@@ -180,6 +194,7 @@ namespace ApiBee
                     {
                         con.Close();
                         fechaHoy();
+                        FormVerApiarios.ActualizarTabla?.Invoke();
                     }
                 }
             }
@@ -194,16 +209,35 @@ namespace ApiBee
         {
             Tabla = "REVISION";
             RevisionID = consecutivo(Tabla, RevisionID);
-            actualizarFecha(RevisionID, Tabla, dtpFechaRevision.Value);
-            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
+            if(validarFecha(dtpFechaRevision.Value) == true)
+            {
+                actualizarFecha(RevisionID, Tabla, dtpFechaRevision.Value);
+                fechas.Clear();
+                cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
+                FormVerApiarios.ActualizarTabla?.Invoke();
+            }
+            else
+            {
+                MessageBox.Show("Ya existe esta fecha en los registros.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            }
+            
         }
 
         private void btnActualizarAlimentacion_Click(object sender, EventArgs e)
         {
             Tabla = "ALIMENTACION";
             RevisionID = consecutivo(Tabla, RevisionID);
-            actualizarFecha(RevisionID, Tabla, dtpFechaAlimentacion.Value);
-            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
+            if(validarFecha(dtpFechaAlimentacion.Value) == true)
+            {
+                actualizarFecha(RevisionID, Tabla, dtpFechaAlimentacion.Value);
+                fechas.Clear();
+                cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
+                FormVerApiarios.ActualizarTabla?.Invoke();
+            }
+            else
+            {
+                MessageBox.Show("Ya existe esta fecha en los registros.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            }
         }
 
         private void dtpBuscarDesde_ValueChanged(object sender, EventArgs e)
@@ -237,21 +271,23 @@ namespace ApiBee
                 RevisionID = Convert.ToInt32(dgvFechasR.Rows[e.RowIndex].Cells[0].Value);
             }
             catch { }
-            
+
         }
 
         private void btnBorrarRevision_Click(object sender, EventArgs e)
         {
             if (RevisionID == 0)
             {
-                MessageBox.Show("Selecciona una fecha de revisión", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona una fecha de revisión.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
                 Tabla = "REVISION";
                 borrarFecha(Tabla, RevisionID);
+                fechas.Clear();
                 dgvFechasA.ClearSelection();
                 cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
+                FormVerApiarios.ActualizarTabla?.Invoke();
             }
 
         }
@@ -260,14 +296,16 @@ namespace ApiBee
         {
             if (AlimentacionID == 0)
             {
-                MessageBox.Show("Selecciona una fecha de revisión", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona una fecha de revisión.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
                 Tabla = "ALIMENTACION";
                 borrarFecha(Tabla, AlimentacionID);
+                fechas.Clear();
                 dgvFechasA.ClearSelection();
                 cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
+                FormVerApiarios.ActualizarTabla?.Invoke();
             }
 
         }
@@ -279,6 +317,14 @@ namespace ApiBee
                 AlimentacionID = Convert.ToInt32((dgvFechasA.Rows[e.RowIndex].Cells[0].Value));
             }
             catch { }
+
+        }
+
+        private void FormApiarioFecha_Load(object sender, EventArgs e)
+        {
+            
+            dgvFechasA.CurrentCell = null;
+            dgvFechasR.CurrentCell = null;
             
         }
     }

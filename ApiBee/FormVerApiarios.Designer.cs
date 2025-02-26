@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerApiarios));
             dgvAp = new DataGridView();
             idapiario = new DataGridViewTextBoxColumn();
@@ -59,6 +59,7 @@
             buttonVerRenta = new Button();
             flowLayoutPanel1 = new FlowLayoutPanel();
             btnReporte = new Button();
+            btnHabilitar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -70,25 +71,27 @@
             dgvAp.AllowUserToResizeColumns = false;
             dgvAp.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvAp.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvAp.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvAp.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAp.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAp.Columns.AddRange(new DataGridViewColumn[] { idapiario, nombreapi, fechadecreacionap, ubicacionap, capacidadcolmenasap, ColumnNumeroColmena, ColumnColmenasVivas, ColumnColmenasMuertas, ColumnEspacioColmena, ColumnFechaAlimentación, ColumnFechaRevision, ColumnRentado });
             dgvAp.EnableHeadersVisualStyles = false;
             dgvAp.GridColor = Color.FromArgb(220, 173, 141);
             dgvAp.Location = new Point(19, 179);
             dgvAp.Margin = new Padding(3, 4, 3, 4);
+            dgvAp.MultiSelect = false;
             dgvAp.Name = "dgvAp";
             dgvAp.ReadOnly = true;
             dgvAp.RowHeadersVisible = false;
             dgvAp.RowHeadersWidth = 51;
             dgvAp.RowTemplate.Height = 25;
+            dgvAp.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvAp.Size = new Size(1320, 555);
             dgvAp.TabIndex = 14;
             dgvAp.CellClick += dgvAp_CellClick;
@@ -101,7 +104,8 @@
             idapiario.MinimumWidth = 6;
             idapiario.Name = "idapiario";
             idapiario.ReadOnly = true;
-            idapiario.Width = 55;
+            idapiario.SortMode = DataGridViewColumnSortMode.NotSortable;
+            idapiario.Width = 32;
             // 
             // nombreapi
             // 
@@ -110,7 +114,8 @@
             nombreapi.MinimumWidth = 6;
             nombreapi.Name = "nombreapi";
             nombreapi.ReadOnly = true;
-            nombreapi.Width = 97;
+            nombreapi.SortMode = DataGridViewColumnSortMode.NotSortable;
+            nombreapi.Width = 74;
             // 
             // fechadecreacionap
             // 
@@ -119,7 +124,8 @@
             fechadecreacionap.MinimumWidth = 6;
             fechadecreacionap.Name = "fechadecreacionap";
             fechadecreacionap.ReadOnly = true;
-            fechadecreacionap.Width = 155;
+            fechadecreacionap.SortMode = DataGridViewColumnSortMode.NotSortable;
+            fechadecreacionap.Width = 132;
             // 
             // ubicacionap
             // 
@@ -128,7 +134,8 @@
             ubicacionap.MinimumWidth = 6;
             ubicacionap.Name = "ubicacionap";
             ubicacionap.ReadOnly = true;
-            ubicacionap.Width = 110;
+            ubicacionap.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ubicacionap.Width = 87;
             // 
             // capacidadcolmenasap
             // 
@@ -137,7 +144,8 @@
             capacidadcolmenasap.MinimumWidth = 6;
             capacidadcolmenasap.Name = "capacidadcolmenasap";
             capacidadcolmenasap.ReadOnly = true;
-            capacidadcolmenasap.Width = 192;
+            capacidadcolmenasap.SortMode = DataGridViewColumnSortMode.NotSortable;
+            capacidadcolmenasap.Width = 169;
             // 
             // ColumnNumeroColmena
             // 
@@ -146,7 +154,8 @@
             ColumnNumeroColmena.MinimumWidth = 6;
             ColumnNumeroColmena.Name = "ColumnNumeroColmena";
             ColumnNumeroColmena.ReadOnly = true;
-            ColumnNumeroColmena.Width = 176;
+            ColumnNumeroColmena.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnNumeroColmena.Width = 153;
             // 
             // ColumnColmenasVivas
             // 
@@ -155,7 +164,8 @@
             ColumnColmenasVivas.MinimumWidth = 6;
             ColumnColmenasVivas.Name = "ColumnColmenasVivas";
             ColumnColmenasVivas.ReadOnly = true;
-            ColumnColmenasVivas.Width = 139;
+            ColumnColmenasVivas.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnColmenasVivas.Width = 116;
             // 
             // ColumnColmenasMuertas
             // 
@@ -164,7 +174,8 @@
             ColumnColmenasMuertas.MinimumWidth = 6;
             ColumnColmenasMuertas.Name = "ColumnColmenasMuertas";
             ColumnColmenasMuertas.ReadOnly = true;
-            ColumnColmenasMuertas.Width = 161;
+            ColumnColmenasMuertas.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnColmenasMuertas.Width = 138;
             // 
             // ColumnEspacioColmena
             // 
@@ -173,7 +184,8 @@
             ColumnEspacioColmena.MinimumWidth = 6;
             ColumnEspacioColmena.Name = "ColumnEspacioColmena";
             ColumnEspacioColmena.ReadOnly = true;
-            ColumnEspacioColmena.Width = 135;
+            ColumnEspacioColmena.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnEspacioColmena.Width = 112;
             // 
             // ColumnFechaAlimentación
             // 
@@ -182,7 +194,8 @@
             ColumnFechaAlimentación.MinimumWidth = 6;
             ColumnFechaAlimentación.Name = "ColumnFechaAlimentación";
             ColumnFechaAlimentación.ReadOnly = true;
-            ColumnFechaAlimentación.Width = 229;
+            ColumnFechaAlimentación.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnFechaAlimentación.Width = 206;
             // 
             // ColumnFechaRevision
             // 
@@ -191,7 +204,8 @@
             ColumnFechaRevision.MinimumWidth = 6;
             ColumnFechaRevision.Name = "ColumnFechaRevision";
             ColumnFechaRevision.ReadOnly = true;
-            ColumnFechaRevision.Width = 145;
+            ColumnFechaRevision.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnFechaRevision.Width = 122;
             // 
             // ColumnRentado
             // 
@@ -201,8 +215,7 @@
             ColumnRentado.Name = "ColumnRentado";
             ColumnRentado.ReadOnly = true;
             ColumnRentado.Resizable = DataGridViewTriState.True;
-            ColumnRentado.SortMode = DataGridViewColumnSortMode.Automatic;
-            ColumnRentado.Width = 99;
+            ColumnRentado.Width = 76;
             // 
             // label2
             // 
@@ -388,10 +401,11 @@
             flowLayoutPanel1.Controls.Add(buttonHistorialFechas);
             flowLayoutPanel1.Controls.Add(buttonVerRenta);
             flowLayoutPanel1.Controls.Add(btnReporte);
+            flowLayoutPanel1.Controls.Add(btnHabilitar);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.Location = new Point(0, 706);
+            flowLayoutPanel1.Location = new Point(0, 692);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1386, 41);
+            flowLayoutPanel1.Size = new Size(1386, 55);
             flowLayoutPanel1.TabIndex = 95;
             // 
             // btnReporte
@@ -411,6 +425,24 @@
             btnReporte.TextAlign = ContentAlignment.MiddleRight;
             btnReporte.UseVisualStyleBackColor = false;
             btnReporte.Click += btnReporte_Click;
+            // 
+            // btnHabilitar
+            // 
+            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.FlatAppearance.BorderSize = 0;
+            btnHabilitar.FlatStyle = FlatStyle.Flat;
+            btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnHabilitar.ForeColor = SystemColors.ControlLightLight;
+            btnHabilitar.Image = Properties.Resources.agregarLogo;
+            btnHabilitar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnHabilitar.Location = new Point(748, 3);
+            btnHabilitar.Name = "btnHabilitar";
+            btnHabilitar.Size = new Size(139, 45);
+            btnHabilitar.TabIndex = 193;
+            btnHabilitar.Text = "Habilitar";
+            btnHabilitar.TextAlign = ContentAlignment.MiddleRight;
+            btnHabilitar.UseVisualStyleBackColor = false;
+            btnHabilitar.Click += btnHabilitar_Click;
             // 
             // FormVerApiarios
             // 
@@ -433,6 +465,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Name = "FormVerApiarios";
             Text = "FormVerApiarios";
+            Load += FormVerApiarios_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAp).EndInit();
             flowLayoutPanel1.ResumeLayout(false);
             ResumeLayout(false);
@@ -457,6 +490,7 @@
         private Label label5;
         private Button buttonVerRenta;
         private FlowLayoutPanel flowLayoutPanel1;
+        private Button btnReporte;
         private DataGridViewTextBoxColumn idapiario;
         private DataGridViewTextBoxColumn nombreapi;
         private DataGridViewTextBoxColumn fechadecreacionap;
@@ -469,7 +503,7 @@
         private DataGridViewTextBoxColumn ColumnFechaAlimentación;
         private DataGridViewTextBoxColumn ColumnFechaRevision;
         private DataGridViewCheckBoxColumn ColumnRentado;
-        private Button btnReporte;
+        private Button btnHabilitar;
     }
 
     /*private DataGridView dgvAp;

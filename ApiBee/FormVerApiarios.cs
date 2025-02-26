@@ -17,12 +17,17 @@ namespace ApiBee
     public partial class FormVerApiarios : Form
     {
         clApiario a = new clApiario();
+        public static Action ActualizarTabla; //para el caso crear
         string dato;
         int Idapi;
         int Idapia;
         public FormVerApiarios()
         {
             InitializeComponent();
+            ActualizarTabla = () =>
+            {
+                cargar(dato); // Llama al método cargar con el dato actual
+            };
             cbxVerAp.Text = "Habilitados";
             cbxBuscarPorAp.Text = "ID";
             cbxOrdenarAp.Text = "ID";
@@ -33,7 +38,6 @@ namespace ApiBee
 
         private void cargar(string dato)
         {
-
             dgvAp.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
@@ -88,17 +92,17 @@ namespace ApiBee
 
         private string filtros()
         {
-            return a.select() + buscarPor() + " like '%" + dato + "%' and " + verApiarios() + " " + a.grupoApiario() + orden();
+            return a.select() + buscarPor() + " like '%" + dato + "%' and " + verApiarios() + a.grupoApiario() + orden();
         }
 
         private string orden()
         {
             switch (cbxOrdenAp.Text)
             {
-                case "Ascendente": return "ORDER BY " + ordenarPor() + " ASC";
-                case "Descendente": return "ORDER BY " + ordenarPor() + " DESC";
+                case "Ascendente": return " ORDER BY " + ordenarPor() + " ASC";
+                case "Descendente": return " ORDER BY " + ordenarPor() + " DESC";
             }
-            return "ORDER BY " + ordenarPor() + " ASC";
+            return " ORDER BY " + ordenarPor() + " ASC";
         }
 
         private string ordenarPor()
@@ -158,7 +162,7 @@ namespace ApiBee
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
-                    MessageBox.Show("Apiario inhabilitado", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Apiario inhabilitado.", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 }
             }
@@ -180,9 +184,27 @@ namespace ApiBee
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
-                    MessageBox.Show("Apiario habilitado", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Apiario habilitado.", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 }
+            }
+        }
+
+        private void cambioBtn()
+        {
+            if(cbxVerAp.Text == "Inhabilitados")
+            {
+                btnHabilitar.Location = new Point(127, 3);
+                btnHabilitar.Visible = true;
+                buttonInhabilitarApiario.Visible = false;
+                buttonInhabilitarApiario.Location = new Point(748, 3);
+            }
+            else
+            {
+                btnHabilitar.Location = new Point(748, 3);
+                btnHabilitar.Visible = false;
+                buttonInhabilitarApiario.Visible = true;
+                btnHabilitar.Location = new Point(127, 3);
             }
         }
 
@@ -192,7 +214,7 @@ namespace ApiBee
             {
                 if (cbxVerAp.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Este apiario está inhabilitado", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Este apiario está inhabilitado.", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
 
                 FormApiarioEditar formApiarioEditar = new FormApiarioEditar(Idapi);
@@ -201,7 +223,7 @@ namespace ApiBee
 
             else
             {
-                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione un apiario.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
@@ -239,7 +261,7 @@ namespace ApiBee
             {
                 if (cbxVerAp.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Este apiario está inhabilitado", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Este apiario está inhabilitado.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
                 FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapi);
                 formApiarioFecha.Show();
@@ -247,7 +269,7 @@ namespace ApiBee
 
             else
             {
-                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione un apiario.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
@@ -275,6 +297,7 @@ namespace ApiBee
 
         private void cbxVerAp_SelectedIndexChanged(object sender, EventArgs e)
         {
+            cambioBtn();
             dato = txtBuscarAp.Text;
             cargar(dato);
         }
@@ -293,12 +316,13 @@ namespace ApiBee
 
         private void buttonInhabilitarApiario_Click(object sender, EventArgs e)
         {
-            if (Idapia != 0 & cbxVerAp.Text != "Inhabilitados")
+            if (Idapi != 0 & cbxVerAp.Text != "Inhabilitados")
             {
                 DialogResult ina = MessageBox.Show("¿Estás seguro de inhabilitar este apiario?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ina == DialogResult.Yes)
                 {
                     inhabilitar(Idapi);
+                    cargar(dato);
                 }
             }
             else if (cbxVerAp.Text == "Inhabilitados")
@@ -307,11 +331,12 @@ namespace ApiBee
                 if (ina == DialogResult.Yes)
                 {
                     habilitar(Idapi);
+                    cargar(dato);
                 }
             }
             else
             {
-                MessageBox.Show("Seleccione un apiario", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Seleccione un apiario.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -320,6 +345,17 @@ namespace ApiBee
             formReporteApiario formReporteApiario = new formReporteApiario();
             formReporteApiario.query = filtros();
             formReporteApiario.ShowDialog();
+        }
+
+        private void FormVerApiarios_Load(object sender, EventArgs e)
+        {
+            dgvAp.CurrentCell = null;
+        }
+
+        private void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            habilitar(Idapi);
+            cargar(dato);
         }
     }
 }

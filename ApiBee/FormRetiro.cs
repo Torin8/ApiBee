@@ -22,6 +22,8 @@ namespace ApiBee
         int sIretiro;
         int fac;
         decimal total;
+        public event Action Registrado;
+        private bool val = false;
         public FormRetiro()
         {
             InitializeComponent();
@@ -80,7 +82,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "SELECT ISNULL(MAX(ID_FACTURA), 0) + 1 as Consecutivo from factura"; 
+            cmd.CommandText = "SELECT ISNULL(MAX(ID_FACTURA), 0) + 1 as Consecutivo from factura";
             try
             {
                 con.Open();
@@ -107,18 +109,18 @@ namespace ApiBee
             //Validando que los campos se llenen
             if (txtLugarRt.Text == "" | txtEstructuraRt.Text == "" | txtAvanceRt.Text == "" | cbxEstadoRt.Text == "" | txtNombreCliente.Text == "")
             {
-                MessageBox.Show("Rellena los datos obligatorios", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Rellena los datos obligatorios.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
             if (nudNumEnjambresRt.Value == 0)
             {
-                MessageBox.Show("Ingresa el número de ejambres retirados", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Ingresa el número de ejambres retirados.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
-            if(chkFacturaRt.Checked == true & chkCobradoRt.Checked == false)
+            if (chkFacturaRt.Checked == true & chkCobradoRt.Checked == false)
             {
-                MessageBox.Show("No puede agregar factura si no está cobrado", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No puede agregar factura si no está cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             return true;
@@ -170,7 +172,7 @@ namespace ApiBee
                     if (filasAfectadas > 0)
                     {
                         guardado = true;
-                        
+
                     }
 
                 }
@@ -183,7 +185,7 @@ namespace ApiBee
                     if (conn.State == System.Data.ConnectionState.Open)
                     {
                         conn.Close();
-                        MessageBox.Show("Retiro registrado exitosamente", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Retiro registrado exitosamente.", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
 
                 }
@@ -212,7 +214,7 @@ namespace ApiBee
 
                 if (filasAfectadas > 0)
                 {
-                    
+
                 }
             }
             catch (Exception ex) { }
@@ -290,6 +292,7 @@ namespace ApiBee
                     ponerFactura();
                 }
                 consecutivo();
+                FormVerRetiro.ActualizarTabla?.Invoke();
                 limpiar();
             }
 
@@ -305,12 +308,13 @@ namespace ApiBee
                     if (validar()) // Llamamos a una función que hace todas las validaciones
                     {
                         guardar();
-                        if(chkFacturaRt.Checked == true)
+                        if (chkFacturaRt.Checked == true)
                         {
                             guardarFactura();
                             ponerFactura();
                         }
                         limpiar();
+                        FormVerRetiro.ActualizarTabla?.Invoke();
                         this.Close();
                     }
                     else
@@ -358,7 +362,7 @@ namespace ApiBee
 
         private void nudMontoRt_ValueChanged(object sender, EventArgs e)
         {
-            
+
         }
 
         private void FormRetiro_Load(object sender, EventArgs e)
@@ -366,7 +370,7 @@ namespace ApiBee
 
         }
 
-       
+
 
 
         private void btnBuscarCliente_Click(object sender, EventArgs e)
@@ -381,6 +385,12 @@ namespace ApiBee
                     cargarCliente();
                 }
             }
+        }
+
+        private void btnAgregarCliente_Click(object sender, EventArgs e)
+        {
+            FormCliente formCliente = new FormCliente();
+            formCliente.ShowDialog();
         }
     }
 }

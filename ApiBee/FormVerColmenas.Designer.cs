@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormVerColmenas));
             dgvCo = new DataGridView();
             ColumnIdColmena = new DataGridViewTextBoxColumn();
@@ -55,6 +55,7 @@
             buttonDivision = new Button();
             lbColmenasDe = new Label();
             btnReporte = new Button();
+            btnHabilitar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvCo).BeginInit();
             SuspendLayout();
             // 
@@ -65,25 +66,27 @@
             dgvCo.BackgroundColor = Color.FromArgb(247, 225, 202);
             dgvCo.BorderStyle = BorderStyle.None;
             dgvCo.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
-            dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            dataGridViewCellStyle2.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            dataGridViewCellStyle1.ForeColor = SystemColors.Window;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvCo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCo.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCo.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnIdApiario, ColumnLugarApiario, ColumnFechaAgregado, ColumnOrigen, ColumnBastidores, ColumnEstado, ColumnReina, ColumnAlza });
             dgvCo.EnableHeadersVisualStyles = false;
             dgvCo.GridColor = Color.FromArgb(220, 173, 141);
             dgvCo.Location = new Point(31, 204);
             dgvCo.Margin = new Padding(3, 4, 3, 4);
+            dgvCo.MultiSelect = false;
             dgvCo.Name = "dgvCo";
             dgvCo.ReadOnly = true;
             dgvCo.RowHeadersVisible = false;
             dgvCo.RowHeadersWidth = 51;
             dgvCo.RowTemplate.Height = 25;
+            dgvCo.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCo.Size = new Size(1297, 460);
             dgvCo.TabIndex = 4;
             dgvCo.CellClick += dgvCo_CellClick;
@@ -96,7 +99,8 @@
             ColumnIdColmena.MinimumWidth = 6;
             ColumnIdColmena.Name = "ColumnIdColmena";
             ColumnIdColmena.ReadOnly = true;
-            ColumnIdColmena.Width = 130;
+            ColumnIdColmena.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnIdColmena.Width = 107;
             // 
             // ColumnIdApiario
             // 
@@ -104,6 +108,7 @@
             ColumnIdApiario.MinimumWidth = 6;
             ColumnIdApiario.Name = "ColumnIdApiario";
             ColumnIdApiario.ReadOnly = true;
+            ColumnIdApiario.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnIdApiario.Visible = false;
             ColumnIdApiario.Width = 125;
             // 
@@ -114,6 +119,7 @@
             ColumnLugarApiario.MinimumWidth = 6;
             ColumnLugarApiario.Name = "ColumnLugarApiario";
             ColumnLugarApiario.ReadOnly = true;
+            ColumnLugarApiario.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnLugarApiario.Visible = false;
             // 
             // ColumnFechaAgregado
@@ -123,6 +129,7 @@
             ColumnFechaAgregado.MinimumWidth = 6;
             ColumnFechaAgregado.Name = "ColumnFechaAgregado";
             ColumnFechaAgregado.ReadOnly = true;
+            ColumnFechaAgregado.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnOrigen
             // 
@@ -131,6 +138,7 @@
             ColumnOrigen.MinimumWidth = 6;
             ColumnOrigen.Name = "ColumnOrigen";
             ColumnOrigen.ReadOnly = true;
+            ColumnOrigen.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnBastidores
             // 
@@ -139,6 +147,7 @@
             ColumnBastidores.MinimumWidth = 6;
             ColumnBastidores.Name = "ColumnBastidores";
             ColumnBastidores.ReadOnly = true;
+            ColumnBastidores.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnEstado
             // 
@@ -147,6 +156,7 @@
             ColumnEstado.MinimumWidth = 6;
             ColumnEstado.Name = "ColumnEstado";
             ColumnEstado.ReadOnly = true;
+            ColumnEstado.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnReina
             // 
@@ -156,7 +166,6 @@
             ColumnReina.Name = "ColumnReina";
             ColumnReina.ReadOnly = true;
             ColumnReina.Resizable = DataGridViewTriState.True;
-            ColumnReina.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // ColumnAlza
             // 
@@ -166,7 +175,6 @@
             ColumnAlza.Name = "ColumnAlza";
             ColumnAlza.ReadOnly = true;
             ColumnAlza.Resizable = DataGridViewTriState.True;
-            ColumnAlza.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // cbxVerCo
             // 
@@ -340,7 +348,6 @@
             lbColmenasDe.TabIndex = 190;
             lbColmenasDe.Text = "COLMENAS DE ";
             lbColmenasDe.TextAlign = ContentAlignment.MiddleCenter;
-            lbColmenasDe.Click += labelRegistrarP_Click;
             // 
             // btnReporte
             // 
@@ -360,12 +367,31 @@
             btnReporte.UseVisualStyleBackColor = false;
             btnReporte.Click += btnReporte_Click;
             // 
+            // btnHabilitar
+            // 
+            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.FlatAppearance.BorderSize = 0;
+            btnHabilitar.FlatStyle = FlatStyle.Flat;
+            btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnHabilitar.ForeColor = SystemColors.ControlLightLight;
+            btnHabilitar.Image = Properties.Resources.agregarLogo;
+            btnHabilitar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnHabilitar.Location = new Point(589, 687);
+            btnHabilitar.Name = "btnHabilitar";
+            btnHabilitar.Size = new Size(139, 45);
+            btnHabilitar.TabIndex = 192;
+            btnHabilitar.Text = "Habilitar";
+            btnHabilitar.TextAlign = ContentAlignment.MiddleRight;
+            btnHabilitar.UseVisualStyleBackColor = false;
+            btnHabilitar.Click += btnHabilitar_Click;
+            // 
             // FormVerColmenas
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 225, 202);
             ClientSize = new Size(1370, 749);
+            Controls.Add(btnHabilitar);
             Controls.Add(btnReporte);
             Controls.Add(buttonEditarColmena);
             Controls.Add(lbColmenasDe);
@@ -411,6 +437,7 @@
         private Label label5;
         private Button buttonDivision;
         private Label lbColmenasDe;
+        private Button btnReporte;
         private DataGridViewTextBoxColumn ColumnIdColmena;
         private DataGridViewTextBoxColumn ColumnIdApiario;
         private DataGridViewTextBoxColumn ColumnLugarApiario;
@@ -420,6 +447,6 @@
         private DataGridViewTextBoxColumn ColumnEstado;
         private DataGridViewCheckBoxColumn ColumnReina;
         private DataGridViewCheckBoxColumn ColumnAlza;
-        private Button btnReporte;
+        private Button btnHabilitar;
     }
 }

@@ -110,6 +110,23 @@ namespace ApiBee
             }
         }
 
+        private void cambioBtn()
+        {
+            if (cbxVerCL.Text == "Inhabilitados")
+            {
+                btnHabilitar.Location = new Point(127, 4);
+                btnHabilitar.Visible = true;
+                buttonInhabilitarCliente.Visible = false;
+                buttonInhabilitarCliente.Location = new Point(287, 4);
+            }
+            else
+            {
+                btnHabilitar.Location = new Point(287, 4);
+                btnHabilitar.Visible = false;
+                buttonInhabilitarCliente.Visible = true;
+                buttonInhabilitarCliente.Location = new Point(127, 3);
+            }
+        }
 
         //filtros
 
@@ -222,17 +239,26 @@ namespace ApiBee
 
         private void buttonEditarCliente_Click(object sender, EventArgs e)
         {
+            if(iIdcte > 0)
+            {
+                FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
 
-            FormClienteEditar formClienteEditar = new FormClienteEditar(iIdcte);
+                formClienteEditar.RegistroEditado += RefrescarTabla;
 
-            formClienteEditar.RegistroEditado += RefrescarTabla;
+                formClienteEditar.Show(); //para que abra el form editar
+            }
+            else
+            {
+                MessageBox.Show("Seleccione un cliente.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
-            formClienteEditar.Show(); //para que abra el form editar
+           
         }
 
         private void FormVerClientes_Load(object sender, EventArgs e)
         {
             cargar(dato);
+            dgvCL.CurrentCell = null;
             dgvCL.ClearSelection();
         }
 
@@ -272,7 +298,7 @@ namespace ApiBee
             }
             else
             {
-                MessageBox.Show("Este registro ya está inhabilitado.","Error",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
@@ -316,6 +342,7 @@ namespace ApiBee
 
         private void cbxVerCL_SelectedIndexChanged(object sender, EventArgs e)
         {
+            cambioBtn();
             dato = txtBuscarCL.Text;
             cargar(dato);
         }
@@ -332,7 +359,21 @@ namespace ApiBee
             cargar(dato);
         }
 
-        
+        private void btnHabilitar_Click(object sender, EventArgs e)
+        {
+            if(iIdcte > 0)
+            {
+                Revivir(iIdcte);
+                cargar(dato);
+            }
+            else
+            {
+                MessageBox.Show("Seleccione un cliente.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
+        }
+
+
 
 
 

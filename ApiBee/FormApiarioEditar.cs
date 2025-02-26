@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 using static ApiBee.Clases.clConexion;
 using ApiBee.Clases;
+using System.Runtime.Intrinsics.Arm;
 
 namespace ApiBee
 {
@@ -19,7 +20,8 @@ namespace ApiBee
         clApiario a = new clApiario();
         int Idapi;
         bool editado = false;
-        public event Action ApiarioEditado;
+        public event Action Registrado;
+        private bool val = false;
         int fac;
         bool facturaBusca;
         DateTime facD;
@@ -85,7 +87,7 @@ namespace ApiBee
                         chkCobradoRe.Checked = Convert.ToBoolean(dr.GetValue(10));
                         dtpEntradaRe.Value = Convert.ToDateTime(dr.GetValue(12));
                         dtpSalidaRe.Value = Convert.ToDateTime(dr.GetValue(13));
-                        chkFacturaRe.Checked = Convert.ToBoolean(dr.GetValue(11));
+                        chkFacturaRe.Checked = dr.IsDBNull(11) ? false : Convert.ToBoolean(dr.GetValue(11));
                     }
                     datosIguales();
                 }
@@ -242,13 +244,13 @@ namespace ApiBee
             {
                 if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | string.IsNullOrWhiteSpace(txtNombreCliente.Text))
                 {
-                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
                 if (nudMontoRe.Value <= 0)
                 {
-                    MessageBox.Show("Ingresa un monto adquirido", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Ingresa un monto adquirido.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
 
@@ -266,12 +268,12 @@ namespace ApiBee
                 }
                 if (dtpEntradaRe.Value == dtpSalidaRe.Value)
                 {
-                    MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Las fechas de entrada y salida no pueden ser iguales.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
                 if (dtpEntradaRe.Value > dtpSalidaRe.Value)
                 {
-                    MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Las fecha de entrada no puede ser mayor a la de salida.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
             }
@@ -279,7 +281,7 @@ namespace ApiBee
             {
                 if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
                 {
-                    MessageBox.Show("Debe llenar los campos obligatorios", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 // Validar que el campo "Capacidad" sea mayor a 0
@@ -302,6 +304,7 @@ namespace ApiBee
         private void datosIguales()
         {
             a.Nombre1 = txtNombreAp.Text;
+            a.Ubicacion1 = txtUbicacionAp.Text;
             a.Capacidad1 = Convert.ToInt32(nudCapacidadAp.Value);
             a.Cultivo = txtCultivoRe.Text;
             a.MontoRenta1 = nudMontoRe.Value;
@@ -315,7 +318,7 @@ namespace ApiBee
         {
             if (a.Nombre1 == txtNombreAp.Text & a.Capacidad1 == Convert.ToInt32(nudCapacidadAp.Value) & a.Cultivo == txtCultivoRe.Text &
                 a.MontoRenta1 == nudMontoRe.Value & a.Cobrado == chkCobradoRe.Checked & a.FacturaCheck == chkFacturaRe.Checked &
-                a.FechaEntrada1 == dtpEntradaRe.Value & a.FechaSalida1 == dtpSalidaRe.Value)
+                a.FechaEntrada1 == dtpEntradaRe.Value & a.FechaSalida1 == dtpSalidaRe.Value & a.Ubicacion1 == txtUbicacionAp.Text)
             {
                 return true;
             }
@@ -400,7 +403,7 @@ namespace ApiBee
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de apiario editados exitosamente", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de apiario editados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreAp.Focus();
                         editado = true;
                         //argarfolio();
@@ -421,13 +424,14 @@ namespace ApiBee
                 ponerFactura();
                 buscarFactura();
                 datosIguales();
+                FormVerApiarios.ActualizarTabla?.Invoke();
             }
         }
 
         //CARGAR FOLIO
         private void FormApiarioEditar_Load(object sender, EventArgs e)
         {
-            ApiarioEditado?.Invoke();
+            
 
         }
 
@@ -444,6 +448,7 @@ namespace ApiBee
                         Editar(Idapi);
                         facturaNueva();
                         ponerFactura();
+                        FormVerApiarios.ActualizarTabla?.Invoke();
                         this.Close();
                     }
                     else
