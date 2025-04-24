@@ -49,6 +49,7 @@ namespace ApiBee
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
+            con.Close();
         }
 
         private void consecutivo()
