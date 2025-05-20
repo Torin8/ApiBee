@@ -13,9 +13,6 @@ namespace ApiBee
 {
     public partial class FormInicioSesion : Form
     {
-        string usuario;
-        string contraseña;
-
         public FormInicioSesion()
         {
             InitializeComponent();
