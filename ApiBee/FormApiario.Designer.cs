@@ -214,7 +214,7 @@
             // 
             // labelRegistrarP
             // 
-            labelRegistrarP.Dock = DockStyle.Fill;
+            labelRegistrarP.Dock = DockStyle.Top;
             labelRegistrarP.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);

@@ -30,6 +30,10 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPrincipal));
             panelMenu = new Panel();
+            panelRespaldos = new Panel();
+            btnRestaurar = new Button();
+            btnRespaldar = new Button();
+            btnRespaldos = new Button();
             panelProductos = new Panel();
             btnVerProductos = new Button();
             btnAgregarProducto = new Button();
@@ -57,6 +61,7 @@
             pictureBoxLogoMelanica = new PictureBox();
             panelBarra = new Panel();
             panelMenu.SuspendLayout();
+            panelRespaldos.SuspendLayout();
             panelProductos.SuspendLayout();
             panelClientes.SuspendLayout();
             panelRetiros.SuspendLayout();
@@ -73,6 +78,8 @@
             panelMenu.AutoScroll = true;
             panelMenu.BackColor = Color.FromArgb(247, 225, 196);
             panelMenu.BorderStyle = BorderStyle.FixedSingle;
+            panelMenu.Controls.Add(panelRespaldos);
+            panelMenu.Controls.Add(btnRespaldos);
             panelMenu.Controls.Add(panelProductos);
             panelMenu.Controls.Add(btnProductos);
             panelMenu.Controls.Add(panelClientes);
@@ -90,6 +97,78 @@
             panelMenu.Name = "panelMenu";
             panelMenu.Size = new Size(295, 749);
             panelMenu.TabIndex = 0;
+            // 
+            // panelRespaldos
+            // 
+            panelRespaldos.AutoSize = true;
+            panelRespaldos.BackColor = Color.BlanchedAlmond;
+            panelRespaldos.Controls.Add(btnRestaurar);
+            panelRespaldos.Controls.Add(btnRespaldar);
+            panelRespaldos.Dock = DockStyle.Top;
+            panelRespaldos.Location = new Point(0, 1059);
+            panelRespaldos.Margin = new Padding(3, 4, 3, 4);
+            panelRespaldos.Name = "panelRespaldos";
+            panelRespaldos.Size = new Size(272, 112);
+            panelRespaldos.TabIndex = 14;
+            // 
+            // btnRestaurar
+            // 
+            btnRestaurar.Dock = DockStyle.Top;
+            btnRestaurar.FlatAppearance.BorderSize = 0;
+            btnRestaurar.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnRestaurar.FlatStyle = FlatStyle.Flat;
+            btnRestaurar.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnRestaurar.ForeColor = Color.FromArgb(66, 40, 2);
+            btnRestaurar.Location = new Point(0, 56);
+            btnRestaurar.Margin = new Padding(3, 4, 3, 4);
+            btnRestaurar.Name = "btnRestaurar";
+            btnRestaurar.Padding = new Padding(45, 0, 0, 0);
+            btnRestaurar.Size = new Size(272, 56);
+            btnRestaurar.TabIndex = 12;
+            btnRestaurar.Text = "Restaurar";
+            btnRestaurar.TextAlign = ContentAlignment.MiddleLeft;
+            btnRestaurar.UseVisualStyleBackColor = true;
+            btnRestaurar.Click += btnRestaurar_Click;
+            // 
+            // btnRespaldar
+            // 
+            btnRespaldar.Dock = DockStyle.Top;
+            btnRespaldar.FlatAppearance.BorderSize = 0;
+            btnRespaldar.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnRespaldar.FlatStyle = FlatStyle.Flat;
+            btnRespaldar.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnRespaldar.ForeColor = Color.FromArgb(66, 40, 2);
+            btnRespaldar.Location = new Point(0, 0);
+            btnRespaldar.Margin = new Padding(3, 4, 3, 4);
+            btnRespaldar.Name = "btnRespaldar";
+            btnRespaldar.Padding = new Padding(45, 0, 0, 0);
+            btnRespaldar.Size = new Size(272, 56);
+            btnRespaldar.TabIndex = 11;
+            btnRespaldar.Text = "Respaldar";
+            btnRespaldar.TextAlign = ContentAlignment.MiddleLeft;
+            btnRespaldar.UseVisualStyleBackColor = true;
+            btnRespaldar.Click += btnRespaldar_Click;
+            // 
+            // btnRespaldos
+            // 
+            btnRespaldos.BackColor = Color.FromArgb(247, 225, 196);
+            btnRespaldos.Dock = DockStyle.Top;
+            btnRespaldos.FlatAppearance.BorderSize = 0;
+            btnRespaldos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnRespaldos.FlatStyle = FlatStyle.Flat;
+            btnRespaldos.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnRespaldos.ForeColor = Color.FromArgb(66, 40, 2);
+            btnRespaldos.Image = (Image)resources.GetObject("btnRespaldos.Image");
+            btnRespaldos.ImageAlign = ContentAlignment.MiddleLeft;
+            btnRespaldos.Location = new Point(0, 1007);
+            btnRespaldos.Margin = new Padding(3, 4, 3, 4);
+            btnRespaldos.Name = "btnRespaldos";
+            btnRespaldos.Size = new Size(272, 52);
+            btnRespaldos.TabIndex = 13;
+            btnRespaldos.Text = " Respaldos";
+            btnRespaldos.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnRespaldos.UseVisualStyleBackColor = false;
+            btnRespaldos.Click += btnRespaldos_Click_1;
             // 
             // panelProductos
             // 
@@ -544,6 +623,7 @@
             Load += Form1_Load;
             panelMenu.ResumeLayout(false);
             panelMenu.PerformLayout();
+            panelRespaldos.ResumeLayout(false);
             panelProductos.ResumeLayout(false);
             panelClientes.ResumeLayout(false);
             panelRetiros.ResumeLayout(false);
@@ -585,5 +665,9 @@
         private Button btnAgregarCliente;
         private Button btnVerRetiros;
         private Button btnAgregarRetiro;
+        private Button btnRespaldos;
+        private Panel panelRespaldos;
+        private Button btnRestaurar;
+        private Button btnRespaldar;
     }
 }
