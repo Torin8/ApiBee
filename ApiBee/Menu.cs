@@ -17,6 +17,7 @@ namespace ApiBee
             panelVentas.Visible = false;
             panelClientes.Visible = false;
             panelRetiros.Visible = false;
+            panelRespaldos.Visible = false;
         }
         private void ocultarSubMenus()
         {
@@ -25,6 +26,7 @@ namespace ApiBee
             if (panelProductos.Visible == true) { panelProductos.Visible = false; }
             if (panelVentas.Visible == true) { panelVentas.Visible = false; }
             if (panelRetiros.Visible == true) { panelRetiros.Visible = false; }
+            if (panelRespaldos.Visible == true) { panelRespaldos.Visible = false; }
         }
         private void mostrarSubMenus(Panel SubMenu)
         {
@@ -33,7 +35,7 @@ namespace ApiBee
         }
         private void Form1_Load(object sender, EventArgs e)
         {
-            
+
         }
 
         private void buttonApiarios_Click(object sender, EventArgs e)
@@ -129,19 +131,36 @@ namespace ApiBee
         private void buttonVerRetiros_Click(object sender, EventArgs e)
         {
             abrirPanel(new FormVerRetiro());
-            
+
         }
 
         private void buttonVerProductos_Click(object sender, EventArgs e)
         {
             abrirPanel(new FormVerProducto());
-            
+
         }
 
         private void buttonVerVenta_Click(object sender, EventArgs e)
         {
             abrirPanel(new FormVerVentas());
-            
+
+        }
+
+        private void btnRespaldos_Click_1(object sender, EventArgs e)
+        {
+            mostrarSubMenus(panelRespaldos);
+        }
+
+        private void btnRespaldar_Click(object sender, EventArgs e)
+        {
+            FormRespaldar formRespaldar = new FormRespaldar();
+            formRespaldar.ShowDialog();
+        }
+
+        private void btnRestaurar_Click(object sender, EventArgs e)
+        {
+            FormRestaurar formRestaurar = new FormRestaurar();
+            formRestaurar.ShowDialog();
         }
     }
 }
