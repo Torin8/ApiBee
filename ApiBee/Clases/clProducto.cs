@@ -59,6 +59,11 @@ namespace ApiBee.Clases
 
         public string selectProducto()
         {
+            return "select * from vtaStockProducto where ";
+        }
+
+        public string selectProducto1()
+        {
             return "select p.ID_PRODUCTO," +
                 "p.NOMBRE," +
                 "p.CANTIDAD," +

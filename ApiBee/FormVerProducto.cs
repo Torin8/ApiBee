@@ -215,7 +215,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return r.selectProducto() + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verProductos() + " " + r.agruparConsulta()
+            return r.selectProducto() + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verProductos() + " "
                 + orden();
 
         }
@@ -224,9 +224,9 @@ namespace ApiBee
         {
             switch (cbxVerPr.Text)
             {
-                case "Inhabilitados": return "p.ACTIVO = 0";
-                case "Habilitados": return "p.ACTIVO > 0";
-                default: return "p.ACTIVO > 0"; // Valor por defecto (habilitados)
+                case "Inhabilitados": return "ACTIVO = 0";
+                case "Habilitados": return "ACTIVO > 0";
+                default: return "ACTIVO > 0"; // Valor por defecto (habilitados)
             }
 
         }
@@ -245,11 +245,11 @@ namespace ApiBee
         {
             switch (cbxOrdenarPorPr.Text)
             {
-                case "Nombre": return "p.NOMBRE";
-                case "Contenido": return "p.CANTIDAD";
-                case "Precio Unitario": return "p.PRECIO_UNITARIO";
-                case "Unidad": return "p.UNIDADP";
-                case "Formato": return "p.FORMATOP";
+                case "Nombre": return "NOMBRE";
+                case "Contenido": return "CANTIDAD";
+                case "Precio Unitario": return "PRECIO_UNITARIO";
+                case "Unidad": return "UNIDADP";
+                case "Formato": return "FORMATOP";
                 case "Stock": return "STOCK";
             }
             return "";
@@ -259,11 +259,11 @@ namespace ApiBee
         {
             switch (cbxBuscarPorPr.Text)
             {
-                case "Nombre": return "p.NOMBRE";
-                case "Cantidad": return "p.CANTIDAD";
-                case "Precio Unitario": return "p.PRECIO_UNITARIO";
-                case "Unidad": return "p.UNIDADP";
-                case "Formato": return "p.FORMATOP";
+                case "Nombre": return "NOMBRE";
+                case "Cantidad": return "CANTIDAD";
+                case "Precio Unitario": return "PRECIO_UNITARIO";
+                case "Unidad": return "UNIDADP";
+                case "Formato": return "FORMATOP";
                 default: return "";
             }
         }

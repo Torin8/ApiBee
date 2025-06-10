@@ -295,7 +295,7 @@ namespace ApiBee
                                     cmd.Parameters.AddWithValue("@Importe", renglon.Importe);
                                     cmd.Parameters.AddWithValue("@IdProducto", renglon.idp);
                                     cmd.Parameters.AddWithValue("@IdVenta", IdVen); // ID de la venta
-                                    quitarstock(renglon);
+                                    //quitarstock(renglon);
                                     // Ejecutar el comando
                                     cmd.ExecuteNonQuery();
                                 }
