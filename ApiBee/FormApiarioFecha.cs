@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.Common;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
@@ -40,6 +41,7 @@ namespace ApiBee
             cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             Tabla = "ALIMENTACION";
             cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
+            cbcOrdenFechas.TabIndex = 0;
             i = 0;
         }
 
@@ -85,7 +87,7 @@ namespace ApiBee
 
         private void cargarRegistro(string tabla, int id, DateTime fecha)
         {
-            
+
             switch (tabla)
             {
                 case "REVISION": dgvFechasR.Rows.Clear(); break;
@@ -95,7 +97,7 @@ namespace ApiBee
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = "SELECT * FROM " + tabla + " WHERE FECHA_" + tabla + " BETWEEN '" + dtpBuscarDesde.Value.ToString("yyyy-MM-dd") + "' " +
                 "AND '" + dtpBuscarHasta.Value.ToString("yyyy-MM-dd") + "' " +
-                "AND ID_APIARIO = " + ApiarioId + " ORDER BY FECHA_" + tabla + " " + orden();
+                "AND ID_APIARIO = " + ApiarioId;
             SqlDataReader reader;
 
             try
@@ -126,14 +128,25 @@ namespace ApiBee
             }
         }
 
-        private string orden()
+        private void orden(DataGridView tabla, DataGridViewColumn columna, string orden)
         {
-            switch (cbcOrdenFechas.Text)
+            if (tabla == null || columna == null || tabla.Rows.Count == 0)
+                return;
+
+            // Configurar el modo de ordenación
+            tabla.Sort(columna, orden == "Ascendente" ?
+                System.ComponentModel.ListSortDirection.Ascending :
+                System.ComponentModel.ListSortDirection.Descending);
+
+            // Actualizar los encabezados de columna para mostrar la dirección de ordenación
+            foreach (DataGridViewColumn c in tabla.Columns)
             {
-                case "Ascendente": return "ASC";
-                case "Descendente": return "DESC";
-                default: return "";
+                c.HeaderCell.SortGlyphDirection = System.Windows.Forms.SortOrder.None;
             }
+            columna.HeaderCell.SortGlyphDirection =
+                orden == "Ascendente" ?
+                System.Windows.Forms.SortOrder.Ascending :
+                System.Windows.Forms.SortOrder.Descending;
         }
 
         private void actualizarFecha(int id, string tabla, DateTime fecha)
@@ -163,7 +176,7 @@ namespace ApiBee
                 {
                     con.Close();
                     fechaHoy();
-                    
+
                 }
             }
         }
@@ -209,7 +222,7 @@ namespace ApiBee
         {
             Tabla = "REVISION";
             RevisionID = consecutivo(Tabla, RevisionID);
-            if(validarFecha(dtpFechaRevision.Value) == true)
+            if (validarFecha(dtpFechaRevision.Value) == true)
             {
                 actualizarFecha(RevisionID, Tabla, dtpFechaRevision.Value);
                 fechas.Clear();
@@ -220,14 +233,14 @@ namespace ApiBee
             {
                 MessageBox.Show("Ya existe esta fecha en los registros.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
-            
+
         }
 
         private void btnActualizarAlimentacion_Click(object sender, EventArgs e)
         {
             Tabla = "ALIMENTACION";
             RevisionID = consecutivo(Tabla, RevisionID);
-            if(validarFecha(dtpFechaAlimentacion.Value) == true)
+            if (validarFecha(dtpFechaAlimentacion.Value) == true)
             {
                 actualizarFecha(RevisionID, Tabla, dtpFechaAlimentacion.Value);
                 fechas.Clear();
@@ -258,10 +271,22 @@ namespace ApiBee
 
         private void cbcOrdenFechas_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Tabla = "REVISION";
-            cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
-            Tabla = "ALIMENTACION";
-            cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
+            if (cbcOrdenFechas.SelectedItem == null) return;
+
+            string ordenSeleccionado = cbcOrdenFechas.SelectedItem.ToString();
+
+            // Ordenar ambos DataGridViews
+            if (dgvFechasA.Columns.Count > 1 && dgvFechasA.Rows.Count > 0)
+            {
+                orden(dgvFechasA, dgvFechasA.Columns[1], ordenSeleccionado);
+            }
+
+            if (dgvFechasR.Columns.Count > 1 && dgvFechasR.Rows.Count > 0)
+            {
+                orden(dgvFechasR, dgvFechasR.Columns[1], ordenSeleccionado);
+            }
+
+
         }
 
         private void dgvFechasR_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -322,10 +347,15 @@ namespace ApiBee
 
         private void FormApiarioFecha_Load(object sender, EventArgs e)
         {
-            
+
             dgvFechasA.CurrentCell = null;
             dgvFechasR.CurrentCell = null;
-            
+
+        }
+
+        private void dgvFechasR_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+
         }
     }
 }

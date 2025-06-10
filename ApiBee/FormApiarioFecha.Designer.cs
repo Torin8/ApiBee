@@ -117,6 +117,7 @@
             dgvFechasR.Size = new Size(475, 415);
             dgvFechasR.TabIndex = 179;
             dgvFechasR.CellClick += dgvFechasR_CellClick;
+            dgvFechasR.ColumnHeaderMouseClick += dgvFechasR_ColumnHeaderMouseClick;
             // 
             // ColumnIdRevision
             // 
@@ -135,7 +136,7 @@
             ColumnRevision.MinimumWidth = 6;
             ColumnRevision.Name = "ColumnRevision";
             ColumnRevision.ReadOnly = true;
-            ColumnRevision.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnRevision.SortMode = DataGridViewColumnSortMode.Programmatic;
             // 
             // label1
             // 
@@ -168,6 +169,7 @@
             // 
             // cbcOrdenFechas
             // 
+            cbcOrdenFechas.DisplayMember = "0";
             cbcOrdenFechas.DropDownStyle = ComboBoxStyle.DropDownList;
             cbcOrdenFechas.FormattingEnabled = true;
             cbcOrdenFechas.Items.AddRange(new object[] { "Ascendente", "Descendente" });
@@ -299,7 +301,7 @@
             ColumnAlimentacion.MinimumWidth = 6;
             ColumnAlimentacion.Name = "ColumnAlimentacion";
             ColumnAlimentacion.ReadOnly = true;
-            ColumnAlimentacion.SortMode = DataGridViewColumnSortMode.NotSortable;
+            ColumnAlimentacion.SortMode = DataGridViewColumnSortMode.Programmatic;
             ColumnAlimentacion.Width = 474;
             // 
             // dtpBuscarHasta
@@ -414,9 +416,9 @@
         private Label label2;
         private Button btnBorrarAlimentacion;
         private Button btnBorrarRevision;
-        private DataGridViewTextBoxColumn ColumnIdAlimentacion;
-        private DataGridViewTextBoxColumn ColumnAlimentacion;
         private DataGridViewTextBoxColumn ColumnIdRevision;
         private DataGridViewTextBoxColumn ColumnRevision;
+        private DataGridViewTextBoxColumn ColumnIdAlimentacion;
+        private DataGridViewTextBoxColumn ColumnAlimentacion;
     }
 }
