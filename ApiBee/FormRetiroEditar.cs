@@ -39,7 +39,7 @@ namespace ApiBee
 
         private void consecutivoFac()
         {
-            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT ISNULL(MAX(ID_FACTURA), 0) + 1 as Consecutivo from factura";

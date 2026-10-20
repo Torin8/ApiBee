@@ -55,7 +55,7 @@ namespace ApiBee
 
         private int consecutivo(string tabla, int id)
         {
-            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT ISNULL(MAX(ID_" + tabla + "), 0) + 1 as Consecutivo from " + tabla;
