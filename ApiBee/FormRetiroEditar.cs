@@ -1,10 +1,10 @@
-Ôªøusing ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Linq.Expressions;
@@ -216,12 +216,12 @@ namespace ApiBee
 
             if (nudNumEnjambresRt.Value == 0)
             {
-                MessageBox.Show("Ingresa el n√∫mero de ejambres retirados.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Ingresa el n˙mero de ejambres retirados.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             if (chkFacturaRt.Checked == true & chkCobradoRt.Checked == false)
             {
-                MessageBox.Show("No puede agregar factura si no est√° cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No puede agregar factura si no est· cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             return true;
@@ -260,7 +260,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexi√≥n
+                    // Abrir la conexiÛn
                     con.Open();
 
                     // Consulta SQL para actualizar la tabla APIARIO
@@ -280,7 +280,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        // Par√°metros para la consulta SQL
+                        // Par·metros para la consulta SQL
                         cmd.Parameters.AddWithValue("@IdRetiro", id_retiro);
                         cmd.Parameters.AddWithValue("@IdCliente", txtIdCliente.Text);
                         cmd.Parameters.AddWithValue("@Ubicacion", txtLugarRt.Text);
@@ -311,11 +311,11 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexi√≥n
+                    // Cerrar la conexiÛn
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de retiro editados exitosamente.", "√âxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de retiro editados exitosamente.", "…xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                         editado = true;
 
@@ -372,7 +372,7 @@ namespace ApiBee
 
         private void chkCobradoRt_CheckedChanged(object sender, EventArgs e)
         {
-            //Si se marca que se cobr√≥, los campos monto y monto extra se habilitar√°n. Si se desmarc√°n se inhabilitar√° de nuevo
+            //Si se marca que se cobrÛ, los campos monto y monto extra se habilitar·n. Si se desmarc·n se inhabilitar· de nuevo
             if (chkCobradoRt.Checked)
             {
                 chkFacturaRt.Enabled = true;
@@ -402,10 +402,10 @@ namespace ApiBee
         {
             if (evitarGuardar() == false)
             {
-                DialogResult CerrarForm = MessageBox.Show("Los datos se perder√°n. ¬øDesea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perder·n. øDesea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validar()) // Llamamos a una funci√≥n que hace todas las validaciones
+                    if (validar()) // Llamamos a una funciÛn que hace todas las validaciones
                     {
                         Editar(sidRetiro);
                         facturaNueva();

@@ -1,8 +1,8 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -26,13 +26,13 @@ namespace ApiBee
             diag.Filter = "Backup files (*.bak)|*.bak";
             diag.FileName = "ApibeeDB.bak"; // Nombre por defecto
 
-            // Fuerza al usuario a seleccionar Ãºnicamente "ApibeeDB.bak"
-            diag.ValidateNames = true; // Habilita validaciÃ³n de nombres
+            // Fuerza al usuario a seleccionar únicamente "ApibeeDB.bak"
+            diag.ValidateNames = true; // Habilita validación de nombres
             diag.CheckFileExists = true; // Asegura que el archivo exista
 
             if (diag.ShowDialog() == DialogResult.OK)
             {
-                // ValidaciÃ³n adicional del nombre del archivo
+                // Validación adicional del nombre del archivo
                 if (Path.GetFileName(diag.FileName).Equals("ApibeeDB.bak", StringComparison.OrdinalIgnoreCase))
                 {
                     txtRuta.Text = diag.FileName; // Asigna la ruta al TextBox
@@ -55,7 +55,7 @@ namespace ApiBee
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@ruta", txtRuta.Text);
                 cmd.ExecuteNonQuery();
-                MessageBox.Show("Restauracion realizada con Ã©xito.","Respaldo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Restauracion realizada con éxito.","Respaldo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

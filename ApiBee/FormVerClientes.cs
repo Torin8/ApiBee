@@ -1,10 +1,10 @@
-ï»¿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -37,13 +37,13 @@ namespace ApiBee
         }
 
 
-        //- - - - - - - - - MÃ‰TODOS
+        //- - - - - - - - - MÉTODOS
 
         private void Condenar(int idCliente) //cambia el estado del cliente
         {
             activo = false;
             idCliente = iIdcte;
-            // Cadena de conexiÃ³n a la base de datos
+            // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -52,11 +52,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // ParÃ¡metros de la consulta
+                    // Parámetros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
-                    command.Parameters.AddWithValue("@IdCliente", idCliente); // Usar el parÃ¡metro idCliente
+                    command.Parameters.AddWithValue("@IdCliente", idCliente); // Usar el parámetro idCliente
 
-                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
+                    // Abre la conexión, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -68,7 +68,7 @@ namespace ApiBee
             iIdcte = idCliente;
             if (activo == false)
             {
-                // DespuÃ©s de inhabilitarlo, actualiza la vista del DataGridView
+                // Después de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvCL.Rows)
                 {
                     if (row.Cells["ColumnIdCliente"].Value != null && Convert.ToInt32(row.Cells["ColumnIdCliente"].Value) == idCliente)
@@ -90,7 +90,7 @@ namespace ApiBee
         {
             activo = true;
             idCliente = iIdcte;
-            // Cadena de conexiÃ³n a la base de datos
+            // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -99,11 +99,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // ParÃ¡metros de la consulta
+                    // Parámetros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
-                    command.Parameters.AddWithValue("@IdCliente", idCliente); // Usar el parÃ¡metro idCliente
+                    command.Parameters.AddWithValue("@IdCliente", idCliente); // Usar el parámetro idCliente
 
-                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
+                    // Abre la conexión, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -207,9 +207,9 @@ namespace ApiBee
                 case "Empresa": return "EMPRESA";
                 case "RFC": return "RFC";
                 case "Puesto": return "PUESTO";
-                case "RazÃ³n Social": return "RAZON_SOCIAL";
-                case "TelÃ©fono": return "NUMERO_TELEFONICO";
-                case "Correo ElectrÃ³nico": return "EMAIL";
+                case "Razón Social": return "RAZON_SOCIAL";
+                case "Teléfono": return "NUMERO_TELEFONICO";
+                case "Correo Electrónico": return "EMAIL";
                 case "Fecha de Ingreso": return "FECHA_INGRESO";
                 case "Estado": return "ESTADO";
             }
@@ -225,9 +225,9 @@ namespace ApiBee
                 case "Precio Unitario": return "EMPRESA";
                 case "Unidad": return "RFC";
                 case "Formato": return "PUESTO";
-                case "RazÃ³n Social": return "RAZON_SOCIAL";
-                case "NÃºmero TelefÃ³nico": return "NUMERO_TELEFONICO";
-                case "Correo ElectrÃ³nico": return "EMAIL";
+                case "Razón Social": return "RAZON_SOCIAL";
+                case "Número Telefónico": return "NUMERO_TELEFONICO";
+                case "Correo Electrónico": return "EMAIL";
                 case "Fecha de Ingreso": return "FECHA_INGRESO";
                 case "Estado": return "ESTADO";
                 default: return "";
@@ -280,7 +280,7 @@ namespace ApiBee
             if (activo == true)
             {
                 DialogResult Inhabilitar = MessageBox.Show(
-                           "Â¿Desea inhabilitar el registro?",
+                           "¿Desea inhabilitar el registro?",
                            "Advertencia",
                            MessageBoxButtons.YesNo,
                            MessageBoxIcon.Exclamation
@@ -298,7 +298,7 @@ namespace ApiBee
             }
             else
             {
-                MessageBox.Show("Este registro ya estÃ¡ inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este registro ya está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
@@ -314,7 +314,7 @@ namespace ApiBee
             if (cbxVerCL.Text == "Inhabilitados")
             {
                 DialogResult Habilitar = MessageBox.Show(
-           "Â¿Desea habilitar el registro?",
+           "¿Desea habilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation

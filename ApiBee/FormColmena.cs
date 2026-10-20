@@ -1,9 +1,9 @@
-ï»¿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -18,11 +18,11 @@ namespace ApiBee
 
         int sIdcolmena;
         int colbasti = 0; //toma el id de la colmena dividida
-        int traspaso = 0; //toma el nÃºmero de bastidores de la colmena a crear o dividir.
+        int traspaso = 0; //toma el número de bastidores de la colmena a crear o dividir.
         int bastis = 0; //toma los bastidores de la colmena original (caso division)
-        int bastidoresrestados = 0; //bastidores que quedarÃ¡n en la colmena original tras la divisÃ³n
-        bool division = false; //checa si hay una divisiÃ³n presente
-        public event Action RegistroHecho; //checa si el registro se creÃ³
+        int bastidoresrestados = 0; //bastidores que quedarán en la colmena original tras la divisón
+        bool division = false; //checa si hay una división presente
+        public event Action RegistroHecho; //checa si el registro se creó
 
         public FormColmena()
         {
@@ -42,7 +42,7 @@ namespace ApiBee
         }
 
 
-        //- - - - - - - - - - MÃ‰TODOS
+        //- - - - - - - - - - MÉTODOS
 
 
         private void cargarApiario()
@@ -65,7 +65,7 @@ namespace ApiBee
 
         private void configuraciondivision()
         {
-            cbxOrigenCo.SelectedItem = "DivisiÃ³n"; // Asignar el valor fijo al combo box
+            cbxOrigenCo.SelectedItem = "División"; // Asignar el valor fijo al combo box
             cbxOrigenCo.Enabled = false;
             cbxEstadoCo.SelectedItem = "Viva";
             cbxEstadoCo.Enabled = false;
@@ -74,7 +74,7 @@ namespace ApiBee
             nudBastidoresCo.KeyPress += nudBastidoresCo_KeyPress;
             tomarBasti(colbasti); //toma cantidad de bastidores de la colmena original
             nudBastidoresCo.Maximum = bastis - 1;
-            MessageBox.Show("Se restarÃ¡n bastidores a la colmena original.", "DivisiÃ³n", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show("Se restarán bastidores a la colmena original.", "División", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 
@@ -119,7 +119,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexiÃ³n
+                    // Abrir la conexión
                     con.Open();
 
                     // Consulta SQL para insertar en la tabla COLMENA
@@ -130,7 +130,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        // ParÃ¡metros para la consulta SQL
+                        // Parámetros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdColmena", Guid.NewGuid().ToString()); //Genera un ID para la colmena
                         cmd.Parameters.AddWithValue("@IdColmena", sIdcolmena);
                         cmd.Parameters.AddWithValue("@IdApiario", txtIdApiario.Text); //ES LLAVE FORANEA
@@ -145,7 +145,7 @@ namespace ApiBee
 
                         traspaso = (int)nudBastidoresCo.Value;
 
-                        //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lÃ³gica)
+                        //cmd.Parameters.AddWithValue("@Division", rbSiAlza.Checked ? 1 : 0); //DIVISION tipo bit (esto puede depender de otra lógica)
 
                         // Ejecutar la consulta SQL
                         int filasAfectadas = cmd.ExecuteNonQuery();
@@ -165,15 +165,15 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexiÃ³n
+                    // Cerrar la conexión
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de colmena guardados exitosamente.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de colmena guardados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         if (division)
                         {
-                            bastidoresrestados = bastis - traspaso; //bastidores que quedarÃ¡n en la colmena orignal
+                            bastidoresrestados = bastis - traspaso; //bastidores que quedarán en la colmena orignal
                         }
                         else
                         {
@@ -206,7 +206,7 @@ namespace ApiBee
                 {
                     try
                     {
-                        // Abrir la conexiÃ³n
+                        // Abrir la conexión
                         con.Open();
 
                         string query = @"UPDATE COLMENA SET 
@@ -214,7 +214,7 @@ namespace ApiBee
 
                         using (SqlCommand cmd = new SqlCommand(query, con))
                         {
-                            // ParÃ¡metros para la consulta SQL
+                            // Parámetros para la consulta SQL
                             cmd.Parameters.AddWithValue("@IdColmena", idColBas); // ID_COLMENA
                             cmd.Parameters.AddWithValue("@Bastidores", bastidoresrestados); // BASTIDORES
 
@@ -235,11 +235,11 @@ namespace ApiBee
                     }
                     finally
                     {
-                        // Cerrar la conexiÃ³n
+                        // Cerrar la conexión
                         if (con.State == System.Data.ConnectionState.Open)
                         {
                             con.Close();
-                            MessageBox.Show("DivisiÃ³n realizada con Ã©xito.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show("División realizada con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             editado = true;
                         }
                     }
@@ -295,10 +295,10 @@ namespace ApiBee
             txtNombreApiario.Clear();
         }
 
-        private bool limpio() //verifica que estÃ© vacÃ­o 
+        private bool limpio() //verifica que esté vacío 
         {
             if (nudBastidoresCo.Value == 0 &&
-                !rbSiReina.Checked && !rbNoReina.Checked && // NingÃºn RadioButton seleccionado
+                !rbSiReina.Checked && !rbNoReina.Checked && // Ningún RadioButton seleccionado
                 !rbSiAlza.Checked && !rbNoAlza.Checked &&
                 nudBastidoresCo.Value == nudBastidoresCo.Minimum &&
                 cbxEstadoCo.SelectedIndex == -1)
@@ -322,17 +322,17 @@ namespace ApiBee
             //verificar bastidores
             if (nudBastidoresCo.Value <= 0)
             {
-                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validaciÃ³n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
-            // Verificar que se haya seleccionado una opciÃ³n de abeja reina
+            // Verificar que se haya seleccionado una opción de abeja reina
             if (!rbSiReina.Checked && !rbNoReina.Checked)
             {
                 MessageBox.Show("Seleccione si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-            // Verificar que se haya seleccionado una opciÃ³n de alza
+            // Verificar que se haya seleccionado una opción de alza
             if (!rbSiAlza.Checked && !rbNoAlza.Checked)
             {
                 MessageBox.Show("Seleccione si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -381,7 +381,7 @@ namespace ApiBee
         {
             if (char.IsControl(e.KeyChar))
             {
-                return; // Permite la tecla de control sin aplicar mÃ¡s restricciones
+                return; // Permite la tecla de control sin aplicar más restricciones
             }
 
             // Si el valor supera 10, lo limita a 10
@@ -389,18 +389,18 @@ namespace ApiBee
             {
                 nudBastidoresCo.Value = 10;
 
-                // Coloca el cursor al final del texto despuÃ©s de que se haya actualizado el valor
+                // Coloca el cursor al final del texto después de que se haya actualizado el valor
                 BeginInvoke((MethodInvoker)delegate
                 {
                     nudBastidoresCo.Select(nudBastidoresCo.Text.Length, 0);
                 });
             }
 
-            // Limitar a dos dÃ­gitos
+            // Limitar a dos dígitos
             if (nudBastidoresCo.Text.Length >= 2 && char.IsDigit(e.KeyChar))
             {
                 nudBastidoresCo.Value = 10;
-                e.Handled = true; // Evita que el tercer dÃ­gito se agregue
+                e.Handled = true; // Evita que el tercer dígito se agregue
             }
         }
 
@@ -414,7 +414,7 @@ namespace ApiBee
         {
             if (division == true)
             {
-                labelRegistrarP.Text = "AGREGAR DIVISIÃ“N";
+                labelRegistrarP.Text = "AGREGAR DIVISIÓN";
             }
             else
             {
@@ -423,7 +423,7 @@ namespace ApiBee
             consecutivo();
         }
 
-        //BotÃ³n Guardar
+        //Botón Guardar
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
 
@@ -453,7 +453,7 @@ namespace ApiBee
                 }
                 else
                 {
-                    MessageBox.Show("DivisiÃ³n de colmena imposible.");
+                    MessageBox.Show("División de colmena imposible.");
                 }
             }
             else
@@ -495,13 +495,13 @@ namespace ApiBee
                 {
                     // Si hay datos
                     DialogResult CerrarForm = MessageBox.Show(
-                        "Â¿Desea guardar el registro?",
+                        "¿Desea guardar el registro?",
                         "Advertencia",
                         MessageBoxButtons.YesNoCancel,
                         MessageBoxIcon.Exclamation
                     );
 
-                    //SegÃºn respuesta del usuario
+                    //Según respuesta del usuario
                     if (CerrarForm == DialogResult.Yes)
                     {
                         if (division)
@@ -529,7 +529,7 @@ namespace ApiBee
                             }
                             else
                             {
-                                MessageBox.Show("DivisiÃ³n de colmena imposible.");
+                                MessageBox.Show("División de colmena imposible.");
                                 e.Cancel = true;
                             }
                         }

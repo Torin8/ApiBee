@@ -1,8 +1,8 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -68,7 +68,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexiÃ³n
+                    // Abrir la conexión
                     con.Open();
 
                     // Consulta SQL para insertar el cliente en la base de datos
@@ -79,7 +79,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        // ParÃ¡metros para la consulta SQL
+                        // Parámetros para la consulta SQL
                         // cmd.Parameters.AddWithValue("@IdCliente", Guid.NewGuid().ToString());
                         cmd.Parameters.AddWithValue("@IdPresentacion", sIdp);
                         cmd.Parameters.AddWithValue("@Formato", txtNombrePr.Text);
@@ -103,15 +103,15 @@ namespace ApiBee
                 catch (Exception ex)
                 {
                     // Manejar excepciones en caso de error
-                    Console.WriteLine("Error al guardar la presentaciÃ³n: " + ex.Message);
+                    Console.WriteLine("Error al guardar la presentación: " + ex.Message);
                 }
                 finally
                 {
-                    // Cerrar la conexiÃ³n
+                    // Cerrar la conexión
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("PresentaciÃ³n grabada exitosamente.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Presentación grabada exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         guardado = true;
                         this.Close();
@@ -128,7 +128,7 @@ namespace ApiBee
         {
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) || string.IsNullOrWhiteSpace(txtUnidad.Text))
             {
-                MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validaciÃ³n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
             return true;
@@ -140,13 +140,13 @@ namespace ApiBee
             txtUnidad.Text = "";
         }
 
-        private bool limpio() //verifica que estÃ© vacÃ­o
+        private bool limpio() //verifica que esté vacío
         {
             if (string.IsNullOrWhiteSpace(txtNombrePr.Text) &&
                 string.IsNullOrWhiteSpace(txtUnidad.Text)
                 )
             {
-                // Todos los campos estÃ¡n vacÃ­os, cerrar
+                // Todos los campos están vacíos, cerrar
                 return true;
             }
             else
@@ -167,9 +167,9 @@ namespace ApiBee
 
         //- - - - - - - - - EVENTOS
 
-        private void btnGuardarPresentaciÃ³n_Click(object sender, EventArgs e)
+        private void btnGuardarPresentación_Click(object sender, EventArgs e)
         {
-            if (validar()) // Si la validaciÃ³n es correcta
+            if (validar()) // Si la validación es correcta
             {
                 Guardar();
                 this.Close();
@@ -189,13 +189,13 @@ namespace ApiBee
                 {
                     // Si hay datos
                     DialogResult CerrarForm = MessageBox.Show(
-                        "Â¿Desea guardar el registro?",
+                        "¿Desea guardar el registro?",
                         "Advertencia",
                         MessageBoxButtons.YesNoCancel,
                         MessageBoxIcon.Exclamation
                     );
 
-                    //SegÃºn respuesta del usuario
+                    //Según respuesta del usuario
                     if (CerrarForm == DialogResult.Yes)
                     {
                         if (validar())
@@ -205,7 +205,7 @@ namespace ApiBee
                         }
                         else
                         {
-                            e.Cancel = true; // Cancelar el cierre si la validaciÃ³n falla
+                            e.Cancel = true; // Cancelar el cierre si la validación falla
                         }
                     }
                     else if (CerrarForm == DialogResult.No)

@@ -1,6 +1,6 @@
-Ôªøusing System;
+using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -139,7 +139,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexi√≥n
+                    // Abrir la conexiÛn
                     con.Open();
 
                     // Consulta SQL para insertar en la tabla APIARIO
@@ -150,7 +150,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        //Par√°metros para la consulta SQL
+                        //Par·metros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdApiario", Guid.NewGuid().ToString()); // Genera un ID
                         cmd.Parameters.AddWithValue("@IdApiario", sIdapiario);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreAp.Text);
@@ -185,11 +185,11 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexi√≥n
+                    // Cerrar la conexiÛn
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Apiario guardado exitosamente.", "√âxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Apiario guardado exitosamente.", "…xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreAp.Focus();
                         FormVerApiarios.ActualizarTabla?.Invoke();
                         val = true;
@@ -266,7 +266,7 @@ namespace ApiBee
             {
                 if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text) | txtNombreCliente.Text == "")
                 {
-                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validaci√≥n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validaciÛn", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
@@ -279,13 +279,13 @@ namespace ApiBee
                 // Validar que el campo "Capacidad" sea mayor a 0
                 if (nudCapacidadAp.Value <= 0)
                 {
-                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validaci√≥n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validaciÛn", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 // Validar que se haya seleccionado si el apiario es rentado o no
                 if (!rbSiRenta.Checked && !rbNoRenta.Checked)
                 {
-                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validaci√≥n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validaciÛn", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 if (dtpEntradaRe.Value == dtpSalidaRe.Value)
@@ -303,24 +303,24 @@ namespace ApiBee
             {
                 if (string.IsNullOrWhiteSpace(txtNombreAp.Text) || string.IsNullOrWhiteSpace(txtUbicacionAp.Text))
                 {
-                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validaci√≥n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validaciÛn", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 // Validar que el campo "Capacidad" sea mayor a 0
                 if (nudCapacidadAp.Value <= 0)
                 {
-                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validaci√≥n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validaciÛn", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 // Validar que se haya seleccionado si el apiario es rentado o no
                 if (!rbSiRenta.Checked && !rbNoRenta.Checked)
                 {
-                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validaci√≥n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Debe especificar si el apiario es rentado o no.", "Error de validaciÛn", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 if (chkCobradoRe.Checked == true & chkCobradoRe.Checked == false)
                 {
-                    MessageBox.Show("No puede agregar factura si no est√° cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("No puede agregar factura si no est· cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
             }
@@ -329,15 +329,15 @@ namespace ApiBee
         }
 
 
-        //verifica que este vac√≠o
+        //verifica que este vacÌo
         private bool limpio()
         {
             if (string.IsNullOrWhiteSpace(txtUbicacionAp.Text) &&
-                    !rbSiRenta.Checked && !rbNoRenta.Checked && // Ning√∫n RadioButton seleccionado
+                    !rbSiRenta.Checked && !rbNoRenta.Checked && // Ning˙n RadioButton seleccionado
                     string.IsNullOrWhiteSpace(txtNombreAp.Text) &&
                     nudCapacidadAp.Value == nudCapacidadAp.Minimum)
             {
-                // Todos los campos est√°n vac√≠os, cerrar
+                // Todos los campos est·n vacÌos, cerrar
                 return true;
             }
             else
@@ -374,7 +374,7 @@ namespace ApiBee
         //GUARDAR
         private void buttonGuardarApiario_Click(object sender, EventArgs e)
         {
-            if (validarApiario()) // Si la validaci√≥n es correcta
+            if (validarApiario()) // Si la validaciÛn es correcta
             {
                 Guardar();
                 if (chkFacturaRe.Checked)
@@ -417,16 +417,16 @@ namespace ApiBee
 
                 // Si hay datos
                 DialogResult CerrarForm = MessageBox.Show(
-                    "¬øDesea guardar el registro?",
+                    "øDesea guardar el registro?",
                     "Advertencia",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Exclamation
                 );
 
-                //Seg√∫n respuesta del usuario
+                //Seg˙n respuesta del usuario
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validarApiario()) // Si la validaci√≥n pasa
+                    if (validarApiario()) // Si la validaciÛn pasa
                     {
                         Guardar();
                         if (chkFacturaRe.Checked)
@@ -440,7 +440,7 @@ namespace ApiBee
                     }
                     else
                     {
-                        e.Cancel = true; // Cancelamos el cierre si la validaci√≥n falla
+                        e.Cancel = true; // Cancelamos el cierre si la validaciÛn falla
                     }
                 }
                 else if (CerrarForm == DialogResult.No)

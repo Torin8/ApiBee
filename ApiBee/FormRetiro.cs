@@ -1,8 +1,8 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -116,12 +116,12 @@ namespace ApiBee
 
             if (nudNumEnjambresRt.Value == 0)
             {
-                MessageBox.Show("Ingresa el nÃºmero de ejambres retirados.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Ingresa el número de ejambres retirados.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             if (chkFacturaRt.Checked == true & chkCobradoRt.Checked == false)
             {
-                MessageBox.Show("No puede agregar factura si no estÃ¡ cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("No puede agregar factura si no está cobrado.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             return true;
@@ -303,10 +303,10 @@ namespace ApiBee
         {
             if (evitarGuardar() == false)
             {
-                DialogResult CerrarForm = MessageBox.Show("Los datos se perderÃ¡n. Â¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
+                DialogResult CerrarForm = MessageBox.Show("Los datos se perderán. ¿Desea guardar el registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation);
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validar()) // Llamamos a una funciÃ³n que hace todas las validaciones
+                    if (validar()) // Llamamos a una función que hace todas las validaciones
                     {
                         guardar();
                         if (chkFacturaRt.Checked == true)
@@ -338,7 +338,7 @@ namespace ApiBee
 
         private void chkCobradoRt_CheckedChanged(object sender, EventArgs e)
         {
-            //Si se marca que se cobrÃ³, los campos monto y monto extra se habilitarÃ¡n. Si se desmarcÃ¡n se inhabilitarÃ¡ de nuevo
+            //Si se marca que se cobró, los campos monto y monto extra se habilitarán. Si se desmarcán se inhabilitará de nuevo
             if (chkCobradoRt.Checked)
             {
                 nudMontoExtraRt.Enabled = true;

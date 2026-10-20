@@ -1,11 +1,11 @@
-Ôªøusing ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.clasesT;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Text;
 using System.Linq;
@@ -201,7 +201,7 @@ namespace ApiBee
             {
                 if (cbxVerRe.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Esta renta est√° inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Esta renta est· inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
 
             }
@@ -238,7 +238,7 @@ namespace ApiBee
             }
             else if (cbxVerRe.Text == "Inhabilitados")
             {
-                MessageBox.Show("Esta renta est√° inhabilitada.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Esta renta est· inhabilitada.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else if (idfac == "-")
             {

@@ -1,9 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using static ApiBee.Clases.clConexion;
 using System.Data;
 
@@ -38,7 +38,7 @@ namespace ApiBee.Clases
         public bool Activo { get => activo; set => activo = value; }
         public int IdCliente1 { get => IdCliente; set => IdCliente = value; }
 
-        public clCliente() { } //constructor vacío
+        public clCliente() { } //constructor vac�o
 
 
         //METODOS

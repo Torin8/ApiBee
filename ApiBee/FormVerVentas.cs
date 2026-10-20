@@ -1,10 +1,10 @@
-ï»¿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -29,7 +29,7 @@ namespace ApiBee
             InitializeComponent();
             ActualizarTabla = () =>
             {
-                cargar(dato); // Llama al mÃ©todo cargar con el dato actual
+                cargar(dato); // Llama al método cargar con el dato actual
             };
 
 
@@ -48,7 +48,7 @@ namespace ApiBee
         {
             activo = false;
             idv = iIdv;
-            // Cadena de conexiÃ³n a la base de datos
+            // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -57,11 +57,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // ParÃ¡metros de la consulta
+                    // Parámetros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
                     command.Parameters.AddWithValue("@Idv", idv);
 
-                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
+                    // Abre la conexión, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -73,7 +73,7 @@ namespace ApiBee
             iIdv = idv;
             if (activo == false)
             {
-                // DespuÃ©s de inhabilitarlo, actualiza la vista del DataGridView
+                // Después de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvVe.Rows)
                 {
                     if (row.Cells["ColumnId"].Value != null && Convert.ToInt32(row.Cells["ColumnId"].Value) == idv)
@@ -258,7 +258,7 @@ namespace ApiBee
         {
             activo = true;
             idv = iIdv;
-            // Cadena de conexiÃ³n a la base de datos
+            // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -267,11 +267,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // ParÃ¡metros de la consulta
+                    // Parámetros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
                     command.Parameters.AddWithValue("@Idv", idv);
 
-                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
+                    // Abre la conexión, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -338,7 +338,7 @@ namespace ApiBee
             if (iIdv > 0)
             {
                 DialogResult Inhabilitar = MessageBox.Show(
-                           "Â¿Desea inhabilitar el registro?",
+                           "¿Desea inhabilitar el registro?",
                            "Advertencia",
                            MessageBoxButtons.YesNo,
                            MessageBoxIcon.Exclamation
@@ -371,7 +371,7 @@ namespace ApiBee
             if (cbxVerVe.Text == "Inhabilitadas")
             {
                 DialogResult Habilitar = MessageBox.Show(
-           "Â¿Desea habilitar el registro?",
+           "¿Desea habilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation
@@ -429,7 +429,7 @@ namespace ApiBee
             {
                 if (cbxVerVe.Text == "Inhabilitadas")
                 {
-                    MessageBox.Show("Esta venta estÃ¡ inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Esta venta está inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else if (idfac == "-")
                 {

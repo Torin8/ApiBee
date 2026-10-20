@@ -1,8 +1,8 @@
-ï»¿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -21,10 +21,10 @@ namespace ApiBee
         private bool validar()
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
-            SqlCommand cmd = new SqlCommand("select * from usuario where nombre = @Usuario and contraseÃ±a = @Contrasena", con);
+            SqlCommand cmd = new SqlCommand("select * from usuario where nombre = @Usuario and contraseña = @Contrasena", con);
             SqlDataReader dr;
             cmd.Parameters.AddWithValue("@Usuario", txtUsuario.Text);
-            cmd.Parameters.AddWithValue("@Contrasena", txtContraseÃ±a.Text);
+            cmd.Parameters.AddWithValue("@Contrasena", txtContraseña.Text);
             try
             {
                 con.Open();
@@ -63,11 +63,11 @@ namespace ApiBee
         {
             if(chkMostrarC.Checked == true)
             {
-                txtContraseÃ±a.PasswordChar = '\0';
+                txtContraseña.PasswordChar = '\0';
             }
             else
             {
-                txtContraseÃ±a.PasswordChar = '*';
+                txtContraseña.PasswordChar = '*';
             }
         }
     }

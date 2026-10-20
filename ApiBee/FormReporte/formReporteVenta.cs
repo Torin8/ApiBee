@@ -1,10 +1,10 @@
-Ôªøusing ApiBee.clasesT;
+using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using Microsoft.Reporting.WinForms;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -33,7 +33,7 @@ namespace ApiBee.FormReporte
                 return files[0]; // Retorna la primera ruta encontrada
             }
 
-            return string.Empty; // Retorna vac√≠o si no se encuentra el archivo
+            return string.Empty; // Retorna vacÌo si no se encuentra el archivo
         }
 
         private void formReporteVenta_Load(object sender, EventArgs e)
@@ -62,7 +62,7 @@ namespace ApiBee.FormReporte
         private DataTable ObtenerDatosVenta()
         {
             // Realiza la consulta y llena un DataTable
-            // Aqu√≠ un ejemplo b√°sico:
+            // AquÌ un ejemplo b·sico:
             DataTable dt = new DataTable();
             FormVerVentas v = new FormVerVentas();
             using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))

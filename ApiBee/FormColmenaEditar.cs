@@ -1,9 +1,9 @@
-ï»¿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -89,7 +89,7 @@ namespace ApiBee
         {
             if (char.IsControl(e.KeyChar))
             {
-                return; // Permite la tecla de control sin aplicar mÃ¡s restricciones
+                return; // Permite la tecla de control sin aplicar más restricciones
             }
 
             // Si el valor supera 10, lo limita a 10
@@ -97,18 +97,18 @@ namespace ApiBee
             {
                 nudBastidoresCo.Value = 10;
 
-                // Coloca el cursor al final del texto despuÃ©s de que se haya actualizado el valor
+                // Coloca el cursor al final del texto después de que se haya actualizado el valor
                 BeginInvoke((MethodInvoker)delegate
                 {
                     nudBastidoresCo.Select(nudBastidoresCo.Text.Length, 0);
                 });
             }
 
-            // Limitar a dos dÃ­gitos
+            // Limitar a dos dígitos
             if (nudBastidoresCo.Text.Length >= 2 && char.IsDigit(e.KeyChar))
             {
                 nudBastidoresCo.Value = 10;
-                e.Handled = true; // Evita que el tercer dÃ­gito se agregue
+                e.Handled = true; // Evita que el tercer dígito se agregue
             }
         }
 
@@ -145,16 +145,16 @@ namespace ApiBee
             //verificar bastidores
             if (nudBastidoresCo.Value <= 0)
             {
-                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validaciÃ³n", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("La capacidad debe ser mayor a 0.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-            // Verificar que se haya seleccionado una opciÃ³n de abeja reina
+            // Verificar que se haya seleccionado una opción de abeja reina
             if (!rbSiReina.Checked && !rbNoReina.Checked)
             {
                 MessageBox.Show("Seleccione si la colmena tiene o no una abeja reina.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-            // Verificar que se haya seleccionado una opciÃ³n de alza
+            // Verificar que se haya seleccionado una opción de alza
             if (!rbSiAlza.Checked && !rbNoAlza.Checked)
             {
                 MessageBox.Show("Seleccione si la colmena tiene o no una alza.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -174,7 +174,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexiÃ³n
+                    // Abrir la conexión
                     con.Open();
 
                     // Primero, obtener el ID_APIARIO usando el nombre seleccionado en el ComboBox
@@ -192,7 +192,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        // ParÃ¡metros para la consulta SQL
+                        // Parámetros para la consulta SQL
                         cmd.Parameters.AddWithValue("@IdColmena", idColmena); // ID_COLMENA
                         cmd.Parameters.AddWithValue("@IdApiario", nombreApiario); // ID_APIARIO obtenido con la consulta anterior
                         cmd.Parameters.AddWithValue("@FechaCreacion", dtpCreacionCo.Value); // FECHA_CREACION
@@ -219,11 +219,11 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexiÃ³n
+                    // Cerrar la conexión
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de colmena actualizados exitosamente.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de colmena actualizados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         editado = true;
                     }
                 }
@@ -259,12 +259,12 @@ namespace ApiBee
                     cbxOrigenCo.SelectedItem = dr["ORIGEN"].ToString();
                     nudBastidoresCo.Value = Convert.ToInt32(dr["BASTIDORES"]);
 
-                    // ConfiguraciÃ³n de REINA
+                    // Configuración de REINA
                     reina = Convert.ToBoolean(dr["REINA"]);
                     rbSiReina.Checked = reina;
                     rbNoReina.Checked = !reina;
 
-                    // ConfiguraciÃ³n de ALZA
+                    // Configuración de ALZA
                     alza = Convert.ToBoolean(dr["ALZA"]);
                     rbSiAlza.Checked = alza;
                     rbNoAlza.Checked = !alza;
@@ -319,7 +319,7 @@ namespace ApiBee
             cargarFolio1(idcol);
         }
 
-        //BotÃ³n editar
+        //Botón editar
         private void btnGuardarCo_Click(object sender, EventArgs e)
         {
             if (validar())
@@ -335,32 +335,32 @@ namespace ApiBee
         private void FormColmenaEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            if (editado == false & evitarGuardar() == true) // si el formulario ya estÃ¡ editado, cerrarlo sin confirmaciÃ³n
+            if (editado == false & evitarGuardar() == true) // si el formulario ya está editado, cerrarlo sin confirmación
             {
                 e.Cancel = false; // Permitir el cierre
                 return;
             }
             else
             {
-                // Si no estÃ¡ editado, preguntar al usuario
+                // Si no está editado, preguntar al usuario
                 DialogResult CerrarForm = MessageBox.Show(
-                    "Â¿Desea guardar el registro?",
+                    "¿Desea guardar el registro?",
                     "Advertencia",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Exclamation
                 );
 
-                // SegÃºn respuesta del usuario
+                // Según respuesta del usuario
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validar()) // Si la validaciÃ³n pasa
+                    if (validar()) // Si la validación pasa
                     {
                         Editar1(idcol);
                         RegistroEditado?.Invoke();
                     }
                     else
                     {
-                        e.Cancel = true; // Cancelamos el cierre si la validaciÃ³n falla
+                        e.Cancel = true; // Cancelamos el cierre si la validación falla
                     }
                 }
                 else if (CerrarForm == DialogResult.No)
