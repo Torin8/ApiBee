@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+ï»¿using ApiBee.Clases;
 using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
@@ -169,7 +169,7 @@ namespace ApiBee
         {
             if (dgvVenta.Rows.Count > 0)
             {
-                // Obtener el valor del último registro de la columna "ColumnIdVentaDetalle"
+                // Obtener el valor del Ãºltimo registro de la columna "ColumnIdVentaDetalle"
                 var lastValue = dgvVenta.Rows[dgvVenta.Rows.Count - 1].Cells["ColumnIdVentaDetalle"].Value;
 
                 // Convertir el valor a entero y sumar 1
@@ -187,12 +187,12 @@ namespace ApiBee
                 int cantidad = (int)nudCantidadProductoVe.Value;
                 decimal precioUnitario = Convert.ToDecimal(txtPrecioProductoVe.Text);
 
-                // Crear y agregar un nuevo renglón a la lista
+                // Crear y agregar un nuevo renglÃ³n a la lista
                 var renglon = new VentaRenglon(IdRenglon, producto, idprod, cantidad, precioUnitario, importe);
 
                 renglonesVenta.Add(renglon); // Guardar en la lista
 
-                // Agregar el renglón al DataGridView
+                // Agregar el renglÃ³n al DataGridView
                 dgvVenta.Rows.Add(renglon.IdRenglon, renglon.Producto, renglon.idp, renglon.PrecioUnitario, renglon.Cantidad, renglon.Importe);
 
                 // Calcular el total y mostrarlo
@@ -216,7 +216,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexión
+                    // Abrir la conexiÃ³n
                     con.Open();
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
@@ -227,7 +227,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
-                        // Parámetros para la consulta SQL    
+                        // ParÃ¡metros para la consulta SQL    
                         cmd.Parameters.AddWithValue("@Idv", System.Data.SqlDbType.Int).Value = IdVen;
                         cmd.Parameters.AddWithValue("@Idf", (object)DBNull.Value);
                         cmd.Parameters.AddWithValue("@Fecha", dtpFechaV.Value); // Valor del DateTimePicker
@@ -253,11 +253,11 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexión
+                    // Cerrar la conexiÃ³n
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Venta agregada con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Venta agregada con Ã©xito.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         FormVerVentas.ActualizarTabla?.Invoke();
                         val = true;
                     }
@@ -271,11 +271,11 @@ namespace ApiBee
         {
             try
             {
-                // Cadena de conexión a la base de datos
+                // Cadena de conexiÃ³n a la base de datos
                 using (SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion))
                 {
                     con.Open();
-                    using (SqlTransaction transaction = con.BeginTransaction()) // Inicia una transacción
+                    using (SqlTransaction transaction = con.BeginTransaction()) // Inicia una transacciÃ³n
                     {
                         try
                         {
@@ -288,7 +288,7 @@ namespace ApiBee
 
                                 using (SqlCommand cmd = new SqlCommand(query, con, transaction))
                                 {
-                                    // Asignar parámetros
+                                    // Asignar parÃ¡metros
                                     cmd.Parameters.AddWithValue("@IdRenglon", renglon.IdRenglon);
                                     cmd.Parameters.AddWithValue("@Cantidad", renglon.Cantidad);
                                     cmd.Parameters.AddWithValue("@PrecioUnitario", renglon.PrecioUnitario);
@@ -301,12 +301,12 @@ namespace ApiBee
                                 }
                             }
 
-                            // Si todo se ejecutó correctamente, confirma la transacción
+                            // Si todo se ejecutÃ³ correctamente, confirma la transacciÃ³n
                             transaction.Commit();
                         }
                         catch (Exception ex)
                         {
-                            // Si ocurre algún error, se revierte la transacción
+                            // Si ocurre algÃºn error, se revierte la transacciÃ³n
                             transaction.Rollback();
                             MessageBox.Show("Error al guardar los renglones: " + ex.Message);
                         }
@@ -328,7 +328,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexión
+                    // Abrir la conexiÃ³n
                     con.Open();
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
@@ -339,7 +339,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
-                        // Parámetros para la consulta SQL    
+                        // ParÃ¡metros para la consulta SQL    
                         cmd.Parameters.AddWithValue("@Idv", System.Data.SqlDbType.Int).Value = IdVen;
                         cmd.Parameters.AddWithValue("@Idf", IdFac);
                         cmd.Parameters.AddWithValue("@Fecha", dtpFechaV.Value); // Valor del DateTimePicker
@@ -365,7 +365,7 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexión
+                    // Cerrar la conexiÃ³n
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
@@ -382,11 +382,11 @@ namespace ApiBee
         {
             try
             {
-                // Cadena de conexión a la base de datos
+                // Cadena de conexiÃ³n a la base de datos
                 using (SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion))
                 {
                     con.Open();
-                    using (SqlTransaction transaction = con.BeginTransaction()) // Inicia una transacción
+                    using (SqlTransaction transaction = con.BeginTransaction()) // Inicia una transacciÃ³n
                     {
                         try
                         {
@@ -399,7 +399,7 @@ namespace ApiBee
 
                                 using (SqlCommand cmd = new SqlCommand(query, con, transaction))
                                 {
-                                    // Asignar parámetros
+                                    // Asignar parÃ¡metros
                                     cmd.Parameters.AddWithValue("@IdRenglon", renglon.IdRenglon);
                                     cmd.Parameters.AddWithValue("@Cantidad", renglon.Cantidad);
                                     cmd.Parameters.AddWithValue("@PrecioUnitario", renglon.PrecioUnitario);
@@ -411,12 +411,12 @@ namespace ApiBee
                                 }
                             }
 
-                            // Si todo se ejecutó correctamente, confirma la transacción
+                            // Si todo se ejecutÃ³ correctamente, confirma la transacciÃ³n
                             transaction.Commit();
                         }
                         catch (Exception ex)
                         {
-                            // Si ocurre algún error, se revierte la transacción
+                            // Si ocurre algÃºn error, se revierte la transacciÃ³n
                             transaction.Rollback();
                             MessageBox.Show("Error al guardar los renglones: " + ex.Message);
                         }
@@ -491,7 +491,7 @@ namespace ApiBee
         {
             if (primerren == false | dgvVenta.RowCount == 0)
             {
-                MessageBox.Show("Agrega mínimo una venta.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
+                MessageBox.Show("Agrega mÃ­nimo una venta.", "Advertencia", MessageBoxButtons.OK, MessageBoxIcon.Warning); return false;
             }
 
             return true;
@@ -548,10 +548,10 @@ namespace ApiBee
                                 }
                             }
 
-                            // Ajustar el stock total con base en el cálculo temporal
+                            // Ajustar el stock total con base en el cÃ¡lculo temporal
                             TOTALSTa = stockBD - stockTemporal;
 
-                            // Log para depuración
+                            // Log para depuraciÃ³n
                             Console.WriteLine($"Stock BD: {stockBD}, Stock Temporal: {stockTemporal}, Stock Final: {TOTALSTa}");
 
                             txtStock.Text = TOTALSTa.ToString();
@@ -603,9 +603,9 @@ namespace ApiBee
                     // Obtener el IdRenglon de la fila seleccionada
                     int idSeleccionado = Convert.ToInt32(dgvVenta.CurrentRow.Cells["ColumnIdVentaDetalle"].Value);
 
-                    // Eliminar el renglón de la lista en memoria
+                    // Eliminar el renglÃ³n de la lista en memoria
                     var renglonAEliminar = renglonesVenta.FirstOrDefault(r => r.IdRenglon == idSeleccionado);
-                    if (renglonesVenta.Remove(renglonAEliminar)) // Si fue eliminado con éxito
+                    if (renglonesVenta.Remove(renglonAEliminar)) // Si fue eliminado con Ã©xito
                     {
                         // Eliminar la fila del DataGridView
                         dgvVenta.Rows.Remove(dgvVenta.CurrentRow);
@@ -636,17 +636,17 @@ namespace ApiBee
                     }
                     else
                     {
-                        MessageBox.Show("No se pudo eliminar el renglón.");
+                        MessageBox.Show("No se pudo eliminar el renglÃ³n.");
                     }
                 }
                 else
                 {
-                    MessageBox.Show("Selecciona un renglón para borrar.");
+                    MessageBox.Show("Selecciona un renglÃ³n para borrar.");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al intentar borrar el renglón: " + ex.Message);
+                MessageBox.Show("Error al intentar borrar el renglÃ³n: " + ex.Message);
             }
         }
 
@@ -743,7 +743,7 @@ namespace ApiBee
             if (val == true || cbxProductoVe.SelectedItem != null || !string.IsNullOrEmpty(txtNombreCliente.Text))
             {
                 //Pregunta al usuario si desea cerrar el form
-                DialogResult CerrarForm = MessageBox.Show("¿Desea cerrar esta ventana? Los datos no se guardarán", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+                DialogResult CerrarForm = MessageBox.Show("Â¿Desea cerrar esta ventana? Los datos no se guardarÃ¡n", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
                 if (CerrarForm == DialogResult.No)
                 {
                     e.Cancel = true;
@@ -806,7 +806,7 @@ namespace ApiBee
 
         private void cbxProductoVe_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            string query = "select precio_unitario from PRODUCTO where ID_PRODUCTO = " + cbxProductoVe.SelectedValue + "";
+            string query = "select precio_unitario from PRODUCTO where ID_PRODUCTO = " + Clases.clSql.Entero(cbxProductoVe.SelectedValue) + "";
             using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
                 SqlCommand cmd = new SqlCommand(query, conn);
@@ -884,7 +884,7 @@ namespace ApiBee
 
         private void nudCantidadProductoVe_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // Si el usuario presiona una tecla numérica o borra
+            // Si el usuario presiona una tecla numÃ©rica o borra
             if (char.IsDigit(e.KeyChar) || e.KeyChar == (char)Keys.Back || nudCantidadProductoVe.Value == null)
             {
                 // Simular la tecla Enter

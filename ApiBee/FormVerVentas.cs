@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+ï»¿using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
@@ -29,7 +29,7 @@ namespace ApiBee
             InitializeComponent();
             ActualizarTabla = () =>
             {
-                cargar(dato); // Llama al método cargar con el dato actual
+                cargar(dato); // Llama al mÃ©todo cargar con el dato actual
             };
 
 
@@ -48,7 +48,7 @@ namespace ApiBee
         {
             activo = false;
             idv = iIdv;
-            // Cadena de conexión a la base de datos
+            // Cadena de conexiÃ³n a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -57,11 +57,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Parámetros de la consulta
+                    // ParÃ¡metros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
                     command.Parameters.AddWithValue("@Idv", idv);
 
-                    // Abre la conexión, ejecuta la consulta y cierra
+                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -73,7 +73,7 @@ namespace ApiBee
             iIdv = idv;
             if (activo == false)
             {
-                // Después de inhabilitarlo, actualiza la vista del DataGridView
+                // DespuÃ©s de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvVe.Rows)
                 {
                     if (row.Cells["ColumnId"].Value != null && Convert.ToInt32(row.Cells["ColumnId"].Value) == idv)
@@ -172,7 +172,7 @@ namespace ApiBee
         {
             return "SELECT v.ID_venta, v.id_factura, v.fecha, v.total, v.id_cliente, concat(c.nombre,' ',c.apellido) as Cliente, v.ACTIVO" +
                 " FROM venta v join cliente c on v.id_cliente = c.id_cliente" +
-                " where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verV() + " " + orden();
+                " where " + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato) + "%'" + " and " + verV() + " " + orden();
 
         }
 
@@ -248,7 +248,7 @@ namespace ApiBee
                    "JOIN venta v ON ve.id_venta = v.id_venta " +
                    "JOIN cliente c ON c.id_cliente = v.id_cliente " +
                    "JOIN producto p ON ve.id_producto = p.id_producto " +
-                   "WHERE " + buscarPor() + " LIKE '%" + dato + "%' " +
+                   "WHERE " + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato) + "%' " +
                    "AND " + verV() + " " +
                    orden();
         }
@@ -258,7 +258,7 @@ namespace ApiBee
         {
             activo = true;
             idv = iIdv;
-            // Cadena de conexión a la base de datos
+            // Cadena de conexiÃ³n a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -267,11 +267,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Parámetros de la consulta
+                    // ParÃ¡metros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
                     command.Parameters.AddWithValue("@Idv", idv);
 
-                    // Abre la conexión, ejecuta la consulta y cierra
+                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -338,7 +338,7 @@ namespace ApiBee
             if (iIdv > 0)
             {
                 DialogResult Inhabilitar = MessageBox.Show(
-                           "¿Desea inhabilitar el registro?",
+                           "Â¿Desea inhabilitar el registro?",
                            "Advertencia",
                            MessageBoxButtons.YesNo,
                            MessageBoxIcon.Exclamation
@@ -371,7 +371,7 @@ namespace ApiBee
             if (cbxVerVe.Text == "Inhabilitadas")
             {
                 DialogResult Habilitar = MessageBox.Show(
-           "¿Desea habilitar el registro?",
+           "Â¿Desea habilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation
@@ -429,7 +429,7 @@ namespace ApiBee
             {
                 if (cbxVerVe.Text == "Inhabilitadas")
                 {
-                    MessageBox.Show("Esta venta está inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Esta venta estÃ¡ inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 else if (idfac == "-")
                 {

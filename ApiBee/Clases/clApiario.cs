@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
 using System.Linq;
@@ -47,7 +47,7 @@ namespace ApiBee.Clases
 
 
 
-        public clApiario() { } //constructor vac�o
+        public clApiario() { } //constructor vacío
 
         public string select()
         {

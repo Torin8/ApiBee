@@ -40,13 +40,13 @@ namespace ApiBee
                         switch (cbxFiltro.SelectedIndex)
                         {
                             case 0: // Cualquier parte del campo
-                                dv.RowFilter = cbxBuscarEn.Text + " LIKE '%" + txtBuscar.Text.ToString() + "%' and activo = 1";
+                                dv.RowFilter = cbxBuscarEn.Text + " LIKE '%" + Clases.clSql.FiltroTexto(txtBuscar.Text, true) + "%' and activo = 1";
                                 break;
                             case 1: // Total del campo
-                                dv.RowFilter = cbxBuscarEn.Text + "='" + txtBuscar.Text + "' and activo = 1";
+                                dv.RowFilter = cbxBuscarEn.Text + "='" + Clases.clSql.FiltroTexto(txtBuscar.Text, false) + "' and activo = 1";
                                 break;
                             case 2: // Inicio del campo
-                                dv.RowFilter = cbxBuscarEn.Text + " LIKE '" + txtBuscar.Text + "%' and activo = 1";
+                                dv.RowFilter = cbxBuscarEn.Text + " LIKE '" + Clases.clSql.FiltroTexto(txtBuscar.Text, true) + "%' and activo = 1";
                                 break;
                         }
                         dgvBusqueda.DataSource = dv;
@@ -54,13 +54,13 @@ namespace ApiBee
                     else if (mDS2.Tables[0].Columns[cbxBuscarEn.SelectedIndex].DataType == typeof(DateTime))
                     {
                         DataView dv = new DataView(mDS.Tables[0]);
-                        dv.RowFilter = cbxBuscarEn.Text + "=#" + txtBuscar.Text + "# and activo = 1";
+                        dv.RowFilter = cbxBuscarEn.Text + "=#" + Clases.clSql.FiltroFecha(txtBuscar.Text) + "# and activo = 1";
                         dgvBusqueda.DataSource = dv;
                     }
                     else
                     {
                         DataView dv = new DataView(mDS.Tables[0]);
-                        dv.RowFilter = cbxBuscarEn.Text + "=" + txtBuscar.Text + " and activo = 1";
+                        dv.RowFilter = cbxBuscarEn.Text + "=" + Clases.clSql.FiltroNumero(txtBuscar.Text) + " and activo = 1";
                         dgvBusqueda.DataSource = dv;
                     }
                 }

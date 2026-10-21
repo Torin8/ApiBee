@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+ï»¿using ApiBee.Clases;
 using ApiBee.clasesT;
 using ApiBee.FormReporte;
 using Microsoft.VisualBasic;
@@ -29,7 +29,7 @@ namespace ApiBee
             InitializeComponent();
             ActualizarTabla = () =>
             {
-                cargar(dato); // Llama al método cargar con el dato actual
+                cargar(dato); // Llama al mÃ©todo cargar con el dato actual
             };
             cbxBuscarPorRt.Text = "ID";
             cbxVerRt.Text = "Todos";
@@ -138,11 +138,11 @@ namespace ApiBee
         {
             if (cbxVerRt.Text == "Todos")
             {
-                return "SELECT * FROM vtaRetiroCliente WHERE ACTIVO = 1 AND " + buscarPor() + " LIKE '" + dato.ToString() + "' " + orden();
+                return "SELECT * FROM vtaRetiroCliente WHERE ACTIVO = 1 AND " + buscarPor() + " LIKE '" + Clases.clSql.Texto(dato.ToString()) + "' " + orden();
             }
             else
             {
-                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verRetiros() + " " + orden();
+                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE '" + Clases.clSql.Texto(dato.ToString()) + "'" + " and " + verRetiros() + " " + orden();
             }
 
         }
@@ -167,8 +167,8 @@ namespace ApiBee
                 case "Grado de avance": return "GRADO_AVANCE";
                 case "ID": return "ID_RETIRO";
                 case "Monto adquirido": return "MONTO_ADQUIRIDO";
-                case "Número de enjambres retirados": return "NUMERO_ENJAMBRES";
-                case "Ubicación": return "UBICACION";
+                case "NÃºmero de enjambres retirados": return "NUMERO_ENJAMBRES";
+                case "UbicaciÃ³n": return "UBICACION";
             }
             return "";
         }
@@ -197,8 +197,8 @@ namespace ApiBee
                 case "Grado de avance": return "GRADO_AVANCE";
                 case "ID": return "ID_RETIRO";
                 case "Monto adquirido": return "MONTO_ADQUIRIDO";
-                case "Número de enjambres retirados": return "NUMERO_ENJAMBRES";
-                case "Ubicación": return "UBICACION";
+                case "NÃºmero de enjambres retirados": return "NUMERO_ENJAMBRES";
+                case "UbicaciÃ³n": return "UBICACION";
                 default: return "";
 
             }
@@ -267,7 +267,7 @@ namespace ApiBee
             }
             else if (cbxVerRt.Text == "Inhabilitados")
             {
-                MessageBox.Show("Este retiro está inhabilitado.", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este retiro estÃ¡ inhabilitado.", "Retiro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -325,7 +325,7 @@ namespace ApiBee
             }
             else if (cbxVerRt.Text == "Inhabilitados")
             {
-                DialogResult ina = MessageBox.Show("Este retiro ya está inhabilitado, ¿Quieres habilitarlo?", "Retiro", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                DialogResult ina = MessageBox.Show("Este retiro ya estÃ¡ inhabilitado, Â¿Quieres habilitarlo?", "Retiro", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ina == DialogResult.Yes)
                 {
                     habilitar();
@@ -334,7 +334,7 @@ namespace ApiBee
             }
             else
             {
-                DialogResult ina = MessageBox.Show("¿Estás seguro de inhabilitar este retiro?", "Retiro", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                DialogResult ina = MessageBox.Show("Â¿EstÃ¡s seguro de inhabilitar este retiro?", "Retiro", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ina == DialogResult.Yes)
                 {
                     inhabilitar();
@@ -359,7 +359,7 @@ namespace ApiBee
             }
             else if (cbxVerRt.Text == "Inhabilitados")
             {
-                MessageBox.Show("Este retiro está inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este retiro estÃ¡ inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else if (idfac == "-")
             {

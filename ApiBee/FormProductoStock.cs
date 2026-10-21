@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+ï»¿using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -118,7 +118,7 @@ namespace ApiBee
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
-                    MessageBox.Show("Stock agregado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Stock agregado exitosamente.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     fechaHoy();
                     nudStock.Value = 0;
 
@@ -161,7 +161,7 @@ namespace ApiBee
                 if (con.State == System.Data.ConnectionState.Open)
                 {
                     con.Close();
-                    MessageBox.Show("Stock retirado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Stock retirado exitosamente.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     fechaHoy();
                     nudStock.Value = 0;
 
@@ -199,7 +199,7 @@ namespace ApiBee
 
                 // Nueva funcionalidad: Calcular el stock total
                 cmd.CommandText = "SELECT SUM(STOCK) AS TOTAL_STOCK FROM STOCK WHERE ID_PRODUCTO = @ID_PRODUCTO";
-                cmd.Parameters.Clear(); // Limpia parámetros para evitar conflictos
+                cmd.Parameters.Clear(); // Limpia parÃ¡metros para evitar conflictos
                 cmd.Parameters.AddWithValue("@ID_PRODUCTO", sProductoId);
 
                 object totalStock = cmd.ExecuteScalar();
@@ -277,7 +277,7 @@ namespace ApiBee
         {
             foreach (DataGridViewRow fila in dgvStock.Rows)
             {
-                // Asegúrate de que la columna se llama "ColumnStock"
+                // AsegÃºrate de que la columna se llama "ColumnStock"
                 if (fila.Cells["ColumnStock"].Value != null &&
                     int.TryParse(fila.Cells["ColumnStock"].Value.ToString(), out int valorStock) &&
                     valorStock < 0)

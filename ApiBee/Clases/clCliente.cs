@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -38,7 +38,7 @@ namespace ApiBee.Clases
         public bool Activo { get => activo; set => activo = value; }
         public int IdCliente1 { get => IdCliente; set => IdCliente = value; }
 
-        public clCliente() { } //constructor vac�o
+        public clCliente() { } //constructor vacío
 
 
         //METODOS

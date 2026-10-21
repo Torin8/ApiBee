@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -23,7 +23,7 @@ namespace ApiBee
             try
             {
                 using SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
-                using SqlCommand cmd = new SqlCommand("select USUARIO_ID, CONTRASE�A from usuario where nombre = @Usuario", con);
+                using SqlCommand cmd = new SqlCommand("select USUARIO_ID, CONTRASEÑA from usuario where nombre = @Usuario", con);
                 cmd.Parameters.Add("@Usuario", System.Data.SqlDbType.VarChar, 30).Value = txtUsuario.Text;
                 con.Open();
                 using SqlDataReader dr = cmd.ExecuteReader();
@@ -33,13 +33,13 @@ namespace ApiBee
                 string guardada = dr.GetString(1);
                 dr.Close();
 
-                if (!Clases.clSeguridad.Verificar(txtContrase�a.Text, guardada)) return false;
+                if (!Clases.clSeguridad.Verificar(txtContraseña.Text, guardada)) return false;
 
                 // Si la contrasena aun estaba en texto plano, se convierte a hash al iniciar sesion.
                 if (!Clases.clSeguridad.EsHash(guardada))
                 {
-                    using SqlCommand upd = new SqlCommand("update usuario set CONTRASE�A = @Hash where USUARIO_ID = @Id", con);
-                    upd.Parameters.Add("@Hash", System.Data.SqlDbType.VarChar, 200).Value = Clases.clSeguridad.CrearHash(txtContrase�a.Text);
+                    using SqlCommand upd = new SqlCommand("update usuario set CONTRASEÑA = @Hash where USUARIO_ID = @Id", con);
+                    upd.Parameters.Add("@Hash", System.Data.SqlDbType.VarChar, 200).Value = Clases.clSeguridad.CrearHash(txtContraseña.Text);
                     upd.Parameters.Add("@Id", System.Data.SqlDbType.SmallInt).Value = usuarioId;
                     upd.ExecuteNonQuery();
                 }
@@ -72,11 +72,11 @@ namespace ApiBee
         {
             if(chkMostrarC.Checked == true)
             {
-                txtContrase�a.PasswordChar = '\0';
+                txtContraseña.PasswordChar = '\0';
             }
             else
             {
-                txtContrase�a.PasswordChar = '*';
+                txtContraseña.PasswordChar = '*';
             }
         }
     }

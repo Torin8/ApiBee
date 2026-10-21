@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+ï»¿using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -31,14 +31,14 @@ namespace ApiBee
 
         //- - - - - - - - - - - - - - CONDICIONES
 
-        //Condición teléfono
+        //CondiciÃ³n telÃ©fono
         private void txtTel_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar))
             {
-                // Si no es un número ni una tecla de control, cancelar el evento
+                // Si no es un nÃºmero ni una tecla de control, cancelar el evento
                 e.Handled = true;
-                MessageBox.Show("Introducir únicamente números.");
+                MessageBox.Show("Introducir Ãºnicamente nÃºmeros.");
             }
         }
 
@@ -116,24 +116,24 @@ namespace ApiBee
             string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
 
 
-            // Validación de campos obligatorios
+            // ValidaciÃ³n de campos obligatorios
             if (string.IsNullOrWhiteSpace(txtApellidoCL.Text) || string.IsNullOrWhiteSpace(txtNombreCL.Text) || string.IsNullOrWhiteSpace(txtTel.Text))
             {
-                MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Debe llenar los campos obligatorios.", "Error de validaciÃ³n", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
-            // Validación RFC
+            // ValidaciÃ³n RFC
             if (txtRFC.Text.Length < 12 || txtRFC.Text.Length > 13)
             {
-                MessageBox.Show("RFC de 12 o 13 caracteres.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("RFC de 12 o 13 caracteres.", "Error de validaciÃ³n", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
-            // Validación del correo electrónico
+            // ValidaciÃ³n del correo electrÃ³nico
             if (!Regex.IsMatch(txtCorrElec.Text, pattern))
             {
-                MessageBox.Show("Correo electrónico inválido.", "Error de validación", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Correo electrÃ³nico invÃ¡lido.", "Error de validaciÃ³n", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
 
@@ -150,7 +150,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexión
+                    // Abrir la conexiÃ³n
                     con.Open();
 
                     // Consulta SQL para actualizar la tabla APIARIO
@@ -167,7 +167,7 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        // Parámetros para la consulta SQL
+                        // ParÃ¡metros para la consulta SQL
                         cmd.Parameters.AddWithValue("@IdCliente", id_cliente);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombreCL.Text);
                         cmd.Parameters.AddWithValue("@Apellido", txtApellidoCL.Text);
@@ -196,11 +196,11 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexión
+                    // Cerrar la conexiÃ³n
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Datos de cliente editados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Datos de cliente editados exitosamente.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         txtNombreCL.Focus();
                         editado = true;
 
@@ -221,7 +221,7 @@ namespace ApiBee
             cargarcliente(idcliente);
         }
 
-        //Botón Editar
+        //BotÃ³n Editar
         private void btnGuardarCL_Click(object sender, EventArgs e)
         {
             if (validar())
@@ -239,32 +239,32 @@ namespace ApiBee
         private void FormClienteEditar_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            if (editado == false & evitarGuardar() == true) // si el formulario ya está editado, cerrarlo sin confirmación
+            if (editado == false & evitarGuardar() == true) // si el formulario ya estÃ¡ editado, cerrarlo sin confirmaciÃ³n
             {
                 e.Cancel = false; // Permitir el cierre
                 return;
             }
             else
             {
-                // Si no está editado, preguntar al usuario
+                // Si no estÃ¡ editado, preguntar al usuario
                 DialogResult CerrarForm = MessageBox.Show(
-                    "¿Desea guardar el registro?",
+                    "Â¿Desea guardar el registro?",
                     "Advertencia",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Exclamation
                 );
 
-                // Según respuesta del usuario
+                // SegÃºn respuesta del usuario
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validar()) // Si la validación pasa
+                    if (validar()) // Si la validaciÃ³n pasa
                     {
                         Editar(idcliente);
                         RegistroEditado?.Invoke();
                     }
                     else
                     {
-                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                        e.Cancel = true; // Cancelamos el cierre si la validaciÃ³n falla
                     }
                 }
                 else if (CerrarForm == DialogResult.No)

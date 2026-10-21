@@ -1,4 +1,4 @@
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace ApiBee
                 rdr = cmd.ExecuteReader();
                 if(rdr.Read())
                 {
-                    lblUltimoRespaldo.Text = "�ltimo respaldo: "+ rdr.GetDateTime(0).ToString("dd/MM/yyyy HH:mm:ss");
+                    lblUltimoRespaldo.Text = "Último respaldo: "+ rdr.GetDateTime(0).ToString("dd/MM/yyyy HH:mm:ss");
                 }
                 
             }

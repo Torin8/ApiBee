@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -57,7 +57,7 @@ namespace ApiBee.Clases
 
 
 
-        public clColmena() { } //constructor vac�o
+        public clColmena() { } //constructor vacío
 
         //METODOS
         public string guardar()

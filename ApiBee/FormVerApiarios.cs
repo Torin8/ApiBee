@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -26,7 +26,7 @@ namespace ApiBee
             InitializeComponent();
             ActualizarTabla = () =>
             {
-                cargar(dato); // Llama al método cargar con el dato actual
+                cargar(dato); // Llama al mÃ©todo cargar con el dato actual
             };
             cbxVerAp.Text = "Habilitados";
             cbxBuscarPorAp.Text = "ID";
@@ -92,7 +92,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return a.select() + buscarPor() + " like '%" + dato + "%' and " + verApiarios() + a.grupoApiario() + orden();
+            return a.select() + buscarPor() + " like '%" + Clases.clSql.Texto(dato) + "%' and " + verApiarios() + a.grupoApiario() + orden();
         }
 
         private string orden()
@@ -111,10 +111,10 @@ namespace ApiBee
             {
                 case "ID": return "a.ID_APIARIO";
                 case "Nombre": return "a.NOMBRE";
-                case "Fecha de creación": return "a.FECHA_INGRESO";
+                case "Fecha de creaciÃ³n": return "a.FECHA_INGRESO";
                 case "Capacidad de colmenas": return "a.CAPACIDAD";
-                case "Número de colmenas": return "NumeroColmenas";
-                case "Ubicación": return "a.UBICACION";
+                case "NÃºmero de colmenas": return "NumeroColmenas";
+                case "UbicaciÃ³n": return "a.UBICACION";
                 case "Rentado": return "a.RENTA";
             }
             return "a.ID_APIARIO";
@@ -139,7 +139,7 @@ namespace ApiBee
             {
                 case "Nombre": return "a.NOMBRE";
                 case "Capacidad de colmenas": return "a.CAPACIDAD";
-                case "Ubicación": return "a.UBICACION";
+                case "UbicaciÃ³n": return "a.UBICACION";
                 case "ID": return "a.ID_APIARIO";
                 default: return "a.ID_APIARIO";
 
@@ -214,7 +214,7 @@ namespace ApiBee
             {
                 if (cbxVerAp.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Este apiario está inhabilitado.", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Este apiario estÃ¡ inhabilitado.", "Apiario", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
 
                 FormApiarioEditar formApiarioEditar = new FormApiarioEditar(Idapi);
@@ -242,7 +242,7 @@ namespace ApiBee
             }
             else if (cbxVerAp.Text == "Inhabilitados")
             {
-                DialogResult ina = MessageBox.Show("Este apiario está inhabilitado, ¿Quieres habilitarlo?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                DialogResult ina = MessageBox.Show("Este apiario estÃ¡ inhabilitado, Â¿Quieres habilitarlo?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ina == DialogResult.Yes)
                 {
                     habilitar(Idapia);
@@ -261,7 +261,7 @@ namespace ApiBee
             {
                 if (cbxVerAp.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Este apiario está inhabilitado.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Este apiario estÃ¡ inhabilitado.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
                 FormApiarioFecha formApiarioFecha = new FormApiarioFecha(Idapi);
                 formApiarioFecha.Show();
@@ -318,7 +318,7 @@ namespace ApiBee
         {
             if (Idapi != 0 & cbxVerAp.Text != "Inhabilitados")
             {
-                DialogResult ina = MessageBox.Show("¿Estás seguro de inhabilitar este apiario?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                DialogResult ina = MessageBox.Show("Â¿EstÃ¡s seguro de inhabilitar este apiario?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ina == DialogResult.Yes)
                 {
                     inhabilitar(Idapi);
@@ -327,7 +327,7 @@ namespace ApiBee
             }
             else if (cbxVerAp.Text == "Inhabilitados")
             {
-                DialogResult ina = MessageBox.Show("Este apiario ya está inhabilitado, ¿Quieres habilitarlo?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                DialogResult ina = MessageBox.Show("Este apiario ya estÃ¡ inhabilitado, Â¿Quieres habilitarlo?", "Apiario", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (ina == DialogResult.Yes)
                 {
                     habilitar(Idapi);

@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+Ôªøusing ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
@@ -19,7 +19,7 @@ namespace ApiBee
     public partial class FormVerColmenas : Form
     {
         int iIdcol; //toma el id de la colmena
-        int iIdcoldead; //id de colmena que ya est· muerta
+        int iIdcoldead; //id de colmena que ya est√° muerta
         bool activo = true;
         int Idapia; //id del apiario
         string numbasti;
@@ -49,7 +49,7 @@ namespace ApiBee
         }
 
 
-        //- - - - - - - - - M…TODOS
+        //- - - - - - - - - M√âTODOS
 
         private void CargarDatos(string dato)
         {
@@ -78,7 +78,7 @@ namespace ApiBee
                     string nombreApiario = reader.GetString(8);        // NOMBRE_APIARIO
 
 
-                    // AÒadir los valores al DataGridView
+                    // A√±adir los valores al DataGridView
                     dgvCo.Rows.Add(
                         idColmena,
                         idApiario,
@@ -114,7 +114,7 @@ namespace ApiBee
         {
             activo = false;
             idC = iIdcol;
-            // Cadena de conexiÛn a la base de datos
+            // Cadena de conexi√≥n a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -123,11 +123,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Par·metros de la consulta
+                    // Par√°metros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
-                    command.Parameters.AddWithValue("@IdC", idC); // Usar el par·metro idCliente
+                    command.Parameters.AddWithValue("@IdC", idC); // Usar el par√°metro idCliente
 
-                    // Abre la conexiÛn, ejecuta la consulta y cierra
+                    // Abre la conexi√≥n, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -139,7 +139,7 @@ namespace ApiBee
             iIdcol = idC;
             if (activo == false)
             {
-                // DespuÈs de inhabilitarlo, actualiza la vista del DataGridView
+                // Despu√©s de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvCo.Rows)
                 {
                     if (row.Cells["ColumnIdColmena"].Value != null && Convert.ToInt32(row.Cells["ColumnIdColmena"].Value) == idC)
@@ -156,7 +156,7 @@ namespace ApiBee
         {
             activo = true;
             idC = iIdcol;
-            // Cadena de conexiÛn a la base de datos
+            // Cadena de conexi√≥n a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -165,11 +165,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Par·metros de la consulta
+                    // Par√°metros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
                     command.Parameters.AddWithValue("@IdColmena", idC);
 
-                    // Abre la conexiÛn, ejecuta la consulta y cierra
+                    // Abre la conexi√≥n, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -202,7 +202,7 @@ namespace ApiBee
             return "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
             "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
             "A.NOMBRE AS NOMBRE_APIARIO, C.ACTIVO FROM COLMENA C JOIN APIARIO " +
-            "A ON C.ID_APIARIO = A.ID_APIARIO where A.ID_APIARIO = " + Idapia + " and " + buscarPor() + " LIKE '%" + dato.ToString() + "%'" + " and " + verProductos() + " " + orden();
+            "A ON C.ID_APIARIO = A.ID_APIARIO where A.ID_APIARIO = " + Idapia + " and " + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato.ToString()) + "%'" + " and " + verProductos() + " " + orden();
         }
 
         private string verProductos()
@@ -237,7 +237,7 @@ namespace ApiBee
                 case "Alza": return "C.ALZA";
                 case "Bastidores": return "C.BASTIDORES";
                 case "Estado": return "C.ESTADO";
-                case "Fecha de CreaciÛn": return "C.FECHA_CREACION";
+                case "Fecha de Creaci√≥n": return "C.FECHA_CREACION";
                 case "ID": return "ID_COLMENA";
                 case "Origen": return "C.ORIGEN";
                 case "Reina": return "C.REINA";
@@ -309,7 +309,7 @@ namespace ApiBee
         {
 
             int coldivi = iIdcol; //TOMA EL ID de la colmena dividida
-            string Division = "DivisiÛn";
+            string Division = "Divisi√≥n";
             if (Convert.ToInt32(numbasti) < 2)
             {
                 MessageBox.Show("Cantidad de bastidores insuficientes para dividir.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -327,14 +327,14 @@ namespace ApiBee
             }
 
 
-        } //BotÛn dividir
+        } //Bot√≥n dividir
 
         private void buttonInhabilitarColmena_Click(object sender, EventArgs e)
         {
             if (activo == true)
             {
                 DialogResult Inhabilitar = MessageBox.Show(
-           "øDesea inhabilitar el registro?",
+           "¬øDesea inhabilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation
@@ -352,7 +352,7 @@ namespace ApiBee
             }
             else
             {
-                MessageBox.Show("Este registro ya est· inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Este registro ya est√° inhabilitado.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -363,7 +363,7 @@ namespace ApiBee
             if (cbxVerCo.Text == "Inhabilitadas")
             {
                 DialogResult Habilitar = MessageBox.Show(
-           "øDesea habilitar el registro?",
+           "¬øDesea habilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation

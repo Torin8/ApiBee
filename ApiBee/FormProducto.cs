@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+ï»¿using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -30,7 +30,7 @@ namespace ApiBee
 
 
 
-        //- - - - - - - - - - MÉTODOS
+        //- - - - - - - - - - MÃ‰TODOS
         private void consecutivo()
         {
             SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
@@ -64,7 +64,7 @@ namespace ApiBee
 
 
 
-        private void cargarPre() //carga la presentación
+        private void cargarPre() //carga la presentaciÃ³n
         {
 
             clProducto re = new clProducto();
@@ -110,7 +110,7 @@ namespace ApiBee
             {
                 try
                 {
-                    // Abrir la conexión
+                    // Abrir la conexiÃ³n
                     con.Open();
 
                     // Consulta SQL para insertar en la tabla PRODUCTO
@@ -121,10 +121,10 @@ namespace ApiBee
 
                     using (SqlCommand cmd = new SqlCommand(queryp, con))
                     {
-                        // Parámetros para la consulta SQL
+                        // ParÃ¡metros para la consulta SQL
                         //cmd.Parameters.AddWithValue("@IdProducto", Guid.NewGuid().ToString()); // Genera un ID para el producto 
                         cmd.Parameters.AddWithValue("@IdProducto", System.Data.SqlDbType.Int).Value = sIdproducto;
-                        //aquí va stock?
+                        //aquÃ­ va stock?
                         cmd.Parameters.AddWithValue("@FORMATOP", cbxFormatoPr.SelectedValue);
                         cmd.Parameters.AddWithValue("@Nombre", txtNombrePr.Text);
                         cmd.Parameters.AddWithValue("@UNIDADP", txtUnidad.Text);
@@ -150,11 +150,11 @@ namespace ApiBee
                 }
                 finally
                 {
-                    // Cerrar la conexión
+                    // Cerrar la conexiÃ³n
                     if (con.State == System.Data.ConnectionState.Open)
                     {
                         con.Close();
-                        MessageBox.Show("Producto registrado exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show("Producto registrado exitosamente.", "Ã‰xito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
                         txtNombrePr.Focus();
                         FormVerProducto.ActualizarDgvPr?.Invoke();
@@ -181,7 +181,7 @@ namespace ApiBee
             {
                 return false;
             }
-        }  //verifica que el form esté vacío
+        }  //verifica que el form estÃ© vacÃ­o
 
 
 
@@ -190,7 +190,7 @@ namespace ApiBee
         //GUARDAR
         private void btnGuardarPr_Click(object sender, EventArgs e)
         {
-            if (validar()) // Si la validación es correcta
+            if (validar()) // Si la validaciÃ³n es correcta
             {
                 Guardar();
 
@@ -217,23 +217,23 @@ namespace ApiBee
 
                 // Si hay datos
                 DialogResult CerrarForm = MessageBox.Show(
-                    "¿Desea guardar el registro?",
+                    "Â¿Desea guardar el registro?",
                     "Advertencia",
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Exclamation
                 );
 
-                //Según respuesta del usuario
+                //SegÃºn respuesta del usuario
                 if (CerrarForm == DialogResult.Yes)
                 {
-                    if (validar()) // Si la validación pasa
+                    if (validar()) // Si la validaciÃ³n pasa
                     {
                         Guardar();
                         return;
                     }
                     else
                     {
-                        e.Cancel = true; // Cancelamos el cierre si la validación falla
+                        e.Cancel = true; // Cancelamos el cierre si la validaciÃ³n falla
                     }
                 }
                 else if (CerrarForm == DialogResult.No)
@@ -286,7 +286,7 @@ namespace ApiBee
             FormPresentacion presentacion = new FormPresentacion();
             presentacion.PresentacionGuardada += (formato, unidad) =>
             {
-                // Actualizar el ComboBox con la nueva presentación
+                // Actualizar el ComboBox con la nueva presentaciÃ³n
                 cargarPre();
                 cbxFormatoPr.SelectedValue = formato;
             };

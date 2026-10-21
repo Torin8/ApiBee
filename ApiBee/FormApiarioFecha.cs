@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+锘縰sing ApiBee.Clases;
 using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
@@ -133,12 +133,12 @@ namespace ApiBee
             if (tabla == null || columna == null || tabla.Rows.Count == 0)
                 return;
 
-            // Configurar el modo de ordenaci髇
+            // Configurar el modo de ordenaci贸n
             tabla.Sort(columna, orden == "Ascendente" ?
                 System.ComponentModel.ListSortDirection.Ascending :
                 System.ComponentModel.ListSortDirection.Descending);
 
-            // Actualizar los encabezados de columna para mostrar la direcci髇 de ordenaci髇
+            // Actualizar los encabezados de columna para mostrar la direcci贸n de ordenaci贸n
             foreach (DataGridViewColumn c in tabla.Columns)
             {
                 c.HeaderCell.SortGlyphDirection = System.Windows.Forms.SortOrder.None;
@@ -182,7 +182,7 @@ namespace ApiBee
         }
         private void borrarFecha(string tabla, int id)
         {
-            DialogResult message = MessageBox.Show("縀st醩 seguro de borrar este registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+            DialogResult message = MessageBox.Show("驴Est谩s seguro de borrar este registro?", "Advertencia", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
             if (message == DialogResult.Yes)
             {
                 string query = "DELETE FROM " + tabla + " WHERE ID_" + tabla + " = " + id;
@@ -303,7 +303,7 @@ namespace ApiBee
         {
             if (RevisionID == 0)
             {
-                MessageBox.Show("Selecciona una fecha de revisi髇.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona una fecha de revisi贸n.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -321,7 +321,7 @@ namespace ApiBee
         {
             if (AlimentacionID == 0)
             {
-                MessageBox.Show("Selecciona una fecha de revisi髇.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona una fecha de revisi贸n.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {

@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+Ôªøusing ApiBee.Clases;
 using ApiBee.clasesT;
 using ApiBee.FormReporte;
 using System;
@@ -95,7 +95,7 @@ namespace ApiBee
 
         private string filtro()
         {
-            return a.selectRentas() + "where " + buscarPor() + " like '%" + dato + "%' and " + verRentas() + " " + orden();
+            return a.selectRentas() + "where " + buscarPor() + " like '%" + Clases.clSql.Texto(dato) + "%' and " + verRentas() + " " + orden();
         }
 
         private string buscarPor()
@@ -201,7 +201,7 @@ namespace ApiBee
             {
                 if (cbxVerRe.Text == "Inhabilitados")
                 {
-                    MessageBox.Show("Esta renta est· inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
+                    MessageBox.Show("Esta renta est√° inhabilitada.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error); return;
                 }
 
             }
@@ -238,7 +238,7 @@ namespace ApiBee
             }
             else if (cbxVerRe.Text == "Inhabilitados")
             {
-                MessageBox.Show("Esta renta est· inhabilitada.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Esta renta est√° inhabilitada.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else if (idfac == "-")
             {

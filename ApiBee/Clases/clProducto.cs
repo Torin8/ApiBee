@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -49,7 +49,7 @@ namespace ApiBee.Clases
             return dtp;
         }
 
-        public DataTable cargarPre() //CARGA LA PRESENTACI�N
+        public DataTable cargarPre() //CARGA LA PRESENTACIÓN
         {
             SqlDataAdapter da = new SqlDataAdapter("select ID_PRESENTACION, FORMATO, UNIDAD from PRESENTACION", Clases.clConexion.conexion.miconexion);
             DataTable dt = new DataTable();

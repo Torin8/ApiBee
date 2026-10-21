@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+ï»¿using ApiBee.Clases;
 using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
@@ -38,7 +38,7 @@ namespace ApiBee
         }
 
 
-        //- - - - - - - - - MÉTODOS
+        //- - - - - - - - - MÃ‰TODOS
 
         private void CargarPro()
         {
@@ -95,7 +95,7 @@ namespace ApiBee
         {
             activo = false;
             idP = iIdp;
-            // Cadena de conexión a la base de datos
+            // Cadena de conexiÃ³n a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -104,11 +104,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Parámetros de la consulta
+                    // ParÃ¡metros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
                     command.Parameters.AddWithValue("@IdPR", idP);
 
-                    // Abre la conexión, ejecuta la consulta y cierra
+                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -120,7 +120,7 @@ namespace ApiBee
             iIdp = idP;
             if (activo == false)
             {
-                // Después de inhabilitarlo, actualiza la vista del DataGridView
+                // DespuÃ©s de inhabilitarlo, actualiza la vista del DataGridView
                 foreach (DataGridViewRow row in dgvPr.Rows)
                 {
                     if (row.Cells["idpr"].Value != null && Convert.ToInt32(row.Cells["idpr"].Value) == idP)
@@ -138,7 +138,7 @@ namespace ApiBee
         {
             activo = true;
             idP = iIdp;
-            // Cadena de conexión a la base de datos
+            // Cadena de conexiÃ³n a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
@@ -147,11 +147,11 @@ namespace ApiBee
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Parámetros de la consulta
+                    // ParÃ¡metros de la consulta
                     command.Parameters.AddWithValue("@Activo", activo);
-                    command.Parameters.AddWithValue("@IdP", idP); // Usar el parámetro idCliente
+                    command.Parameters.AddWithValue("@IdP", idP); // Usar el parÃ¡metro idCliente
 
-                    // Abre la conexión, ejecuta la consulta y cierra
+                    // Abre la conexiÃ³n, ejecuta la consulta y cierra
                     connection.Open();
                     command.ExecuteNonQuery();
                 }
@@ -215,7 +215,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return r.selectProducto() + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verProductos() + " "
+            return r.selectProducto() + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato) + "%'" + " and " + verProductos() + " "
                 + orden();
 
         }
@@ -306,7 +306,7 @@ namespace ApiBee
             if (iIdp > 0)
             {
                 DialogResult Inhabilitar = MessageBox.Show(
-           "¿Desea inhabilitar el registro?",
+           "Â¿Desea inhabilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation
@@ -339,7 +339,7 @@ namespace ApiBee
             if (cbxVerPr.Text == "Inhabilitados")
             {
                 DialogResult Habilitar = MessageBox.Show(
-           "¿Desea habilitar el registro?",
+           "Â¿Desea habilitar el registro?",
            "Advertencia",
            MessageBoxButtons.YesNo,
            MessageBoxIcon.Exclamation

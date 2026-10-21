@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+Ôªøusing ApiBee.Clases;
 using Microsoft.Reporting.WinForms;
 using System;
 using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace ApiBee.FormReporte
                 return files[0]; // Retorna la primera ruta encontrada
             }
 
-            return string.Empty; // Retorna vacÌo si no se encuentra el archivo
+            return string.Empty; // Retorna vac√≠o si no se encuentra el archivo
         }
 
         private void formReporteApiario_Load(object sender, EventArgs e)
@@ -60,7 +60,7 @@ namespace ApiBee.FormReporte
         private DataTable ObtenerDatosRetiro()
         {
             // Realiza la consulta y llena un DataTable
-            // AquÌ un ejemplo b·sico:
+            // Aqu√≠ un ejemplo b√°sico:
             DataTable dt = new DataTable();
             FormVerApiarios c = new FormVerApiarios();
             using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
