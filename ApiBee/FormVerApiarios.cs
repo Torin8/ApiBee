@@ -42,6 +42,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
 
             SqlDataReader reader;
 
@@ -92,7 +93,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return a.select() + buscarPor() + " like '%" + Clases.clSql.Texto(dato) + "%' and " + verApiarios() + a.grupoApiario() + orden();
+            return a.select() + buscarPor() + " like '%' + @dato + '%' and " + verApiarios() + a.grupoApiario() + orden();
         }
 
         private string orden()
@@ -343,6 +344,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteApiario formReporteApiario = new formReporteApiario();
+            formReporteApiario.dato = dato;
             formReporteApiario.query = filtros();
             formReporteApiario.ShowDialog();
         }

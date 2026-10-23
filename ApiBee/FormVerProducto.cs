@@ -168,6 +168,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -215,7 +216,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return r.selectProducto() + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato) + "%'" + " and " + verProductos() + " "
+            return r.selectProducto() + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verProductos() + " "
                 + orden();
 
         }

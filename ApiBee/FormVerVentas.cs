@@ -100,6 +100,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -172,7 +173,7 @@ namespace ApiBee
         {
             return "SELECT v.ID_venta, v.id_factura, v.fecha, v.total, v.id_cliente, concat(c.nombre,' ',c.apellido) as Cliente, v.ACTIVO" +
                 " FROM venta v join cliente c on v.id_cliente = c.id_cliente" +
-                " where " + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato) + "%'" + " and " + verV() + " " + orden();
+                " where " + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verV() + " " + orden();
 
         }
 
@@ -248,7 +249,7 @@ namespace ApiBee
                    "JOIN venta v ON ve.id_venta = v.id_venta " +
                    "JOIN cliente c ON c.id_cliente = v.id_cliente " +
                    "JOIN producto p ON ve.id_producto = p.id_producto " +
-                   "WHERE " + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato) + "%' " +
+                   "WHERE " + buscarPor() + " LIKE '%' + @dato + '%' " +
                    "AND " + verV() + " " +
                    orden();
         }
@@ -419,6 +420,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteVenta formReporteVenta = new formReporteVenta();
+            formReporteVenta.dato = dato;
             formReporteVenta.query = consultaReporte();
             formReporteVenta.ShowDialog();
         }

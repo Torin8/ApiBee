@@ -137,6 +137,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -171,7 +172,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return "SELECT ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO, ACTIVO FROM CLIENTE where " + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato) + "%'" + " and " + verClientes() + " " + orden();
+            return "SELECT ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO, ACTIVO FROM CLIENTE where " + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verClientes() + " " + orden();
 
         }
 

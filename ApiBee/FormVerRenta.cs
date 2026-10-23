@@ -41,6 +41,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtro();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -95,7 +96,7 @@ namespace ApiBee
 
         private string filtro()
         {
-            return a.selectRentas() + "where " + buscarPor() + " like '%" + Clases.clSql.Texto(dato) + "%' and " + verRentas() + " " + orden();
+            return a.selectRentas() + "where " + buscarPor() + " like '%' + @dato + '%' and " + verRentas() + " " + orden();
         }
 
         private string buscarPor()
@@ -225,6 +226,7 @@ namespace ApiBee
         private void btnReporteRenta_Click(object sender, EventArgs e)
         {
             formReporteRenta formReporteRenta = new formReporteRenta();
+            formReporteRenta.dato = dato;
             formReporteRenta.query = filtro();
             formReporteRenta.ShowDialog();
         }

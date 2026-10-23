@@ -45,6 +45,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -138,11 +139,11 @@ namespace ApiBee
         {
             if (cbxVerRt.Text == "Todos")
             {
-                return "SELECT * FROM vtaRetiroCliente WHERE ACTIVO = 1 AND " + buscarPor() + " LIKE '" + Clases.clSql.Texto(dato.ToString()) + "' " + orden();
+                return "SELECT * FROM vtaRetiroCliente WHERE ACTIVO = 1 AND " + buscarPor() + " LIKE @dato " + orden();
             }
             else
             {
-                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE '" + Clases.clSql.Texto(dato.ToString()) + "'" + " and " + verRetiros() + " " + orden();
+                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE @dato" + " and " + verRetiros() + " " + orden();
             }
 
         }
@@ -346,6 +347,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteRetiro formReporteRetiro = new formReporteRetiro();
+            formReporteRetiro.dato = dato;
             formReporteRetiro.query = filtros();
             formReporteRetiro.ShowDialog();
         }

@@ -57,6 +57,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
 
             try
@@ -202,7 +203,7 @@ namespace ApiBee
             return "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
             "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
             "A.NOMBRE AS NOMBRE_APIARIO, C.ACTIVO FROM COLMENA C JOIN APIARIO " +
-            "A ON C.ID_APIARIO = A.ID_APIARIO where A.ID_APIARIO = " + Idapia + " and " + buscarPor() + " LIKE '%" + Clases.clSql.Texto(dato.ToString()) + "%'" + " and " + verProductos() + " " + orden();
+            "A ON C.ID_APIARIO = A.ID_APIARIO where A.ID_APIARIO = " + Idapia + " and " + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verProductos() + " " + orden();
         }
 
         private string verProductos()
@@ -428,6 +429,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteColmena formReporteColmena = new formReporteColmena();
+            formReporteColmena.dato = dato;
             formReporteColmena.query = filtros();
             formReporteColmena.ShowDialog();
         }

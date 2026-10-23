@@ -21,6 +21,7 @@ namespace ApiBee.FormReporte
         }
 
         public string query;
+        public string dato = "";
 
         private static string obtenerRuta(string fileName)
         {
@@ -70,6 +71,7 @@ namespace ApiBee.FormReporte
 
                 using (var cmd = new SqlCommand(query, con))
                 {
+                    if (query.Contains("@dato")) cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     da.Fill(dt);
                 }
