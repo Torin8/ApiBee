@@ -60,5 +60,22 @@ namespace ApiBee.Clases
             _rutaBackup = fallback;
             return _rutaBackup;
         }
+        public static string ObtenerRutaReporte(string fileName)
+        {
+            // 1. Buscar en la carpeta Reporte junto al ejecutable
+            string rutaLocal = Path.Combine(AppContext.BaseDirectory, "Reporte", fileName);
+            if (File.Exists(rutaLocal)) return rutaLocal;
+
+            // 2. Buscar subiendo directorios (util al ejecutar desde bin/Debug/...)
+            string? dir = AppContext.BaseDirectory;
+            for (int i = 0; i < 5 && dir != null; i++)
+            {
+                string candidata = Path.Combine(dir, "Reporte", fileName);
+                if (File.Exists(candidata)) return candidata;
+                dir = Directory.GetParent(dir)?.FullName;
+            }
+
+            return rutaLocal;
+        }
     }
 }

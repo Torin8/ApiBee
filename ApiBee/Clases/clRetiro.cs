@@ -7,7 +7,7 @@ using Microsoft.Data.SqlClient;
 using System.Data;
 
 
-namespace ApiBee.clasesT
+namespace ApiBee.Clases
 {
     internal class clRetiro
     {

@@ -23,15 +23,7 @@ namespace ApiBee.FormReporte
 
         private static string obtenerRuta(string fileName)
         {
-            string userDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            string[] files = Directory.GetFiles(userDocumentsPath, fileName, SearchOption.AllDirectories);
-
-            if (files.Length > 0)
-            {
-                return files[0]; // Retorna la primera ruta encontrada
-            }
-
-            return string.Empty; // Retorna vacío si no se encuentra el archivo
+            return clConfig.ObtenerRutaReporte(fileName);
         }
 
         private DataTable ObtenerDatosVenta()
@@ -39,7 +31,6 @@ namespace ApiBee.FormReporte
             // Realiza la consulta y llena un DataTable
             // Aquí un ejemplo básico:
             DataTable dt = new DataTable();
-            FormVerVentas v = new FormVerVentas();
             using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
             {
 

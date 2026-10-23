@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ApiBee.Clases.clConexion;
 using System.Runtime.InteropServices;
-using ApiBee.clasesT;
 using ApiBee.Clases;
 
 namespace ApiBee

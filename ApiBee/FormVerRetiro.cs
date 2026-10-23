@@ -1,5 +1,4 @@
 ﻿using ApiBee.Clases;
-using ApiBee.clasesT;
 using ApiBee.FormReporte;
 using Microsoft.VisualBasic;
 using System;
