@@ -22,7 +22,7 @@ namespace ApiBee
         {
             OpenFileDialog diag = new OpenFileDialog();
             diag.Title = "Selecciona el archivo";
-            diag.InitialDirectory = @"C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Backup\";
+            diag.InitialDirectory = Clases.clConfig.ObtenerRutaBackupPredeterminada();
             diag.Filter = "Backup files (*.bak)|*.bak";
             diag.FileName = "ApibeeDB.bak"; // Nombre por defecto
 

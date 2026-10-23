@@ -172,7 +172,7 @@ namespace ApiBee
                 }
                 
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void dgvBusqueda_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -188,10 +188,7 @@ namespace ApiBee
                     }
                 }
             }
-            catch
-            {
-                
-            }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
     }
 }

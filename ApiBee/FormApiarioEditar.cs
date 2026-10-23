@@ -93,11 +93,7 @@ namespace ApiBee
                 }
                 dr.Close();
             }
-            catch 
-            {
-                
-
-            }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
             finally
             {
                 con.Close();
@@ -154,7 +150,7 @@ namespace ApiBee
                 }
 
             }
-            catch (Exception ex) { }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
             finally
             {
                 if (con.State == System.Data.ConnectionState.Open)
@@ -186,7 +182,7 @@ namespace ApiBee
 
                     cmd.ExecuteNonQuery();
                 }
-                catch (Exception ex) { }
+                catch (Exception ex) { Clases.clLog.Error(ex); }
                 finally
                 {
                     if (con.State == System.Data.ConnectionState.Open)
@@ -213,7 +209,7 @@ namespace ApiBee
 
                     cmd.ExecuteNonQuery();
                 }
-                catch (Exception ex) { }
+                catch (Exception ex) { Clases.clLog.Error(ex); }
                 finally
                 {
                     if (con.State == System.Data.ConnectionState.Open)

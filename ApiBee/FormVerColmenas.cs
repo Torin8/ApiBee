@@ -43,7 +43,7 @@ namespace ApiBee
             {
                 iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
             //cargar(dato);
         }

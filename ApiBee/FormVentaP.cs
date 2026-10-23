@@ -442,7 +442,7 @@ namespace ApiBee
 
                 cmd.ExecuteNonQuery();
             }
-            catch (Exception ex) { }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
             finally
             {
                 if (con.State == System.Data.ConnectionState.Open)

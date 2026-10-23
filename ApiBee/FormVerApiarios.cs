@@ -75,7 +75,7 @@ namespace ApiBee
                 }
                 reader.Close();
             }
-            catch (SqlException ex) { }
+            catch (SqlException ex) { Clases.clLog.Error(ex); }
             finally
             {
                 con.Close();
@@ -235,7 +235,7 @@ namespace ApiBee
             {
                 Idapia = Convert.ToInt32((dgvAp.Rows[e.RowIndex].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
             if (cbxVerAp.Text != "Inhabilitados" & Idapia != 0 & Idapia != null)
             {
                 FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
@@ -287,7 +287,7 @@ namespace ApiBee
             {
                 Idapi = Convert.ToInt32(dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value);
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void txtBuscarAp_KeyPress(object sender, KeyPressEventArgs e)

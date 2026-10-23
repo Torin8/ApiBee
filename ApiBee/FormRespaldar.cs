@@ -35,10 +35,7 @@ namespace ApiBee
                 }
                 
             }
-            catch (Exception ex)
-            {
-
-            }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
         }
 
         private void respaldar()
@@ -71,10 +68,7 @@ namespace ApiBee
                 cmd.Parameters.AddWithValue("@ruta", txtRuta.Text);
                 cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-
-            }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
             conn.Close();
         }
 

@@ -156,7 +156,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
             
         }
 
@@ -169,7 +169,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void cbxOrdenarPorRe_SelectedIndexChanged(object sender, EventArgs e)
@@ -181,7 +181,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void cbxOrdenRe_SelectedIndexChanged(object sender, EventArgs e)
@@ -193,7 +193,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void btnHistorial_Click(object sender, EventArgs e)
@@ -220,7 +220,7 @@ namespace ApiBee
                 idRenta = Convert.ToInt32((dgvRe.Rows[e.RowIndex].Cells[0].Value));
                 idfac = Convert.ToString((dgvRe.Rows[e.RowIndex].Cells["ColumnFactura"].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void btnReporteRenta_Click(object sender, EventArgs e)

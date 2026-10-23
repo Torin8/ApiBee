@@ -289,7 +289,7 @@ namespace ApiBee
                 idRetiro = Convert.ToInt32((dgvRt.Rows[e.RowIndex].Cells[0].Value));
                 idfac = Convert.ToString((dgvRt.Rows[e.RowIndex].Cells["ColumnFactura"].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
         }
 

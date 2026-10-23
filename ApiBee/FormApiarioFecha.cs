@@ -295,7 +295,7 @@ namespace ApiBee
             {
                 RevisionID = Convert.ToInt32(dgvFechasR.Rows[e.RowIndex].Cells[0].Value);
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
         }
 
@@ -341,7 +341,7 @@ namespace ApiBee
             {
                 AlimentacionID = Convert.ToInt32((dgvFechasA.Rows[e.RowIndex].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
         }
 
