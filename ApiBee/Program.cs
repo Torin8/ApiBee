@@ -1,4 +1,4 @@
-﻿namespace ApiBee
+namespace ApiBee
 {
     internal static class Program
     {
@@ -24,6 +24,9 @@
             {
                 if (e.ExceptionObject is Exception ex) Clases.clLog.Error(ex, "Error no controlado (fatal)");
             };
+
+            // Aplica automaticamente los colores de clPaleta / appsettings.json a todos los formularios.
+            Clases.clPaleta.ActivarTemaAutomatico();
 
             Application.Run(new FormInicioSesion());
         }
