@@ -192,7 +192,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.BackColor = Color.FromArgb(166, 81, 73);
             panel1.Controls.Add(labelRegistrarP);
             panel1.Location = new Point(-1, 0);
             panel1.Name = "panel1";
@@ -201,7 +201,7 @@
             // 
             // btnGuardarPr
             // 
-            btnGuardarPr.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarPr.BackColor = Color.FromArgb(166, 81, 73);
             btnGuardarPr.FlatAppearance.BorderSize = 0;
             btnGuardarPr.FlatStyle = FlatStyle.Flat;
             btnGuardarPr.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -220,7 +220,7 @@
             // 
             // btnAgregarPresentacion
             // 
-            btnAgregarPresentacion.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarPresentacion.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarPresentacion.FlatAppearance.BorderSize = 0;
             btnAgregarPresentacion.FlatStyle = FlatStyle.Flat;
             btnAgregarPresentacion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -241,7 +241,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(611, 413);
             Controls.Add(btnAgregarPresentacion);
             Controls.Add(btnGuardarPr);

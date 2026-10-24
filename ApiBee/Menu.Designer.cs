@@ -76,7 +76,7 @@
             // panelMenu
             // 
             panelMenu.AutoScroll = true;
-            panelMenu.BackColor = Color.FromArgb(247, 225, 196);
+            panelMenu.BackColor = Color.FromArgb(242, 214, 179);
             panelMenu.BorderStyle = BorderStyle.FixedSingle;
             panelMenu.Controls.Add(panelRespaldos);
             panelMenu.Controls.Add(btnRespaldos);
@@ -101,7 +101,7 @@
             // panelRespaldos
             // 
             panelRespaldos.AutoSize = true;
-            panelRespaldos.BackColor = Color.BlanchedAlmond;
+            panelRespaldos.BackColor = Color.FromArgb(242, 226, 206);
             panelRespaldos.Controls.Add(btnRestaurar);
             panelRespaldos.Controls.Add(btnRespaldar);
             panelRespaldos.Dock = DockStyle.Top;
@@ -115,7 +115,7 @@
             // 
             btnRestaurar.Dock = DockStyle.Top;
             btnRestaurar.FlatAppearance.BorderSize = 0;
-            btnRestaurar.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnRestaurar.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnRestaurar.FlatStyle = FlatStyle.Flat;
             btnRestaurar.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnRestaurar.ForeColor = Color.FromArgb(66, 40, 2);
@@ -134,7 +134,7 @@
             // 
             btnRespaldar.Dock = DockStyle.Top;
             btnRespaldar.FlatAppearance.BorderSize = 0;
-            btnRespaldar.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnRespaldar.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnRespaldar.FlatStyle = FlatStyle.Flat;
             btnRespaldar.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnRespaldar.ForeColor = Color.FromArgb(66, 40, 2);
@@ -151,10 +151,10 @@
             // 
             // btnRespaldos
             // 
-            btnRespaldos.BackColor = Color.FromArgb(247, 225, 196);
+            btnRespaldos.BackColor = Color.FromArgb(242, 214, 179);
             btnRespaldos.Dock = DockStyle.Top;
             btnRespaldos.FlatAppearance.BorderSize = 0;
-            btnRespaldos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnRespaldos.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnRespaldos.FlatStyle = FlatStyle.Flat;
             btnRespaldos.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnRespaldos.ForeColor = Color.FromArgb(66, 40, 2);
@@ -173,7 +173,7 @@
             // panelProductos
             // 
             panelProductos.AutoSize = true;
-            panelProductos.BackColor = Color.BlanchedAlmond;
+            panelProductos.BackColor = Color.FromArgb(242, 226, 206);
             panelProductos.Controls.Add(btnVerProductos);
             panelProductos.Controls.Add(btnAgregarProducto);
             panelProductos.Dock = DockStyle.Top;
@@ -187,7 +187,7 @@
             // 
             btnVerProductos.Dock = DockStyle.Top;
             btnVerProductos.FlatAppearance.BorderSize = 0;
-            btnVerProductos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerProductos.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerProductos.FlatStyle = FlatStyle.Flat;
             btnVerProductos.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnVerProductos.ForeColor = Color.FromArgb(66, 40, 2);
@@ -206,7 +206,7 @@
             // 
             btnAgregarProducto.Dock = DockStyle.Top;
             btnAgregarProducto.FlatAppearance.BorderSize = 0;
-            btnAgregarProducto.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarProducto.FlatStyle = FlatStyle.Flat;
             btnAgregarProducto.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnAgregarProducto.ForeColor = Color.FromArgb(66, 40, 2);
@@ -223,10 +223,10 @@
             // 
             // btnProductos
             // 
-            btnProductos.BackColor = Color.FromArgb(247, 225, 196);
+            btnProductos.BackColor = Color.FromArgb(242, 214, 179);
             btnProductos.Dock = DockStyle.Top;
             btnProductos.FlatAppearance.BorderSize = 0;
-            btnProductos.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnProductos.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnProductos.FlatStyle = FlatStyle.Flat;
             btnProductos.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnProductos.ForeColor = Color.FromArgb(66, 40, 2);
@@ -245,7 +245,7 @@
             // panelClientes
             // 
             panelClientes.AutoSize = true;
-            panelClientes.BackColor = Color.BlanchedAlmond;
+            panelClientes.BackColor = Color.FromArgb(242, 226, 206);
             panelClientes.Controls.Add(btnVerClientes);
             panelClientes.Controls.Add(btnAgregarCliente);
             panelClientes.Dock = DockStyle.Top;
@@ -259,7 +259,7 @@
             // 
             btnVerClientes.Dock = DockStyle.Top;
             btnVerClientes.FlatAppearance.BorderSize = 0;
-            btnVerClientes.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerClientes.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerClientes.FlatStyle = FlatStyle.Flat;
             btnVerClientes.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnVerClientes.ForeColor = Color.FromArgb(66, 40, 2);
@@ -278,7 +278,7 @@
             // 
             btnAgregarCliente.Dock = DockStyle.Top;
             btnAgregarCliente.FlatAppearance.BorderSize = 0;
-            btnAgregarCliente.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarCliente.FlatStyle = FlatStyle.Flat;
             btnAgregarCliente.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnAgregarCliente.ForeColor = Color.FromArgb(66, 40, 2);
@@ -295,10 +295,10 @@
             // 
             // btnClientes
             // 
-            btnClientes.BackColor = Color.FromArgb(247, 225, 196);
+            btnClientes.BackColor = Color.FromArgb(242, 214, 179);
             btnClientes.Dock = DockStyle.Top;
             btnClientes.FlatAppearance.BorderSize = 0;
-            btnClientes.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnClientes.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnClientes.FlatStyle = FlatStyle.Flat;
             btnClientes.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnClientes.ForeColor = Color.FromArgb(66, 40, 2);
@@ -317,7 +317,7 @@
             // panelRetiros
             // 
             panelRetiros.AutoSize = true;
-            panelRetiros.BackColor = Color.BlanchedAlmond;
+            panelRetiros.BackColor = Color.FromArgb(242, 226, 206);
             panelRetiros.Controls.Add(btnVerRetiros);
             panelRetiros.Controls.Add(btnAgregarRetiro);
             panelRetiros.Dock = DockStyle.Top;
@@ -331,7 +331,7 @@
             // 
             btnVerRetiros.Dock = DockStyle.Top;
             btnVerRetiros.FlatAppearance.BorderSize = 0;
-            btnVerRetiros.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerRetiros.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerRetiros.FlatStyle = FlatStyle.Flat;
             btnVerRetiros.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnVerRetiros.ForeColor = Color.FromArgb(66, 40, 2);
@@ -350,7 +350,7 @@
             // 
             btnAgregarRetiro.Dock = DockStyle.Top;
             btnAgregarRetiro.FlatAppearance.BorderSize = 0;
-            btnAgregarRetiro.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarRetiro.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarRetiro.FlatStyle = FlatStyle.Flat;
             btnAgregarRetiro.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnAgregarRetiro.ForeColor = Color.FromArgb(66, 40, 2);
@@ -367,10 +367,10 @@
             // 
             // brnRetiros
             // 
-            brnRetiros.BackColor = Color.FromArgb(247, 225, 196);
+            brnRetiros.BackColor = Color.FromArgb(242, 214, 179);
             brnRetiros.Dock = DockStyle.Top;
             brnRetiros.FlatAppearance.BorderSize = 0;
-            brnRetiros.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            brnRetiros.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             brnRetiros.FlatStyle = FlatStyle.Flat;
             brnRetiros.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             brnRetiros.ForeColor = Color.FromArgb(66, 40, 2);
@@ -388,7 +388,7 @@
             // 
             // panelVentas
             // 
-            panelVentas.BackColor = Color.BlanchedAlmond;
+            panelVentas.BackColor = Color.FromArgb(242, 226, 206);
             panelVentas.Controls.Add(brnVerVenta);
             panelVentas.Controls.Add(btnAgregarVenta);
             panelVentas.Dock = DockStyle.Top;
@@ -402,7 +402,7 @@
             // 
             brnVerVenta.Dock = DockStyle.Top;
             brnVerVenta.FlatAppearance.BorderSize = 0;
-            brnVerVenta.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            brnVerVenta.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             brnVerVenta.FlatStyle = FlatStyle.Flat;
             brnVerVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             brnVerVenta.ForeColor = Color.FromArgb(66, 40, 2);
@@ -421,7 +421,7 @@
             // 
             btnAgregarVenta.Dock = DockStyle.Top;
             btnAgregarVenta.FlatAppearance.BorderSize = 0;
-            btnAgregarVenta.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarVenta.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarVenta.FlatStyle = FlatStyle.Flat;
             btnAgregarVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnAgregarVenta.ForeColor = Color.FromArgb(66, 40, 2);
@@ -438,10 +438,10 @@
             // 
             // btnVentas
             // 
-            btnVentas.BackColor = Color.FromArgb(247, 225, 196);
+            btnVentas.BackColor = Color.FromArgb(242, 214, 179);
             btnVentas.Dock = DockStyle.Top;
             btnVentas.FlatAppearance.BorderSize = 0;
-            btnVentas.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVentas.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVentas.FlatStyle = FlatStyle.Flat;
             btnVentas.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnVentas.ForeColor = Color.FromArgb(66, 40, 2);
@@ -459,7 +459,7 @@
             // 
             // panelApiarios
             // 
-            panelApiarios.BackColor = Color.BlanchedAlmond;
+            panelApiarios.BackColor = Color.FromArgb(242, 226, 206);
             panelApiarios.Controls.Add(btnAgregarColmena);
             panelApiarios.Controls.Add(btnCrearApiario);
             panelApiarios.Controls.Add(btnVerApiarios);
@@ -474,7 +474,7 @@
             // 
             btnAgregarColmena.Dock = DockStyle.Top;
             btnAgregarColmena.FlatAppearance.BorderSize = 0;
-            btnAgregarColmena.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnAgregarColmena.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarColmena.FlatStyle = FlatStyle.Flat;
             btnAgregarColmena.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnAgregarColmena.ForeColor = Color.FromArgb(66, 40, 2);
@@ -493,7 +493,7 @@
             // 
             btnCrearApiario.Dock = DockStyle.Top;
             btnCrearApiario.FlatAppearance.BorderSize = 0;
-            btnCrearApiario.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnCrearApiario.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnCrearApiario.FlatStyle = FlatStyle.Flat;
             btnCrearApiario.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnCrearApiario.ForeColor = Color.FromArgb(66, 40, 2);
@@ -512,7 +512,7 @@
             // 
             btnVerApiarios.Dock = DockStyle.Top;
             btnVerApiarios.FlatAppearance.BorderSize = 0;
-            btnVerApiarios.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnVerApiarios.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerApiarios.FlatStyle = FlatStyle.Flat;
             btnVerApiarios.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnVerApiarios.ForeColor = Color.FromArgb(66, 40, 2);
@@ -529,10 +529,10 @@
             // 
             // btnApiarios
             // 
-            btnApiarios.BackColor = Color.FromArgb(247, 225, 196);
+            btnApiarios.BackColor = Color.FromArgb(242, 214, 179);
             btnApiarios.Dock = DockStyle.Top;
             btnApiarios.FlatAppearance.BorderSize = 0;
-            btnApiarios.FlatAppearance.MouseOverBackColor = Color.NavajoWhite;
+            btnApiarios.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnApiarios.FlatStyle = FlatStyle.Flat;
             btnApiarios.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnApiarios.ForeColor = Color.FromArgb(66, 40, 2);
@@ -551,7 +551,7 @@
             // 
             // panelLogo
             // 
-            panelLogo.BackColor = Color.FromArgb(243, 226, 203);
+            panelLogo.BackColor = Color.FromArgb(242, 204, 133);
             panelLogo.Controls.Add(pictureBoxLogoApi);
             panelLogo.Dock = DockStyle.Top;
             panelLogo.Location = new Point(0, 0);
@@ -562,7 +562,7 @@
             // 
             // pictureBoxLogoApi
             // 
-            pictureBoxLogoApi.BackColor = Color.FromArgb(247, 225, 196);
+            pictureBoxLogoApi.BackColor = Color.FromArgb(242, 204, 133);
             pictureBoxLogoApi.Image = (Image)resources.GetObject("pictureBoxLogoApi.Image");
             pictureBoxLogoApi.Location = new Point(43, 4);
             pictureBoxLogoApi.Margin = new Padding(3, 4, 3, 4);
@@ -574,7 +574,7 @@
             // 
             // panelFormHijo
             // 
-            panelFormHijo.BackColor = Color.FromArgb(243, 226, 203);
+            panelFormHijo.BackColor = Color.FromArgb(242, 226, 206);
             panelFormHijo.Controls.Add(pictureBoxLogoMelanica);
             panelFormHijo.Dock = DockStyle.Fill;
             panelFormHijo.Location = new Point(295, 0);
@@ -598,7 +598,7 @@
             // 
             // panelBarra
             // 
-            panelBarra.BackColor = Color.FromArgb(171, 87, 73);
+            panelBarra.BackColor = Color.FromArgb(166, 81, 73);
             panelBarra.Dock = DockStyle.Top;
             panelBarra.Location = new Point(295, 0);
             panelBarra.Margin = new Padding(3, 4, 3, 4);
@@ -611,7 +611,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1370, 749);
             Controls.Add(panelBarra);
             Controls.Add(panelFormHijo);

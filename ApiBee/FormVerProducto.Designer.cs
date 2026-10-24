@@ -61,20 +61,20 @@
             // 
             dgvPr.AllowUserToAddRows = false;
             dgvPr.AllowUserToDeleteRows = false;
-            dgvPr.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvPr.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvPr.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle2.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvPr.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvPr.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvPr.Columns.AddRange(new DataGridViewColumn[] { idpr, nombrep, ColumnFormato, ColumnUnidad, ColumnCa, preciounitariop, cantidadstockp, ColumnAct });
             dgvPr.EnableHeadersVisualStyles = false;
-            dgvPr.GridColor = Color.FromArgb(220, 173, 141);
+            dgvPr.GridColor = Color.FromArgb(217, 160, 139);
             dgvPr.Location = new Point(27, 175);
             dgvPr.Margin = new Padding(3, 4, 3, 4);
             dgvPr.MultiSelect = false;
@@ -166,7 +166,7 @@
             // 
             // buttonInhabilitarProducto
             // 
-            buttonInhabilitarProducto.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarProducto.BackColor = Color.FromArgb(166, 81, 73);
             buttonInhabilitarProducto.FlatAppearance.BorderSize = 0;
             buttonInhabilitarProducto.FlatStyle = FlatStyle.Flat;
             buttonInhabilitarProducto.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -184,7 +184,7 @@
             // 
             // buttonStockProducto
             // 
-            buttonStockProducto.BackColor = Color.FromArgb(175, 73, 73);
+            buttonStockProducto.BackColor = Color.FromArgb(166, 81, 73);
             buttonStockProducto.FlatAppearance.BorderSize = 0;
             buttonStockProducto.FlatStyle = FlatStyle.Flat;
             buttonStockProducto.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -318,7 +318,7 @@
             // 
             // btnHabilitar
             // 
-            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.BackColor = Color.FromArgb(166, 81, 73);
             btnHabilitar.FlatAppearance.BorderSize = 0;
             btnHabilitar.FlatStyle = FlatStyle.Flat;
             btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -338,7 +338,7 @@
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1370, 749);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(cbxBuscarPorPr);

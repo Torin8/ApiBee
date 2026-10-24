@@ -86,20 +86,20 @@
             // 
             dgvVenta.AllowUserToAddRows = false;
             dgvVenta.AllowUserToDeleteRows = false;
-            dgvVenta.BackgroundColor = Color.FromArgb(243, 226, 203);
+            dgvVenta.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvVenta.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvVenta.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvVenta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvVenta.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnProductoVenta, ColumnIdP, ColumnUnitarioVenta, ColumnCantidadVenta, ColumnImporte });
             dgvVenta.EnableHeadersVisualStyles = false;
-            dgvVenta.GridColor = Color.FromArgb(243, 226, 203);
+            dgvVenta.GridColor = Color.FromArgb(217, 160, 139);
             dgvVenta.Location = new Point(597, 99);
             dgvVenta.MultiSelect = false;
             dgvVenta.Name = "dgvVenta";
@@ -196,7 +196,7 @@
             // 
             // btnAgregarCliente
             // 
-            btnAgregarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarCliente.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarCliente.FlatAppearance.BorderSize = 0;
             btnAgregarCliente.FlatStyle = FlatStyle.Flat;
             btnAgregarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -212,7 +212,7 @@
             // 
             // btnBuscarCliente
             // 
-            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarCliente.BackColor = Color.FromArgb(166, 81, 73);
             btnBuscarCliente.FlatAppearance.BorderSize = 0;
             btnBuscarCliente.FlatStyle = FlatStyle.Flat;
             btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -380,7 +380,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.BackColor = Color.FromArgb(166, 81, 73);
             panel1.Controls.Add(labelRegistrarVenta);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
@@ -402,7 +402,7 @@
             // 
             // btnBorrarVe
             // 
-            btnBorrarVe.BackColor = Color.FromArgb(175, 73, 73);
+            btnBorrarVe.BackColor = Color.FromArgb(166, 81, 73);
             btnBorrarVe.FlatAppearance.BorderSize = 0;
             btnBorrarVe.FlatStyle = FlatStyle.Flat;
             btnBorrarVe.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -421,7 +421,7 @@
             // 
             // btnGuardarVe
             // 
-            btnGuardarVe.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarVe.BackColor = Color.FromArgb(166, 81, 73);
             btnGuardarVe.FlatAppearance.BorderSize = 0;
             btnGuardarVe.FlatStyle = FlatStyle.Flat;
             btnGuardarVe.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -440,7 +440,7 @@
             // 
             // btnAgregarVe
             // 
-            btnAgregarVe.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarVe.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarVe.FlatAppearance.BorderSize = 0;
             btnAgregarVe.FlatStyle = FlatStyle.Flat;
             btnAgregarVe.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -531,7 +531,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 226, 203);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1294, 681);
             Controls.Add(txtIvaVe);
             Controls.Add(label7);

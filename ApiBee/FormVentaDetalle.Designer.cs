@@ -48,10 +48,10 @@
             // 
             dgvDetalleVe.AllowUserToAddRows = false;
             dgvDetalleVe.AllowUserToDeleteRows = false;
-            dgvDetalleVe.BackgroundColor = Color.FromArgb(243, 226, 203);
+            dgvDetalleVe.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvDetalleVe.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
@@ -61,7 +61,7 @@
             dgvDetalleVe.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvDetalleVe.Columns.AddRange(new DataGridViewColumn[] { ColumnIdVentaDetalle, ColumnProductoVenta, ColumnUnitarioVenta, ColumnCantidadVenta, ColumnImporte });
             dgvDetalleVe.EnableHeadersVisualStyles = false;
-            dgvDetalleVe.GridColor = Color.FromArgb(243, 226, 203);
+            dgvDetalleVe.GridColor = Color.FromArgb(217, 160, 139);
             dgvDetalleVe.Location = new Point(45, 86);
             dgvDetalleVe.Margin = new Padding(3, 2, 3, 2);
             dgvDetalleVe.Name = "dgvDetalleVe";
@@ -113,7 +113,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.BackColor = Color.FromArgb(166, 81, 73);
             panel1.Controls.Add(labelRegistrarVenta);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
@@ -156,7 +156,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 226, 203);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(981, 442);
             Controls.Add(txtTotalVe);
             Controls.Add(label5);

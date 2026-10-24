@@ -57,7 +57,7 @@
             // 
             // panelTitulo
             // 
-            panelTitulo.BackColor = Color.FromArgb(135, 66, 58);
+            panelTitulo.BackColor = Color.FromArgb(166, 81, 73);
             panelTitulo.Controls.Add(labelRegistrarP);
             panelTitulo.Dock = DockStyle.Top;
             panelTitulo.Location = new Point(0, 0);
@@ -132,7 +132,7 @@
             // 
             // btnInciarSesion
             // 
-            btnInciarSesion.BackColor = Color.FromArgb(175, 73, 73);
+            btnInciarSesion.BackColor = Color.FromArgb(166, 81, 73);
             btnInciarSesion.FlatAppearance.BorderSize = 0;
             btnInciarSesion.FlatStyle = FlatStyle.Flat;
             btnInciarSesion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -164,7 +164,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 226, 203);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(648, 415);
             Controls.Add(labelError);
             Controls.Add(btnInciarSesion);

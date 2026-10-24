@@ -233,7 +233,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.BackColor = Color.FromArgb(166, 81, 73);
             panel1.Controls.Add(labelRegistrarP);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
@@ -288,7 +288,7 @@
             // 
             // btnGuardarRt
             // 
-            btnGuardarRt.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarRt.BackColor = Color.FromArgb(166, 81, 73);
             btnGuardarRt.FlatAppearance.BorderSize = 0;
             btnGuardarRt.FlatStyle = FlatStyle.Flat;
             btnGuardarRt.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -351,7 +351,7 @@
             // 
             // btnBuscarCliente
             // 
-            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarCliente.BackColor = Color.FromArgb(166, 81, 73);
             btnBuscarCliente.FlatAppearance.BorderSize = 0;
             btnBuscarCliente.FlatStyle = FlatStyle.Flat;
             btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -367,7 +367,7 @@
             // 
             // btnAgregarCliente
             // 
-            btnAgregarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarCliente.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarCliente.FlatAppearance.BorderSize = 0;
             btnAgregarCliente.FlatStyle = FlatStyle.Flat;
             btnAgregarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -385,7 +385,7 @@
             // 
             AutoScaleMode = AutoScaleMode.None;
             AutoSize = true;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(729, 634);
             Controls.Add(btnAgregarCliente);
             Controls.Add(btnBuscarCliente);

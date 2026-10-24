@@ -69,7 +69,7 @@
             // 
             // panelTitulo
             // 
-            panelTitulo.BackColor = Color.FromArgb(135, 66, 58);
+            panelTitulo.BackColor = Color.FromArgb(166, 81, 73);
             panelTitulo.Controls.Add(labelRegistrarP);
             panelTitulo.Dock = DockStyle.Top;
             panelTitulo.Location = new Point(0, 0);
@@ -91,7 +91,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardar.BackColor = Color.FromArgb(166, 81, 73);
             btnGuardar.FlatAppearance.BorderSize = 0;
             btnGuardar.FlatStyle = FlatStyle.Flat;
             btnGuardar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -411,7 +411,7 @@
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1141, 639);
             Controls.Add(groupBoxFechasRenta);
             Controls.Add(groupBoxRenta);

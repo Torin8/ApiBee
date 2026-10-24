@@ -57,7 +57,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.BackColor = Color.FromArgb(166, 81, 73);
             panel1.Controls.Add(labelRegistrarP);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
@@ -102,13 +102,13 @@
             dgvStock.AllowUserToAddRows = false;
             dgvStock.AllowUserToDeleteRows = false;
             dgvStock.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
-            dgvStock.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvStock.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvStock.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvStock.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
@@ -216,7 +216,7 @@
             // 
             // btnAgregarStock
             // 
-            btnAgregarStock.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarStock.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarStock.FlatAppearance.BorderSize = 0;
             btnAgregarStock.FlatStyle = FlatStyle.Flat;
             btnAgregarStock.Font = new Font("Yu Gothic", 10.2F, FontStyle.Bold, GraphicsUnit.Point);
@@ -235,7 +235,7 @@
             // 
             // btnInhabilitarStock
             // 
-            btnInhabilitarStock.BackColor = Color.FromArgb(175, 73, 73);
+            btnInhabilitarStock.BackColor = Color.FromArgb(166, 81, 73);
             btnInhabilitarStock.FlatAppearance.BorderSize = 0;
             btnInhabilitarStock.FlatStyle = FlatStyle.Flat;
             btnInhabilitarStock.Font = new Font("Yu Gothic", 10.2F, FontStyle.Bold, GraphicsUnit.Point);
@@ -297,7 +297,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1122, 657);
             Controls.Add(dtpBuscarHastaStock);
             Controls.Add(label6);

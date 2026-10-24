@@ -64,20 +64,20 @@
             dgvCL.AllowUserToAddRows = false;
             dgvCL.AllowUserToDeleteRows = false;
             dgvCL.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            dgvCL.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvCL.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvCL.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvCL.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCL.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCL.Columns.AddRange(new DataGridViewColumn[] { ColumnIdCliente, ColumnNombreCliente, ColumnApellido, ColumnFechaIngreso, ColumnEmpresa, ColumnPuestoCliente, ColumnRazonSocial, ColumnRFC, ColumnTelCliente, ColumnCorreoCliente });
             dgvCL.EnableHeadersVisualStyles = false;
-            dgvCL.GridColor = Color.FromArgb(247, 225, 202);
+            dgvCL.GridColor = Color.FromArgb(217, 160, 139);
             dgvCL.Location = new Point(22, 180);
             dgvCL.Margin = new Padding(3, 4, 3, 4);
             dgvCL.MultiSelect = false;
@@ -270,7 +270,7 @@
             // 
             // buttonInhabilitarCliente
             // 
-            buttonInhabilitarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarCliente.BackColor = Color.FromArgb(166, 81, 73);
             buttonInhabilitarCliente.FlatAppearance.BorderSize = 0;
             buttonInhabilitarCliente.FlatStyle = FlatStyle.Flat;
             buttonInhabilitarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -289,7 +289,7 @@
             // 
             // buttonEditarCliente
             // 
-            buttonEditarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            buttonEditarCliente.BackColor = Color.FromArgb(166, 81, 73);
             buttonEditarCliente.FlatAppearance.BorderSize = 0;
             buttonEditarCliente.FlatStyle = FlatStyle.Flat;
             buttonEditarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -320,7 +320,7 @@
             // 
             // btnHabilitar
             // 
-            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.BackColor = Color.FromArgb(166, 81, 73);
             btnHabilitar.FlatAppearance.BorderSize = 0;
             btnHabilitar.FlatStyle = FlatStyle.Flat;
             btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -364,7 +364,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1215, 1051);
             Controls.Add(cbxOrdenPr);
             Controls.Add(label1);

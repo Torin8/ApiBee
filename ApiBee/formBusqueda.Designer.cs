@@ -56,19 +56,19 @@
             dgvBusqueda.AllowUserToAddRows = false;
             dgvBusqueda.AllowUserToDeleteRows = false;
             dgvBusqueda.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            dgvBusqueda.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvBusqueda.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvBusqueda.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvBusqueda.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvBusqueda.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvBusqueda.EnableHeadersVisualStyles = false;
-            dgvBusqueda.GridColor = Color.FromArgb(247, 225, 202);
+            dgvBusqueda.GridColor = Color.FromArgb(217, 160, 139);
             dgvBusqueda.Location = new Point(52, 130);
             dgvBusqueda.Margin = new Padding(3, 4, 3, 4);
             dgvBusqueda.MultiSelect = false;
@@ -85,7 +85,7 @@
             // 
             // btnCancelar
             // 
-            btnCancelar.BackColor = Color.FromArgb(175, 73, 73);
+            btnCancelar.BackColor = Color.FromArgb(166, 81, 73);
             btnCancelar.FlatAppearance.BorderSize = 0;
             btnCancelar.FlatStyle = FlatStyle.Flat;
             btnCancelar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -101,7 +101,7 @@
             // 
             // btnLimpiar
             // 
-            btnLimpiar.BackColor = Color.FromArgb(175, 73, 73);
+            btnLimpiar.BackColor = Color.FromArgb(166, 81, 73);
             btnLimpiar.FlatAppearance.BorderSize = 0;
             btnLimpiar.FlatStyle = FlatStyle.Flat;
             btnLimpiar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -117,7 +117,7 @@
             // 
             // btnAceptar
             // 
-            btnAceptar.BackColor = Color.FromArgb(175, 73, 73);
+            btnAceptar.BackColor = Color.FromArgb(166, 81, 73);
             btnAceptar.FlatAppearance.BorderSize = 0;
             btnAceptar.FlatStyle = FlatStyle.Flat;
             btnAceptar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -186,7 +186,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(800, 552);
             Controls.Add(cbxFiltro);
             Controls.Add(cbxBuscarEn);

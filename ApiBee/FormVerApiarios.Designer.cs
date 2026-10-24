@@ -69,20 +69,20 @@
             dgvAp.AllowUserToAddRows = false;
             dgvAp.AllowUserToDeleteRows = false;
             dgvAp.AllowUserToResizeColumns = false;
-            dgvAp.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvAp.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvAp.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle2.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle2.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvAp.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAp.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvAp.Columns.AddRange(new DataGridViewColumn[] { idapiario, nombreapi, fechadecreacionap, ubicacionap, capacidadcolmenasap, ColumnNumeroColmena, ColumnColmenasVivas, ColumnColmenasMuertas, ColumnEspacioColmena, ColumnFechaAlimentación, ColumnFechaRevision, ColumnRentado });
             dgvAp.EnableHeadersVisualStyles = false;
-            dgvAp.GridColor = Color.FromArgb(220, 173, 141);
+            dgvAp.GridColor = Color.FromArgb(217, 160, 139);
             dgvAp.Location = new Point(19, 179);
             dgvAp.Margin = new Padding(3, 4, 3, 4);
             dgvAp.MultiSelect = false;
@@ -285,7 +285,7 @@
             // 
             // buttonEditarApiario
             // 
-            buttonEditarApiario.BackColor = Color.FromArgb(175, 73, 73);
+            buttonEditarApiario.BackColor = Color.FromArgb(166, 81, 73);
             buttonEditarApiario.FlatAppearance.BorderSize = 0;
             buttonEditarApiario.FlatStyle = FlatStyle.Flat;
             buttonEditarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -303,7 +303,7 @@
             // 
             // buttonInhabilitarApiario
             // 
-            buttonInhabilitarApiario.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarApiario.BackColor = Color.FromArgb(166, 81, 73);
             buttonInhabilitarApiario.FlatAppearance.BorderSize = 0;
             buttonInhabilitarApiario.FlatStyle = FlatStyle.Flat;
             buttonInhabilitarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -321,7 +321,7 @@
             // 
             // buttonHistorialFechas
             // 
-            buttonHistorialFechas.BackColor = Color.FromArgb(175, 73, 73);
+            buttonHistorialFechas.BackColor = Color.FromArgb(166, 81, 73);
             buttonHistorialFechas.FlatAppearance.BorderSize = 0;
             buttonHistorialFechas.FlatStyle = FlatStyle.Flat;
             buttonHistorialFechas.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -378,7 +378,7 @@
             // 
             // buttonVerRenta
             // 
-            buttonVerRenta.BackColor = Color.FromArgb(175, 73, 73);
+            buttonVerRenta.BackColor = Color.FromArgb(166, 81, 73);
             buttonVerRenta.FlatAppearance.BorderSize = 0;
             buttonVerRenta.FlatStyle = FlatStyle.Flat;
             buttonVerRenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -410,7 +410,7 @@
             // 
             // btnReporte
             // 
-            btnReporte.BackColor = Color.FromArgb(175, 73, 73);
+            btnReporte.BackColor = Color.FromArgb(166, 81, 73);
             btnReporte.FlatAppearance.BorderSize = 0;
             btnReporte.FlatStyle = FlatStyle.Flat;
             btnReporte.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -428,7 +428,7 @@
             // 
             // btnHabilitar
             // 
-            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.BackColor = Color.FromArgb(166, 81, 73);
             btnHabilitar.FlatAppearance.BorderSize = 0;
             btnHabilitar.FlatStyle = FlatStyle.Flat;
             btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -448,7 +448,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1386, 747);
             Controls.Add(flowLayoutPanel1);
             Controls.Add(cbxBuscarPorAp);

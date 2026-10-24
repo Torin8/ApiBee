@@ -59,20 +59,20 @@
             // 
             dgvVe.AllowUserToAddRows = false;
             dgvVe.AllowUserToDeleteRows = false;
-            dgvVe.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvVe.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvVe.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvVe.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvVe.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvVe.Columns.AddRange(new DataGridViewColumn[] { ColumnId, ColumnFechaVenta, ColumnClienteVenta, ColumnSubtotalVenta, ColumnFacturaVenta, ColumnTotalVenta });
             dgvVe.EnableHeadersVisualStyles = false;
-            dgvVe.GridColor = Color.FromArgb(220, 173, 141);
+            dgvVe.GridColor = Color.FromArgb(217, 160, 139);
             dgvVe.Location = new Point(25, 188);
             dgvVe.Margin = new Padding(3, 4, 3, 4);
             dgvVe.MultiSelect = false;
@@ -255,7 +255,7 @@
             // 
             // buttonInhabilitarVenta
             // 
-            buttonInhabilitarVenta.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarVenta.BackColor = Color.FromArgb(166, 81, 73);
             buttonInhabilitarVenta.FlatAppearance.BorderSize = 0;
             buttonInhabilitarVenta.FlatStyle = FlatStyle.Flat;
             buttonInhabilitarVenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -274,7 +274,7 @@
             // 
             // buttonEditarVenta
             // 
-            buttonEditarVenta.BackColor = Color.FromArgb(175, 73, 73);
+            buttonEditarVenta.BackColor = Color.FromArgb(166, 81, 73);
             buttonEditarVenta.FlatAppearance.BorderSize = 0;
             buttonEditarVenta.FlatStyle = FlatStyle.Flat;
             buttonEditarVenta.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -294,7 +294,7 @@
             // 
             // btnReporte
             // 
-            btnReporte.BackColor = Color.FromArgb(175, 73, 73);
+            btnReporte.BackColor = Color.FromArgb(166, 81, 73);
             btnReporte.FlatAppearance.BorderSize = 0;
             btnReporte.FlatStyle = FlatStyle.Flat;
             btnReporte.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -312,7 +312,7 @@
             // 
             // btnFactura
             // 
-            btnFactura.BackColor = Color.FromArgb(175, 73, 73);
+            btnFactura.BackColor = Color.FromArgb(166, 81, 73);
             btnFactura.FlatAppearance.BorderSize = 0;
             btnFactura.FlatStyle = FlatStyle.Flat;
             btnFactura.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -330,7 +330,7 @@
             // 
             // btnHabilitar
             // 
-            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.BackColor = Color.FromArgb(166, 81, 73);
             btnHabilitar.FlatAppearance.BorderSize = 0;
             btnHabilitar.FlatStyle = FlatStyle.Flat;
             btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -350,7 +350,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1584, 731);
             Controls.Add(btnHabilitar);
             Controls.Add(btnFactura);

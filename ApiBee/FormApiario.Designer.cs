@@ -204,7 +204,7 @@
             // 
             // panelTitulo
             // 
-            panelTitulo.BackColor = Color.FromArgb(135, 66, 58);
+            panelTitulo.BackColor = Color.FromArgb(166, 81, 73);
             panelTitulo.Controls.Add(labelRegistrarP);
             panelTitulo.Dock = DockStyle.Top;
             panelTitulo.Location = new Point(0, 0);
@@ -226,7 +226,7 @@
             // 
             // btnGuardarAp
             // 
-            btnGuardarAp.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarAp.BackColor = Color.FromArgb(166, 81, 73);
             btnGuardarAp.FlatAppearance.BorderSize = 0;
             btnGuardarAp.FlatStyle = FlatStyle.Flat;
             btnGuardarAp.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -318,7 +318,7 @@
             // 
             // btnAgregarCliente
             // 
-            btnAgregarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarCliente.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarCliente.FlatAppearance.BorderSize = 0;
             btnAgregarCliente.FlatStyle = FlatStyle.Flat;
             btnAgregarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -336,7 +336,7 @@
             // 
             // btnBuscarCliente
             // 
-            btnBuscarCliente.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarCliente.BackColor = Color.FromArgb(166, 81, 73);
             btnBuscarCliente.FlatAppearance.BorderSize = 0;
             btnBuscarCliente.FlatStyle = FlatStyle.Flat;
             btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -452,7 +452,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1218, 639);
             Controls.Add(groupBoxFechasRenta);
             Controls.Add(groupBoxRenta);

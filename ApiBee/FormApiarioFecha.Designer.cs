@@ -61,7 +61,7 @@
             // 
             // panelTitulo
             // 
-            panelTitulo.BackColor = Color.FromArgb(135, 66, 58);
+            panelTitulo.BackColor = Color.FromArgb(166, 81, 73);
             panelTitulo.Controls.Add(labelRegistrarP);
             panelTitulo.Dock = DockStyle.Top;
             panelTitulo.Location = new Point(0, 0);
@@ -86,13 +86,13 @@
             dgvFechasR.AllowUserToAddRows = false;
             dgvFechasR.AllowUserToDeleteRows = false;
             dgvFechasR.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
-            dgvFechasR.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvFechasR.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvFechasR.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dgvFechasR.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvFechasR.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -182,7 +182,7 @@
             // 
             // btnActualizarAlimentacion
             // 
-            btnActualizarAlimentacion.BackColor = Color.FromArgb(175, 73, 73);
+            btnActualizarAlimentacion.BackColor = Color.FromArgb(166, 81, 73);
             btnActualizarAlimentacion.FlatAppearance.BorderSize = 0;
             btnActualizarAlimentacion.FlatStyle = FlatStyle.Flat;
             btnActualizarAlimentacion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -237,7 +237,7 @@
             // 
             // btnActualizarRevision
             // 
-            btnActualizarRevision.BackColor = Color.FromArgb(175, 73, 73);
+            btnActualizarRevision.BackColor = Color.FromArgb(166, 81, 73);
             btnActualizarRevision.FlatAppearance.BorderSize = 0;
             btnActualizarRevision.FlatStyle = FlatStyle.Flat;
             btnActualizarRevision.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -259,13 +259,13 @@
             dgvFechasA.AllowUserToAddRows = false;
             dgvFechasA.AllowUserToDeleteRows = false;
             dgvFechasA.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
-            dgvFechasA.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvFechasA.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvFechasA.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle3.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle3.ForeColor = SystemColors.Window;
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
             dgvFechasA.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
@@ -325,7 +325,7 @@
             // 
             // btnBorrarAlimentacion
             // 
-            btnBorrarAlimentacion.BackColor = Color.FromArgb(175, 73, 73);
+            btnBorrarAlimentacion.BackColor = Color.FromArgb(166, 81, 73);
             btnBorrarAlimentacion.FlatAppearance.BorderSize = 0;
             btnBorrarAlimentacion.FlatStyle = FlatStyle.Flat;
             btnBorrarAlimentacion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -343,7 +343,7 @@
             // 
             // btnBorrarRevision
             // 
-            btnBorrarRevision.BackColor = Color.FromArgb(175, 73, 73);
+            btnBorrarRevision.BackColor = Color.FromArgb(166, 81, 73);
             btnBorrarRevision.FlatAppearance.BorderSize = 0;
             btnBorrarRevision.FlatStyle = FlatStyle.Flat;
             btnBorrarRevision.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -363,7 +363,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1135, 749);
             Controls.Add(btnBorrarRevision);
             Controls.Add(btnBorrarAlimentacion);

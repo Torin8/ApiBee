@@ -67,20 +67,20 @@
             // 
             dgvRt.AllowUserToAddRows = false;
             dgvRt.AllowUserToDeleteRows = false;
-            dgvRt.BackgroundColor = Color.FromArgb(247, 225, 202);
+            dgvRt.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvRt.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.Font = new Font("Yu Gothic", 9F, FontStyle.Bold, GraphicsUnit.Point);
             dataGridViewCellStyle1.ForeColor = SystemColors.InactiveBorder;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(135, 66, 58);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(166, 81, 73);
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvRt.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvRt.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvRt.Columns.AddRange(new DataGridViewColumn[] { ColumnIdRetiro, ColumnCliente, ColumnFecha, ColumnEnjambresRetirados, ColumnUbicacion, ColumnEstructura, ColumnGradoAvance, ColumnEstatus, ColumnCobrado, ColumnFactura, ColumnMontoAdquirido, ColumnMontoExtra, ColumnSubtotal, ColumnTotal });
             dgvRt.EnableHeadersVisualStyles = false;
-            dgvRt.GridColor = Color.FromArgb(220, 173, 141);
+            dgvRt.GridColor = Color.FromArgb(217, 160, 139);
             dgvRt.Location = new Point(16, 197);
             dgvRt.Margin = new Padding(3, 4, 3, 4);
             dgvRt.MultiSelect = false;
@@ -234,7 +234,7 @@
             // 
             // buttonInhabilitarRetiro
             // 
-            buttonInhabilitarRetiro.BackColor = Color.FromArgb(175, 73, 73);
+            buttonInhabilitarRetiro.BackColor = Color.FromArgb(166, 81, 73);
             buttonInhabilitarRetiro.FlatAppearance.BorderSize = 0;
             buttonInhabilitarRetiro.FlatStyle = FlatStyle.Flat;
             buttonInhabilitarRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -252,7 +252,7 @@
             // 
             // buttonEditarRetiro
             // 
-            buttonEditarRetiro.BackColor = Color.FromArgb(175, 73, 73);
+            buttonEditarRetiro.BackColor = Color.FromArgb(166, 81, 73);
             buttonEditarRetiro.FlatAppearance.BorderSize = 0;
             buttonEditarRetiro.FlatStyle = FlatStyle.Flat;
             buttonEditarRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -375,7 +375,7 @@
             // 
             // btnReporte
             // 
-            btnReporte.BackColor = Color.FromArgb(175, 73, 73);
+            btnReporte.BackColor = Color.FromArgb(166, 81, 73);
             btnReporte.FlatAppearance.BorderSize = 0;
             btnReporte.FlatStyle = FlatStyle.Flat;
             btnReporte.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -393,7 +393,7 @@
             // 
             // btnFacturaRetiro
             // 
-            btnFacturaRetiro.BackColor = Color.FromArgb(175, 73, 73);
+            btnFacturaRetiro.BackColor = Color.FromArgb(166, 81, 73);
             btnFacturaRetiro.FlatAppearance.BorderSize = 0;
             btnFacturaRetiro.FlatStyle = FlatStyle.Flat;
             btnFacturaRetiro.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -411,7 +411,7 @@
             // 
             // btnHabilitar
             // 
-            btnHabilitar.BackColor = Color.FromArgb(175, 73, 73);
+            btnHabilitar.BackColor = Color.FromArgb(166, 81, 73);
             btnHabilitar.FlatAppearance.BorderSize = 0;
             btnHabilitar.FlatStyle = FlatStyle.Flat;
             btnHabilitar.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -431,7 +431,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1584, 987);
             Controls.Add(btnHabilitar);
             Controls.Add(btnFacturaRetiro);
