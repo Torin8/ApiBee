@@ -10,33 +10,33 @@ namespace ApiBee.Clases
     /// <summary>
     /// Gestor centralizado del tema visual de ApiBee.
     /// Permite cambiar los colores de toda la aplicacion desde un solo lugar
-    /// (en codigo o en appsettings.json, seccion "Paleta") sin editar los archivos Designer.cs.
+    /// (en codigo o en appsettings.json, seccion "Paleta") usando nombres segun el area que pintan.
     /// </summary>
     internal static class clPaleta
     {
         // =====================================================================
-        // 1. DEFINICION CENTRAL DE COLORES (modifica aqui o en appsettings.json)
+        // 1. DEFINICION CENTRAL DE COLORES POR AREA (modifica aqui o en appsettings.json)
         // =====================================================================
 
-        /// <summary>Amarillo Miel (#F2CC85): Resaltes de menu (hover), recuadro de logo y acentos calidos.</summary>
-        public static Color AmarilloMiel { get; set; } = ColorTranslator.FromHtml("#F2CC85");
+        /// <summary>Fondo general de formularios, fondos de tablas (DataGridView) y submenus (#F2E2CE).</summary>
+        public static Color Fondo { get; set; } = ColorTranslator.FromHtml("#F2E2CE");
 
-        /// <summary>Beige Nectar (#F2D6B3): Barra lateral de navegacion y botones de categoria del menu.</summary>
-        public static Color BeigeNectar { get; set; } = ColorTranslator.FromHtml("#F2D6B3");
+        /// <summary>Barra lateral de navegacion y botones principales del menu (#F2D6B3).</summary>
+        public static Color MenuLateral { get; set; } = ColorTranslator.FromHtml("#F2D6B3");
 
-        /// <summary>Crema Suave (#F2E2CE): Fondo principal de formularios, tablas (DataGridView) y submenus.</summary>
-        public static Color CremaSuave { get; set; } = ColorTranslator.FromHtml("#F2E2CE");
+        /// <summary>Resalte al pasar el mouse en el menu (hover) y recuadro superior del logotipo (#F2CC85).</summary>
+        public static Color ResalteMenu { get; set; } = ColorTranslator.FromHtml("#F2CC85");
 
-        /// <summary>Tierra Rosada (#D9A08B): Lineas de cuadricula (GridColor) y separadores.</summary>
-        public static Color TierraRosada { get; set; } = ColorTranslator.FromHtml("#D9A08B");
+        /// <summary>Cabeceras de formularios, encabezados de tablas y botones de accion (#A65149).</summary>
+        public static Color CabeceraYBotones { get; set; } = ColorTranslator.FromHtml("#A65149");
 
-        /// <summary>Rojo Ladrillo (#A65149): Cabeceras de formularios, encabezados de tablas y botones de accion.</summary>
-        public static Color RojoLadrillo { get; set; } = ColorTranslator.FromHtml("#A65149");
+        /// <summary>Lineas de cuadricula de las tablas (GridColor) y bordes suaves (#D9A08B).</summary>
+        public static Color LineasTabla { get; set; } = ColorTranslator.FromHtml("#D9A08B");
 
-        /// <summary>Texto claro (#F8F1F1): Titulos sobre cabeceras y botones oscuros.</summary>
-        public static Color TextoClaro { get; set; } = ColorTranslator.FromHtml("#F8F1F1");
+        /// <summary>Texto claro para los titulos de cabeceras y etiquetas sobre fondo oscuro (#F8F1F1).</summary>
+        public static Color TextoCabecera { get; set; } = ColorTranslator.FromHtml("#F8F1F1");
 
-        /// <summary>Texto de menu (#422802): Texto sobre botones del menu lateral.</summary>
+        /// <summary>Texto oscuro de los botones del menu lateral y submenus (#422802).</summary>
         public static Color TextoMenu { get; set; } = ColorTranslator.FromHtml("#422802");
 
         private static readonly HashSet<IntPtr> _formulariosEstilizados = new HashSet<IntPtr>();
@@ -61,13 +61,13 @@ namespace ApiBee.Clases
                 using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(ruta));
                 if (!doc.RootElement.TryGetProperty("Paleta", out JsonElement p)) return;
 
-                AmarilloMiel = LeerColor(p, "AmarilloMiel", AmarilloMiel);
-                BeigeNectar  = LeerColor(p, "BeigeNectar",  BeigeNectar);
-                CremaSuave   = LeerColor(p, "CremaSuave",   CremaSuave);
-                TierraRosada = LeerColor(p, "TierraRosada", TierraRosada);
-                RojoLadrillo = LeerColor(p, "RojoLadrillo", RojoLadrillo);
-                TextoClaro   = LeerColor(p, "TextoClaro",   TextoClaro);
-                TextoMenu    = LeerColor(p, "TextoMenu",    TextoMenu);
+                Fondo            = LeerColor(p, "Fondo",            Fondo);
+                MenuLateral      = LeerColor(p, "MenuLateral",      MenuLateral);
+                ResalteMenu      = LeerColor(p, "ResalteMenu",      ResalteMenu);
+                CabeceraYBotones = LeerColor(p, "CabeceraYBotones", CabeceraYBotones);
+                LineasTabla      = LeerColor(p, "LineasTabla",      LineasTabla);
+                TextoCabecera    = LeerColor(p, "TextoCabecera",    TextoCabecera);
+                TextoMenu        = LeerColor(p, "TextoMenu",        TextoMenu);
             }
             catch (Exception ex)
             {
@@ -148,7 +148,7 @@ namespace ApiBee.Clases
         /// </summary>
         public static void AplicarTema(Form frm)
         {
-            frm.BackColor = CremaSuave;
+            frm.BackColor = Fondo;
             bool esMenuPrincipal = frm is FormPrincipal;
 
             foreach (Control c in frm.Controls)
@@ -167,7 +167,7 @@ namespace ApiBee.Clases
 
                 case PictureBox pic:
                     if (pic.Name == "pictureBoxLogoApi")
-                        pic.BackColor = AmarilloMiel;
+                        pic.BackColor = ResalteMenu;
                     break;
 
                 case DataGridView dgv:
@@ -198,15 +198,15 @@ namespace ApiBee.Clases
                 case "panelTitulo":
                 case "panel1":
                 case "panelBarra":
-                    pnl.BackColor = RojoLadrillo;
+                    pnl.BackColor = CabeceraYBotones;
                     break;
 
                 case "panelMenu":
-                    pnl.BackColor = BeigeNectar;
+                    pnl.BackColor = MenuLateral;
                     break;
 
                 case "panelLogo":
-                    pnl.BackColor = AmarilloMiel;
+                    pnl.BackColor = ResalteMenu;
                     break;
 
                 case "panelFormHijo":
@@ -216,18 +216,18 @@ namespace ApiBee.Clases
                 case "panelClientes":
                 case "panelProductos":
                 case "panelRespaldos":
-                    pnl.BackColor = CremaSuave;
+                    pnl.BackColor = Fondo;
                     break;
             }
         }
 
         private static void AplicarADataGridView(DataGridView dgv)
         {
-            dgv.BackgroundColor = CremaSuave;
-            dgv.GridColor = TierraRosada;
+            dgv.BackgroundColor = Fondo;
+            dgv.GridColor = LineasTabla;
             dgv.EnableHeadersVisualStyles = false;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = RojoLadrillo;
-            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = RojoLadrillo;
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = CabeceraYBotones;
+            dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = CabeceraYBotones;
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = SystemColors.Window;
         }
 
@@ -238,20 +238,20 @@ namespace ApiBee.Clases
             if (nombrePadre == "panelMenu")
             {
                 // Botones principales de categoria en el menu lateral
-                btn.BackColor = BeigeNectar;
+                btn.BackColor = MenuLateral;
                 btn.ForeColor = TextoMenu;
-                btn.FlatAppearance.MouseOverBackColor = AmarilloMiel;
+                btn.FlatAppearance.MouseOverBackColor = ResalteMenu;
             }
             else if (nombrePadre != null && nombrePadre.StartsWith("panel", StringComparison.OrdinalIgnoreCase) && enMenuLateral)
             {
                 // Botones de submenu desplegable
                 btn.ForeColor = TextoMenu;
-                btn.FlatAppearance.MouseOverBackColor = AmarilloMiel;
+                btn.FlatAppearance.MouseOverBackColor = ResalteMenu;
             }
             else
             {
                 // Botones de accion en todos los formularios
-                btn.BackColor = RojoLadrillo;
+                btn.BackColor = CabeceraYBotones;
             }
         }
 
@@ -259,12 +259,12 @@ namespace ApiBee.Clases
         {
             if (lbl.Name == "lbColmenasDe")
             {
-                lbl.BackColor = RojoLadrillo;
-                lbl.ForeColor = TextoClaro;
+                lbl.BackColor = CabeceraYBotones;
+                lbl.ForeColor = TextoCabecera;
             }
             else if (lbl.Parent is Panel p && (p.Name == "panelTitulo" || p.Name == "panel1" || p.Name == "panelBarra"))
             {
-                lbl.ForeColor = TextoClaro;
+                lbl.ForeColor = TextoCabecera;
             }
         }
     }
