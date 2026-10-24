@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,6 +24,7 @@ namespace ApiBee
         public FormVerProducto()
         {
             InitializeComponent();
+            clProducto.AsegurarHistorialVentasStock();
             ActualizarDgvPr = RefrescarTabla;
             dgvPr.ClearSelection();
             iIdp = iIdp;
@@ -199,17 +200,15 @@ namespace ApiBee
         {
             if (cbxVerPr.Text == "Inhabilitados")
             {
-                btnHabilitar.Location = new Point(112, 3);
+                btnHabilitar.Location = new Point(199, 6);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarProducto.Visible = false;
-                buttonInhabilitarProducto.Location = new Point(265, 3);
             }
             else
             {
-                btnHabilitar.Location = new Point(265, 3);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarProducto.Location = new Point(199, 6);
                 buttonInhabilitarProducto.Visible = true;
-                buttonInhabilitarProducto.Location = new Point(112, 3);
             }
         }
 

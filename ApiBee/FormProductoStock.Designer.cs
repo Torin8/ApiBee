@@ -1,4 +1,4 @@
-﻿namespace ApiBee
+namespace ApiBee
 {
     partial class FormProductoStock
     {
@@ -36,6 +36,7 @@
             nudStock = new NumericUpDown();
             dgvStock = new DataGridView();
             ColumnID = new DataGridViewTextBoxColumn();
+            ColumnMovimiento = new DataGridViewTextBoxColumn();
             ColumnStock = new DataGridViewTextBoxColumn();
             ColumnFecha = new DataGridViewTextBoxColumn();
             label2 = new Label();
@@ -116,7 +117,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvStock.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvStock.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvStock.Columns.AddRange(new DataGridViewColumn[] { ColumnID, ColumnStock, ColumnFecha });
+            dgvStock.Columns.AddRange(new DataGridViewColumn[] { ColumnID, ColumnMovimiento, ColumnStock, ColumnFecha });
             dgvStock.EnableHeadersVisualStyles = false;
             dgvStock.GridColor = Color.FromArgb(217, 160, 139);
             dgvStock.Location = new Point(24, 200);
@@ -139,9 +140,20 @@
             ColumnID.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnID.Visible = false;
             // 
+            // ColumnMovimiento
+            // 
+            ColumnMovimiento.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnMovimiento.FillWeight = 45F;
+            ColumnMovimiento.HeaderText = "Movimiento";
+            ColumnMovimiento.MinimumWidth = 120;
+            ColumnMovimiento.Name = "ColumnMovimiento";
+            ColumnMovimiento.ReadOnly = true;
+            ColumnMovimiento.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
             // ColumnStock
             // 
             ColumnStock.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnStock.FillWeight = 25F;
             ColumnStock.HeaderText = "Stock";
             ColumnStock.MinimumWidth = 60;
             ColumnStock.Name = "ColumnStock";
@@ -151,6 +163,7 @@
             // ColumnFecha
             // 
             ColumnFecha.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFecha.FillWeight = 30F;
             ColumnFecha.HeaderText = "Fecha del movimiento";
             ColumnFecha.MinimumWidth = 80;
             ColumnFecha.Name = "ColumnFecha";
@@ -176,6 +189,7 @@
             cbxOrdenStock.Name = "cbxOrdenStock";
             cbxOrdenStock.Size = new Size(192, 28);
             cbxOrdenStock.TabIndex = 180;
+            cbxOrdenStock.SelectedIndexChanged += cbxOrdenStock_SelectedIndexChanged;
             // 
             // label3
             // 
@@ -355,6 +369,7 @@
         private DateTimePicker dtpBuscarHastaStock;
         private Label label6;
         private DataGridViewTextBoxColumn ColumnID;
+        private DataGridViewTextBoxColumn ColumnMovimiento;
         private DataGridViewTextBoxColumn ColumnStock;
         private DataGridViewTextBoxColumn ColumnFecha;
     }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -28,6 +28,97 @@ namespace ApiBee.Clases
         public int stock { get; set; }
         public int stockID { get; set; }
         public DateTime fechaStock { get; set; }
+
+        private static bool _esquemaStockVerificado = false;
+
+        public static void AsegurarHistorialVentasStock()
+        {
+            if (_esquemaStockVerificado) return;
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
+                {
+                    con.Open();
+
+                    using (SqlCommand cmdCol = new SqlCommand(
+                        "IF COL_LENGTH('STOCK', 'ID_VENTA') IS NULL ALTER TABLE STOCK ADD ID_VENTA INT NULL;", con))
+                    {
+                        cmdCol.ExecuteNonQuery();
+                    }
+
+                    string sqlTrigger = @"
+CREATE OR ALTER TRIGGER TR_QuitarStock
+ON VENTADETALLE
+AFTER INSERT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVMIENTO, STOCK, ID_VENTA)
+    SELECT base.ULTIMO + ROW_NUMBER() OVER (ORDER BY i.ID_VENTA, i.ID_RENGLON),
+           i.ID_PRODUCTO,
+           ISNULL(v.FECHA, CAST(GETDATE() AS DATE)),
+           -i.UNIDADES_VENDIDAS,
+           i.ID_VENTA
+    FROM inserted i
+    LEFT JOIN VENTA v ON v.ID_VENTA = i.ID_VENTA
+    CROSS JOIN (SELECT ISNULL(MAX(ID_STOCK), 0) AS ULTIMO
+                FROM STOCK WITH (UPDLOCK, HOLDLOCK)) AS base;
+END";
+                    using (SqlCommand cmdTr = new SqlCommand(sqlTrigger, con))
+                    {
+                        cmdTr.ExecuteNonQuery();
+                    }
+
+                    string sqlBackfill = @"
+;WITH VentasPorRenglon AS (
+    SELECT vd.ID_VENTA,
+           vd.ID_RENGLON,
+           vd.ID_PRODUCTO,
+           vd.UNIDADES_VENDIDAS,
+           v.FECHA,
+           ROW_NUMBER() OVER (PARTITION BY vd.ID_PRODUCTO, vd.UNIDADES_VENDIDAS ORDER BY vd.ID_VENTA, vd.ID_RENGLON) AS rn
+    FROM VENTADETALLE vd
+    JOIN VENTA v ON v.ID_VENTA = vd.ID_VENTA
+),
+StockVentasExistente AS (
+    SELECT s.ID_STOCK,
+           s.ID_PRODUCTO,
+           -s.STOCK AS UNIDADES,
+           s.ID_VENTA,
+           ROW_NUMBER() OVER (
+               PARTITION BY s.ID_PRODUCTO, -s.STOCK
+               ORDER BY CASE WHEN s.ID_VENTA IS NOT NULL THEN 0
+                             WHEN CAST(s.FECHA_MOVMIENTO AS TIME) <> '00:00:00' THEN 1
+                             ELSE 2 END,
+                        s.ID_STOCK
+           ) AS rn
+    FROM STOCK s
+    WHERE s.STOCK < 0
+      AND (s.ID_VENTA IS NOT NULL OR CAST(s.FECHA_MOVMIENTO AS TIME) <> '00:00:00')
+)
+UPDATE s
+   SET s.ID_VENTA = vpr.ID_VENTA
+FROM STOCK s
+JOIN StockVentasExistente sve ON sve.ID_STOCK = s.ID_STOCK
+JOIN VentasPorRenglon vpr ON vpr.ID_PRODUCTO = sve.ID_PRODUCTO
+                         AND vpr.UNIDADES_VENDIDAS = sve.UNIDADES
+                         AND vpr.rn = sve.rn
+WHERE s.ID_VENTA IS NULL;";
+                    using (SqlCommand cmdBf = new SqlCommand(sqlBackfill, con))
+                    {
+                        cmdBf.ExecuteNonQuery();
+                    }
+
+                    _esquemaStockVerificado = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                clLog.Error(ex);
+            }
+        }
 
         public clProducto()
         {

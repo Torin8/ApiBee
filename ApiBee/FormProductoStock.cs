@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,10 +24,12 @@ namespace ApiBee
         public FormProductoStock(int IdProducto)
         {
             InitializeComponent();
+            clProducto.AsegurarHistorialVentasStock();
             fechaHoy();
             sProductoId = IdProducto;
-            dtpBuscarDeStock.Value = Convert.ToDateTime("17/10/2024");
+            dtpBuscarDeStock.Value = new DateTime(2024, 10, 17);
             dtpBuscarHastaStock.Value = DateTime.Today;
+            cbxOrdenStock.Text = "Ascendente";
             cargarNombreProducto();
             cargarStock();
             consecutivo();
@@ -177,9 +179,22 @@ namespace ApiBee
             dgvStock.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = "SELECT * FROM STOCK WHERE ID_PRODUCTO = " + sProductoId + " AND " +
-                "FECHA_MOVMIENTO BETWEEN '" + dtpBuscarDeStock.Value.ToString("yyyy-MM-dd") + "' AND " +
-                "'" + dtpBuscarHastaStock.Value.ToString("yyyy-MM-dd") + "' ORDER BY FECHA_MOVMIENTO " + orden();
+            string dirOrden = orden();
+            if (string.IsNullOrEmpty(dirOrden)) dirOrden = "ASC";
+            cmd.CommandText = @"SELECT s.ID_STOCK,
+                                       s.STOCK,
+                                       s.FECHA_MOVMIENTO,
+                                       s.ID_VENTA,
+                                       CONCAT(c.NOMBRE, ' ', c.APELLIDO) AS CLIENTE
+                                FROM STOCK s
+                                LEFT JOIN VENTA v ON s.ID_VENTA = v.ID_VENTA
+                                LEFT JOIN CLIENTE c ON v.ID_CLIENTE = c.ID_CLIENTE
+                                WHERE s.ID_PRODUCTO = @IdProducto
+                                  AND CAST(s.FECHA_MOVMIENTO AS DATE) BETWEEN @Desde AND @Hasta
+                                ORDER BY s.FECHA_MOVMIENTO " + dirOrden + ", s.ID_STOCK " + dirOrden;
+            cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
+            cmd.Parameters.AddWithValue("@Desde", dtpBuscarDeStock.Value.Date);
+            cmd.Parameters.AddWithValue("@Hasta", dtpBuscarHastaStock.Value.Date);
             SqlDataReader reader;
 
             try
@@ -193,7 +208,26 @@ namespace ApiBee
                     p.stockID = Convert.ToInt32(reader["ID_STOCK"]);
                     p.stock = Convert.ToInt32(reader["STOCK"]);
                     p.fechaStock = Convert.ToDateTime(reader["FECHA_MOVMIENTO"]);
-                    dgvStock.Rows.Add(p.stockID, p.stock, p.fechaStock.ToString("dd/MM/yyyy"));
+
+                    string movimiento;
+                    if (reader["ID_VENTA"] != DBNull.Value)
+                    {
+                        int idVenta = Convert.ToInt32(reader["ID_VENTA"]);
+                        string cliente = reader["CLIENTE"] != DBNull.Value ? reader["CLIENTE"].ToString().Trim() : "";
+                        movimiento = string.IsNullOrEmpty(cliente)
+                            ? $"Venta #{idVenta}"
+                            : $"Venta #{idVenta} - {cliente}";
+                    }
+                    else if (p.stock >= 0)
+                    {
+                        movimiento = "Entrada manual";
+                    }
+                    else
+                    {
+                        movimiento = "Retiro manual";
+                    }
+
+                    dgvStock.Rows.Add(p.stockID, movimiento, p.stock, p.fechaStock.ToString("dd/MM/yyyy"));
                 }
                 reader.Close();
 
@@ -308,7 +342,7 @@ namespace ApiBee
                 guardar();
                 limpiar();
                 cargarStock();
-                
+                FormVerProducto.ActualizarDgvPr?.Invoke();
             }
         }
 
@@ -322,18 +356,23 @@ namespace ApiBee
             cargarStock();
         }
 
+        private void cbxOrdenStock_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            cargarStock();
+        }
+
         private void btnInhabilitarStock_Click(object sender, EventArgs e)
         {
             if (!validar())
             {
                 
             }
-            else if (TOTALST > nudStock.Value)
+            else if (TOTALST >= nudStock.Value)
             {
                 quitar();
                 limpiar();
                 cargarStock();
-                
+                FormVerProducto.ActualizarDgvPr?.Invoke();
             }
             else
             {

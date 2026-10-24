@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -35,6 +35,7 @@ namespace ApiBee
         public FormVentaP()
         {
             InitializeComponent();
+            clProducto.AsegurarHistorialVentasStock();
             cargarProducto();
             cbxProductoVe.SelectedIndex = -1;
             dtpFechaV.MaxDate = DateTime.Today;
@@ -796,8 +797,9 @@ namespace ApiBee
                     limpiarRenglones();
                     limpiarCampos();
 
-                    // Invocar el evento para actualizar la tabla en FormVerVentas
+                    // Invocar el evento para actualizar la tabla en FormVerVentas y FormVerProducto
                     FormVerVentas.ActualizarTabla?.Invoke();
+                    FormVerProducto.ActualizarDgvPr?.Invoke();
                 }
             }
 

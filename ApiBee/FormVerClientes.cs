@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -113,17 +113,15 @@ namespace ApiBee
         {
             if (cbxVerCL.Text == "Inhabilitados")
             {
-                btnHabilitar.Location = new Point(127, 4);
+                btnHabilitar.Location = new Point(199, 6);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarCliente.Visible = false;
-                buttonInhabilitarCliente.Location = new Point(287, 4);
             }
             else
             {
-                btnHabilitar.Location = new Point(287, 4);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarCliente.Location = new Point(199, 6);
                 buttonInhabilitarCliente.Visible = true;
-                buttonInhabilitarCliente.Location = new Point(127, 3);
             }
         }
 

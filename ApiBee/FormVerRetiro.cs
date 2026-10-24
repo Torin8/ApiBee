@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.FormReporte;
 using Microsoft.VisualBasic;
 using System;
@@ -121,17 +121,15 @@ namespace ApiBee
         {
             if (cbxVerRt.Text == "Inhabilitados")
             {
-                btnHabilitar.Location = new Point(1285, 899);
+                btnHabilitar.Location = new Point(199, 643);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarRetiro.Visible = false;
-                buttonInhabilitarRetiro.Location = new Point(861, 899);
             }
             else
             {
-                btnHabilitar.Location = new Point(861, 899);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarRetiro.Location = new Point(199, 643);
                 buttonInhabilitarRetiro.Visible = true;
-                buttonInhabilitarRetiro.Location = new Point(1285, 899);
             }
         }
         public string filtros()

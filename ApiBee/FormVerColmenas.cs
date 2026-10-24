@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
@@ -181,17 +181,15 @@ namespace ApiBee
         {
             if (cbxVerCo.Text == "Inhabilitadas")
             {
-                btnHabilitar.Location = new Point(152, 687);
+                btnHabilitar.Location = new Point(199, 643);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarColmena.Visible = false;
-                buttonInhabilitarColmena.Location = new Point(589, 687);
             }
             else
             {
-                btnHabilitar.Location = new Point(589, 687);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarColmena.Location = new Point(199, 643);
                 buttonInhabilitarColmena.Visible = true;
-                buttonInhabilitarColmena.Location = new Point(152, 687);
             }
         }
 
