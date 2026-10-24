@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
@@ -409,11 +409,11 @@ GROUP BY vd.ID_PRODUCTO, p.NOMBRE";
 
         private void dgvVe_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
-            {
-                iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
-                idfac = Convert.ToString(dgvVe.Rows[e.RowIndex].Cells["ColumnFacturaVenta"].Value);
-            }
+            if (e.RowIndex < 0 || dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value == null)
+                return;
+
+            iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+            idfac = Convert.ToString(dgvVe.Rows[e.RowIndex].Cells["ColumnFacturaVenta"].Value);
 
             if (cbxVerVe.Text == "Inhabilitadas")
             {
@@ -429,12 +429,12 @@ GROUP BY vd.ID_PRODUCTO, p.NOMBRE";
                     Revivir(iIdv);
                     RefrescarTabla();
                 }
-                else
-                {
-
-                }
             }
-            else { }
+            else if (iIdv > 0)
+            {
+                FormVentaDetalle formVD = new FormVentaDetalle(iIdv);
+                formVD.Show();
+            }
         }
 
 

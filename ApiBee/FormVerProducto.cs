@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -334,6 +334,9 @@ namespace ApiBee
 
         private void dgvPr_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0 || dgvPr.Rows[e.RowIndex].Cells["idpr"].Value == null)
+                return;
+
             iIdp = Convert.ToInt32(dgvPr.Rows[e.RowIndex].Cells["idpr"].Value);
 
             if (cbxVerPr.Text == "Inhabilitados")
@@ -350,12 +353,12 @@ namespace ApiBee
                     Revivir(iIdp);
                     RefrescarTabla();
                 }
-                else
-                {
-
-                }
             }
-            else { }
+            else if (iIdp > 0)
+            {
+                FormProductoStock formProductoStock = new FormProductoStock(iIdp);
+                formProductoStock.Show();
+            }
         }
 
         //filtro
