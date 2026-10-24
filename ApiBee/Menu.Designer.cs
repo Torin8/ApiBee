@@ -104,16 +104,18 @@
             btnTema.FlatAppearance.BorderSize = 0;
             btnTema.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnTema.FlatStyle = FlatStyle.Flat;
-            btnTema.Font = new Font("Yu Gothic", 13.8F);
+            btnTema.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
             btnTema.ForeColor = Color.FromArgb(66, 40, 2);
+            btnTema.Image = Properties.Resources.paletacoloresLogo;
+            btnTema.ImageAlign = ContentAlignment.MiddleLeft;
             btnTema.Location = new Point(0, 1171);
             btnTema.Margin = new Padding(3, 4, 3, 4);
             btnTema.Name = "btnTema";
-            btnTema.Padding = new Padding(10, 0, 0, 0);
             btnTema.Size = new Size(272, 52);
             btnTema.TabIndex = 15;
-            btnTema.Text = "  Colores";
+            btnTema.Text = " Colores";
             btnTema.TextAlign = ContentAlignment.MiddleLeft;
+            btnTema.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnTema.UseVisualStyleBackColor = false;
             btnTema.Click += btnTema_Click;
             // 
