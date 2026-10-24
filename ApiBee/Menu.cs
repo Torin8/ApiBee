@@ -162,5 +162,12 @@ namespace ApiBee
             FormRestaurar formRestaurar = new FormRestaurar();
             formRestaurar.ShowDialog();
         }
+
+        private void btnTema_Click(object sender, EventArgs e)
+        {
+            ocultarSubMenus();
+            using FormTema formTema = new FormTema();
+            formTema.ShowDialog(this);
+        }
     }
 }

@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPrincipal));
             panelMenu = new Panel();
             panelRespaldos = new Panel();
+            btnTema = new Button();
             btnRestaurar = new Button();
             btnRespaldar = new Button();
             btnRespaldos = new Button();
@@ -78,6 +79,7 @@
             panelMenu.AutoScroll = true;
             panelMenu.BackColor = Color.FromArgb(242, 214, 179);
             panelMenu.BorderStyle = BorderStyle.FixedSingle;
+            panelMenu.Controls.Add(btnTema);
             panelMenu.Controls.Add(panelRespaldos);
             panelMenu.Controls.Add(btnRespaldos);
             panelMenu.Controls.Add(panelProductos);
@@ -97,6 +99,26 @@
             panelMenu.Name = "panelMenu";
             panelMenu.Size = new Size(295, 749);
             panelMenu.TabIndex = 0;
+            // 
+            // btnTema
+            // 
+            btnTema.BackColor = Color.FromArgb(242, 214, 179);
+            btnTema.Dock = DockStyle.Top;
+            btnTema.FlatAppearance.BorderSize = 0;
+            btnTema.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
+            btnTema.FlatStyle = FlatStyle.Flat;
+            btnTema.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnTema.ForeColor = Color.FromArgb(66, 40, 2);
+            btnTema.Location = new Point(0, 1171);
+            btnTema.Margin = new Padding(3, 4, 3, 4);
+            btnTema.Name = "btnTema";
+            btnTema.Padding = new Padding(10, 0, 0, 0);
+            btnTema.Size = new Size(272, 52);
+            btnTema.TabIndex = 15;
+            btnTema.Text = "  Colores";
+            btnTema.TextAlign = ContentAlignment.MiddleLeft;
+            btnTema.UseVisualStyleBackColor = false;
+            btnTema.Click += btnTema_Click;
             // 
             // panelRespaldos
             // 
@@ -669,5 +691,6 @@
         private Panel panelRespaldos;
         private Button btnRestaurar;
         private Button btnRespaldar;
+        private Button btnTema;
     }
 }

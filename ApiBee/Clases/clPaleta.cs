@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Text;
 using System.Text.Json;
 using System.Windows.Forms;
 
@@ -10,12 +11,13 @@ namespace ApiBee.Clases
     /// <summary>
     /// Gestor centralizado del tema visual de ApiBee.
     /// Permite cambiar los colores de toda la aplicacion desde un solo lugar
-    /// (en codigo o en appsettings.json, seccion "Paleta") usando nombres segun el area que pintan.
+    /// (mediante FormTema, en codigo o en appsettings.json, seccion "Paleta")
+    /// usando nombres claros segun el area que pintan.
     /// </summary>
     internal static class clPaleta
     {
         // =====================================================================
-        // 1. DEFINICION CENTRAL DE COLORES POR AREA (modifica aqui o en appsettings.json)
+        // 1. DEFINICION CENTRAL DE COLORES POR AREA
         // =====================================================================
 
         /// <summary>Fondo general de formularios, fondos de tablas (DataGridView) y submenus (#F2E2CE).</summary>
@@ -48,8 +50,21 @@ namespace ApiBee.Clases
         }
 
         // =====================================================================
-        // 2. LECTURA OPCIONAL DESDE appsettings.json
+        // 2. LECTURA Y GUARDADO EN appsettings.json + RESTAURACION POR DEFECTO
         // =====================================================================
+
+        public static void RestaurarPredeterminados()
+        {
+            Fondo            = ColorTranslator.FromHtml("#F2E2CE");
+            MenuLateral      = ColorTranslator.FromHtml("#F2D6B3");
+            ResalteMenu      = ColorTranslator.FromHtml("#F2CC85");
+            CabeceraYBotones = ColorTranslator.FromHtml("#A65149");
+            LineasTabla      = ColorTranslator.FromHtml("#D9A08B");
+            TextoCabecera    = ColorTranslator.FromHtml("#F8F1F1");
+            TextoMenu        = ColorTranslator.FromHtml("#422802");
+        }
+
+        public static string AHex(Color c) => $"#{c.R:X2}{c.G:X2}{c.B:X2}";
 
         public static void CargarDesdeConfiguracion()
         {
@@ -75,6 +90,51 @@ namespace ApiBee.Clases
             }
         }
 
+        /// <summary>
+        /// Guarda los colores actuales en el appsettings.json del ejecutable (y en el del proyecto si existe).
+        /// </summary>
+        public static void GuardarEnConfiguracion()
+        {
+            string json = GenerarJsonConfiguracion();
+
+            string rutaEjecutable = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
+            File.WriteAllText(rutaEjecutable, json, new UTF8Encoding(false));
+
+            // Si se ejecuta desde bin/Debug/..., actualizar tambien el appsettings.json del proyecto
+            string? dir = AppContext.BaseDirectory;
+            for (int i = 0; i < 5 && dir != null; i++)
+            {
+                string candidata = Path.Combine(dir, "appsettings.json");
+                if (File.Exists(candidata) && !string.Equals(Path.GetFullPath(candidata), Path.GetFullPath(rutaEjecutable), StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(candidata, json, new UTF8Encoding(false));
+                    break;
+                }
+                dir = Directory.GetParent(dir)?.FullName;
+            }
+        }
+
+        private static string GenerarJsonConfiguracion()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("{");
+            sb.AppendLine("  \"ConnectionStrings\": {");
+            sb.AppendLine($"    \"ApiBee\": {JsonSerializer.Serialize(clConexion.conexion.miconexion)},");
+            sb.AppendLine($"    \"Master\": {JsonSerializer.Serialize(clConexion.conexion.miconexionM)}");
+            sb.AppendLine("  },");
+            sb.AppendLine("  \"Paleta\": {");
+            sb.AppendLine($"    \"Fondo\":            \"{AHex(Fondo)}\",");
+            sb.AppendLine($"    \"MenuLateral\":      \"{AHex(MenuLateral)}\",");
+            sb.AppendLine($"    \"ResalteMenu\":      \"{AHex(ResalteMenu)}\",");
+            sb.AppendLine($"    \"CabeceraYBotones\": \"{AHex(CabeceraYBotones)}\",");
+            sb.AppendLine($"    \"LineasTabla\":      \"{AHex(LineasTabla)}\",");
+            sb.AppendLine($"    \"TextoCabecera\":    \"{AHex(TextoCabecera)}\",");
+            sb.AppendLine($"    \"TextoMenu\":        \"{AHex(TextoMenu)}\"");
+            sb.AppendLine("  }");
+            sb.AppendLine("}");
+            return sb.ToString();
+        }
+
         private static Color LeerColor(JsonElement padre, string nombre, Color porDefecto)
         {
             if (padre.TryGetProperty(nombre, out JsonElement el))
@@ -90,7 +150,7 @@ namespace ApiBee.Clases
         }
 
         // =====================================================================
-        // 3. APLICACION AUTOMATICA A TODOS LOS FORMULARIOS DE LA APP
+        // 3. APLICACION AUTOMATICA Y REFRESCO EN TIEMPO REAL
         // =====================================================================
 
         /// <summary>
@@ -113,6 +173,36 @@ namespace ApiBee.Clases
             };
         }
 
+        /// <summary>
+        /// Fuerza el repintado inmediato de todas las ventanas abiertas con los colores actuales.
+        /// </summary>
+        public static void RefrescarFormulariosAbiertos()
+        {
+            _formulariosEstilizados.Clear();
+            foreach (Form frm in Application.OpenForms)
+            {
+                if (frm == null || frm.IsDisposed) continue;
+                AplicarTema(frm);
+                RefrescarSubFormularios(frm);
+                frm.Invalidate(true);
+            }
+        }
+
+        private static void RefrescarSubFormularios(Control padre)
+        {
+            foreach (Control c in padre.Controls)
+            {
+                if (c is Form subForm && !subForm.IsDisposed)
+                {
+                    AplicarTema(subForm);
+                }
+                if (c.HasChildren)
+                {
+                    RefrescarSubFormularios(c);
+                }
+            }
+        }
+
         private static void AplicarSiEsNuevo(Form frm)
         {
             if (frm.IsHandleCreated && _formulariosEstilizados.Add(frm.Handle))
@@ -124,7 +214,6 @@ namespace ApiBee.Clases
                 };
             }
 
-            // Revisar formularios incrustados dentro de paneles (ej. panelFormHijo en FormPrincipal)
             RevisarFormulariosHijos(frm);
         }
 
@@ -159,6 +248,9 @@ namespace ApiBee.Clases
 
         private static void AplicarAControl(Control c, bool enMenuPrincipal)
         {
+            // Los paneles de muestra de color (Tag == "MuestraPaleta") conservan su propio BackColor
+            if (Equals(c.Tag, "MuestraPaleta")) return;
+
             switch (c)
             {
                 case Panel pnl:
@@ -185,7 +277,6 @@ namespace ApiBee.Clases
 
             foreach (Control hijo in c.Controls)
             {
-                // Si dentro de un panel hay un Form incrustado, usa las reglas de formulario normal
                 bool hijoEnMenu = enMenuPrincipal && !(hijo is Form) && c.Name != "panelFormHijo";
                 AplicarAControl(hijo, hijoEnMenu);
             }
@@ -237,21 +328,19 @@ namespace ApiBee.Clases
 
             if (nombrePadre == "panelMenu")
             {
-                // Botones principales de categoria en el menu lateral
                 btn.BackColor = MenuLateral;
                 btn.ForeColor = TextoMenu;
                 btn.FlatAppearance.MouseOverBackColor = ResalteMenu;
             }
             else if (nombrePadre != null && nombrePadre.StartsWith("panel", StringComparison.OrdinalIgnoreCase) && enMenuLateral)
             {
-                // Botones de submenu desplegable
                 btn.ForeColor = TextoMenu;
                 btn.FlatAppearance.MouseOverBackColor = ResalteMenu;
             }
             else
             {
-                // Botones de accion en todos los formularios
                 btn.BackColor = CabeceraYBotones;
+                btn.ForeColor = TextoCabecera;
             }
         }
 
