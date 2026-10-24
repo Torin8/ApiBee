@@ -123,10 +123,7 @@ namespace ApiBee
             abrirPanel(new FormVerClientes());
         }
 
-        private void panelFormHijo_Paint(object sender, PaintEventArgs e)
-        {
 
-        }
 
         private void buttonVerRetiros_Click(object sender, EventArgs e)
         {

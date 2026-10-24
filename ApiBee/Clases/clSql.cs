@@ -2,25 +2,25 @@ using System.Globalization;
 
 namespace ApiBee.Clases
 {
-    /// <summary>
+    
     /// Utilidades para incrustar de forma segura valores escritos por el usuario
     /// en consultas SQL y filtros de DataView que se arman como texto.
-    /// </summary>
+    
     internal static class clSql
     {
-        /// <summary>
+        
         /// Escapa un valor para usarlo DENTRO de un literal entre comillas simples ('...').
         /// Duplica las comillas simples para que no se pueda salir del literal.
-        /// </summary>
+        
         public static string Texto(string? valor)
         {
             return (valor ?? string.Empty).Replace("'", "''");
         }
 
-        /// <summary>
+        
         /// Convierte un valor a entero y lo devuelve como texto, para usarlo sin comillas.
         /// Lanza una excepcion si no es un numero entero valido.
-        /// </summary>
+        
         public static string Entero(object? valor)
         {
             return Convert.ToInt32(valor, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);

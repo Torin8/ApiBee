@@ -30,8 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPrincipal));
             panelMenu = new Panel();
-            panelRespaldos = new Panel();
             btnTema = new Button();
+            panelRespaldos = new Panel();
             btnRestaurar = new Button();
             btnRespaldar = new Button();
             btnRespaldos = new Button();
@@ -59,7 +59,6 @@
             panelLogo = new Panel();
             pictureBoxLogoApi = new PictureBox();
             panelFormHijo = new Panel();
-            pictureBoxLogoMelanica = new PictureBox();
             panelBarra = new Panel();
             panelMenu.SuspendLayout();
             panelRespaldos.SuspendLayout();
@@ -70,8 +69,6 @@
             panelApiarios.SuspendLayout();
             panelLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoApi).BeginInit();
-            panelFormHijo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogoMelanica).BeginInit();
             SuspendLayout();
             // 
             // panelMenu
@@ -107,7 +104,7 @@
             btnTema.FlatAppearance.BorderSize = 0;
             btnTema.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnTema.FlatStyle = FlatStyle.Flat;
-            btnTema.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnTema.Font = new Font("Yu Gothic", 13.8F);
             btnTema.ForeColor = Color.FromArgb(66, 40, 2);
             btnTema.Location = new Point(0, 1171);
             btnTema.Margin = new Padding(3, 4, 3, 4);
@@ -139,7 +136,7 @@
             btnRestaurar.FlatAppearance.BorderSize = 0;
             btnRestaurar.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnRestaurar.FlatStyle = FlatStyle.Flat;
-            btnRestaurar.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnRestaurar.Font = new Font("Yu Gothic", 10.8F);
             btnRestaurar.ForeColor = Color.FromArgb(66, 40, 2);
             btnRestaurar.Location = new Point(0, 56);
             btnRestaurar.Margin = new Padding(3, 4, 3, 4);
@@ -158,7 +155,7 @@
             btnRespaldar.FlatAppearance.BorderSize = 0;
             btnRespaldar.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnRespaldar.FlatStyle = FlatStyle.Flat;
-            btnRespaldar.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnRespaldar.Font = new Font("Yu Gothic", 10.8F);
             btnRespaldar.ForeColor = Color.FromArgb(66, 40, 2);
             btnRespaldar.Location = new Point(0, 0);
             btnRespaldar.Margin = new Padding(3, 4, 3, 4);
@@ -178,7 +175,7 @@
             btnRespaldos.FlatAppearance.BorderSize = 0;
             btnRespaldos.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnRespaldos.FlatStyle = FlatStyle.Flat;
-            btnRespaldos.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnRespaldos.Font = new Font("Yu Gothic", 13.8F);
             btnRespaldos.ForeColor = Color.FromArgb(66, 40, 2);
             btnRespaldos.Image = (Image)resources.GetObject("btnRespaldos.Image");
             btnRespaldos.ImageAlign = ContentAlignment.MiddleLeft;
@@ -211,7 +208,7 @@
             btnVerProductos.FlatAppearance.BorderSize = 0;
             btnVerProductos.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerProductos.FlatStyle = FlatStyle.Flat;
-            btnVerProductos.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerProductos.Font = new Font("Yu Gothic", 10.8F);
             btnVerProductos.ForeColor = Color.FromArgb(66, 40, 2);
             btnVerProductos.Location = new Point(0, 56);
             btnVerProductos.Margin = new Padding(3, 4, 3, 4);
@@ -230,7 +227,7 @@
             btnAgregarProducto.FlatAppearance.BorderSize = 0;
             btnAgregarProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarProducto.FlatStyle = FlatStyle.Flat;
-            btnAgregarProducto.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarProducto.Font = new Font("Yu Gothic", 10.8F);
             btnAgregarProducto.ForeColor = Color.FromArgb(66, 40, 2);
             btnAgregarProducto.Location = new Point(0, 0);
             btnAgregarProducto.Margin = new Padding(3, 4, 3, 4);
@@ -250,7 +247,7 @@
             btnProductos.FlatAppearance.BorderSize = 0;
             btnProductos.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnProductos.FlatStyle = FlatStyle.Flat;
-            btnProductos.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnProductos.Font = new Font("Yu Gothic", 13.8F);
             btnProductos.ForeColor = Color.FromArgb(66, 40, 2);
             btnProductos.Image = (Image)resources.GetObject("btnProductos.Image");
             btnProductos.ImageAlign = ContentAlignment.MiddleLeft;
@@ -283,7 +280,7 @@
             btnVerClientes.FlatAppearance.BorderSize = 0;
             btnVerClientes.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerClientes.FlatStyle = FlatStyle.Flat;
-            btnVerClientes.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerClientes.Font = new Font("Yu Gothic", 10.8F);
             btnVerClientes.ForeColor = Color.FromArgb(66, 40, 2);
             btnVerClientes.Location = new Point(0, 56);
             btnVerClientes.Margin = new Padding(3, 4, 3, 4);
@@ -302,7 +299,7 @@
             btnAgregarCliente.FlatAppearance.BorderSize = 0;
             btnAgregarCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarCliente.FlatStyle = FlatStyle.Flat;
-            btnAgregarCliente.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarCliente.Font = new Font("Yu Gothic", 10.8F);
             btnAgregarCliente.ForeColor = Color.FromArgb(66, 40, 2);
             btnAgregarCliente.Location = new Point(0, 0);
             btnAgregarCliente.Margin = new Padding(3, 4, 3, 4);
@@ -322,7 +319,7 @@
             btnClientes.FlatAppearance.BorderSize = 0;
             btnClientes.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnClientes.FlatStyle = FlatStyle.Flat;
-            btnClientes.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnClientes.Font = new Font("Yu Gothic", 13.8F);
             btnClientes.ForeColor = Color.FromArgb(66, 40, 2);
             btnClientes.Image = (Image)resources.GetObject("btnClientes.Image");
             btnClientes.ImageAlign = ContentAlignment.MiddleLeft;
@@ -355,7 +352,7 @@
             btnVerRetiros.FlatAppearance.BorderSize = 0;
             btnVerRetiros.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerRetiros.FlatStyle = FlatStyle.Flat;
-            btnVerRetiros.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerRetiros.Font = new Font("Yu Gothic", 10.8F);
             btnVerRetiros.ForeColor = Color.FromArgb(66, 40, 2);
             btnVerRetiros.Location = new Point(0, 56);
             btnVerRetiros.Margin = new Padding(3, 4, 3, 4);
@@ -374,7 +371,7 @@
             btnAgregarRetiro.FlatAppearance.BorderSize = 0;
             btnAgregarRetiro.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarRetiro.FlatStyle = FlatStyle.Flat;
-            btnAgregarRetiro.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarRetiro.Font = new Font("Yu Gothic", 10.8F);
             btnAgregarRetiro.ForeColor = Color.FromArgb(66, 40, 2);
             btnAgregarRetiro.Location = new Point(0, 0);
             btnAgregarRetiro.Margin = new Padding(3, 4, 3, 4);
@@ -394,7 +391,7 @@
             brnRetiros.FlatAppearance.BorderSize = 0;
             brnRetiros.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             brnRetiros.FlatStyle = FlatStyle.Flat;
-            brnRetiros.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            brnRetiros.Font = new Font("Yu Gothic", 13.8F);
             brnRetiros.ForeColor = Color.FromArgb(66, 40, 2);
             brnRetiros.Image = (Image)resources.GetObject("brnRetiros.Image");
             brnRetiros.ImageAlign = ContentAlignment.MiddleLeft;
@@ -426,7 +423,7 @@
             brnVerVenta.FlatAppearance.BorderSize = 0;
             brnVerVenta.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             brnVerVenta.FlatStyle = FlatStyle.Flat;
-            brnVerVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            brnVerVenta.Font = new Font("Yu Gothic", 10.8F);
             brnVerVenta.ForeColor = Color.FromArgb(66, 40, 2);
             brnVerVenta.Location = new Point(0, 56);
             brnVerVenta.Margin = new Padding(3, 4, 3, 4);
@@ -445,7 +442,7 @@
             btnAgregarVenta.FlatAppearance.BorderSize = 0;
             btnAgregarVenta.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarVenta.FlatStyle = FlatStyle.Flat;
-            btnAgregarVenta.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarVenta.Font = new Font("Yu Gothic", 10.8F);
             btnAgregarVenta.ForeColor = Color.FromArgb(66, 40, 2);
             btnAgregarVenta.Location = new Point(0, 0);
             btnAgregarVenta.Margin = new Padding(3, 4, 3, 4);
@@ -465,7 +462,7 @@
             btnVentas.FlatAppearance.BorderSize = 0;
             btnVentas.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVentas.FlatStyle = FlatStyle.Flat;
-            btnVentas.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVentas.Font = new Font("Yu Gothic", 13.8F);
             btnVentas.ForeColor = Color.FromArgb(66, 40, 2);
             btnVentas.Image = (Image)resources.GetObject("btnVentas.Image");
             btnVentas.ImageAlign = ContentAlignment.MiddleLeft;
@@ -498,7 +495,7 @@
             btnAgregarColmena.FlatAppearance.BorderSize = 0;
             btnAgregarColmena.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnAgregarColmena.FlatStyle = FlatStyle.Flat;
-            btnAgregarColmena.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnAgregarColmena.Font = new Font("Yu Gothic", 10.8F);
             btnAgregarColmena.ForeColor = Color.FromArgb(66, 40, 2);
             btnAgregarColmena.Location = new Point(0, 104);
             btnAgregarColmena.Margin = new Padding(3, 4, 3, 4);
@@ -517,7 +514,7 @@
             btnCrearApiario.FlatAppearance.BorderSize = 0;
             btnCrearApiario.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnCrearApiario.FlatStyle = FlatStyle.Flat;
-            btnCrearApiario.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnCrearApiario.Font = new Font("Yu Gothic", 10.8F);
             btnCrearApiario.ForeColor = Color.FromArgb(66, 40, 2);
             btnCrearApiario.Location = new Point(0, 52);
             btnCrearApiario.Margin = new Padding(3, 4, 3, 4);
@@ -536,7 +533,7 @@
             btnVerApiarios.FlatAppearance.BorderSize = 0;
             btnVerApiarios.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnVerApiarios.FlatStyle = FlatStyle.Flat;
-            btnVerApiarios.Font = new Font("Yu Gothic", 10.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnVerApiarios.Font = new Font("Yu Gothic", 10.8F);
             btnVerApiarios.ForeColor = Color.FromArgb(66, 40, 2);
             btnVerApiarios.Location = new Point(0, 0);
             btnVerApiarios.Margin = new Padding(3, 4, 3, 4);
@@ -556,7 +553,7 @@
             btnApiarios.FlatAppearance.BorderSize = 0;
             btnApiarios.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 204, 133);
             btnApiarios.FlatStyle = FlatStyle.Flat;
-            btnApiarios.Font = new Font("Yu Gothic", 13.8F, FontStyle.Regular, GraphicsUnit.Point);
+            btnApiarios.Font = new Font("Yu Gothic", 13.8F);
             btnApiarios.ForeColor = Color.FromArgb(66, 40, 2);
             btnApiarios.Image = (Image)resources.GetObject("btnApiarios.Image");
             btnApiarios.ImageAlign = ContentAlignment.MiddleLeft;
@@ -585,7 +582,7 @@
             // pictureBoxLogoApi
             // 
             pictureBoxLogoApi.BackColor = Color.FromArgb(242, 204, 133);
-            pictureBoxLogoApi.Image = (Image)resources.GetObject("pictureBoxLogoApi.Image");
+            pictureBoxLogoApi.Image = Properties.Resources.ApiBeeLogov2;
             pictureBoxLogoApi.Location = new Point(43, 4);
             pictureBoxLogoApi.Margin = new Padding(3, 4, 3, 4);
             pictureBoxLogoApi.Name = "pictureBoxLogoApi";
@@ -597,26 +594,12 @@
             // panelFormHijo
             // 
             panelFormHijo.BackColor = Color.FromArgb(242, 226, 206);
-            panelFormHijo.Controls.Add(pictureBoxLogoMelanica);
             panelFormHijo.Dock = DockStyle.Fill;
             panelFormHijo.Location = new Point(295, 0);
             panelFormHijo.Margin = new Padding(3, 4, 3, 4);
             panelFormHijo.Name = "panelFormHijo";
             panelFormHijo.Size = new Size(1075, 749);
             panelFormHijo.TabIndex = 1;
-            panelFormHijo.Paint += panelFormHijo_Paint;
-            // 
-            // pictureBoxLogoMelanica
-            // 
-            pictureBoxLogoMelanica.Anchor = AnchorStyles.None;
-            pictureBoxLogoMelanica.Image = (Image)resources.GetObject("pictureBoxLogoMelanica.Image");
-            pictureBoxLogoMelanica.Location = new Point(353, 253);
-            pictureBoxLogoMelanica.Margin = new Padding(3, 4, 3, 4);
-            pictureBoxLogoMelanica.Name = "pictureBoxLogoMelanica";
-            pictureBoxLogoMelanica.Size = new Size(435, 372);
-            pictureBoxLogoMelanica.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBoxLogoMelanica.TabIndex = 0;
-            pictureBoxLogoMelanica.TabStop = false;
             // 
             // panelBarra
             // 
@@ -653,8 +636,6 @@
             panelApiarios.ResumeLayout(false);
             panelLogo.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoApi).EndInit();
-            panelFormHijo.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogoMelanica).EndInit();
             ResumeLayout(false);
         }
 
@@ -671,7 +652,6 @@
         private Button btnAgregarColmena;
         private Button btnCrearApiario;
         private Panel panelFormHijo;
-        private PictureBox pictureBoxLogoMelanica;
         private Panel panelBarra;
         private Panel panelProductos;
         private Button btnProductos;

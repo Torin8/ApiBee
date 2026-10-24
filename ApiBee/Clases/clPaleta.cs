@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -43,6 +43,7 @@ namespace ApiBee.Clases
 
         private static readonly HashSet<IntPtr> _formulariosEstilizados = new HashSet<IntPtr>();
         private static bool _inicializado;
+        private static Icon? _iconoApp;
 
         static clPaleta()
         {
@@ -237,6 +238,22 @@ namespace ApiBee.Clases
         /// </summary>
         public static void AplicarTema(Form frm)
         {
+            if (frm.TopLevel)
+            {
+                try
+                {
+                    if (_iconoApp == null)
+                    {
+                        string rutaIco = Path.Combine(AppContext.BaseDirectory, "Resources", "LogoMenuv2.ico");
+                        if (File.Exists(rutaIco))
+                            _iconoApp = new Icon(rutaIco);
+                        else
+                            _iconoApp = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+                    }
+                    if (_iconoApp != null) frm.Icon = _iconoApp;
+                }
+                catch { /* Ignorar si no se pudo cargar el icono */ }
+            }
             frm.BackColor = Fondo;
             bool esMenuPrincipal = frm is FormPrincipal;
 
