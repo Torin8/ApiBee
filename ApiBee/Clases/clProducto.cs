@@ -111,6 +111,60 @@ WHERE s.ID_VENTA IS NULL;";
                         cmdBf.ExecuteNonQuery();
                     }
 
+                    // 4. Trigger en VENTA para devolver/redescontar stock al cancelar (ACTIVO=0) o reactivar (ACTIVO=1)
+                    string sqlTriggerEstadoVenta = @"
+CREATE OR ALTER TRIGGER TR_EstadoVentaStock
+ON VENTA
+AFTER UPDATE
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT UPDATE(ACTIVO)
+        RETURN;
+
+    -- Caso 1: Venta cancelada/inhabilitada (ACTIVO pasa de 1 a 0) -> Devuelve stock (+)
+    -- Caso 2: Venta reactivada/habilitada (ACTIVO pasa de 0 a 1) -> Redescuenta stock (-)
+    INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVMIENTO, STOCK, ID_VENTA)
+    SELECT base.ULTIMO + ROW_NUMBER() OVER (ORDER BY i.ID_VENTA, vd.ID_RENGLON),
+           vd.ID_PRODUCTO,
+           CAST(GETDATE() AS DATE),
+           CASE WHEN i.ACTIVO = 0 THEN vd.UNIDADES_VENDIDAS ELSE -vd.UNIDADES_VENDIDAS END,
+           i.ID_VENTA
+    FROM inserted i
+    JOIN deleted d ON d.ID_VENTA = i.ID_VENTA
+    JOIN VENTADETALLE vd ON vd.ID_VENTA = i.ID_VENTA
+    CROSS JOIN (SELECT ISNULL(MAX(ID_STOCK), 0) AS ULTIMO
+                FROM STOCK WITH (UPDLOCK, HOLDLOCK)) AS base
+    WHERE i.ACTIVO <> d.ACTIVO;
+END";
+                    using (SqlCommand cmdTrVenta = new SqlCommand(sqlTriggerEstadoVenta, con))
+                    {
+                        cmdTrVenta.ExecuteNonQuery();
+                    }
+
+                    // 5. Si ya existían ventas inhabilitadas (ACTIVO = 0) sin su devolución de stock, registrarla una sola vez
+                    string sqlBackfillCanceladas = @"
+INSERT INTO STOCK (ID_STOCK, ID_PRODUCTO, FECHA_MOVMIENTO, STOCK, ID_VENTA)
+SELECT base.ULTIMO + ROW_NUMBER() OVER (ORDER BY vd.ID_VENTA, vd.ID_RENGLON),
+       vd.ID_PRODUCTO,
+       CAST(GETDATE() AS DATE),
+       vd.UNIDADES_VENDIDAS,
+       vd.ID_VENTA
+FROM VENTADETALLE vd
+JOIN VENTA v ON v.ID_VENTA = vd.ID_VENTA
+CROSS JOIN (SELECT ISNULL(MAX(ID_STOCK), 0) AS ULTIMO
+            FROM STOCK WITH (UPDLOCK, HOLDLOCK)) AS base
+WHERE v.ACTIVO = 0
+  AND ISNULL((SELECT SUM(sx.STOCK)
+              FROM STOCK sx
+              WHERE sx.ID_VENTA = vd.ID_VENTA
+                AND sx.ID_PRODUCTO = vd.ID_PRODUCTO), 0) < 0;";
+                    using (SqlCommand cmdBfCancel = new SqlCommand(sqlBackfillCanceladas, con))
+                    {
+                        cmdBfCancel.ExecuteNonQuery();
+                    }
+
                     _esquemaStockVerificado = true;
                 }
             }

@@ -214,9 +214,10 @@ namespace ApiBee
                     {
                         int idVenta = Convert.ToInt32(reader["ID_VENTA"]);
                         string cliente = reader["CLIENTE"] != DBNull.Value ? reader["CLIENTE"].ToString().Trim() : "";
+                        string prefijo = p.stock > 0 ? $"Cancelación Venta #{idVenta}" : $"Venta #{idVenta}";
                         movimiento = string.IsNullOrEmpty(cliente)
-                            ? $"Venta #{idVenta}"
-                            : $"Venta #{idVenta} - {cliente}";
+                            ? prefijo
+                            : $"{prefijo} - {cliente}";
                     }
                     else if (p.stock >= 0)
                     {

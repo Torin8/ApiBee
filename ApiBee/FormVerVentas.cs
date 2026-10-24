@@ -27,6 +27,7 @@ namespace ApiBee
         public FormVerVentas()
         {
             InitializeComponent();
+            clProducto.AsegurarHistorialVentasStock();
             ActualizarTabla = () =>
             {
                 cargar(dato); // Llama al método cargar con el dato actual
@@ -253,10 +254,54 @@ namespace ApiBee
         }
 
 
+        private bool ValidarStockParaReactivar(int idv)
+        {
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                string query = @"
+SELECT p.NOMBRE,
+       SUM(vd.UNIDADES_VENDIDAS) AS REQUERIDO,
+       ISNULL((SELECT SUM(s.STOCK) FROM STOCK s WHERE s.ID_PRODUCTO = vd.ID_PRODUCTO), 0) AS DISPONIBLE
+FROM VENTADETALLE vd
+JOIN PRODUCTO p ON p.ID_PRODUCTO = vd.ID_PRODUCTO
+WHERE vd.ID_VENTA = @Idv
+GROUP BY vd.ID_PRODUCTO, p.NOMBRE";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@Idv", idv);
+                    connection.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string nombreProd = reader.GetString(0);
+                            int requerido = Convert.ToInt32(reader.GetValue(1));
+                            int disponible = Convert.ToInt32(reader.GetValue(2));
+                            if (disponible < requerido)
+                            {
+                                MessageBox.Show(
+                                    $"No se puede reactivar la venta porque no hay stock suficiente de \"{nombreProd}\" (Disponible: {disponible}, Requerido: {requerido}).",
+                                    "Stock insuficiente",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+
         private void Revivir(int idv)
         {
             activo = true;
             idv = iIdv;
+            if (!ValidarStockParaReactivar(idv))
+                return;
+
             // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -275,6 +320,7 @@ namespace ApiBee
                     command.ExecuteNonQuery();
                 }
             }
+            FormVerProducto.ActualizarDgvPr?.Invoke();
         }
 
         private bool filtroFactura()
@@ -347,6 +393,7 @@ namespace ApiBee
                 {
                     Condenar(iIdv);
                     Matar(iIdv);
+                    FormVerProducto.ActualizarDgvPr?.Invoke();
                 }
                 else
                 {
