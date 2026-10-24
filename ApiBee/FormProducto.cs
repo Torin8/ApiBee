@@ -24,6 +24,7 @@ namespace ApiBee
         public FormProducto()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             consecutivo();
             cbxFormatoPr.SelectedIndexChanged += cbxFormatoPr_SelectedIndexChanged;
         }

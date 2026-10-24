@@ -31,6 +31,7 @@ namespace ApiBee
         public FormApiarioFecha(int IdApiario)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             fechas = new List<DateTime>();
             dtpBuscarDesde.Value = Convert.ToDateTime("01/11/2024");
             ApiarioId = IdApiario;

@@ -26,6 +26,7 @@ namespace ApiBee
         public FormRetiro()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             consecutivo();
             consecutivoFac();
             dtpFechaRt.MaxDate = DateTime.Today;

@@ -26,6 +26,7 @@ namespace ApiBee
         public FormApiario()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             consecutivo();
             consecutivoFac();
             apiarioInicial();

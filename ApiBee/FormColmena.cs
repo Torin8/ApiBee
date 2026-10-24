@@ -27,6 +27,7 @@ namespace ApiBee
         public FormColmena()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             consecutivo();
             dtpCreacionCo.MaxDate = DateTime.Today;
             dtpCreacionCo.Value = DateTime.Today;
@@ -36,6 +37,7 @@ namespace ApiBee
         public FormColmena(int coldivi) //Para cuado sea division
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             colbasti = coldivi;
             division = true;
             configuraciondivision();

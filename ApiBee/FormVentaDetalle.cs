@@ -19,6 +19,7 @@ namespace ApiBee
         public FormVentaDetalle(int VenSelec)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             iIdv = VenSelec;//apiario seleciconado
             dgvDetalleVe.ClearSelection();
             cargar();

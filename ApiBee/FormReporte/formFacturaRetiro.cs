@@ -18,6 +18,7 @@ namespace ApiBee.FormReporte
         public formFacturaRetiro()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
         public string query;
 

@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+﻿using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,6 +23,7 @@ namespace ApiBee
         public FormVerClientes()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
 
             ActualizarTabla = RefrescarTabla;
             dgvCL.ClearSelection();

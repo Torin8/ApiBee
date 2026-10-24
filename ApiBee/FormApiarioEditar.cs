@@ -28,6 +28,7 @@ namespace ApiBee
         public FormApiarioEditar(int sIdapi)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             apiarioInicial();
             Idapi = sIdapi;
             cargarfolio(Idapi);

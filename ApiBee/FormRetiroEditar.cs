@@ -31,6 +31,7 @@ namespace ApiBee
         {
 
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             sidRetiro = idRetiro;
             cargarDatos(sidRetiro);
             buscarFactura();

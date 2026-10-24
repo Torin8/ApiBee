@@ -24,6 +24,7 @@ namespace ApiBee
         public FormClienteEditar(int sIdcliente)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             idcliente = sIdcliente;
             cargarcliente(idcliente);
         }

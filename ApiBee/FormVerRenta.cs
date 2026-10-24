@@ -25,6 +25,7 @@ namespace ApiBee
         public FormVerRenta()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             cbxBuscarPorRe.Text = "ID";
             cbxVerRe.Text = "Habilitadas";
             cbxOrdenarPorRe.Text = "ID";

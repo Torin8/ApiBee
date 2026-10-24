@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,6 +24,7 @@ namespace ApiBee
         public FormVerApiarios()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             ActualizarTabla = () =>
             {
                 cargar(dato); // Llama al método cargar con el dato actual

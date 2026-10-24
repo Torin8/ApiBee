@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+﻿using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
@@ -32,6 +32,7 @@ namespace ApiBee
         public FormVerColmenas(int ApSelec)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             Idapia = ApSelec;//apiario seleciconado
 
             //para filtro

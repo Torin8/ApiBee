@@ -23,6 +23,7 @@ namespace ApiBee
         public FormCliente()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             consecutivo();
             Empresa();
             dtpIngresoCL.MaxDate = DateTime.Today;

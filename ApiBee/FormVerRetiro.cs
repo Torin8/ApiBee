@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+﻿using ApiBee.Clases;
 using ApiBee.FormReporte;
 using Microsoft.VisualBasic;
 using System;
@@ -26,6 +26,7 @@ namespace ApiBee
         public FormVerRetiro()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             ActualizarTabla = () =>
             {
                 cargar(dato); // Llama al método cargar con el dato actual

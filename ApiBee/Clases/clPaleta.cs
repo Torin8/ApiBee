@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -42,8 +42,16 @@ namespace ApiBee.Clases
         public static Color TextoMenu { get; set; } = ColorTranslator.FromHtml("#422802");
 
         private static readonly HashSet<IntPtr> _formulariosEstilizados = new HashSet<IntPtr>();
+        private static readonly System.Reflection.PropertyInfo? _propDoubleBuffered =
+            typeof(Control).GetProperty("DoubleBuffered", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
         private static bool _inicializado;
         private static Icon? _iconoApp;
+
+        private static void ActivarDoubleBuffered(Control c)
+        {
+            try { _propDoubleBuffered?.SetValue(c, true, null); }
+            catch { }
+        }
 
         static clPaleta()
         {
@@ -265,6 +273,7 @@ namespace ApiBee.Clases
                 catch { /* Ignorar si no se pudo cargar el icono */ }
             }
             frm.BackColor = Fondo;
+            ActivarDoubleBuffered(frm);
             bool esMenuPrincipal = frm is FormPrincipal;
 
             foreach (Control c in frm.Controls)
@@ -278,9 +287,16 @@ namespace ApiBee.Clases
             // Los paneles de muestra de color (Tag == "MuestraPaleta") conservan su propio BackColor
             if (Equals(c.Tag, "MuestraPaleta")) return;
 
+            if (c is Form subForm)
+            {
+                AplicarTema(subForm);
+                return;
+            }
+
             switch (c)
             {
                 case Panel pnl:
+                    ActivarDoubleBuffered(pnl);
                     AplicarAPanel(pnl);
                     break;
 
@@ -290,6 +306,7 @@ namespace ApiBee.Clases
                     break;
 
                 case DataGridView dgv:
+                    ActivarDoubleBuffered(dgv);
                     AplicarADataGridView(dgv);
                     break;
 

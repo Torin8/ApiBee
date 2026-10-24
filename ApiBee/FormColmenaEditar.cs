@@ -30,6 +30,7 @@ namespace ApiBee
         public FormColmenaEditar(int sIdcol)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             idcol = sIdcol;
             cargarFolio1(idcol);
             if (estado == "Eliminada")

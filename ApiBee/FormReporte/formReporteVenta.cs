@@ -19,6 +19,7 @@ namespace ApiBee.FormReporte
         public formReporteVenta()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
         public string query;
         public string dato = "";

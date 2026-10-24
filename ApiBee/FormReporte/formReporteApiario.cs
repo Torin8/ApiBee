@@ -18,6 +18,7 @@ namespace ApiBee.FormReporte
         public formReporteApiario()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
         public string query;
         public string dato = "";

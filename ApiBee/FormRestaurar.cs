@@ -16,6 +16,7 @@ namespace ApiBee
         public FormRestaurar()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
         private void btnRuta_Click(object sender, EventArgs e)

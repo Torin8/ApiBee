@@ -23,6 +23,7 @@ namespace ApiBee
         public FormPresentacion()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             consecutivo();
         }
 

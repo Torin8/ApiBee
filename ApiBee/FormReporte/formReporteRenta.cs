@@ -18,6 +18,7 @@ namespace ApiBee.FormReporte
         public formReporteRenta()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
         public string query;

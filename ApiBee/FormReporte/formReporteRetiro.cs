@@ -19,6 +19,7 @@ namespace ApiBee.FormReporte
         public formReporteRetiro()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
         
         public string query;

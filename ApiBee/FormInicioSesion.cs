@@ -16,6 +16,7 @@ namespace ApiBee
         public FormInicioSesion()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
         private bool validar()

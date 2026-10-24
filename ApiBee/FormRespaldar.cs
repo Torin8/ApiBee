@@ -18,6 +18,7 @@ namespace ApiBee
         public FormRespaldar()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
         private void ultimoRespaldo()

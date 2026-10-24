@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+﻿using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -35,6 +35,7 @@ namespace ApiBee
         public FormVentaP()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             clProducto.AsegurarHistorialVentasStock();
             cargarProducto();
             cbxProductoVe.SelectedIndex = -1;

@@ -15,6 +15,7 @@ namespace ApiBee
         public formBusqueda()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
         private string mReturnValue;
         internal string ReturnValue

@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+﻿using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
@@ -27,6 +27,7 @@ namespace ApiBee
         public FormVerVentas()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             clProducto.AsegurarHistorialVentasStock();
             ActualizarTabla = () =>
             {

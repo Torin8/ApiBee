@@ -19,6 +19,7 @@ namespace ApiBee.FormReporte
         public formReporteColmena()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
 

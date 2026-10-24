@@ -7,6 +7,7 @@ namespace ApiBee
         public FormPrincipal()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             customDesign();
         }
 
@@ -65,11 +66,12 @@ namespace ApiBee
 
         public void abrirPanel(object formHijo)
         {
-            if (this.panelFormHijo.Controls.Count > 0)
-            {
-                this.panelFormHijo.Controls.RemoveAt(0);
-            }
             Form fh = formHijo as Form;
+            if (fh == null) return;
+
+            this.panelFormHijo.SuspendLayout();
+            Clases.clPaleta.AplicarTema(fh);
+
             lblTituloBarra.Text = fh switch
             {
                 FormVerApiarios => "APIARIOS",
@@ -79,11 +81,21 @@ namespace ApiBee
                 FormVerVentas   => "VENTAS",
                 _               => "APIBEE"
             };
+
             fh.TopLevel = false;
             fh.Dock = DockStyle.Fill;
+
+            while (this.panelFormHijo.Controls.Count > 0)
+            {
+                Control anterior = this.panelFormHijo.Controls[0];
+                this.panelFormHijo.Controls.RemoveAt(0);
+                anterior.Dispose();
+            }
+
             this.panelFormHijo.Controls.Add(fh);
             this.panelFormHijo.Tag = fh;
             fh.Show();
+            this.panelFormHijo.ResumeLayout(true);
         }
 
         private void buttonAgregarColmena_Click(object sender, EventArgs e)

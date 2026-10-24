@@ -1,4 +1,4 @@
-using ApiBee.Clases;
+﻿using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,6 +24,7 @@ namespace ApiBee
         public FormProductoStock(int IdProducto)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             clProducto.AsegurarHistorialVentasStock();
             fechaHoy();
             sProductoId = IdProducto;
