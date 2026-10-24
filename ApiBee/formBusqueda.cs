@@ -28,6 +28,22 @@ namespace ApiBee
         internal DataSet mDS;
         internal DataSet mDS2;
 
+        private void AjustarColumnasBusqueda()
+        {
+            dgvBusqueda.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            if (dgvBusqueda.Columns.Count > 0)
+            {
+                dgvBusqueda.Columns[dgvBusqueda.Columns.Count - 1].Visible = false;
+                foreach (DataGridViewColumn col in dgvBusqueda.Columns)
+                {
+                    if (!col.Visible) continue;
+                    col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                    col.FillWeight = col.Index == 0 ? 45F : 100F;
+                    col.MinimumWidth = col.Index == 0 ? 38 : 55;
+                }
+            }
+        }
+
         private void txtBuscar_TextChanged(object sender, EventArgs e)
         {
             try
@@ -50,18 +66,21 @@ namespace ApiBee
                                 break;
                         }
                         dgvBusqueda.DataSource = dv;
+                        AjustarColumnasBusqueda();
                     }
                     else if (mDS2.Tables[0].Columns[cbxBuscarEn.SelectedIndex].DataType == typeof(DateTime))
                     {
                         DataView dv = new DataView(mDS.Tables[0]);
                         dv.RowFilter = cbxBuscarEn.Text + "=#" + Clases.clSql.FiltroFecha(txtBuscar.Text) + "# and activo = 1";
                         dgvBusqueda.DataSource = dv;
+                        AjustarColumnasBusqueda();
                     }
                     else
                     {
                         DataView dv = new DataView(mDS.Tables[0]);
                         dv.RowFilter = cbxBuscarEn.Text + "=" + Clases.clSql.FiltroNumero(txtBuscar.Text) + " and activo = 1";
                         dgvBusqueda.DataSource = dv;
+                        AjustarColumnasBusqueda();
                     }
                 }
                 else
@@ -94,8 +113,6 @@ namespace ApiBee
             }
         }
 
-
-
         private void formBusqueda_Load(object sender, EventArgs e)
         {
             cbxFiltro.Items.Add("Cualquier parte del Campo");
@@ -104,22 +121,11 @@ namespace ApiBee
 
             try
             {
-                dgvBusqueda.DataSource = mDS.Tables["Table"].DefaultView;
-                foreach (DataGridViewColumn column in dgvBusqueda.Columns)
-                {
-                    if (column.Index == 0)
-                        column.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-                    else
-                        column.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                }
-
                 DataView dv = new DataView(mDS.Tables[0]);
                 dv.RowFilter = "ACTIVO = 1";
-                if (dgvBusqueda.Columns.Count > 0)
-                {
-                    dgvBusqueda.Columns[dgvBusqueda.Columns.Count - 1].Visible = false;
-                }
                 dgvBusqueda.DataSource = dv;
+                AjustarColumnasBusqueda();
+
                 cbxBuscarEn.Items.Clear();
 
                 foreach (DataColumn column in mDS2.Tables[0].Columns)
@@ -147,10 +153,7 @@ namespace ApiBee
             DataView dv = new DataView(mDS.Tables[0]);
             dv.RowFilter = "ACTIVO = 1";
             dgvBusqueda.DataSource = dv;
-            if (dgvBusqueda.Columns.Count > 0)
-            {
-                dgvBusqueda.Columns[dgvBusqueda.Columns.Count - 1].Visible = false;
-            }
+            AjustarColumnasBusqueda();
         }
 
         private void btnCancelar_Click(object sender, EventArgs e)

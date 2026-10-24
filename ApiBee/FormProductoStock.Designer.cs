@@ -62,7 +62,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1122, 83);
+            panel1.Size = new Size(1122, 76);
             panel1.TabIndex = 175;
             // 
             // labelRegistrarP
@@ -72,7 +72,7 @@
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
-            labelRegistrarP.Size = new Size(1122, 83);
+            labelRegistrarP.Size = new Size(1122, 76);
             labelRegistrarP.TabIndex = 137;
             labelRegistrarP.Text = "STOCK (Producto)";
             labelRegistrarP.TextAlign = ContentAlignment.MiddleCenter;
@@ -81,7 +81,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(25, 107);
+            label1.Location = new Point(24, 107);
             label1.Name = "label1";
             label1.Size = new Size(122, 22);
             label1.TabIndex = 176;
@@ -101,7 +101,10 @@
             // 
             dgvStock.AllowUserToAddRows = false;
             dgvStock.AllowUserToDeleteRows = false;
-            dgvStock.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCellsExceptHeader;
+            dgvStock.AllowUserToResizeRows = false;
+            dgvStock.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvStock.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvStock.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvStock.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvStock.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -115,7 +118,8 @@
             dgvStock.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvStock.Columns.AddRange(new DataGridViewColumn[] { ColumnID, ColumnStock, ColumnFecha });
             dgvStock.EnableHeadersVisualStyles = false;
-            dgvStock.Location = new Point(25, 203);
+            dgvStock.GridColor = Color.FromArgb(217, 160, 139);
+            dgvStock.Location = new Point(24, 200);
             dgvStock.MultiSelect = false;
             dgvStock.Name = "dgvStock";
             dgvStock.ReadOnly = true;
@@ -123,7 +127,7 @@
             dgvStock.RowHeadersWidth = 51;
             dgvStock.RowTemplate.Height = 29;
             dgvStock.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvStock.Size = new Size(1072, 355);
+            dgvStock.Size = new Size(1074, 375);
             dgvStock.TabIndex = 178;
             // 
             // ColumnID
@@ -134,13 +138,12 @@
             ColumnID.ReadOnly = true;
             ColumnID.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnID.Visible = false;
-            ColumnID.Width = 6;
             // 
             // ColumnStock
             // 
             ColumnStock.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             ColumnStock.HeaderText = "Stock";
-            ColumnStock.MinimumWidth = 6;
+            ColumnStock.MinimumWidth = 60;
             ColumnStock.Name = "ColumnStock";
             ColumnStock.ReadOnly = true;
             ColumnStock.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -149,7 +152,7 @@
             // 
             ColumnFecha.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             ColumnFecha.HeaderText = "Fecha del movimiento";
-            ColumnFecha.MinimumWidth = 6;
+            ColumnFecha.MinimumWidth = 80;
             ColumnFecha.Name = "ColumnFecha";
             ColumnFecha.ReadOnly = true;
             ColumnFecha.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -171,14 +174,14 @@
             cbxOrdenStock.Items.AddRange(new object[] { "Ascendente", "Descendente" });
             cbxOrdenStock.Location = new Point(906, 157);
             cbxOrdenStock.Name = "cbxOrdenStock";
-            cbxOrdenStock.Size = new Size(191, 28);
+            cbxOrdenStock.Size = new Size(192, 28);
             cbxOrdenStock.TabIndex = 180;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(25, 163);
+            label3.Location = new Point(24, 163);
             label3.Name = "label3";
             label3.Size = new Size(122, 22);
             label3.TabIndex = 184;
@@ -197,9 +200,10 @@
             // 
             // label4
             // 
+            label4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label4.AutoSize = true;
             label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(30, 593);
+            label4.Location = new Point(24, 597);
             label4.Name = "label4";
             label4.Size = new Size(125, 22);
             label4.TabIndex = 186;
@@ -207,8 +211,9 @@
             // 
             // textBoxStockTotal
             // 
+            textBoxStockTotal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             textBoxStockTotal.Enabled = false;
-            textBoxStockTotal.Location = new Point(152, 591);
+            textBoxStockTotal.Location = new Point(152, 595);
             textBoxStockTotal.Margin = new Padding(3, 4, 3, 4);
             textBoxStockTotal.Name = "textBoxStockTotal";
             textBoxStockTotal.Size = new Size(179, 27);
@@ -226,7 +231,7 @@
             btnAgregarStock.Location = new Point(981, 99);
             btnAgregarStock.Margin = new Padding(3, 4, 3, 4);
             btnAgregarStock.Name = "btnAgregarStock";
-            btnAgregarStock.Size = new Size(117, 52);
+            btnAgregarStock.Size = new Size(117, 48);
             btnAgregarStock.TabIndex = 188;
             btnAgregarStock.Text = "Agregar";
             btnAgregarStock.TextAlign = ContentAlignment.MiddleRight;
@@ -245,7 +250,7 @@
             btnInhabilitarStock.Location = new Point(859, 99);
             btnInhabilitarStock.Margin = new Padding(3, 4, 3, 4);
             btnInhabilitarStock.Name = "btnInhabilitarStock";
-            btnInhabilitarStock.Size = new Size(101, 52);
+            btnInhabilitarStock.Size = new Size(101, 48);
             btnInhabilitarStock.TabIndex = 189;
             btnInhabilitarStock.Text = "Quitar";
             btnInhabilitarStock.TextAlign = ContentAlignment.MiddleRight;
@@ -315,10 +320,11 @@
             Controls.Add(nudStock);
             Controls.Add(label1);
             Controls.Add(panel1);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.Sizable;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            MaximizeBox = false;
+            MinimumSize = new Size(1000, 600);
             Name = "FormProductoStock";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "ApiBee - Stock";
             FormClosing += FormProductoStock_FormClosing;
             Load += FormProductoStock_Load;

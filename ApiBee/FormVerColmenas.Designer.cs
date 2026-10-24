@@ -63,6 +63,10 @@
             // 
             dgvCo.AllowUserToAddRows = false;
             dgvCo.AllowUserToDeleteRows = false;
+            dgvCo.AllowUserToResizeRows = false;
+            dgvCo.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvCo.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCo.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvCo.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvCo.BorderStyle = BorderStyle.None;
             dgvCo.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
@@ -78,29 +82,29 @@
             dgvCo.Columns.AddRange(new DataGridViewColumn[] { ColumnIdColmena, ColumnIdApiario, ColumnLugarApiario, ColumnFechaAgregado, ColumnOrigen, ColumnBastidores, ColumnEstado, ColumnReina, ColumnAlza });
             dgvCo.EnableHeadersVisualStyles = false;
             dgvCo.GridColor = Color.FromArgb(217, 160, 139);
-            dgvCo.Location = new Point(31, 204);
+            dgvCo.Location = new Point(24, 156);
             dgvCo.Margin = new Padding(3, 4, 3, 4);
             dgvCo.MultiSelect = false;
             dgvCo.Name = "dgvCo";
             dgvCo.ReadOnly = true;
             dgvCo.RowHeadersVisible = false;
             dgvCo.RowHeadersWidth = 51;
-            dgvCo.RowTemplate.Height = 25;
+            dgvCo.RowTemplate.Height = 28;
             dgvCo.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCo.Size = new Size(1297, 460);
+            dgvCo.Size = new Size(1192, 476);
             dgvCo.TabIndex = 4;
             dgvCo.CellClick += dgvCo_CellClick;
             dgvCo.CellDoubleClick += dgvCo_CellDoubleClick;
             // 
             // ColumnIdColmena
             // 
-            ColumnIdColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            ColumnIdColmena.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnIdColmena.FillWeight = 75F;
             ColumnIdColmena.HeaderText = "Identificador";
-            ColumnIdColmena.MinimumWidth = 6;
+            ColumnIdColmena.MinimumWidth = 65;
             ColumnIdColmena.Name = "ColumnIdColmena";
             ColumnIdColmena.ReadOnly = true;
             ColumnIdColmena.SortMode = DataGridViewColumnSortMode.NotSortable;
-            ColumnIdColmena.Width = 107;
             // 
             // ColumnIdApiario
             // 
@@ -110,7 +114,6 @@
             ColumnIdApiario.ReadOnly = true;
             ColumnIdApiario.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnIdApiario.Visible = false;
-            ColumnIdApiario.Width = 125;
             // 
             // ColumnLugarApiario
             // 
@@ -125,8 +128,9 @@
             // ColumnFechaAgregado
             // 
             ColumnFechaAgregado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnFechaAgregado.FillWeight = 105F;
             ColumnFechaAgregado.HeaderText = "Fecha de agregado";
-            ColumnFechaAgregado.MinimumWidth = 6;
+            ColumnFechaAgregado.MinimumWidth = 80;
             ColumnFechaAgregado.Name = "ColumnFechaAgregado";
             ColumnFechaAgregado.ReadOnly = true;
             ColumnFechaAgregado.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -134,8 +138,9 @@
             // ColumnOrigen
             // 
             ColumnOrigen.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnOrigen.FillWeight = 115F;
             ColumnOrigen.HeaderText = "Origen";
-            ColumnOrigen.MinimumWidth = 6;
+            ColumnOrigen.MinimumWidth = 75;
             ColumnOrigen.Name = "ColumnOrigen";
             ColumnOrigen.ReadOnly = true;
             ColumnOrigen.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -143,8 +148,9 @@
             // ColumnBastidores
             // 
             ColumnBastidores.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnBastidores.FillWeight = 85F;
             ColumnBastidores.HeaderText = "Bastidores";
-            ColumnBastidores.MinimumWidth = 6;
+            ColumnBastidores.MinimumWidth = 65;
             ColumnBastidores.Name = "ColumnBastidores";
             ColumnBastidores.ReadOnly = true;
             ColumnBastidores.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -152,8 +158,9 @@
             // ColumnEstado
             // 
             ColumnEstado.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnEstado.FillWeight = 95F;
             ColumnEstado.HeaderText = "Estado";
-            ColumnEstado.MinimumWidth = 6;
+            ColumnEstado.MinimumWidth = 65;
             ColumnEstado.Name = "ColumnEstado";
             ColumnEstado.ReadOnly = true;
             ColumnEstado.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -161,8 +168,9 @@
             // ColumnReina
             // 
             ColumnReina.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnReina.FillWeight = 62F;
             ColumnReina.HeaderText = "Reina";
-            ColumnReina.MinimumWidth = 6;
+            ColumnReina.MinimumWidth = 52;
             ColumnReina.Name = "ColumnReina";
             ColumnReina.ReadOnly = true;
             ColumnReina.Resizable = DataGridViewTriState.True;
@@ -170,80 +178,121 @@
             // ColumnAlza
             // 
             ColumnAlza.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnAlza.FillWeight = 62F;
             ColumnAlza.HeaderText = "Alza";
-            ColumnAlza.MinimumWidth = 6;
+            ColumnAlza.MinimumWidth = 52;
             ColumnAlza.Name = "ColumnAlza";
             ColumnAlza.ReadOnly = true;
             ColumnAlza.Resizable = DataGridViewTriState.True;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.Location = new Point(24, 90);
+            label1.Name = "label1";
+            label1.Size = new Size(70, 22);
+            label1.TabIndex = 32;
+            label1.Text = "Buscar:";
+            // 
+            // txtBuscarCo
+            // 
+            txtBuscarCo.Location = new Point(24, 114);
+            txtBuscarCo.Name = "txtBuscarCo";
+            txtBuscarCo.Size = new Size(190, 27);
+            txtBuscarCo.TabIndex = 33;
+            txtBuscarCo.KeyPress += txtBuscarCo_KeyPress;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.Location = new Point(230, 90);
+            label5.Name = "label5";
+            label5.Size = new Size(101, 22);
+            label5.TabIndex = 34;
+            label5.Text = "Buscar por:";
+            // 
+            // cbxBuscarPorCo
+            // 
+            cbxBuscarPorCo.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbxBuscarPorCo.FormattingEnabled = true;
+            cbxBuscarPorCo.Items.AddRange(new object[] { "Bastidores", "Estado", "ID", "Origen", "Reina" });
+            cbxBuscarPorCo.Location = new Point(230, 114);
+            cbxBuscarPorCo.Name = "cbxBuscarPorCo";
+            cbxBuscarPorCo.Size = new Size(190, 28);
+            cbxBuscarPorCo.Sorted = true;
+            cbxBuscarPorCo.TabIndex = 35;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label3.Location = new Point(436, 90);
+            label3.Name = "label3";
+            label3.Size = new Size(120, 22);
+            label3.TabIndex = 24;
+            label3.Text = "Ver colmenas:";
             // 
             // cbxVerCo
             // 
             cbxVerCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxVerCo.FormattingEnabled = true;
             cbxVerCo.Items.AddRange(new object[] { "Con Alza", "Con Reina", "Habilitadas", "Inhabilitadas", "Sin Alza", "Sin Reina" });
-            cbxVerCo.Location = new Point(411, 147);
+            cbxVerCo.Location = new Point(436, 114);
             cbxVerCo.Name = "cbxVerCo";
-            cbxVerCo.Size = new Size(189, 28);
+            cbxVerCo.Size = new Size(190, 28);
             cbxVerCo.Sorted = true;
             cbxVerCo.TabIndex = 25;
             cbxVerCo.SelectedIndexChanged += cbxVerCo_SelectedIndexChanged;
             // 
-            // label3
+            // label2
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label3.Location = new Point(411, 120);
-            label3.Name = "label3";
-            label3.Size = new Size(120, 22);
-            label3.TabIndex = 24;
-            label3.Text = "Ver colmenas:";
+            label2.AutoSize = true;
+            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.Location = new Point(642, 90);
+            label2.Name = "label2";
+            label2.Size = new Size(108, 22);
+            label2.TabIndex = 26;
+            label2.Text = "Ordenar por:";
             // 
             // cbxOrdenarCo
             // 
             cbxOrdenarCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenarCo.FormattingEnabled = true;
             cbxOrdenarCo.Items.AddRange(new object[] { "Alza", "Bastidores", "Estado", "Fecha de Creación", "ID", "Origen", "Reina" });
-            cbxOrdenarCo.Location = new Point(611, 148);
+            cbxOrdenarCo.Location = new Point(642, 114);
             cbxOrdenarCo.Name = "cbxOrdenarCo";
-            cbxOrdenarCo.Size = new Size(189, 28);
+            cbxOrdenarCo.Size = new Size(190, 28);
             cbxOrdenarCo.Sorted = true;
             cbxOrdenarCo.TabIndex = 27;
             cbxOrdenarCo.SelectedIndexChanged += cbxOrdenarCo_SelectedIndexChanged;
             // 
-            // label2
+            // label4
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label2.Location = new Point(611, 120);
-            label2.Name = "label2";
-            label2.Size = new Size(108, 22);
-            label2.TabIndex = 26;
-            label2.Text = "Ordenar por:";
+            label4.AutoSize = true;
+            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label4.Location = new Point(848, 90);
+            label4.Name = "label4";
+            label4.Size = new Size(62, 22);
+            label4.TabIndex = 28;
+            label4.Text = "Orden:";
             // 
             // cbxOrdenCo
             // 
             cbxOrdenCo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxOrdenCo.FormattingEnabled = true;
             cbxOrdenCo.Items.AddRange(new object[] { "Ascendente", "Descendente" });
-            cbxOrdenCo.Location = new Point(808, 148);
+            cbxOrdenCo.Location = new Point(848, 114);
             cbxOrdenCo.Name = "cbxOrdenCo";
-            cbxOrdenCo.Size = new Size(189, 28);
+            cbxOrdenCo.Size = new Size(190, 28);
             cbxOrdenCo.Sorted = true;
             cbxOrdenCo.TabIndex = 29;
             cbxOrdenCo.SelectedIndexChanged += cbxOrdenCo_SelectedIndexChanged;
             // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label4.Location = new Point(808, 120);
-            label4.Name = "label4";
-            label4.Size = new Size(62, 22);
-            label4.TabIndex = 28;
-            label4.Text = "Orden:";
-            // 
             // buttonEditarColmena
             // 
+            buttonEditarColmena.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonEditarColmena.BackColor = Color.FromArgb(166, 81, 73);
             buttonEditarColmena.FlatAppearance.BorderSize = 0;
             buttonEditarColmena.FlatStyle = FlatStyle.Flat;
@@ -251,9 +300,9 @@
             buttonEditarColmena.ForeColor = SystemColors.ControlLightLight;
             buttonEditarColmena.Image = (Image)resources.GetObject("buttonEditarColmena.Image");
             buttonEditarColmena.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonEditarColmena.Location = new Point(32, 687);
+            buttonEditarColmena.Location = new Point(24, 643);
             buttonEditarColmena.Name = "buttonEditarColmena";
-            buttonEditarColmena.Size = new Size(113, 45);
+            buttonEditarColmena.Size = new Size(118, 45);
             buttonEditarColmena.TabIndex = 30;
             buttonEditarColmena.Text = "Editar";
             buttonEditarColmena.TextAlign = ContentAlignment.MiddleRight;
@@ -262,6 +311,7 @@
             // 
             // buttonInhabilitarColmena
             // 
+            buttonInhabilitarColmena.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonInhabilitarColmena.BackColor = Color.FromArgb(166, 81, 73);
             buttonInhabilitarColmena.FlatAppearance.BorderSize = 0;
             buttonInhabilitarColmena.FlatStyle = FlatStyle.Flat;
@@ -269,7 +319,7 @@
             buttonInhabilitarColmena.ForeColor = SystemColors.ControlLightLight;
             buttonInhabilitarColmena.Image = (Image)resources.GetObject("buttonInhabilitarColmena.Image");
             buttonInhabilitarColmena.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonInhabilitarColmena.Location = new Point(152, 687);
+            buttonInhabilitarColmena.Location = new Point(152, 643);
             buttonInhabilitarColmena.Name = "buttonInhabilitarColmena";
             buttonInhabilitarColmena.Size = new Size(154, 45);
             buttonInhabilitarColmena.TabIndex = 31;
@@ -278,47 +328,9 @@
             buttonInhabilitarColmena.UseVisualStyleBackColor = false;
             buttonInhabilitarColmena.Click += buttonInhabilitarColmena_Click;
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label1.Location = new Point(33, 116);
-            label1.Name = "label1";
-            label1.Size = new Size(70, 22);
-            label1.TabIndex = 32;
-            label1.Text = "Buscar:";
-            // 
-            // txtBuscarCo
-            // 
-            txtBuscarCo.Location = new Point(33, 143);
-            txtBuscarCo.Name = "txtBuscarCo";
-            txtBuscarCo.Size = new Size(174, 27);
-            txtBuscarCo.TabIndex = 33;
-            txtBuscarCo.KeyPress += txtBuscarCo_KeyPress;
-            // 
-            // cbxBuscarPorCo
-            // 
-            cbxBuscarPorCo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbxBuscarPorCo.FormattingEnabled = true;
-            cbxBuscarPorCo.Items.AddRange(new object[] { "Bastidores", "Estado", "ID", "Origen", "Reina" });
-            cbxBuscarPorCo.Location = new Point(215, 144);
-            cbxBuscarPorCo.Name = "cbxBuscarPorCo";
-            cbxBuscarPorCo.Size = new Size(189, 28);
-            cbxBuscarPorCo.Sorted = true;
-            cbxBuscarPorCo.TabIndex = 35;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(215, 117);
-            label5.Name = "label5";
-            label5.Size = new Size(101, 22);
-            label5.TabIndex = 34;
-            label5.Text = "Buscar por:";
-            // 
             // buttonDivision
             // 
+            buttonDivision.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonDivision.BackColor = Color.FromArgb(166, 81, 73);
             buttonDivision.FlatAppearance.BorderSize = 0;
             buttonDivision.FlatStyle = FlatStyle.Flat;
@@ -326,7 +338,7 @@
             buttonDivision.ForeColor = SystemColors.ControlLightLight;
             buttonDivision.Image = (Image)resources.GetObject("buttonDivision.Image");
             buttonDivision.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonDivision.Location = new Point(312, 687);
+            buttonDivision.Location = new Point(316, 643);
             buttonDivision.Margin = new Padding(3, 4, 3, 4);
             buttonDivision.Name = "buttonDivision";
             buttonDivision.Size = new Size(131, 45);
@@ -336,21 +348,9 @@
             buttonDivision.UseVisualStyleBackColor = false;
             buttonDivision.Click += buttonDivision_Click;
             // 
-            // lbColmenasDe
-            // 
-            lbColmenasDe.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            lbColmenasDe.BackColor = Color.FromArgb(166, 81, 73);
-            lbColmenasDe.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
-            lbColmenasDe.ForeColor = Color.FromArgb(248, 241, 241);
-            lbColmenasDe.Location = new Point(0, 0);
-            lbColmenasDe.Name = "lbColmenasDe";
-            lbColmenasDe.Size = new Size(1406, 83);
-            lbColmenasDe.TabIndex = 190;
-            lbColmenasDe.Text = "COLMENAS DE ";
-            lbColmenasDe.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // btnReporte
             // 
+            btnReporte.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnReporte.BackColor = Color.FromArgb(166, 81, 73);
             btnReporte.FlatAppearance.BorderSize = 0;
             btnReporte.FlatStyle = FlatStyle.Flat;
@@ -358,7 +358,7 @@
             btnReporte.ForeColor = SystemColors.ControlLightLight;
             btnReporte.Image = (Image)resources.GetObject("btnReporte.Image");
             btnReporte.ImageAlign = ContentAlignment.MiddleLeft;
-            btnReporte.Location = new Point(449, 687);
+            btnReporte.Location = new Point(457, 643);
             btnReporte.Name = "btnReporte";
             btnReporte.Size = new Size(134, 45);
             btnReporte.TabIndex = 191;
@@ -369,6 +369,7 @@
             // 
             // btnHabilitar
             // 
+            btnHabilitar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnHabilitar.BackColor = Color.FromArgb(166, 81, 73);
             btnHabilitar.FlatAppearance.BorderSize = 0;
             btnHabilitar.FlatStyle = FlatStyle.Flat;
@@ -376,7 +377,7 @@
             btnHabilitar.ForeColor = SystemColors.ControlLightLight;
             btnHabilitar.Image = Properties.Resources.agregarLogo;
             btnHabilitar.ImageAlign = ContentAlignment.MiddleLeft;
-            btnHabilitar.Location = new Point(589, 687);
+            btnHabilitar.Location = new Point(601, 643);
             btnHabilitar.Name = "btnHabilitar";
             btnHabilitar.Size = new Size(139, 45);
             btnHabilitar.TabIndex = 192;
@@ -385,12 +386,25 @@
             btnHabilitar.UseVisualStyleBackColor = false;
             btnHabilitar.Click += btnHabilitar_Click;
             // 
+            // lbColmenasDe
+            // 
+            lbColmenasDe.BackColor = Color.FromArgb(166, 81, 73);
+            lbColmenasDe.Dock = DockStyle.Top;
+            lbColmenasDe.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
+            lbColmenasDe.ForeColor = Color.FromArgb(248, 241, 241);
+            lbColmenasDe.Location = new Point(0, 0);
+            lbColmenasDe.Name = "lbColmenasDe";
+            lbColmenasDe.Size = new Size(1240, 76);
+            lbColmenasDe.TabIndex = 190;
+            lbColmenasDe.Text = "COLMENAS DE ";
+            lbColmenasDe.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // FormVerColmenas
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(242, 226, 206);
-            ClientSize = new Size(1370, 749);
+            ClientSize = new Size(1240, 700);
             Controls.Add(btnHabilitar);
             Controls.Add(btnReporte);
             Controls.Add(buttonEditarColmena);
@@ -408,9 +422,9 @@
             Controls.Add(cbxVerCo);
             Controls.Add(label3);
             Controls.Add(dgvCo);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.Sizable;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            MaximizeBox = false;
+            MinimumSize = new Size(1060, 600);
             Name = "FormVerColmenas";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "ApiBee - Colmenas";

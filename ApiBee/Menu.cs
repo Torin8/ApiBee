@@ -1,4 +1,4 @@
-using ApiBee.FormReporte;
+﻿using ApiBee.FormReporte;
 using System.Xml.Serialization;
 namespace ApiBee
 {
@@ -70,6 +70,15 @@ namespace ApiBee
                 this.panelFormHijo.Controls.RemoveAt(0);
             }
             Form fh = formHijo as Form;
+            lblTituloBarra.Text = fh switch
+            {
+                FormVerApiarios => "APIARIOS",
+                FormVerClientes => "CLIENTES",
+                FormVerProducto => "PRODUCTOS",
+                FormVerRetiro   => "RETIROS",
+                FormVerVentas   => "VENTAS",
+                _               => "APIBEE"
+            };
             fh.TopLevel = false;
             fh.Dock = DockStyle.Fill;
             this.panelFormHijo.Controls.Add(fh);

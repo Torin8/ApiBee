@@ -86,6 +86,10 @@
             // 
             dgvVenta.AllowUserToAddRows = false;
             dgvVenta.AllowUserToDeleteRows = false;
+            dgvVenta.AllowUserToResizeRows = false;
+            dgvVenta.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvVenta.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvVenta.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvVenta.BackgroundColor = Color.FromArgb(242, 226, 206);
             dgvVenta.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -108,25 +112,24 @@
             dgvVenta.RowHeadersWidth = 51;
             dgvVenta.RowTemplate.Height = 29;
             dgvVenta.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvVenta.Size = new Size(600, 345);
+            dgvVenta.Size = new Size(673, 350);
             dgvVenta.TabIndex = 139;
             // 
             // ColumnIdVentaDetalle
             // 
-            ColumnIdVentaDetalle.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             ColumnIdVentaDetalle.HeaderText = "ID";
             ColumnIdVentaDetalle.MinimumWidth = 6;
             ColumnIdVentaDetalle.Name = "ColumnIdVentaDetalle";
             ColumnIdVentaDetalle.ReadOnly = true;
             ColumnIdVentaDetalle.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnIdVentaDetalle.Visible = false;
-            ColumnIdVentaDetalle.Width = 125;
             // 
             // ColumnProductoVenta
             // 
             ColumnProductoVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnProductoVenta.FillWeight = 135F;
             ColumnProductoVenta.HeaderText = "Producto";
-            ColumnProductoVenta.MinimumWidth = 6;
+            ColumnProductoVenta.MinimumWidth = 80;
             ColumnProductoVenta.Name = "ColumnProductoVenta";
             ColumnProductoVenta.ReadOnly = true;
             ColumnProductoVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -139,13 +142,13 @@
             ColumnIdP.ReadOnly = true;
             ColumnIdP.SortMode = DataGridViewColumnSortMode.NotSortable;
             ColumnIdP.Visible = false;
-            ColumnIdP.Width = 125;
             // 
             // ColumnUnitarioVenta
             // 
             ColumnUnitarioVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnUnitarioVenta.FillWeight = 90F;
             ColumnUnitarioVenta.HeaderText = "Precio unitario";
-            ColumnUnitarioVenta.MinimumWidth = 6;
+            ColumnUnitarioVenta.MinimumWidth = 70;
             ColumnUnitarioVenta.Name = "ColumnUnitarioVenta";
             ColumnUnitarioVenta.ReadOnly = true;
             ColumnUnitarioVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -153,20 +156,22 @@
             // ColumnCantidadVenta
             // 
             ColumnCantidadVenta.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnCantidadVenta.FillWeight = 80F;
             ColumnCantidadVenta.HeaderText = "Cantidad";
-            ColumnCantidadVenta.MinimumWidth = 6;
+            ColumnCantidadVenta.MinimumWidth = 65;
             ColumnCantidadVenta.Name = "ColumnCantidadVenta";
             ColumnCantidadVenta.ReadOnly = true;
             ColumnCantidadVenta.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // ColumnImporte
             // 
+            ColumnImporte.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            ColumnImporte.FillWeight = 90F;
             ColumnImporte.HeaderText = "Importe";
-            ColumnImporte.MinimumWidth = 6;
+            ColumnImporte.MinimumWidth = 70;
             ColumnImporte.Name = "ColumnImporte";
             ColumnImporte.ReadOnly = true;
             ColumnImporte.SortMode = DataGridViewColumnSortMode.NotSortable;
-            ColumnImporte.Width = 125;
             // 
             // groupBox2
             // 
@@ -188,9 +193,9 @@
             groupBox2.Controls.Add(labelPreciounitario);
             groupBox2.Controls.Add(labelNombreP);
             groupBox2.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            groupBox2.Location = new Point(12, 99);
+            groupBox2.Location = new Point(24, 99);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(562, 497);
+            groupBox2.Size = new Size(555, 497);
             groupBox2.TabIndex = 173;
             groupBox2.TabStop = false;
             // 
@@ -202,7 +207,7 @@
             btnAgregarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
             btnAgregarCliente.ForeColor = SystemColors.ControlLightLight;
             btnAgregarCliente.Image = Properties.Resources.agregarLogo;
-            btnAgregarCliente.Location = new Point(518, 140);
+            btnAgregarCliente.Location = new Point(512, 140);
             btnAgregarCliente.Margin = new Padding(3, 5, 3, 5);
             btnAgregarCliente.Name = "btnAgregarCliente";
             btnAgregarCliente.Size = new Size(33, 32);
@@ -218,7 +223,7 @@
             btnBuscarCliente.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
             btnBuscarCliente.ForeColor = SystemColors.ControlLightLight;
             btnBuscarCliente.Image = Properties.Resources.buscarIco;
-            btnBuscarCliente.Location = new Point(479, 140);
+            btnBuscarCliente.Location = new Point(473, 140);
             btnBuscarCliente.Margin = new Padding(3, 5, 3, 5);
             btnBuscarCliente.Name = "btnBuscarCliente";
             btnBuscarCliente.Size = new Size(33, 32);
@@ -241,18 +246,18 @@
             // 
             txtNombreCliente.Enabled = false;
             txtNombreCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtNombreCliente.Location = new Point(237, 140);
+            txtNombreCliente.Location = new Point(234, 140);
             txtNombreCliente.Margin = new Padding(3, 5, 3, 5);
             txtNombreCliente.MaxLength = 50;
             txtNombreCliente.Name = "txtNombreCliente";
-            txtNombreCliente.Size = new Size(236, 32);
+            txtNombreCliente.Size = new Size(233, 32);
             txtNombreCliente.TabIndex = 188;
             // 
             // txtIdCliente
             // 
             txtIdCliente.Enabled = false;
             txtIdCliente.Font = new Font("Yu Gothic", 9F, FontStyle.Regular, GraphicsUnit.Point);
-            txtIdCliente.Location = new Point(165, 140);
+            txtIdCliente.Location = new Point(162, 140);
             txtIdCliente.Margin = new Padding(3, 5, 3, 5);
             txtIdCliente.MaxLength = 50;
             txtIdCliente.Name = "txtIdCliente";
@@ -385,7 +390,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1294, 83);
+            panel1.Size = new Size(1294, 76);
             panel1.TabIndex = 177;
             // 
             // labelRegistrarVenta
@@ -395,13 +400,14 @@
             labelRegistrarVenta.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarVenta.Location = new Point(0, 0);
             labelRegistrarVenta.Name = "labelRegistrarVenta";
-            labelRegistrarVenta.Size = new Size(1294, 83);
+            labelRegistrarVenta.Size = new Size(1294, 76);
             labelRegistrarVenta.TabIndex = 137;
             labelRegistrarVenta.Text = "AGREGAR VENTA";
             labelRegistrarVenta.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // btnBorrarVe
             // 
+            btnBorrarVe.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnBorrarVe.BackColor = Color.FromArgb(166, 81, 73);
             btnBorrarVe.FlatAppearance.BorderSize = 0;
             btnBorrarVe.FlatStyle = FlatStyle.Flat;
@@ -421,6 +427,7 @@
             // 
             // btnGuardarVe
             // 
+            btnGuardarVe.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnGuardarVe.BackColor = Color.FromArgb(166, 81, 73);
             btnGuardarVe.FlatAppearance.BorderSize = 0;
             btnGuardarVe.FlatStyle = FlatStyle.Flat;
@@ -428,7 +435,7 @@
             btnGuardarVe.ForeColor = SystemColors.ControlLightLight;
             btnGuardarVe.Image = (Image)resources.GetObject("btnGuardarVe.Image");
             btnGuardarVe.ImageAlign = ContentAlignment.MiddleLeft;
-            btnGuardarVe.Location = new Point(1066, 603);
+            btnGuardarVe.Location = new Point(1139, 603);
             btnGuardarVe.Margin = new Padding(3, 4, 3, 4);
             btnGuardarVe.Name = "btnGuardarVe";
             btnGuardarVe.Size = new Size(131, 45);
@@ -440,6 +447,7 @@
             // 
             // btnAgregarVe
             // 
+            btnAgregarVe.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnAgregarVe.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarVe.FlatAppearance.BorderSize = 0;
             btnAgregarVe.FlatStyle = FlatStyle.Flat;
@@ -447,7 +455,7 @@
             btnAgregarVe.ForeColor = SystemColors.ControlLightLight;
             btnAgregarVe.Image = (Image)resources.GetObject("btnAgregarVe.Image");
             btnAgregarVe.ImageAlign = ContentAlignment.MiddleLeft;
-            btnAgregarVe.Location = new Point(443, 603);
+            btnAgregarVe.Location = new Point(448, 603);
             btnAgregarVe.Margin = new Padding(3, 4, 3, 4);
             btnAgregarVe.Name = "btnAgregarVe";
             btnAgregarVe.Size = new Size(131, 45);
@@ -459,9 +467,10 @@
             // 
             // label5
             // 
+            label5.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label5.AutoSize = true;
             label5.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label5.Location = new Point(890, 546);
+            label5.Location = new Point(963, 546);
             label5.Name = "label5";
             label5.Size = new Size(162, 22);
             label5.TabIndex = 185;
@@ -469,8 +478,9 @@
             // 
             // txtTotalVe
             // 
+            txtTotalVe.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             txtTotalVe.Enabled = false;
-            txtTotalVe.Location = new Point(1055, 544);
+            txtTotalVe.Location = new Point(1128, 544);
             txtTotalVe.Margin = new Padding(3, 4, 3, 4);
             txtTotalVe.Name = "txtTotalVe";
             txtTotalVe.Size = new Size(142, 27);
@@ -478,6 +488,7 @@
             // 
             // chkFacturaVe
             // 
+            chkFacturaVe.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             chkFacturaVe.AutoSize = true;
             chkFacturaVe.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
             chkFacturaVe.Location = new Point(597, 504);
@@ -491,8 +502,9 @@
             // 
             // txtSubtotalVe
             // 
+            txtSubtotalVe.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             txtSubtotalVe.Enabled = false;
-            txtSubtotalVe.Location = new Point(1055, 467);
+            txtSubtotalVe.Location = new Point(1128, 467);
             txtSubtotalVe.Margin = new Padding(3, 4, 3, 4);
             txtSubtotalVe.Name = "txtSubtotalVe";
             txtSubtotalVe.Size = new Size(142, 27);
@@ -500,9 +512,10 @@
             // 
             // label6
             // 
+            label6.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label6.AutoSize = true;
             label6.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label6.Location = new Point(862, 469);
+            label6.Location = new Point(935, 469);
             label6.Name = "label6";
             label6.Size = new Size(190, 22);
             label6.TabIndex = 188;
@@ -510,8 +523,9 @@
             // 
             // txtIvaVe
             // 
+            txtIvaVe.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             txtIvaVe.Enabled = false;
-            txtIvaVe.Location = new Point(1055, 506);
+            txtIvaVe.Location = new Point(1128, 506);
             txtIvaVe.Margin = new Padding(3, 4, 3, 4);
             txtIvaVe.Name = "txtIvaVe";
             txtIvaVe.Size = new Size(142, 27);
@@ -519,9 +533,10 @@
             // 
             // label7
             // 
+            label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label7.AutoSize = true;
             label7.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
-            label7.Location = new Point(959, 508);
+            label7.Location = new Point(1032, 508);
             label7.Name = "label7";
             label7.Size = new Size(93, 22);
             label7.TabIndex = 190;
@@ -552,6 +567,7 @@
             Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             Name = "FormVentaP";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "ApiBee - Agregar venta";
             FormClosing += FormVentaP_FormClosing;
             Load += FormVentaP_Load;

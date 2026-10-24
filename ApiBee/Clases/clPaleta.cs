@@ -208,6 +208,16 @@ namespace ApiBee.Clases
         {
             if (frm.IsHandleCreated && _formulariosEstilizados.Add(frm.Handle))
             {
+                if (frm.TopLevel && frm is not FormPrincipal && frm.WindowState == FormWindowState.Normal && frm.StartPosition == FormStartPosition.WindowsDefaultLocation)
+                {
+                    frm.StartPosition = FormStartPosition.CenterScreen;
+                    Screen pantalla = Screen.FromControl(frm);
+                    Rectangle area = pantalla.WorkingArea;
+                    frm.Location = new Point(
+                        area.Left + Math.Max(0, (area.Width - frm.Width) / 2),
+                        area.Top + Math.Max(0, (area.Height - frm.Height) / 2));
+                }
+
                 AplicarTema(frm);
                 frm.ControlAdded += (s, e) =>
                 {
@@ -333,10 +343,76 @@ namespace ApiBee.Clases
         {
             dgv.BackgroundColor = Fondo;
             dgv.GridColor = LineasTabla;
+            dgv.BorderStyle = BorderStyle.None;
             dgv.EnableHeadersVisualStyles = false;
+            dgv.RowHeadersVisible = false;
+            dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgv.MultiSelect = false;
+            dgv.AllowUserToAddRows = false;
+            dgv.AllowUserToDeleteRows = false;
+            dgv.AllowUserToResizeRows = false;
+            dgv.AllowUserToResizeColumns = true;
+
+            // Ajustar siempre las columnas al ancho disponible de la tabla para evitar barras horizontales innecesarias
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgv.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+
             dgv.ColumnHeadersDefaultCellStyle.BackColor = CabeceraYBotones;
             dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = CabeceraYBotones;
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = SystemColors.Window;
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = TextoCabecera;
+            dgv.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dgv.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
+            dgv.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dgv.DefaultCellStyle.BackColor = Color.White;
+            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(40, 28, 12);
+            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(252, 246, 238);
+            if (dgv.RowTemplate.Height < 28)
+            {
+                dgv.RowTemplate.Height = 28;
+            }
+
+            AjustarPesosColumnas(dgv);
+            dgv.DataBindingComplete -= Dgv_DataBindingComplete;
+            dgv.DataBindingComplete += Dgv_DataBindingComplete;
+        }
+
+        private static void Dgv_DataBindingComplete(object? sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            if (sender is DataGridView dgv)
+            {
+                AjustarPesosColumnas(dgv);
+            }
+        }
+
+        private static void AjustarPesosColumnas(DataGridView dgv)
+        {
+            foreach (DataGridViewColumn col in dgv.Columns)
+            {
+                if (!col.Visible) continue;
+                col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                if (col.MinimumWidth < 42)
+                {
+                    col.MinimumWidth = 42;
+                }
+
+                string header = (col.HeaderText ?? string.Empty).Trim().ToUpperInvariant();
+                if (header == "ID" || header.StartsWith("ID "))
+                {
+                    col.FillWeight = 45F;
+                    col.MinimumWidth = 38;
+                }
+                else if (col is DataGridViewCheckBoxColumn || header == "RENTADO" || header == "COBRADO" || header == "REINA" || header == "ALZA" || header == "FACTURA")
+                {
+                    col.FillWeight = 62F;
+                    col.MinimumWidth = 52;
+                }
+                else if (header.Contains("CORREO") || header.Contains("UBICAC") || header.Contains("CLIENTE") || header.Contains("NOMBRE") || header.Contains("PRODUCTO"))
+                {
+                    col.FillWeight = 120F;
+                }
+            }
         }
 
         private static void AplicarABoton(Button btn, bool enMenuLateral)

@@ -60,6 +60,7 @@
             pictureBoxLogoApi = new PictureBox();
             panelFormHijo = new Panel();
             panelBarra = new Panel();
+            lblTituloBarra = new Label();
             panelMenu.SuspendLayout();
             panelRespaldos.SuspendLayout();
             panelProductos.SuspendLayout();
@@ -69,6 +70,7 @@
             panelApiarios.SuspendLayout();
             panelLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoApi).BeginInit();
+            panelBarra.SuspendLayout();
             SuspendLayout();
             // 
             // panelMenu
@@ -606,12 +608,25 @@
             // panelBarra
             // 
             panelBarra.BackColor = Color.FromArgb(166, 81, 73);
+            panelBarra.Controls.Add(lblTituloBarra);
             panelBarra.Dock = DockStyle.Top;
             panelBarra.Location = new Point(295, 0);
             panelBarra.Margin = new Padding(3, 4, 3, 4);
             panelBarra.Name = "panelBarra";
             panelBarra.Size = new Size(1075, 76);
             panelBarra.TabIndex = 2;
+            // 
+            // lblTituloBarra
+            // 
+            lblTituloBarra.Dock = DockStyle.Fill;
+            lblTituloBarra.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
+            lblTituloBarra.ForeColor = Color.FromArgb(248, 241, 241);
+            lblTituloBarra.Location = new Point(0, 0);
+            lblTituloBarra.Name = "lblTituloBarra";
+            lblTituloBarra.Size = new Size(1075, 76);
+            lblTituloBarra.TabIndex = 0;
+            lblTituloBarra.Text = "APIBEE";
+            lblTituloBarra.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FormPrincipal
             // 
@@ -638,6 +653,7 @@
             panelApiarios.ResumeLayout(false);
             panelLogo.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogoApi).EndInit();
+            panelBarra.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -655,6 +671,7 @@
         private Button btnCrearApiario;
         private Panel panelFormHijo;
         private Panel panelBarra;
+        private Label lblTituloBarra;
         private Panel panelProductos;
         private Button btnProductos;
         private Panel panelClientes;
