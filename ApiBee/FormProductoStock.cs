@@ -123,7 +123,7 @@ namespace ApiBee
                 {
                     cmd.Parameters.AddWithValue("@IdStock", sIdStock);
                     cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
-                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value);
+                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value.Date.Add(DateTime.Now.TimeOfDay));
                     cmd.Parameters.AddWithValue("@Stock", Convert.ToInt32(nudStock.Value));
 
                     int filasAfectadas = cmd.ExecuteNonQuery();
@@ -166,7 +166,7 @@ namespace ApiBee
                 {
                     cmd.Parameters.AddWithValue("@IdStock", sIdStock);
                     cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
-                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value);
+                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value.Date.Add(DateTime.Now.TimeOfDay));
                     cmd.Parameters.AddWithValue("@Stock", -1 * Convert.ToInt32(nudStock.Value));
 
                     int filasAfectadas = cmd.ExecuteNonQuery();
@@ -216,7 +216,7 @@ namespace ApiBee
                                 LEFT JOIN CLIENTE c ON v.ID_CLIENTE = c.ID_CLIENTE
                                 WHERE s.ID_PRODUCTO = @IdProducto
                                   AND CAST(s.FECHA_MOVMIENTO AS DATE) BETWEEN @Desde AND @Hasta
-                                ORDER BY s.FECHA_MOVMIENTO " + dirOrden + ", s.ID_STOCK " + dirOrden;
+                                ORDER BY CAST(s.FECHA_MOVMIENTO AS DATE) " + dirOrden + ", s.ID_STOCK " + dirOrden;
             cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
             cmd.Parameters.AddWithValue("@Desde", dtpBuscarDeStock.Value.Date);
             cmd.Parameters.AddWithValue("@Hasta", dtpBuscarHastaStock.Value.Date);
@@ -253,7 +253,11 @@ namespace ApiBee
                         movimiento = "Retiro manual";
                     }
 
-                    dgvStock.Rows.Add(p.stockID, movimiento, p.stock, p.fechaStock.ToString("dd/MM/yyyy"));
+                    string fechaTexto = p.fechaStock.TimeOfDay == TimeSpan.Zero
+                        ? p.fechaStock.ToString("dd/MM/yyyy")
+                        : p.fechaStock.ToString("dd/MM/yyyy HH:mm:ss");
+
+                    dgvStock.Rows.Add(p.stockID, movimiento, p.stock, fechaTexto);
                 }
                 reader.Close();
 
