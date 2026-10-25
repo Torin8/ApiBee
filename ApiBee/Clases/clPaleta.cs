@@ -281,6 +281,7 @@ namespace ApiBee.Clases
                 AplicarAControl(c, esMenuPrincipal);
             }
 
+            clTipografia.AplicarTipografia(frm);
             OrdenarTabIndex(frm);
         }
 
