@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -33,9 +33,10 @@ namespace ApiBee
             InitializeComponent();
             Clases.clPaleta.AplicarTema(this);
             fechas = new List<DateTime>();
-            dtpBuscarDesde.Value = Convert.ToDateTime("01/11/2024");
             ApiarioId = IdApiario;
             fechaHoy();
+            dtpBuscarDesde.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            dtpBuscarHasta.Value = DateTime.Today;
             cbcOrdenFechas.Text = "Ascendente";
             Tabla = "REVISION";
             cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
@@ -47,6 +48,8 @@ namespace ApiBee
 
         private void fechaHoy()
         {
+            dtpBuscarDesde.MaxDate = DateTime.Today;
+            dtpBuscarHasta.MaxDate = DateTime.Today;
             dtpFechaRevision.MaxDate = DateTime.Today;
             dtpFechaAlimentacion.MaxDate = DateTime.Today;
             dtpFechaAlimentacion.Value = DateTime.Today;

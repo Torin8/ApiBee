@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,15 +25,38 @@ namespace ApiBee
         {
             InitializeComponent();
             Clases.clPaleta.AplicarTema(this);
+            sProductoId = IdProducto;
             clProducto.AsegurarHistorialVentasStock();
             fechaHoy();
-            sProductoId = IdProducto;
-            dtpBuscarDeStock.Value = new DateTime(2024, 10, 17);
             dtpBuscarHastaStock.Value = DateTime.Today;
+            dtpBuscarDeStock.Value = ObtenerFechaInicialBusqueda();
             cbxOrdenStock.Text = "Ascendente";
             cargarNombreProducto();
             cargarStock();
             consecutivo();
+        }
+
+        private DateTime ObtenerFechaInicialBusqueda()
+        {
+            DateTime inicioMesActual = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            try
+            {
+                using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
+                using (SqlCommand cmd = new SqlCommand("SELECT MIN(CAST(FECHA_MOVMIENTO AS DATE)) FROM STOCK WHERE ID_PRODUCTO = @IdProducto", con))
+                {
+                    cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
+                    con.Open();
+                    object res = cmd.ExecuteScalar();
+                    if (res != null && res != DBNull.Value)
+                    {
+                        DateTime minFecha = Convert.ToDateTime(res).Date;
+                        if (minFecha <= DateTime.Today)
+                            return minFecha;
+                    }
+                }
+            }
+            catch { }
+            return inicioMesActual;
         }
 
         //- - - - - - - - metodos
@@ -176,6 +199,7 @@ namespace ApiBee
 
         private void cargarStock()
         {
+            if (sProductoId <= 0) return;
             consecutivo();
             dgvStock.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
