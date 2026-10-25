@@ -1,11 +1,9 @@
-using System.Text;
+﻿using System.Text;
 
 namespace ApiBee.Clases
 {
-    /// <summary>
-    /// Registro de errores en archivo. Nunca lanza excepciones.
-    /// Ubicacion: %LocalAppData%\ApiBee\logs\apibee-AAAAMMDD.log
-    /// </summary>
+    // Registro de errores en archivo. Nunca lanza excepciones.
+    // Ubicacion: %LocalAppData%\ApiBee\logs\apibee-AAAAMMDD.log
     internal static class clLog
     {
         private static readonly object bloqueo = new object();

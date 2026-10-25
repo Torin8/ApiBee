@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -8,37 +8,35 @@ using System.Windows.Forms;
 
 namespace ApiBee.Clases
 {
-    /// <summary>
-    /// Gestor centralizado del tema visual de ApiBee.
-    /// Permite cambiar los colores de toda la aplicacion desde un solo lugar
-    /// (mediante FormTema, en codigo o en appsettings.json, seccion "Paleta")
-    /// usando nombres claros segun el area que pintan.
-    /// </summary>
+    // Gestor centralizado del tema visual de ApiBee.
+    // Permite cambiar los colores de toda la aplicacion desde un solo lugar
+    // (mediante FormTema, en codigo o en appsettings.json, seccion "Paleta")
+    // usando nombres claros segun el area que pintan.
     internal static class clPaleta
     {
         // =====================================================================
         // 1. DEFINICION CENTRAL DE COLORES POR AREA
         // =====================================================================
 
-        /// <summary>Fondo general de formularios, fondos de tablas (DataGridView) y submenus (#F2E2CE).</summary>
+        // Fondo general de formularios, fondos de tablas (DataGridView) y submenus (#F2E2CE).
         public static Color Fondo { get; set; } = ColorTranslator.FromHtml("#F2E2CE");
 
-        /// <summary>Barra lateral de navegacion y botones principales del menu (#F2D6B3).</summary>
+        // Barra lateral de navegacion y botones principales del menu (#F2D6B3).
         public static Color MenuLateral { get; set; } = ColorTranslator.FromHtml("#F2D6B3");
 
-        /// <summary>Resalte al pasar el mouse en el menu (hover) y recuadro superior del logotipo (#F2CC85).</summary>
+        // Resalte al pasar el mouse en el menu (hover) y recuadro superior del logotipo (#F2CC85).
         public static Color ResalteMenu { get; set; } = ColorTranslator.FromHtml("#F2CC85");
 
-        /// <summary>Cabeceras de formularios, encabezados de tablas y botones de accion (#A65149).</summary>
+        // Cabeceras de formularios, encabezados de tablas y botones de accion (#A65149).
         public static Color CabeceraYBotones { get; set; } = ColorTranslator.FromHtml("#A65149");
 
-        /// <summary>Lineas de cuadricula de las tablas (GridColor) y bordes suaves (#D9A08B).</summary>
+        // Lineas de cuadricula de las tablas (GridColor) y bordes suaves (#D9A08B).
         public static Color LineasTabla { get; set; } = ColorTranslator.FromHtml("#D9A08B");
 
-        /// <summary>Texto claro para los titulos de cabeceras y etiquetas sobre fondo oscuro (#F8F1F1).</summary>
+        // Texto claro para los titulos de cabeceras y etiquetas sobre fondo oscuro (#F8F1F1).
         public static Color TextoCabecera { get; set; } = ColorTranslator.FromHtml("#F8F1F1");
 
-        /// <summary>Texto oscuro de los botones del menu lateral y submenus (#422802).</summary>
+        // Texto oscuro de los botones del menu lateral y submenus (#422802).
         public static Color TextoMenu { get; set; } = ColorTranslator.FromHtml("#422802");
 
         private static readonly HashSet<IntPtr> _formulariosEstilizados = new HashSet<IntPtr>();
@@ -98,10 +96,7 @@ namespace ApiBee.Clases
                 clLog.Error(ex, "Cargar paleta desde appsettings.json");
             }
         }
-
-        /// <summary>
-        /// Guarda los colores actuales en el appsettings.json del ejecutable (y en el del proyecto si existe).
-        /// </summary>
+        // Guarda los colores actuales en el appsettings.json del ejecutable (y en el del proyecto si existe).
         public static void GuardarEnConfiguracion()
         {
             string json = GenerarJsonConfiguracion();
@@ -161,12 +156,9 @@ namespace ApiBee.Clases
         // =====================================================================
         // 3. APLICACION AUTOMATICA Y REFRESCO EN TIEMPO REAL
         // =====================================================================
-
-        /// <summary>
-        /// Activa un gancho global en el bucle de eventos de Windows Forms para que
-        /// cualquier formulario o panel hijo que se abra reciba automaticamente la paleta.
-        /// Se llama una sola vez en Program.cs.
-        /// </summary>
+        // Activa un gancho global en el bucle de eventos de Windows Forms para que
+        // cualquier formulario o panel hijo que se abra reciba automaticamente la paleta.
+        // Se llama una sola vez en Program.cs.
         public static void ActivarTemaAutomatico()
         {
             if (_inicializado) return;
@@ -181,10 +173,7 @@ namespace ApiBee.Clases
                 }
             };
         }
-
-        /// <summary>
-        /// Fuerza el repintado inmediato de todas las ventanas abiertas con los colores actuales.
-        /// </summary>
+        // Fuerza el repintado inmediato de todas las ventanas abiertas con los colores actuales.
         public static void RefrescarFormulariosAbiertos()
         {
             _formulariosEstilizados.Clear();
@@ -250,10 +239,7 @@ namespace ApiBee.Clases
                 }
             }
         }
-
-        /// <summary>
-        /// Aplica la paleta de colores al formulario indicado y a todos sus controles hijos.
-        /// </summary>
+        // Aplica la paleta de colores al formulario indicado y a todos sus controles hijos.
         public static void AplicarTema(Form frm)
         {
             if (frm.TopLevel)
@@ -284,12 +270,9 @@ namespace ApiBee.Clases
             clTipografia.AplicarTipografia(frm);
             OrdenarTabIndex(frm);
         }
-
-        /// <summary>
-        /// Ordena automaticamente el TabIndex de los controles de arriba hacia abajo
-        /// y de izquierda a derecha (agrupando por renglon visual) para que la tecla Tab
-        /// recorra los campos en orden natural.
-        /// </summary>
+        // Ordena automaticamente el TabIndex de los controles de arriba hacia abajo
+        // y de izquierda a derecha (agrupando por renglon visual) para que la tecla Tab
+        // recorra los campos en orden natural.
         private static void OrdenarTabIndex(Control contenedor)
         {
             if (contenedor.Controls.Count == 0) return;

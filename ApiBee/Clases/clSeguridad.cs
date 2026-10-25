@@ -1,11 +1,9 @@
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 
 namespace ApiBee.Clases
 {
-    /// <summary>
-    /// Manejo seguro de contrasenas: hash con sal (PBKDF2-SHA256).
-    /// Formato guardado: PBKDF2-SHA256$iteraciones$salBase64$hashBase64
-    /// </summary>
+    // Manejo seguro de contrasenas: hash con sal (PBKDF2-SHA256).
+    // Formato guardado: PBKDF2-SHA256$iteraciones$salBase64$hashBase64
     internal static class clSeguridad
     {
         private const string Prefijo = "PBKDF2-SHA256";
@@ -20,7 +18,7 @@ namespace ApiBee.Clases
             return $"{Prefijo}${Iteraciones}${Convert.ToBase64String(sal)}${Convert.ToBase64String(hash)}";
         }
 
-        /// <summary>True si el valor guardado ya es un hash (y no una contrasena en texto plano).</summary>
+        // True si el valor guardado ya es un hash (y no una contrasena en texto plano).
         public static bool EsHash(string guardado)
         {
             return guardado.StartsWith(Prefijo + "$", StringComparison.Ordinal);

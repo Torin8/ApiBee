@@ -11,11 +11,7 @@
 #pragma warning disable 1591
 
 namespace ApiBee {
-    
-    
-    /// <summary>
-    ///Represents a strongly typed in-memory cache of data.
-    ///</summary>
+    //Represents a strongly typed in-memory cache of data.
     [global::System.Serializable()]
     [global::System.ComponentModel.DesignerCategoryAttribute("code")]
     [global::System.ComponentModel.ToolboxItem(true)]
@@ -271,10 +267,7 @@ namespace ApiBee {
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public delegate void APIARIORowChangeEventHandler(object sender, APIARIORowChangeEvent e);
-        
-        /// <summary>
-        ///Represents the strongly named DataTable class.
-        ///</summary>
+        //Represents the strongly named DataTable class.
         [global::System.Serializable()]
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class APIARIODataTable : global::System.Data.TypedTableBase<APIARIORow> {
@@ -659,10 +652,7 @@ namespace ApiBee {
                 return type;
             }
         }
-        
-        /// <summary>
-        ///Represents strongly named DataRow class.
-        ///</summary>
+        //Represents strongly named DataRow class.
         public partial class APIARIORow : global::System.Data.DataRow {
             
             private APIARIODataTable tableAPIARIO;
@@ -920,10 +910,7 @@ namespace ApiBee {
                 this[this.tableAPIARIO.ID_CLIENTEColumn] = global::System.Convert.DBNull;
             }
         }
-        
-        /// <summary>
-        ///Row event argument class
-        ///</summary>
+        //Row event argument class
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public class APIARIORowChangeEvent : global::System.EventArgs {
             
@@ -957,11 +944,7 @@ namespace ApiBee {
     }
 }
 namespace ApiBee.dsRentasTableAdapters {
-    
-    
-    /// <summary>
-    ///Represents the connection and commands used to retrieve and save data.
-    ///</summary>
+    //Represents the connection and commands used to retrieve and save data.
     [global::System.ComponentModel.DesignerCategoryAttribute("code")]
     [global::System.ComponentModel.ToolboxItem(true)]
     [global::System.ComponentModel.DataObjectAttribute(true)]
@@ -1138,10 +1121,7 @@ namespace ApiBee.dsRentasTableAdapters {
             return dataTable;
         }
     }
-    
-    /// <summary>
-    ///TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
-    ///</summary>
+    //TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
     [global::System.ComponentModel.DesignerCategoryAttribute("code")]
     [global::System.ComponentModel.ToolboxItem(true)]
     [global::System.ComponentModel.DesignerAttribute("Microsoft.VSDesigner.DataSource.Design.TableAdapterManagerDesigner, Microsoft.VSD" +
@@ -1201,40 +1181,28 @@ namespace ApiBee.dsRentasTableAdapters {
                 return count;
             }
         }
-        
-        /// <summary>
-        ///Update rows in top-down order.
-        ///</summary>
+        //Update rows in top-down order.
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private int UpdateUpdatedRows(dsRentas dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows, global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows) {
             int result = 0;
             return result;
         }
-        
-        /// <summary>
-        ///Insert rows in top-down order.
-        ///</summary>
+        //Insert rows in top-down order.
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private int UpdateInsertedRows(dsRentas dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows) {
             int result = 0;
             return result;
         }
-        
-        /// <summary>
-        ///Delete rows in bottom-up order.
-        ///</summary>
+        //Delete rows in bottom-up order.
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private int UpdateDeletedRows(dsRentas dataSet, global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows) {
             int result = 0;
             return result;
         }
-        
-        /// <summary>
-        ///Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
-        ///</summary>
+        //Remove inserted rows that become updated rows after calling TableAdapter.Update(inserted rows) first
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private global::System.Data.DataRow[] GetRealUpdatedRows(global::System.Data.DataRow[] updatedRows, global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows) {
@@ -1255,10 +1223,7 @@ namespace ApiBee.dsRentasTableAdapters {
             }
             return realUpdatedRows.ToArray();
         }
-        
-        /// <summary>
-        ///Update all changes to the dataset.
-        ///</summary>
+        //Update all changes to the dataset.
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public virtual int UpdateAll(dsRentas dataSet) {
@@ -1391,10 +1356,7 @@ namespace ApiBee.dsRentasTableAdapters {
             }
             return false;
         }
-        
-        /// <summary>
-        ///Update Order Option
-        ///</summary>
+        //Update Order Option
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         public enum UpdateOrderOption {
             
@@ -1402,10 +1364,7 @@ namespace ApiBee.dsRentasTableAdapters {
             
             UpdateInsertDelete = 1,
         }
-        
-        /// <summary>
-        ///Used to sort self-referenced table's rows
-        ///</summary>
+        //Used to sort self-referenced table's rows
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
         private class SelfReferenceComparer : object, global::System.Collections.Generic.IComparer<global::System.Data.DataRow> {
             

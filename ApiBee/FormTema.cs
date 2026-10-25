@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -6,10 +6,8 @@ using ApiBee.Clases;
 
 namespace ApiBee
 {
-    /// <summary>
-    /// Formulario interactivo para que el usuario personalice los colores de cada area de la aplicacion
-    /// con vista previa en tiempo real y guardado en appsettings.json.
-    /// </summary>
+    // Formulario interactivo para que el usuario personalice los colores de cada area de la aplicacion
+    // con vista previa en tiempo real y guardado en appsettings.json.
     public partial class FormTema : Form
     {
         private sealed class FilaColor
