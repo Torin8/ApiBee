@@ -48,6 +48,7 @@ namespace ApiBee
             InitializeComponent();
             ConstruirFilas();
             ActualizarMuestras();
+            clPaleta.AplicarTema(this);
         }
 
         private void ConstruirFilas()
