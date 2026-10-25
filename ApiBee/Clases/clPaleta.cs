@@ -280,6 +280,73 @@ namespace ApiBee.Clases
             {
                 AplicarAControl(c, esMenuPrincipal);
             }
+
+            OrdenarTabIndex(frm);
+        }
+
+        /// <summary>
+        /// Ordena automaticamente el TabIndex de los controles de arriba hacia abajo
+        /// y de izquierda a derecha (agrupando por renglon visual) para que la tecla Tab
+        /// recorra los campos en orden natural.
+        /// </summary>
+        private static void OrdenarTabIndex(Control contenedor)
+        {
+            if (contenedor.Controls.Count == 0) return;
+
+            var hijos = new List<Control>(contenedor.Controls.Count);
+            foreach (Control c in contenedor.Controls)
+            {
+                if (c != null) hijos.Add(c);
+            }
+
+            // Ordenar inicialmente por centro vertical y luego por posicion horizontal
+            hijos.Sort((a, b) =>
+            {
+                int centroA = a.Top + (a.Height / 2);
+                int centroB = b.Top + (b.Height / 2);
+                int cmpY = centroA.CompareTo(centroB);
+                return cmpY != 0 ? cmpY : a.Left.CompareTo(b.Left);
+            });
+
+            // Agrupar en renglones visuales (tolerancia de 18px en el centro vertical)
+            var renglones = new List<List<Control>>();
+            int centroRenglonActual = int.MinValue;
+
+            foreach (Control c in hijos)
+            {
+                int centroY = c.Top + (c.Height / 2);
+                if (renglones.Count == 0 || Math.Abs(centroY - centroRenglonActual) > 18)
+                {
+                    renglones.Add(new List<Control> { c });
+                    centroRenglonActual = centroY;
+                }
+                else
+                {
+                    renglones[renglones.Count - 1].Add(c);
+                }
+            }
+
+            int tabIndex = 0;
+            foreach (var renglon in renglones)
+            {
+                // Dentro del mismo renglon, ordenar estrictamente de izquierda a derecha
+                renglon.Sort((a, b) => a.Left.CompareTo(b.Left));
+
+                foreach (Control c in renglon)
+                {
+                    c.TabIndex = tabIndex++;
+
+                    if (c is Label || c is PictureBox)
+                    {
+                        c.TabStop = false;
+                    }
+
+                    if (c.HasChildren && c is not DataGridView && c is not NumericUpDown)
+                    {
+                        OrdenarTabIndex(c);
+                    }
+                }
+            }
         }
 
         private static void AplicarAControl(Control c, bool enMenuPrincipal)
@@ -369,6 +436,7 @@ namespace ApiBee.Clases
             dgv.AllowUserToDeleteRows = false;
             dgv.AllowUserToResizeRows = false;
             dgv.AllowUserToResizeColumns = true;
+            dgv.StandardTab = true;
 
             // Ajustar siempre las columnas al ancho disponible de la tabla para evitar barras horizontales innecesarias
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;

@@ -42,7 +42,6 @@ namespace ApiBee
             cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             Tabla = "ALIMENTACION";
             cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
-            cbcOrdenFechas.TabIndex = 0;
             i = 0;
         }
 
