@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -226,6 +226,26 @@ namespace ApiBee
                 MessageBox.Show("Seleccione un apiario.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
+        }
+
+        private void buttonAgregarColmena_Click(object sender, EventArgs e)
+        {
+            if (Idapi != 0)
+            {
+                if (cbxVerAp.Text == "Inhabilitados")
+                {
+                    MessageBox.Show("Este apiario está inhabilitado.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                FormColmena formColmena = new FormColmena();
+                formColmena.SeleccionarApiario(Idapi);
+                formColmena.Show();
+            }
+            else
+            {
+                MessageBox.Show("Seleccione un apiario.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void dataGridViewApiario_CellDoubleClick(object sender, DataGridViewCellEventArgs e)

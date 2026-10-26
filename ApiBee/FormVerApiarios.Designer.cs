@@ -1,4 +1,4 @@
-﻿namespace ApiBee
+namespace ApiBee
 {
     partial class FormVerApiarios
     {
@@ -51,6 +51,7 @@
             flowLayoutPanel1 = new FlowLayoutPanel();
             btnReporte = new Button();
             btnHabilitar = new Button();
+            buttonAgregarColmena = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvAp).BeginInit();
             flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -430,10 +431,30 @@
             btnHabilitar.UseVisualStyleBackColor = false;
             btnHabilitar.Click += btnHabilitar_Click;
             // 
+            // buttonAgregarColmena
+            // 
+            buttonAgregarColmena.BackColor = Color.FromArgb(166, 81, 73);
+            buttonAgregarColmena.FlatAppearance.BorderSize = 0;
+            buttonAgregarColmena.FlatStyle = FlatStyle.Flat;
+            buttonAgregarColmena.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonAgregarColmena.ForeColor = SystemColors.ControlLightLight;
+            buttonAgregarColmena.Image = Properties.Resources.agregarLogo;
+            buttonAgregarColmena.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonAgregarColmena.Location = new Point(938, 9);
+            buttonAgregarColmena.Margin = new Padding(3, 3, 7, 3);
+            buttonAgregarColmena.Name = "buttonAgregarColmena";
+            buttonAgregarColmena.Size = new Size(195, 45);
+            buttonAgregarColmena.TabIndex = 194;
+            buttonAgregarColmena.Text = "Agregar colmena";
+            buttonAgregarColmena.TextAlign = ContentAlignment.MiddleRight;
+            buttonAgregarColmena.UseVisualStyleBackColor = false;
+            buttonAgregarColmena.Click += buttonAgregarColmena_Click;
+            // 
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.Controls.Add(buttonEditarApiario);
             flowLayoutPanel1.Controls.Add(buttonInhabilitarApiario);
+            flowLayoutPanel1.Controls.Add(buttonAgregarColmena);
             flowLayoutPanel1.Controls.Add(buttonHistorialFechas);
             flowLayoutPanel1.Controls.Add(buttonVerRenta);
             flowLayoutPanel1.Controls.Add(btnReporte);
@@ -505,5 +526,6 @@
         private DataGridViewTextBoxColumn ColumnFechaRevision;
         private DataGridViewCheckBoxColumn ColumnRentado;
         private Button btnHabilitar;
+        private Button buttonAgregarColmena;
     }
 }

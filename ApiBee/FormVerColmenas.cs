@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
@@ -134,6 +134,7 @@ namespace ApiBee
                     command.ExecuteNonQuery();
                 }
             }
+            FormVerApiarios.ActualizarTabla?.Invoke();
         }
 
         private void Matar(int idC)
@@ -176,20 +177,21 @@ namespace ApiBee
                     command.ExecuteNonQuery();
                 }
             }
+            FormVerApiarios.ActualizarTabla?.Invoke();
         }
 
         private void cambioBtn()
         {
             if (cbxVerCo.Text == "Inhabilitadas")
             {
-                btnHabilitar.Location = new Point(199, 643);
+                btnHabilitar.Location = new Point(152, 643);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarColmena.Visible = false;
             }
             else
             {
                 btnHabilitar.Visible = false;
-                buttonInhabilitarColmena.Location = new Point(199, 643);
+                buttonInhabilitarColmena.Location = new Point(152, 643);
                 buttonInhabilitarColmena.Visible = true;
             }
         }
@@ -323,11 +325,19 @@ namespace ApiBee
             {
                 division = true;
                 FormColmena formColmena = new FormColmena(coldivi);
+                formColmena.SeleccionarApiario(Idapia);
                 formColmena.Show();
             }
 
 
         } //Botón dividir
+
+        private void buttonAgregarColmena_Click(object sender, EventArgs e)
+        {
+            FormColmena formColmena = new FormColmena();
+            formColmena.SeleccionarApiario(Idapia);
+            formColmena.Show();
+        }
 
         private void buttonInhabilitarColmena_Click(object sender, EventArgs e)
         {

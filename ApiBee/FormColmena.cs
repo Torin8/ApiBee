@@ -1,4 +1,4 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -46,6 +46,14 @@ namespace ApiBee
 
         //- - - - - - - - - - MÉTODOS
 
+        public void SeleccionarApiario(int idApiario)
+        {
+            if (idApiario > 0)
+            {
+                txtIdApiario.Text = idApiario.ToString();
+                cargarApiario();
+            }
+        }
 
         private void cargarApiario()
         {
@@ -63,6 +71,13 @@ namespace ApiBee
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
+            finally
+            {
+                if (con.State == ConnectionState.Open)
+                {
+                    con.Close();
+                }
+            }
         }
 
         private void configuraciondivision()
@@ -173,6 +188,7 @@ namespace ApiBee
                         con.Close();
                         MessageBox.Show("Datos de colmena guardados exitosamente.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LimpiarCampos();
+                        FormVerApiarios.ActualizarTabla?.Invoke();
                         if (division)
                         {
                             bastidoresrestados = bastis - traspaso; //bastidores que quedarán en la colmena orignal
@@ -256,8 +272,9 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
-            cmd.CommandText = "Select Bastidores from Colmena where ID_COLMENA = '" + idColBas + "'";
+            cmd.CommandText = "SELECT BASTIDORES, ID_APIARIO FROM COLMENA WHERE ID_COLMENA = @idColmena";
             cmd.Parameters.AddWithValue("@idColmena", idColBas);
+            int idApiarioDiv = 0;
             try
             {
                 con.Open();
@@ -265,7 +282,10 @@ namespace ApiBee
                 if (dr.Read())
                 {
                     bastis = Convert.ToInt32(dr["BASTIDORES"]);
-
+                    if (dr["ID_APIARIO"] != DBNull.Value)
+                    {
+                        idApiarioDiv = Convert.ToInt32(dr["ID_APIARIO"]);
+                    }
                     dr.Close();
                 }
                 else
@@ -280,6 +300,11 @@ namespace ApiBee
             finally
             {
                 con.Close();
+            }
+
+            if (idApiarioDiv > 0)
+            {
+                SeleccionarApiario(idApiarioDiv);
             }
         }
 

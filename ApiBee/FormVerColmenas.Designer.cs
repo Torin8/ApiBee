@@ -1,4 +1,4 @@
-﻿namespace ApiBee
+namespace ApiBee
 {
     partial class FormVerColmenas
     {
@@ -47,6 +47,7 @@
             lbColmenasDe = new Label();
             btnReporte = new Button();
             btnHabilitar = new Button();
+            buttonAgregarColmena = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvCo).BeginInit();
             SuspendLayout();
             // 
@@ -377,6 +378,25 @@
             btnHabilitar.UseVisualStyleBackColor = false;
             btnHabilitar.Click += btnHabilitar_Click;
             // 
+            // buttonAgregarColmena
+            // 
+            buttonAgregarColmena.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            buttonAgregarColmena.BackColor = Color.FromArgb(166, 81, 73);
+            buttonAgregarColmena.FlatAppearance.BorderSize = 0;
+            buttonAgregarColmena.FlatStyle = FlatStyle.Flat;
+            buttonAgregarColmena.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            buttonAgregarColmena.ForeColor = SystemColors.ControlLightLight;
+            buttonAgregarColmena.Image = Properties.Resources.agregarLogo;
+            buttonAgregarColmena.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonAgregarColmena.Location = new Point(601, 643);
+            buttonAgregarColmena.Name = "buttonAgregarColmena";
+            buttonAgregarColmena.Size = new Size(195, 45);
+            buttonAgregarColmena.TabIndex = 193;
+            buttonAgregarColmena.Text = "Agregar colmena";
+            buttonAgregarColmena.TextAlign = ContentAlignment.MiddleRight;
+            buttonAgregarColmena.UseVisualStyleBackColor = false;
+            buttonAgregarColmena.Click += buttonAgregarColmena_Click;
+            // 
             // lbColmenasDe
             // 
             lbColmenasDe.BackColor = Color.FromArgb(166, 81, 73);
@@ -396,6 +416,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(1240, 700);
+            Controls.Add(buttonAgregarColmena);
             Controls.Add(btnHabilitar);
             Controls.Add(btnReporte);
             Controls.Add(buttonEditarColmena);
@@ -453,5 +474,6 @@
         private DataGridViewCheckBoxColumn ColumnReina;
         private DataGridViewCheckBoxColumn ColumnAlza;
         private Button btnHabilitar;
+        private Button buttonAgregarColmena;
     }
 }
