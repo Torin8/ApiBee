@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -16,13 +16,14 @@ namespace ApiBee
         public FormRestaurar()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
         private void btnRuta_Click(object sender, EventArgs e)
         {
             OpenFileDialog diag = new OpenFileDialog();
             diag.Title = "Selecciona el archivo";
-            diag.InitialDirectory = @"C:\Program Files\Microsoft SQL Server\MSSQL16.SQLEXPRESS\MSSQL\Backup\";
+            diag.InitialDirectory = Clases.clConfig.ObtenerRutaBackupPredeterminada();
             diag.Filter = "Backup files (*.bak)|*.bak";
             diag.FileName = "ApibeeDB.bak"; // Nombre por defecto
 

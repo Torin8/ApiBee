@@ -1,10 +1,9 @@
-﻿using ApiBee.Clases;
-using ApiBee.clasesT;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -25,6 +24,8 @@ namespace ApiBee
         public FormVerProducto()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
+            clProducto.AsegurarHistorialVentasStock();
             ActualizarDgvPr = RefrescarTabla;
             dgvPr.ClearSelection();
             iIdp = iIdp;
@@ -168,6 +169,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -199,23 +201,21 @@ namespace ApiBee
         {
             if (cbxVerPr.Text == "Inhabilitados")
             {
-                btnHabilitar.Location = new Point(112, 3);
+                btnHabilitar.Location = new Point(199, 6);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarProducto.Visible = false;
-                buttonInhabilitarProducto.Location = new Point(265, 3);
             }
             else
             {
-                btnHabilitar.Location = new Point(265, 3);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarProducto.Location = new Point(199, 6);
                 buttonInhabilitarProducto.Visible = true;
-                buttonInhabilitarProducto.Location = new Point(112, 3);
             }
         }
 
         private string filtros()
         {
-            return r.selectProducto() + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verProductos() + " "
+            return r.selectProducto() + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verProductos() + " "
                 + orden();
 
         }
@@ -334,6 +334,9 @@ namespace ApiBee
 
         private void dgvPr_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0 || dgvPr.Rows[e.RowIndex].Cells["idpr"].Value == null)
+                return;
+
             iIdp = Convert.ToInt32(dgvPr.Rows[e.RowIndex].Cells["idpr"].Value);
 
             if (cbxVerPr.Text == "Inhabilitados")
@@ -350,12 +353,12 @@ namespace ApiBee
                     Revivir(iIdp);
                     RefrescarTabla();
                 }
-                else
-                {
-
-                }
             }
-            else { }
+            else if (iIdp > 0)
+            {
+                FormProductoStock formProductoStock = new FormProductoStock(iIdp);
+                formProductoStock.Show();
+            }
         }
 
         //filtro

@@ -2,15 +2,9 @@
 {
     partial class FormInicioSesion
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
+        // Required designer variable.
         private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        // Clean up any resources being used.
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -21,15 +15,11 @@
         }
 
         #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
+        // Required method for Designer support - do not modify
+        // the contents of this method with the code editor.
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormInicioSesion));
-            pictureBoxLogoMelanica = new PictureBox();
             panelTitulo = new Panel();
             labelRegistrarP = new Label();
             labelNombre = new Label();
@@ -39,25 +29,12 @@
             chkMostrarC = new CheckBox();
             btnInciarSesion = new Button();
             labelError = new Label();
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogoMelanica).BeginInit();
             panelTitulo.SuspendLayout();
             SuspendLayout();
             // 
-            // pictureBoxLogoMelanica
-            // 
-            pictureBoxLogoMelanica.Anchor = AnchorStyles.None;
-            pictureBoxLogoMelanica.Image = (Image)resources.GetObject("pictureBoxLogoMelanica.Image");
-            pictureBoxLogoMelanica.Location = new Point(177, 115);
-            pictureBoxLogoMelanica.Margin = new Padding(3, 4, 3, 4);
-            pictureBoxLogoMelanica.Name = "pictureBoxLogoMelanica";
-            pictureBoxLogoMelanica.Size = new Size(305, 255);
-            pictureBoxLogoMelanica.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBoxLogoMelanica.TabIndex = 1;
-            pictureBoxLogoMelanica.TabStop = false;
-            // 
             // panelTitulo
             // 
-            panelTitulo.BackColor = Color.FromArgb(135, 66, 58);
+            panelTitulo.BackColor = Color.FromArgb(166, 81, 73);
             panelTitulo.Controls.Add(labelRegistrarP);
             panelTitulo.Dock = DockStyle.Top;
             panelTitulo.Location = new Point(0, 0);
@@ -68,7 +45,7 @@
             // labelRegistrarP
             // 
             labelRegistrarP.Dock = DockStyle.Top;
-            labelRegistrarP.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold, GraphicsUnit.Point);
+            labelRegistrarP.Font = new Font("Tempus Sans ITC", 15F, FontStyle.Bold);
             labelRegistrarP.ForeColor = Color.FromArgb(248, 241, 241);
             labelRegistrarP.Location = new Point(0, 0);
             labelRegistrarP.Name = "labelRegistrarP";
@@ -81,7 +58,7 @@
             // 
             labelNombre.AutoSize = true;
             labelNombre.BackColor = Color.Transparent;
-            labelNombre.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            labelNombre.Font = new Font("Yu Gothic", 10.2F);
             labelNombre.Location = new Point(172, 151);
             labelNombre.Name = "labelNombre";
             labelNombre.Size = new Size(79, 22);
@@ -101,7 +78,7 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.Font = new Font("Yu Gothic", 10.2F);
             label1.Location = new Point(172, 225);
             label1.Name = "label1";
             label1.Size = new Size(108, 22);
@@ -132,10 +109,10 @@
             // 
             // btnInciarSesion
             // 
-            btnInciarSesion.BackColor = Color.FromArgb(175, 73, 73);
+            btnInciarSesion.BackColor = Color.FromArgb(166, 81, 73);
             btnInciarSesion.FlatAppearance.BorderSize = 0;
             btnInciarSesion.FlatStyle = FlatStyle.Flat;
-            btnInciarSesion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            btnInciarSesion.Font = new Font("Yu Gothic", 12F, FontStyle.Bold);
             btnInciarSesion.ForeColor = SystemColors.ControlLightLight;
             btnInciarSesion.ImageAlign = ContentAlignment.MiddleLeft;
             btnInciarSesion.Location = new Point(172, 351);
@@ -151,7 +128,7 @@
             // 
             labelError.AutoSize = true;
             labelError.BackColor = Color.Transparent;
-            labelError.Font = new Font("Yu Gothic", 10.2F, FontStyle.Regular, GraphicsUnit.Point);
+            labelError.Font = new Font("Yu Gothic", 10.2F);
             labelError.ForeColor = Color.Red;
             labelError.Location = new Point(193, 115);
             labelError.Name = "labelError";
@@ -164,7 +141,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(243, 226, 203);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(648, 415);
             Controls.Add(labelError);
             Controls.Add(btnInciarSesion);
@@ -174,21 +151,17 @@
             Controls.Add(labelNombre);
             Controls.Add(txtUsuario);
             Controls.Add(panelTitulo);
-            Controls.Add(pictureBoxLogoMelanica);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "FormInicioSesion";
             Text = "ApiBee - Iniciar Sesión";
-            ((System.ComponentModel.ISupportInitialize)pictureBoxLogoMelanica).EndInit();
             panelTitulo.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private PictureBox pictureBoxLogoMelanica;
         private Panel panelTitulo;
         private Label labelRegistrarP;
         private Label labelNombre;

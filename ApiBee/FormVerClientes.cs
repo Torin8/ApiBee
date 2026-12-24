@@ -1,10 +1,9 @@
 ﻿using ApiBee.Clases;
-using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -24,6 +23,7 @@ namespace ApiBee
         public FormVerClientes()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
 
             ActualizarTabla = RefrescarTabla;
             dgvCL.ClearSelection();
@@ -114,17 +114,15 @@ namespace ApiBee
         {
             if (cbxVerCL.Text == "Inhabilitados")
             {
-                btnHabilitar.Location = new Point(127, 4);
+                btnHabilitar.Location = new Point(199, 6);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarCliente.Visible = false;
-                buttonInhabilitarCliente.Location = new Point(287, 4);
             }
             else
             {
-                btnHabilitar.Location = new Point(287, 4);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarCliente.Location = new Point(199, 6);
                 buttonInhabilitarCliente.Visible = true;
-                buttonInhabilitarCliente.Location = new Point(127, 3);
             }
         }
 
@@ -137,6 +135,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -171,7 +170,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return "SELECT ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO, ACTIVO FROM CLIENTE where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verClientes() + " " + orden();
+            return "SELECT ID_CLIENTE, NOMBRE, APELLIDO, EMPRESA, RFC, PUESTO, RAZON_SOCIAL, NUMERO_TELEFONICO, EMAIL, FECHA_INGRESO, ACTIVO FROM CLIENTE where " + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verClientes() + " " + orden();
 
         }
 

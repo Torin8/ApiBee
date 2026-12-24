@@ -1,9 +1,9 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -19,6 +19,7 @@ namespace ApiBee
         public FormVentaDetalle(int VenSelec)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             iIdv = VenSelec;//apiario seleciconado
             dgvDetalleVe.ClearSelection();
             cargar();
@@ -34,10 +35,14 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = "SELECT ve.Id_renglon, ve.unidades_vendidas, " +
-                "ve.Precio_producto, ve.Importe, ve.Id_Producto, p.nombre, ve.Id_venta, SUM(ve.importe) as total " +
-                "from VentaDetalle ve join Producto p on ve.id_producto = p.id_producto where ve.id_venta = '" + iIdv + "' " +
+                "ve.Precio_producto, ve.Importe, ve.Id_Producto, p.nombre, ve.Id_venta, SUM(ve.importe) as total, " +
+                "CONCAT(c.NOMBRE, ' ', c.APELLIDO) AS NombreCliente " +
+                "from VentaDetalle ve join Producto p on ve.id_producto = p.id_producto " +
+                "left join VENTA v on ve.Id_venta = v.ID_VENTA " +
+                "left join CLIENTE c on v.ID_CLIENTE = c.ID_CLIENTE " +
+                "where ve.id_venta = '" + iIdv + "' " +
                 "GROUP BY ve.Id_renglon, ve.unidades_vendidas, ve.Precio_producto, " +
-                "ve.Importe, ve.Id_Producto, p.nombre, ve.Id_venta";
+                "ve.Importe, ve.Id_Producto, p.nombre, ve.Id_venta, c.NOMBRE, c.APELLIDO";
 
             SqlDataReader reader;
             try
@@ -52,7 +57,14 @@ namespace ApiBee
                     r.PrecioUnitario11 = reader.GetDecimal(2);
                     r.Cantidad11 = Convert.ToInt32(reader.GetValue(1));
                     r.Total = reader.GetDecimal(3);
-                    labelRegistrarVenta.Text = "Detalles de venta [ " + Convert.ToInt32(reader["Id_venta"]) + " ]";
+                    int idVenta = Convert.ToInt32(reader["Id_venta"]);
+                    string nombreCliente = reader["NombreCliente"] != DBNull.Value ? reader["NombreCliente"].ToString().Trim() : "";
+                    labelRegistrarVenta.Text = string.IsNullOrEmpty(nombreCliente)
+                        ? "Detalles de venta [ " + idVenta + " ]"
+                        : "Detalles de venta [ " + idVenta + " - " + nombreCliente + " ]";
+                    this.Text = string.IsNullOrEmpty(nombreCliente)
+                        ? "ApiBee - Detalle de venta [" + idVenta + "]"
+                        : "ApiBee - Detalle de venta [" + idVenta + " - " + nombreCliente + "]";
                     totalVenta += r.Total;  // Acumulamos el total de la venta
                     dgvDetalleVe.Rows.Add(r.IdRenglon11, r.Nombrepr, r.PrecioUnitario11, r.Cantidad11, r.Total);
                 }

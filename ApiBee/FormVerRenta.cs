@@ -1,11 +1,10 @@
 ﻿using ApiBee.Clases;
-using ApiBee.clasesT;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Drawing.Text;
 using System.Linq;
@@ -26,6 +25,7 @@ namespace ApiBee
         public FormVerRenta()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             cbxBuscarPorRe.Text = "ID";
             cbxVerRe.Text = "Habilitadas";
             cbxOrdenarPorRe.Text = "ID";
@@ -41,6 +41,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtro();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -95,7 +96,7 @@ namespace ApiBee
 
         private string filtro()
         {
-            return a.selectRentas() + "where " + buscarPor() + " like '%" + dato + "%' and " + verRentas() + " " + orden();
+            return a.selectRentas() + "where " + buscarPor() + " like '%' + @dato + '%' and " + verRentas() + " " + orden();
         }
 
         private string buscarPor()
@@ -155,7 +156,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
             
         }
 
@@ -168,7 +169,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void cbxOrdenarPorRe_SelectedIndexChanged(object sender, EventArgs e)
@@ -180,7 +181,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void cbxOrdenRe_SelectedIndexChanged(object sender, EventArgs e)
@@ -192,7 +193,7 @@ namespace ApiBee
             {
                 idRenta = Convert.ToInt32((dgvRe.Rows[0].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void btnHistorial_Click(object sender, EventArgs e)
@@ -219,12 +220,13 @@ namespace ApiBee
                 idRenta = Convert.ToInt32((dgvRe.Rows[e.RowIndex].Cells[0].Value));
                 idfac = Convert.ToString((dgvRe.Rows[e.RowIndex].Cells["ColumnFactura"].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void btnReporteRenta_Click(object sender, EventArgs e)
         {
             formReporteRenta formReporteRenta = new formReporteRenta();
+            formReporteRenta.dato = dato;
             formReporteRenta.query = filtro();
             formReporteRenta.ShowDialog();
         }

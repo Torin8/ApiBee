@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static ApiBee.Clases.clConexion;
 using System.Runtime.InteropServices;
-using ApiBee.clasesT;
 using ApiBee.Clases;
 
 namespace ApiBee
@@ -27,6 +26,7 @@ namespace ApiBee
         public FormApiario()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             consecutivo();
             consecutivoFac();
             apiarioInicial();
@@ -74,7 +74,7 @@ namespace ApiBee
 
         private void consecutivoFac()
         {
-            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT ISNULL(MAX(ID_FACTURA), 0) + 1 as Consecutivo from factura";
@@ -224,7 +224,7 @@ namespace ApiBee
 
                 }
             }
-            catch (Exception ex) { }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
             finally
             {
                 if (con.State == System.Data.ConnectionState.Open)
@@ -248,7 +248,7 @@ namespace ApiBee
 
                 cmd.ExecuteNonQuery();
             }
-            catch (Exception ex) { }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
             finally
             {
                 if (con.State == System.Data.ConnectionState.Open)

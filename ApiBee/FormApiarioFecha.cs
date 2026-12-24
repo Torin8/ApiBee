@@ -1,11 +1,10 @@
-﻿using ApiBee.Clases;
-using ApiBee.clasesT;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.Common;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Reflection;
@@ -32,21 +31,24 @@ namespace ApiBee
         public FormApiarioFecha(int IdApiario)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             fechas = new List<DateTime>();
-            dtpBuscarDesde.Value = Convert.ToDateTime("01/11/2024");
             ApiarioId = IdApiario;
             fechaHoy();
+            dtpBuscarDesde.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            dtpBuscarHasta.Value = DateTime.Today;
             cbcOrdenFechas.Text = "Ascendente";
             Tabla = "REVISION";
             cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
             Tabla = "ALIMENTACION";
             cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
-            cbcOrdenFechas.TabIndex = 0;
             i = 0;
         }
 
         private void fechaHoy()
         {
+            dtpBuscarDesde.MaxDate = DateTime.Today;
+            dtpBuscarHasta.MaxDate = DateTime.Today;
             dtpFechaRevision.MaxDate = DateTime.Today;
             dtpFechaAlimentacion.MaxDate = DateTime.Today;
             dtpFechaAlimentacion.Value = DateTime.Today;
@@ -55,7 +57,7 @@ namespace ApiBee
 
         private int consecutivo(string tabla, int id)
         {
-            SqlConnection con = new SqlConnection(clasesT.conexion.clconexion.miconexion);
+            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             SqlDataReader dr;
             cmd.CommandText = "SELECT ISNULL(MAX(ID_" + tabla + "), 0) + 1 as Consecutivo from " + tabla;
@@ -80,9 +82,18 @@ namespace ApiBee
             return id;
         }
 
-        private bool validarFecha(DateTime dtpFecha)
+        private bool validarFecha(string tabla, DateTime dtpFecha)
         {
-            return !fechas.Contains(dtpFecha); // Verificar si la fecha ya existe en la lista
+            string query = $"SELECT COUNT(1) FROM {tabla} WHERE ID_APIARIO = @IdApiario AND CAST(FECHA_{tabla} AS DATE) = @Fecha";
+            using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.AddWithValue("@IdApiario", ApiarioId);
+                cmd.Parameters.AddWithValue("@Fecha", dtpFecha.Date);
+                con.Open();
+                int existe = Convert.ToInt32(cmd.ExecuteScalar());
+                return existe == 0;
+            }
         }
 
         private void cargarRegistro(string tabla, int id, DateTime fecha)
@@ -222,16 +233,16 @@ namespace ApiBee
         {
             Tabla = "REVISION";
             RevisionID = consecutivo(Tabla, RevisionID);
-            if (validarFecha(dtpFechaRevision.Value) == true)
+            if (validarFecha(Tabla, dtpFechaRevision.Value) == true)
             {
-                actualizarFecha(RevisionID, Tabla, dtpFechaRevision.Value);
+                actualizarFecha(RevisionID, Tabla, dtpFechaRevision.Value.Date);
                 fechas.Clear();
                 cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
                 FormVerApiarios.ActualizarTabla?.Invoke();
             }
             else
             {
-                MessageBox.Show("Ya existe esta fecha en los registros.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show("Ya existe esta fecha de revisión en los registros.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
 
         }
@@ -239,17 +250,17 @@ namespace ApiBee
         private void btnActualizarAlimentacion_Click(object sender, EventArgs e)
         {
             Tabla = "ALIMENTACION";
-            RevisionID = consecutivo(Tabla, RevisionID);
-            if (validarFecha(dtpFechaAlimentacion.Value) == true)
+            AlimentacionID = consecutivo(Tabla, AlimentacionID);
+            if (validarFecha(Tabla, dtpFechaAlimentacion.Value) == true)
             {
-                actualizarFecha(RevisionID, Tabla, dtpFechaAlimentacion.Value);
+                actualizarFecha(AlimentacionID, Tabla, dtpFechaAlimentacion.Value.Date);
                 fechas.Clear();
-                cargarRegistro(Tabla, RevisionID, a.FechaMovimiento);
+                cargarRegistro(Tabla, AlimentacionID, a.FechaMovimiento);
                 FormVerApiarios.ActualizarTabla?.Invoke();
             }
             else
             {
-                MessageBox.Show("Ya existe esta fecha en los registros.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show("Ya existe esta fecha de alimentación en los registros.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
         }
 
@@ -295,7 +306,7 @@ namespace ApiBee
             {
                 RevisionID = Convert.ToInt32(dgvFechasR.Rows[e.RowIndex].Cells[0].Value);
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
         }
 
@@ -321,7 +332,7 @@ namespace ApiBee
         {
             if (AlimentacionID == 0)
             {
-                MessageBox.Show("Selecciona una fecha de revisión.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecciona una fecha de alimentación.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             else
             {
@@ -341,7 +352,7 @@ namespace ApiBee
             {
                 AlimentacionID = Convert.ToInt32((dgvFechasA.Rows[e.RowIndex].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
         }
 

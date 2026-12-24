@@ -1,10 +1,10 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -27,6 +27,8 @@ namespace ApiBee
         public FormVerVentas()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
+            clProducto.AsegurarHistorialVentasStock();
             ActualizarTabla = () =>
             {
                 cargar(dato); // Llama al método cargar con el dato actual
@@ -100,6 +102,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -154,17 +157,15 @@ namespace ApiBee
         {
             if (cbxVerVe.Text == "Inhabilitadas")
             {
-                btnHabilitar.Location = new Point(851, 655);
+                btnHabilitar.Location = new Point(199, 643);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarVenta.Visible = false;
-                buttonInhabilitarVenta.Location = new Point(427, 655);
             }
             else
             {
-                btnHabilitar.Location = new Point(427, 655);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarVenta.Location = new Point(199, 643);
                 buttonInhabilitarVenta.Visible = true;
-                buttonInhabilitarVenta.Location = new Point(851, 655);
             }
         }
 
@@ -172,7 +173,7 @@ namespace ApiBee
         {
             return "SELECT v.ID_venta, v.id_factura, v.fecha, v.total, v.id_cliente, concat(c.nombre,' ',c.apellido) as Cliente, v.ACTIVO" +
                 " FROM venta v join cliente c on v.id_cliente = c.id_cliente" +
-                " where " + buscarPor() + " LIKE '%" + dato + "%'" + " and " + verV() + " " + orden();
+                " where " + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verV() + " " + orden();
 
         }
 
@@ -248,16 +249,60 @@ namespace ApiBee
                    "JOIN venta v ON ve.id_venta = v.id_venta " +
                    "JOIN cliente c ON c.id_cliente = v.id_cliente " +
                    "JOIN producto p ON ve.id_producto = p.id_producto " +
-                   "WHERE " + buscarPor() + " LIKE '%" + dato + "%' " +
+                   "WHERE " + buscarPor() + " LIKE '%' + @dato + '%' " +
                    "AND " + verV() + " " +
                    orden();
         }
 
 
+        private bool ValidarStockParaReactivar(int idv)
+        {
+            string connectionString = Clases.clConexion.conexion.miconexion;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                string query = @"
+SELECT p.NOMBRE,
+       SUM(vd.UNIDADES_VENDIDAS) AS REQUERIDO,
+       ISNULL((SELECT SUM(s.STOCK) FROM STOCK s WHERE s.ID_PRODUCTO = vd.ID_PRODUCTO), 0) AS DISPONIBLE
+FROM VENTADETALLE vd
+JOIN PRODUCTO p ON p.ID_PRODUCTO = vd.ID_PRODUCTO
+WHERE vd.ID_VENTA = @Idv
+GROUP BY vd.ID_PRODUCTO, p.NOMBRE";
+
+                using (SqlCommand cmd = new SqlCommand(query, connection))
+                {
+                    cmd.Parameters.AddWithValue("@Idv", idv);
+                    connection.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string nombreProd = reader.GetString(0);
+                            int requerido = Convert.ToInt32(reader.GetValue(1));
+                            int disponible = Convert.ToInt32(reader.GetValue(2));
+                            if (disponible < requerido)
+                            {
+                                MessageBox.Show(
+                                    $"No se puede reactivar la venta porque no hay stock suficiente de \"{nombreProd}\" (Disponible: {disponible}, Requerido: {requerido}).",
+                                    "Stock insuficiente",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+
         private void Revivir(int idv)
         {
             activo = true;
             idv = iIdv;
+            if (!ValidarStockParaReactivar(idv))
+                return;
+
             // Cadena de conexión a la base de datos
             string connectionString = Clases.clConexion.conexion.miconexion;
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -276,6 +321,7 @@ namespace ApiBee
                     command.ExecuteNonQuery();
                 }
             }
+            FormVerProducto.ActualizarDgvPr?.Invoke();
         }
 
         private bool filtroFactura()
@@ -348,6 +394,7 @@ namespace ApiBee
                 {
                     Condenar(iIdv);
                     Matar(iIdv);
+                    FormVerProducto.ActualizarDgvPr?.Invoke();
                 }
                 else
                 {
@@ -362,11 +409,11 @@ namespace ApiBee
 
         private void dgvVe_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value != null)
-            {
-                iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
-                idfac = Convert.ToString(dgvVe.Rows[e.RowIndex].Cells["ColumnFacturaVenta"].Value);
-            }
+            if (e.RowIndex < 0 || dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value == null)
+                return;
+
+            iIdv = Convert.ToInt32(dgvVe.Rows[e.RowIndex].Cells["ColumnId"].Value);
+            idfac = Convert.ToString(dgvVe.Rows[e.RowIndex].Cells["ColumnFacturaVenta"].Value);
 
             if (cbxVerVe.Text == "Inhabilitadas")
             {
@@ -382,12 +429,12 @@ namespace ApiBee
                     Revivir(iIdv);
                     RefrescarTabla();
                 }
-                else
-                {
-
-                }
             }
-            else { }
+            else if (iIdv > 0)
+            {
+                FormVentaDetalle formVD = new FormVentaDetalle(iIdv);
+                formVD.Show();
+            }
         }
 
 
@@ -419,6 +466,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteVenta formReporteVenta = new formReporteVenta();
+            formReporteVenta.dato = dato;
             formReporteVenta.query = consultaReporte();
             formReporteVenta.ShowDialog();
         }

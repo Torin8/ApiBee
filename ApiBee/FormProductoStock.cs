@@ -1,9 +1,9 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -24,13 +24,39 @@ namespace ApiBee
         public FormProductoStock(int IdProducto)
         {
             InitializeComponent();
-            fechaHoy();
+            Clases.clPaleta.AplicarTema(this);
             sProductoId = IdProducto;
-            dtpBuscarDeStock.Value = Convert.ToDateTime("17/10/2024");
+            clProducto.AsegurarHistorialVentasStock();
+            fechaHoy();
             dtpBuscarHastaStock.Value = DateTime.Today;
+            dtpBuscarDeStock.Value = ObtenerFechaInicialBusqueda();
+            cbxOrdenStock.Text = "Ascendente";
             cargarNombreProducto();
             cargarStock();
             consecutivo();
+        }
+
+        private DateTime ObtenerFechaInicialBusqueda()
+        {
+            DateTime inicioMesActual = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+            try
+            {
+                using (SqlConnection con = new SqlConnection(clConexion.conexion.miconexion))
+                using (SqlCommand cmd = new SqlCommand("SELECT MIN(CAST(FECHA_MOVMIENTO AS DATE)) FROM STOCK WHERE ID_PRODUCTO = @IdProducto", con))
+                {
+                    cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
+                    con.Open();
+                    object res = cmd.ExecuteScalar();
+                    if (res != null && res != DBNull.Value)
+                    {
+                        DateTime minFecha = Convert.ToDateTime(res).Date;
+                        if (minFecha <= DateTime.Today)
+                            return minFecha;
+                    }
+                }
+            }
+            catch { }
+            return inicioMesActual;
         }
 
         //- - - - - - - - metodos
@@ -97,7 +123,7 @@ namespace ApiBee
                 {
                     cmd.Parameters.AddWithValue("@IdStock", sIdStock);
                     cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
-                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value);
+                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value.Date.Add(DateTime.Now.TimeOfDay));
                     cmd.Parameters.AddWithValue("@Stock", Convert.ToInt32(nudStock.Value));
 
                     int filasAfectadas = cmd.ExecuteNonQuery();
@@ -140,7 +166,7 @@ namespace ApiBee
                 {
                     cmd.Parameters.AddWithValue("@IdStock", sIdStock);
                     cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
-                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value);
+                    cmd.Parameters.AddWithValue("@Fecha", dtpFechaStock.Value.Date.Add(DateTime.Now.TimeOfDay));
                     cmd.Parameters.AddWithValue("@Stock", -1 * Convert.ToInt32(nudStock.Value));
 
                     int filasAfectadas = cmd.ExecuteNonQuery();
@@ -173,13 +199,27 @@ namespace ApiBee
 
         private void cargarStock()
         {
+            if (sProductoId <= 0) return;
             consecutivo();
             dgvStock.Rows.Clear();
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
-            cmd.CommandText = "SELECT * FROM STOCK WHERE ID_PRODUCTO = " + sProductoId + " AND " +
-                "FECHA_MOVMIENTO BETWEEN '" + dtpBuscarDeStock.Value.ToString("yyyy-MM-dd") + "' AND " +
-                "'" + dtpBuscarHastaStock.Value.ToString("yyyy-MM-dd") + "' ORDER BY FECHA_MOVMIENTO " + orden();
+            string dirOrden = orden();
+            if (string.IsNullOrEmpty(dirOrden)) dirOrden = "ASC";
+            cmd.CommandText = @"SELECT s.ID_STOCK,
+                                       s.STOCK,
+                                       s.FECHA_MOVMIENTO,
+                                       s.ID_VENTA,
+                                       CONCAT(c.NOMBRE, ' ', c.APELLIDO) AS CLIENTE
+                                FROM STOCK s
+                                LEFT JOIN VENTA v ON s.ID_VENTA = v.ID_VENTA
+                                LEFT JOIN CLIENTE c ON v.ID_CLIENTE = c.ID_CLIENTE
+                                WHERE s.ID_PRODUCTO = @IdProducto
+                                  AND CAST(s.FECHA_MOVMIENTO AS DATE) BETWEEN @Desde AND @Hasta
+                                ORDER BY CAST(s.FECHA_MOVMIENTO AS DATE) " + dirOrden + ", s.ID_STOCK " + dirOrden;
+            cmd.Parameters.AddWithValue("@IdProducto", sProductoId);
+            cmd.Parameters.AddWithValue("@Desde", dtpBuscarDeStock.Value.Date);
+            cmd.Parameters.AddWithValue("@Hasta", dtpBuscarHastaStock.Value.Date);
             SqlDataReader reader;
 
             try
@@ -193,7 +233,31 @@ namespace ApiBee
                     p.stockID = Convert.ToInt32(reader["ID_STOCK"]);
                     p.stock = Convert.ToInt32(reader["STOCK"]);
                     p.fechaStock = Convert.ToDateTime(reader["FECHA_MOVMIENTO"]);
-                    dgvStock.Rows.Add(p.stockID, p.stock, p.fechaStock.ToString("dd/MM/yyyy"));
+
+                    string movimiento;
+                    if (reader["ID_VENTA"] != DBNull.Value)
+                    {
+                        int idVenta = Convert.ToInt32(reader["ID_VENTA"]);
+                        string cliente = reader["CLIENTE"] != DBNull.Value ? reader["CLIENTE"].ToString().Trim() : "";
+                        string prefijo = p.stock > 0 ? $"Cancelación Venta #{idVenta}" : $"Venta #{idVenta}";
+                        movimiento = string.IsNullOrEmpty(cliente)
+                            ? prefijo
+                            : $"{prefijo} - {cliente}";
+                    }
+                    else if (p.stock >= 0)
+                    {
+                        movimiento = "Entrada manual";
+                    }
+                    else
+                    {
+                        movimiento = "Retiro manual";
+                    }
+
+                    string fechaTexto = p.fechaStock.TimeOfDay == TimeSpan.Zero
+                        ? p.fechaStock.ToString("dd/MM/yyyy")
+                        : p.fechaStock.ToString("dd/MM/yyyy HH:mm:ss");
+
+                    dgvStock.Rows.Add(p.stockID, movimiento, p.stock, fechaTexto);
                 }
                 reader.Close();
 
@@ -308,7 +372,7 @@ namespace ApiBee
                 guardar();
                 limpiar();
                 cargarStock();
-                
+                FormVerProducto.ActualizarDgvPr?.Invoke();
             }
         }
 
@@ -322,18 +386,23 @@ namespace ApiBee
             cargarStock();
         }
 
+        private void cbxOrdenStock_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            cargarStock();
+        }
+
         private void btnInhabilitarStock_Click(object sender, EventArgs e)
         {
             if (!validar())
             {
                 
             }
-            else if (TOTALST > nudStock.Value)
+            else if (TOTALST >= nudStock.Value)
             {
                 quitar();
                 limpiar();
                 cargarStock();
-                
+                FormVerProducto.ActualizarDgvPr?.Invoke();
             }
             else
             {

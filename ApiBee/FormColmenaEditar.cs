@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -30,6 +30,7 @@ namespace ApiBee
         public FormColmenaEditar(int sIdcol)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             idcol = sIdcol;
             cargarFolio1(idcol);
             if (estado == "Eliminada")

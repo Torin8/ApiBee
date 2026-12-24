@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -16,33 +16,43 @@ namespace ApiBee
         public FormInicioSesion()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
         private bool validar()
         {
-            SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
-            SqlCommand cmd = new SqlCommand("select * from usuario where nombre = @Usuario and contraseña = @Contrasena", con);
-            SqlDataReader dr;
-            cmd.Parameters.AddWithValue("@Usuario", txtUsuario.Text);
-            cmd.Parameters.AddWithValue("@Contrasena", txtContraseña.Text);
             try
             {
+                using SqlConnection con = new SqlConnection(Clases.clConexion.conexion.miconexion);
+                using SqlCommand cmd = new SqlCommand("select USUARIO_ID, CONTRASEÑA from usuario where nombre = @Usuario", con);
+                cmd.Parameters.Add("@Usuario", System.Data.SqlDbType.VarChar, 30).Value = txtUsuario.Text;
                 con.Open();
-                dr = cmd.ExecuteReader();
-                if (dr.Read())
+                using SqlDataReader dr = cmd.ExecuteReader();
+                if (!dr.Read()) return false;
+
+                short usuarioId = dr.GetInt16(0);
+                string guardada = dr.GetString(1);
+                dr.Close();
+
+                if (!Clases.clSeguridad.Verificar(txtContraseña.Text, guardada)) return false;
+
+                // Si la contrasena aun estaba en texto plano, se convierte a hash al iniciar sesion.
+                if (!Clases.clSeguridad.EsHash(guardada))
                 {
-                    con.Close();
-                    return true;
+                    using SqlCommand upd = new SqlCommand("update usuario set CONTRASEÑA = @Hash where USUARIO_ID = @Id", con);
+                    upd.Parameters.Add("@Hash", System.Data.SqlDbType.VarChar, 200).Value = Clases.clSeguridad.CrearHash(txtContraseña.Text);
+                    upd.Parameters.Add("@Id", System.Data.SqlDbType.SmallInt).Value = usuarioId;
+                    upd.ExecuteNonQuery();
                 }
+                return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                System.Diagnostics.Debug.WriteLine("Error de inicio de sesion: " + ex);
+                MessageBox.Show("No se pudo conectar con la base de datos. Verifique que SQL Server este en ejecucion.", "Error de conexion", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
-            con.Close();
-            return false;
         }
-
         private void btnInciarSesion_Click(object sender, EventArgs e)
         {
             if (validar() == true)

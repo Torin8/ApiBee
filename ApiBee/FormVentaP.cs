@@ -1,10 +1,9 @@
 ﻿using ApiBee.Clases;
-using ApiBee.clasesT;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Media;
@@ -36,6 +35,8 @@ namespace ApiBee
         public FormVentaP()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
+            clProducto.AsegurarHistorialVentasStock();
             cargarProducto();
             cbxProductoVe.SelectedIndex = -1;
             dtpFechaV.MaxDate = DateTime.Today;
@@ -442,7 +443,7 @@ namespace ApiBee
 
                 cmd.ExecuteNonQuery();
             }
-            catch (Exception ex) { }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
             finally
             {
                 if (con.State == System.Data.ConnectionState.Open)
@@ -797,8 +798,9 @@ namespace ApiBee
                     limpiarRenglones();
                     limpiarCampos();
 
-                    // Invocar el evento para actualizar la tabla en FormVerVentas
+                    // Invocar el evento para actualizar la tabla en FormVerVentas y FormVerProducto
                     FormVerVentas.ActualizarTabla?.Invoke();
+                    FormVerProducto.ActualizarDgvPr?.Invoke();
                 }
             }
 
@@ -806,7 +808,7 @@ namespace ApiBee
 
         private void cbxProductoVe_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            string query = "select precio_unitario from PRODUCTO where ID_PRODUCTO = " + cbxProductoVe.SelectedValue + "";
+            string query = "select precio_unitario from PRODUCTO where ID_PRODUCTO = " + Clases.clSql.Entero(cbxProductoVe.SelectedValue) + "";
             using (SqlConnection conn = new SqlConnection(Clases.clConexion.conexion.miconexion))
             {
                 SqlCommand cmd = new SqlCommand(query, conn);

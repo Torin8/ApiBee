@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -18,20 +18,14 @@ namespace ApiBee.FormReporte
         public formReporteApiario()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
         public string query;
+        public string dato = "";
 
         private static string obtenerRuta(string fileName)
         {
-            string userDocumentsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-            string[] files = Directory.GetFiles(userDocumentsPath, fileName, SearchOption.AllDirectories);
-
-            if (files.Length > 0)
-            {
-                return files[0]; // Retorna la primera ruta encontrada
-            }
-
-            return string.Empty; // Retorna vacío si no se encuentra el archivo
+            return clConfig.ObtenerRutaReporte(fileName);
         }
 
         private void formReporteApiario_Load(object sender, EventArgs e)
@@ -68,6 +62,7 @@ namespace ApiBee.FormReporte
 
                 using (var cmd = new SqlCommand(query, con))
                 {
+                    if (query.Contains("@dato")) cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
                     SqlDataAdapter da = new SqlDataAdapter(cmd);
                     da.Fill(dt);
                 }

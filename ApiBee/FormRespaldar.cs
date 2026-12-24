@@ -2,7 +2,7 @@
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
@@ -18,6 +18,7 @@ namespace ApiBee
         public FormRespaldar()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
         }
 
         private void ultimoRespaldo()
@@ -35,10 +36,7 @@ namespace ApiBee
                 }
                 
             }
-            catch (Exception ex)
-            {
-
-            }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
         }
 
         private void respaldar()
@@ -71,10 +69,7 @@ namespace ApiBee
                 cmd.Parameters.AddWithValue("@ruta", txtRuta.Text);
                 cmd.ExecuteNonQuery();
             }
-            catch (Exception ex)
-            {
-
-            }
+            catch (Exception ex) { Clases.clLog.Error(ex); }
             conn.Close();
         }
 

@@ -2,15 +2,9 @@
 {
     partial class FormColmenaEditar
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
+        // Required designer variable.
         private System.ComponentModel.IContainer components = null;
-
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        // Clean up any resources being used.
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -21,11 +15,8 @@
         }
 
         #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
+        // Required method for Designer support - do not modify
+        // the contents of this method with the code editor.
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormColmenaEditar));
@@ -63,7 +54,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.FromArgb(135, 66, 58);
+            panel1.BackColor = Color.FromArgb(166, 81, 73);
             panel1.Controls.Add(labelRegistrarP);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
@@ -85,7 +76,7 @@
             // 
             // btnGuardarCo
             // 
-            btnGuardarCo.BackColor = Color.FromArgb(175, 73, 73);
+            btnGuardarCo.BackColor = Color.FromArgb(166, 81, 73);
             btnGuardarCo.FlatAppearance.BorderSize = 0;
             btnGuardarCo.FlatStyle = FlatStyle.Flat;
             btnGuardarCo.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -333,7 +324,7 @@
             // 
             // btnBuscarApiario
             // 
-            btnBuscarApiario.BackColor = Color.FromArgb(175, 73, 73);
+            btnBuscarApiario.BackColor = Color.FromArgb(166, 81, 73);
             btnBuscarApiario.FlatAppearance.BorderSize = 0;
             btnBuscarApiario.FlatStyle = FlatStyle.Flat;
             btnBuscarApiario.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -349,7 +340,7 @@
             // 
             // btnAgregarColmena
             // 
-            btnAgregarColmena.BackColor = Color.FromArgb(175, 73, 73);
+            btnAgregarColmena.BackColor = Color.FromArgb(166, 81, 73);
             btnAgregarColmena.FlatAppearance.BorderSize = 0;
             btnAgregarColmena.FlatStyle = FlatStyle.Flat;
             btnAgregarColmena.Font = new Font("Yu Gothic", 12F, FontStyle.Bold, GraphicsUnit.Point);
@@ -367,7 +358,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(247, 225, 202);
+            BackColor = Color.FromArgb(242, 226, 206);
             ClientSize = new Size(712, 507);
             Controls.Add(btnGuardarCo);
             Controls.Add(groupBox3);

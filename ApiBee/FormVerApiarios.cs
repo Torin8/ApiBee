@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
 using System.Xml.Serialization;
 using ApiBee.Clases;
@@ -24,6 +24,7 @@ namespace ApiBee
         public FormVerApiarios()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             ActualizarTabla = () =>
             {
                 cargar(dato); // Llama al método cargar con el dato actual
@@ -42,6 +43,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
 
             SqlDataReader reader;
 
@@ -74,7 +76,7 @@ namespace ApiBee
                 }
                 reader.Close();
             }
-            catch (SqlException ex) { }
+            catch (SqlException ex) { Clases.clLog.Error(ex); }
             finally
             {
                 con.Close();
@@ -92,7 +94,7 @@ namespace ApiBee
 
         private string filtros()
         {
-            return a.select() + buscarPor() + " like '%" + dato + "%' and " + verApiarios() + a.grupoApiario() + orden();
+            return a.select() + buscarPor() + " like '%' + @dato + '%' and " + verApiarios() + a.grupoApiario() + orden();
         }
 
         private string orden()
@@ -192,19 +194,17 @@ namespace ApiBee
 
         private void cambioBtn()
         {
-            if(cbxVerAp.Text == "Inhabilitados")
+            if (cbxVerAp.Text == "Inhabilitados")
             {
-                btnHabilitar.Location = new Point(127, 3);
+                btnHabilitar.Location = new Point(199, 6);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarApiario.Visible = false;
-                buttonInhabilitarApiario.Location = new Point(748, 3);
             }
             else
             {
-                btnHabilitar.Location = new Point(748, 3);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarApiario.Location = new Point(199, 6);
                 buttonInhabilitarApiario.Visible = true;
-                btnHabilitar.Location = new Point(127, 3);
             }
         }
 
@@ -228,13 +228,33 @@ namespace ApiBee
 
         }
 
+        private void buttonAgregarColmena_Click(object sender, EventArgs e)
+        {
+            if (Idapi != 0)
+            {
+                if (cbxVerAp.Text == "Inhabilitados")
+                {
+                    MessageBox.Show("Este apiario está inhabilitado.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                FormColmena formColmena = new FormColmena();
+                formColmena.SeleccionarApiario(Idapi);
+                formColmena.Show();
+            }
+            else
+            {
+                MessageBox.Show("Seleccione un apiario.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void dataGridViewApiario_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             try
             {
                 Idapia = Convert.ToInt32((dgvAp.Rows[e.RowIndex].Cells[0].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
             if (cbxVerAp.Text != "Inhabilitados" & Idapia != 0 & Idapia != null)
             {
                 FormVerColmenas formColmenas = new FormVerColmenas(Idapia);
@@ -286,7 +306,7 @@ namespace ApiBee
             {
                 Idapi = Convert.ToInt32(dgvAp.Rows[e.RowIndex].Cells["idapiario"].Value);
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
         }
 
         private void txtBuscarAp_KeyPress(object sender, KeyPressEventArgs e)
@@ -343,6 +363,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteApiario formReporteApiario = new formReporteApiario();
+            formReporteApiario.dato = dato;
             formReporteApiario.query = filtros();
             formReporteApiario.ShowDialog();
         }

@@ -1,7 +1,0 @@
-﻿namespace ApiBee
-{
-}
-
-namespace ApiBee
-{
-}

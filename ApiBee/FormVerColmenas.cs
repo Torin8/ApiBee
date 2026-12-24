@@ -1,10 +1,10 @@
-﻿using ApiBee.Clases;
+using ApiBee.Clases;
 using ApiBee.FormReporte;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
@@ -32,6 +32,7 @@ namespace ApiBee
         public FormVerColmenas(int ApSelec)
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             Idapia = ApSelec;//apiario seleciconado
 
             //para filtro
@@ -43,7 +44,7 @@ namespace ApiBee
             {
                 iIdcol = Convert.ToInt32(dgvCo.Rows[0].Cells["ColumnIdColmena"].Value);
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
             //cargar(dato);
         }
@@ -57,6 +58,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
 
             try
@@ -132,6 +134,7 @@ namespace ApiBee
                     command.ExecuteNonQuery();
                 }
             }
+            FormVerApiarios.ActualizarTabla?.Invoke();
         }
 
         private void Matar(int idC)
@@ -174,23 +177,22 @@ namespace ApiBee
                     command.ExecuteNonQuery();
                 }
             }
+            FormVerApiarios.ActualizarTabla?.Invoke();
         }
 
         private void cambioBtn()
         {
             if (cbxVerCo.Text == "Inhabilitadas")
             {
-                btnHabilitar.Location = new Point(152, 687);
+                btnHabilitar.Location = new Point(152, 643);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarColmena.Visible = false;
-                buttonInhabilitarColmena.Location = new Point(589, 687);
             }
             else
             {
-                btnHabilitar.Location = new Point(589, 687);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarColmena.Location = new Point(152, 643);
                 buttonInhabilitarColmena.Visible = true;
-                buttonInhabilitarColmena.Location = new Point(152, 687);
             }
         }
 
@@ -202,7 +204,7 @@ namespace ApiBee
             return "SELECT C.ID_COLMENA,C.ID_APIARIO, C.FECHA_CREACION, C.REINA, " +
             "C.BASTIDORES, C.ALZA, C.ESTADO, C.ORIGEN, " +
             "A.NOMBRE AS NOMBRE_APIARIO, C.ACTIVO FROM COLMENA C JOIN APIARIO " +
-            "A ON C.ID_APIARIO = A.ID_APIARIO where A.ID_APIARIO = " + Idapia + " and " + buscarPor() + " LIKE '%" + dato.ToString() + "%'" + " and " + verProductos() + " " + orden();
+            "A ON C.ID_APIARIO = A.ID_APIARIO where A.ID_APIARIO = " + Idapia + " and " + buscarPor() + " LIKE '%' + @dato + '%'" + " and " + verProductos() + " " + orden();
         }
 
         private string verProductos()
@@ -323,11 +325,19 @@ namespace ApiBee
             {
                 division = true;
                 FormColmena formColmena = new FormColmena(coldivi);
+                formColmena.SeleccionarApiario(Idapia);
                 formColmena.Show();
             }
 
 
         } //Botón dividir
+
+        private void buttonAgregarColmena_Click(object sender, EventArgs e)
+        {
+            FormColmena formColmena = new FormColmena();
+            formColmena.SeleccionarApiario(Idapia);
+            formColmena.Show();
+        }
 
         private void buttonInhabilitarColmena_Click(object sender, EventArgs e)
         {
@@ -428,6 +438,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteColmena formReporteColmena = new formReporteColmena();
+            formReporteColmena.dato = dato;
             formReporteColmena.query = filtros();
             formReporteColmena.ShowDialog();
         }

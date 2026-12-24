@@ -1,14 +1,12 @@
 ﻿using ApiBee.Clases;
-using ApiBee.clasesT;
 using ApiBee.FormReporte;
-using log4net.Util;
 using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Configuration;
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -28,6 +26,7 @@ namespace ApiBee
         public FormVerRetiro()
         {
             InitializeComponent();
+            Clases.clPaleta.AplicarTema(this);
             ActualizarTabla = () =>
             {
                 cargar(dato); // Llama al método cargar con el dato actual
@@ -46,6 +45,7 @@ namespace ApiBee
             SqlConnection con = new SqlConnection(clConexion.conexion.miconexion);
             SqlCommand cmd = new SqlCommand("", con);
             cmd.CommandText = filtros();
+            cmd.Parameters.Add("@dato", System.Data.SqlDbType.NVarChar, 200).Value = dato;
             SqlDataReader reader;
             try
             {
@@ -122,28 +122,26 @@ namespace ApiBee
         {
             if (cbxVerRt.Text == "Inhabilitados")
             {
-                btnHabilitar.Location = new Point(1285, 899);
+                btnHabilitar.Location = new Point(199, 643);
                 btnHabilitar.Visible = true;
                 buttonInhabilitarRetiro.Visible = false;
-                buttonInhabilitarRetiro.Location = new Point(861, 899);
             }
             else
             {
-                btnHabilitar.Location = new Point(861, 899);
                 btnHabilitar.Visible = false;
+                buttonInhabilitarRetiro.Location = new Point(199, 643);
                 buttonInhabilitarRetiro.Visible = true;
-                buttonInhabilitarRetiro.Location = new Point(1285, 899);
             }
         }
         public string filtros()
         {
             if (cbxVerRt.Text == "Todos")
             {
-                return "SELECT * FROM vtaRetiroCliente WHERE ACTIVO = 1 AND " + buscarPor() + " LIKE '" + dato.ToString() + "' " + orden();
+                return "SELECT * FROM vtaRetiroCliente WHERE ACTIVO = 1 AND " + buscarPor() + " LIKE @dato " + orden();
             }
             else
             {
-                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE '" + dato.ToString() + "'" + " and " + verRetiros() + " " + orden();
+                return "SELECT * FROM vtaRetiroCliente WHERE " + buscarPor() + " LIKE @dato" + " and " + verRetiros() + " " + orden();
             }
 
         }
@@ -289,7 +287,7 @@ namespace ApiBee
                 idRetiro = Convert.ToInt32((dgvRt.Rows[e.RowIndex].Cells[0].Value));
                 idfac = Convert.ToString((dgvRt.Rows[e.RowIndex].Cells["ColumnFactura"].Value));
             }
-            catch { }
+            catch (Exception exLog) { Clases.clLog.Error(exLog); }
 
         }
 
@@ -347,6 +345,7 @@ namespace ApiBee
         private void btnReporte_Click(object sender, EventArgs e)
         {
             formReporteRetiro formReporteRetiro = new formReporteRetiro();
+            formReporteRetiro.dato = dato;
             formReporteRetiro.query = filtros();
             formReporteRetiro.ShowDialog();
         }
